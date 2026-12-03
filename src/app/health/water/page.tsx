@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import { SeoSampleIO } from "@/components/SeoChart";
 import WaterIntakeCalc from "./WaterIntakeCalc";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -31,9 +32,29 @@ export default function Page() {
       <WaterIntakeCalc />
       <ShareButtons title="물 섭취량 계산 결과" />
 
+      <SeoSampleIO
+        inputs={[
+          { label: '체중', value: '70 kg' },
+          { label: '활동량', value: '보통 (1.2배)' },
+          { label: '계절', value: '보통' },
+        ]}
+        outputs={[
+          { label: '하루 권장량', value: '2,520 mL' },
+          { label: '200mL 컵', value: '약 13컵' },
+          { label: '500mL 생수병', value: '약 5병' },
+        ]}
+        note="70kg × 30mL = 2,100mL에 활동량 1.2배를 곱한 값입니다. 여름을 고르면 +500mL가 더해집니다."
+      />
+
       <SeoSection title="하루 물 8잔, 사실 정확한 기준이 아닙니다">
         <p>하루에 물 2리터 마시라는 말 많이 들어봤죠? 근데 이게 1945년 미국 식품영양위원회 권장 사항에서 나온 건데, 음식에서 섭취하는 수분을 빼고 말한 거였어요. 국이나 과일, 채소에서 이미 하루 수분의 20~30%를 섭취하고 있거든요.</p>
         <p>체중에 따라 달라지는 게 현실적입니다. 50kg인 사람이랑 90kg인 사람이 같은 양의 물을 마실 이유가 없잖아요. 체중 1kg당 30ml가 기본이고, 운동하거나 여름에 땀을 많이 흘리면 더 마셔야 해요. 카페인 음료는 이뇨 작용이 있어서 물 대용으로 100% 인정되진 않습니다.</p>
+        <p>
+          국가 기준과 비교해 보면 감이 잡힙니다. 보건복지부가 발간한 <strong>2025 한국인 영양소 섭취기준</strong>은
+          성인이 물·음료·우유로 마시는 양의 충분섭취량을 남성 하루 1,000~1,200mL, 여성 900~1,000mL로 제시하고,
+          음식 속 수분까지 합한 총수분은 남성 2,100~2,600mL, 여성 1,800~2,100mL로 봅니다. 즉 밥·국·김치·과일로
+          하루 수분의 20~30%를 이미 먹고 있다는 전제입니다.
+        </p>
       </SeoSection>
 
       <SeoSection title="운동할 때 물, 얼마나 더 마셔야 하나">
@@ -76,6 +97,11 @@ export default function Page() {
           { q: '겨울에도 물을 많이 마셔야 하나요?', a: '네. 겨울엔 실내 난방 때문에 피부와 호흡으로 수분이 빠집니다. 갈증을 덜 느껴서 오히려 만성 탈수에 빠지기 쉬워요. 알람을 맞춰서라도 규칙적으로 마시세요.' },
           { q: '탄산수도 물 섭취에 포함되나요?', a: '네, 첨가물 없는 탄산수는 순수한 물과 동일하게 수분 보충이 됩니다. 다만 탄산이 위장을 자극할 수 있으니 속이 안 좋은 분은 무탄산을 추천해요.' },
         ]}
+      />
+
+      <SeoSource
+        route="/health/water"
+        disclaimer="체중 1kg당 30mL는 개인차를 반영한 실무 기준이고, 공식 섭취기준은 성별·연령별 충분섭취량으로 제시됩니다. 심장·신장 질환으로 수분 제한을 받는 경우에는 의사가 정한 양을 따라야 합니다."
       />
     </PageLayout>
   );

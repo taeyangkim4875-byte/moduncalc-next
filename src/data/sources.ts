@@ -34,6 +34,11 @@ const COMWEL: Authority = { name: '근로복지공단', url: 'https://www.comwel
 const FSC: Authority = { name: '금융위원회', url: 'https://www.fsc.go.kr' };
 const FSS: Authority = { name: '금융감독원', url: 'https://www.fss.or.kr' };
 const KINFA: Authority = { name: '서민금융진흥원', url: 'https://www.kinfa.or.kr' };
+const MINWAGE: Authority = { name: '최저임금위원회', url: 'https://www.minimumwage.go.kr' };
+const MOHW: Authority = { name: '보건복지부', url: 'https://www.mohw.go.kr' };
+const KNS: Authority = { name: '한국영양학회', url: 'https://www.kns.or.kr' };
+const SDWATER: Authority = { name: '서울특별시 상수도사업본부', url: 'https://arisu.seoul.go.kr' };
+const POLICE: Authority = { name: '경찰청', url: 'https://www.police.go.kr' };
 
 /** 법령 원문은 국가법령정보센터에서 확인할 수 있습니다. */
 export const LAW_PORTAL = { name: '국가법령정보센터', url: 'https://www.law.go.kr' };
@@ -43,6 +48,16 @@ export const CALC_SOURCES: Record<string, SourceEntry> = {
     laws: ['근로기준법'],
     authorities: [MOEL],
     basis: '2026년 기준',
+  },
+  '/salary/minimum': {
+    laws: ['최저임금법', '근로기준법'],
+    authorities: [MINWAGE, MOEL],
+    basis: '2026년 시급 10,320원 · 2027년 시급 10,700원 (2026년 7월 14일 의결, 2027년 1월 1일 시행)',
+  },
+  '/salary/table': {
+    laws: ['소득세법', '지방세법', '국민연금법', '국민건강보험법', '고용보험법'],
+    authorities: [NTS, NPS, NHIS],
+    basis: '2026년 요율·세율 기준',
   },
   '/salary/insurance': {
     laws: ['국민연금법', '국민건강보험법', '노인장기요양보험법', '고용보험법'],
@@ -168,5 +183,30 @@ export const CALC_SOURCES: Record<string, SourceEntry> = {
     laws: ['조세특례제한법', '소득세법'],
     authorities: [FSC, NTS],
     basis: '2026년 기준',
+  },
+  /* ── 생활·건강 ─────────────────────────────────────── */
+  /**
+   * 수도요금은 국가 세율이 아니라 지방자치단체 조례로 정해지고,
+   * 물이용부담금만 한강수계법에 근거합니다. 이 계산기는 서울 요금표를 씁니다.
+   */
+  '/daily/water': {
+    laws: ['서울특별시 수도 조례', '한강수계 상수원수질개선 및 주민지원 등에 관한 법률'],
+    authorities: [SDWATER],
+    basis: '2026년 서울시 가정용 상수도 요금표 기준',
+  },
+  /** 물 섭취량은 법령 요율이 아니라 보건복지부의 영양소 섭취기준이 근거입니다. */
+  '/health/water': {
+    laws: [],
+    authorities: [MOHW, KNS],
+    basis: '2025 한국인 영양소 섭취기준(성인 액체 1,000~1,200mL/일, 총수분 1,800~2,600mL/일) 및 체중 1kg당 30mL 실무 기준',
+  },
+  /**
+   * 계산 자체는 단순 산술이라 법령과 무관하지만, 본문이 인용하는 고속도로·일반도로
+   * 제한속도는 도로교통법 시행규칙이 정합니다. 그 부분만 근거를 밝힙니다.
+   */
+  '/daily/speed': {
+    laws: ['도로교통법 시행규칙'],
+    authorities: [POLICE],
+    basis: '2026년 제한속도 기준 (고속도로 편도 2차로 100km/h, 3차로 이상 110km/h)',
   },
 };

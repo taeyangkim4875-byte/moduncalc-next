@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import { SeoSampleIO } from "@/components/SeoChart";
 import WaterCalc from "./WaterCalc";
 
 export const metadata: Metadata = {
@@ -25,6 +26,20 @@ export default function Page() {
       <FaqJsonLd items={[{q:"수도요금은 지역마다 다른가요?",a:"네, 지방자치단체마다 상수도 및 하수도 요금 체계가 다릅니다. 이 계산기는 서울 기준이며, 지방은 5~20% 차이가 날 수 있습니다."},{q:"4인 가구 평균 수도 사용량은?",a:"4인 가구 기준 월 평균 약 18~22㎥ 정도 사용합니다. 1인당 약 5㎥ 수준입니다."}]} />
       <WaterCalc />
 
+      <SeoSampleIO
+        inputs={[
+          { label: '월 사용량', value: '20㎥ (4인 가구 평균)' },
+          { label: '수도 구경', value: '15mm (가정용)' },
+        ]}
+        outputs={[
+          { label: '상수도 (기본료+사용료)', value: '13,480원' },
+          { label: '하수도 요금', value: '13,480원' },
+          { label: '물이용부담금', value: '3,400원' },
+          { label: '합계', value: '30,360원' },
+        ]}
+        note="상수도 1,080원(기본료) + 4,500원(1~10㎥ 450원×10) + 7,900원(11~20㎥ 790원×10) = 13,480원. 하수도는 상수도와 같은 금액이고, 물이용부담금은 ㎥당 170원입니다."
+      />
+
       <SeoSection title="수도요금의 구성">
         <p>수도요금은 단순히 물값만이 아닙니다. 고지서를 뜯어보면 크게 세 항목으로 나뉩니다.</p>
         <SeoList>
@@ -32,6 +47,12 @@ export default function Page() {
           <li><strong>하수도 요금</strong> — 사용한 물을 하수처리장에서 정화하는 비용. 상수도 사용량과 동일하게 부과.</li>
           <li><strong>물이용부담금</strong> — 수원지 상류 지역의 수질 보전을 위해 부과되는 금액. ㎥당 약 170원.</li>
         </SeoList>
+        <SeoFormula>
+          <div>상수도 요금 = 기본료 + 구간별 사용료(누진 단가 × 구간 사용량)</div>
+          <div>하수도 요금 = 상수도 요금과 동일</div>
+          <div>물이용부담금 = 사용량(㎥) × 170원</div>
+          <div>총 수도요금 = 상수도 + 하수도 + 물이용부담금</div>
+        </SeoFormula>
         <p>
           서울 기준 가정용 수도요금은 <strong>누진제</strong>가 적용됩니다.
           1~30㎥ 구간은 ㎥당 약 360원이지만, 51㎥을 넘으면 ㎥당 약 2,000원 이상으로 뛰어,
@@ -69,6 +90,11 @@ export default function Page() {
           여름 에어컨 전기요금은 <SeoLink href="/daily/aircon">에어컨 전기요금 계산기</SeoLink>에서 따로 계산할 수 있습니다.
         </p>
       </SeoSection>
+
+      <SeoSource
+        route="/daily/water"
+        disclaimer="서울시 가정용 요금표를 기준으로 한 추정치입니다. 지자체마다 조례로 정한 요금이 달라 5~20% 차이가 날 수 있으므로, 실제 고지액은 관할 수도사업소에서 확인하세요."
+      />
     </PageLayout>
   );
 }

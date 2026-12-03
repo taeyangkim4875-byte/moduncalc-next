@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from '@/components/PageLayout';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from '@/components/SeoContent';
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import MinWageCalculator from './MinWageCalculator';
 
@@ -101,6 +101,11 @@ export default function MinWagePage() {
           퇴사를 앞두고 있다면 <SeoLink href="/salary/severance">퇴직금 계산기</SeoLink>로 예상 퇴직금을 확인해 보세요.
         </p>
       </SeoSection>
+
+      <SeoSource
+        route="/salary/minimum"
+        disclaimer="최저임금은 업종·지역 구분 없이 모든 사업장에 적용되지만, 실제 지급액은 소정근로시간·수습 감액·가산수당에 따라 달라집니다. 최저임금 미달이 의심되면 고용노동부 고객상담센터(1350)에 상담하세요."
+      />
     </PageLayout>
   );
 }

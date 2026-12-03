@@ -9,7 +9,13 @@ export const metadata: Metadata = {
   title: "Severance Pay in Korea - Foreign Worker Rights (2026)",
   description:
     "Complete guide to Korean severance pay (퇴직금) for foreign workers: eligibility, calculation, tax, and what to do if your employer doesn't pay.",
-  alternates: { canonical: "https://moduncalc.com/en/guide/severance-guide" },
+  alternates: {
+    canonical: "https://moduncalc.com/en/guide/severance-guide",
+    languages: {
+      ko: "https://moduncalc.com/guide/severance-pay",
+      en: "https://moduncalc.com/en/guide/severance-guide",
+    },
+  },
   openGraph: {
     ...EN_OPEN_GRAPH,
     title: "Severance Pay in Korea - Your Rights as a Foreign Worker (2026)",

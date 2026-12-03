@@ -10,7 +10,13 @@ export const metadata: Metadata = {
   title: "연말정산 초보 가이드 - 환급 많이 받는 법 (2026년 귀속)",
   description:
     "연말정산 절차와 공제 항목을 초보자도 이해하기 쉽게 정리합니다. 소득공제, 세액공제, 신용카드, 의료비, 월세 공제까지.",
-  alternates: { canonical: "https://moduncalc.com/guide/year-end-tax" },
+  alternates: {
+    canonical: "https://moduncalc.com/guide/year-end-tax",
+    languages: {
+      ko: "https://moduncalc.com/guide/year-end-tax",
+      en: "https://moduncalc.com/en/guide/year-end-settlement",
+    },
+  },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "연말정산 초보 가이드 (2026년 귀속)",

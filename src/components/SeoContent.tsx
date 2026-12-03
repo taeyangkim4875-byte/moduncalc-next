@@ -63,7 +63,7 @@ export function SeoLink({ href, children }: { href: string; children: React.Reac
  * 에 등록된 경로에만 렌더링되고, 등록되지 않은 경로에서는 아무것도 그리지
  * 않습니다.
  */
-export function SeoSource({ route }: { route: string }) {
+export function SeoSource({ route, disclaimer }: { route: string; disclaimer?: string }) {
   const entry = CALC_SOURCES[route];
   if (!entry) return null;
 
@@ -99,8 +99,8 @@ export function SeoSource({ route }: { route: string }) {
         </div>
       </dl>
       <p className="mt-3 text-[13px] text-[var(--sub)] leading-relaxed">
-        계산 결과는 참고용 추정치입니다. 실제 신고·납부 금액은 개별 공제와 특례에 따라 달라지므로,
-        최종 판단 전에 소관 기관 자료나 세무 전문가의 확인을 받으시기 바랍니다.
+        {disclaimer ??
+          '계산 결과는 참고용 추정치입니다. 실제 신고·납부 금액은 개별 공제와 특례에 따라 달라지므로, 최종 판단 전에 소관 기관 자료나 세무 전문가의 확인을 받으시기 바랍니다.'}
       </p>
     </Card>
   );

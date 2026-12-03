@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import { SeoSampleIO } from "@/components/SeoChart";
 import SpeedCalc from "./SpeedCalc";
 
 export const metadata: Metadata = {
@@ -24,6 +25,19 @@ export default function Page() {
       <CalculatorJsonLd name="속도·시간 계산기" description="거리와 속도로 소요 시간을 계산하세요." url="https://moduncalc.com/daily/speed" />
       <FaqJsonLd items={[{q:"고속도로에서 평균 속도가 왜 낮게 나오나요?",a:"정체, 휴게소 정차, 톨게이트 대기 시간이 포함되면 평균 속도가 크게 낮아집니다."},{q:"km/h를 m/s로 빠르게 환산하려면?",a:"km/h ÷ 3.6 = m/s입니다. 예: 72km/h = 20m/s."}]} />
       <SpeedCalc />
+
+      <SeoSampleIO
+        inputs={[
+          { label: '거리', value: '350 km' },
+          { label: '속도', value: '100 km/h' },
+        ]}
+        outputs={[
+          { label: '소요 시간', value: '3시간 30분' },
+          { label: '속도 단위 환산', value: '27.78 m/s' },
+          { label: 'mph 환산', value: '62.14 mph' },
+        ]}
+        note="350 ÷ 100 = 3.5시간이므로 3시간 30분입니다. 아래 두 값은 같은 화면의 '속도 단위 변환' 칸에 100을 넣은 결과입니다."
+      />
 
       <SeoSection title="속도·거리·시간 공식">
         <p>속도, 거리, 시간은 서로 밀접한 관계에 있습니다. 하나를 알면 나머지를 구할 수 있습니다.</p>
@@ -96,11 +110,23 @@ export default function Page() {
         </SeoList>
         <p>
           그래서 실무적으로는 <strong>제한속도의 80% 정도를 실질 평균 속도</strong>로 잡으면
-          실제 도착 시간과 비슷하게 맞습니다.
+          실제 도착 시간과 비슷하게 맞습니다. 이 80%는 법령에 정해진 값이 아니라 장거리 주행 경험에서
+          나온 어림값이므로, 정체가 심한 시간대라면 60~70%로 더 낮춰 잡는 편이 안전합니다.
           장거리 이동 비용까지 함께 계산하려면 <SeoLink href="/daily/fuel">연비 계산기</SeoLink>와
           <SeoLink href="/daily/travel"> 여행 경비 계산기</SeoLink>를 이용해 보세요.
         </p>
+        <p>
+          참고로 고속도로 최고속도는 <strong>도로교통법 시행규칙</strong>에 따라 편도 1차로 80km/h,
+          2차로 100km/h, 3차로 이상 110km/h로 정해져 있고, 자동차전용도로는 90km/h,
+          일반도로는 시·도경찰청장이 지정한 60~80km/h가 적용됩니다. 위 계산에 넣는 속도는
+          이 최고속도를 넘지 않는 범위에서 잡아야 합니다.
+        </p>
       </SeoSection>
+
+      <SeoSource
+        route="/daily/speed"
+        disclaimer="소요 시간은 정지 상태에서 출발해 같은 속도로 계속 달린다고 가정한 값입니다. 실제 이동 시간은 정체·신호 대기·휴게소 정차에 따라 늘어나고, 제한속도는 도로 구간마다 다르므로 현장 표지와 도로교통법 시행규칙을 확인하세요."
+      />
     </PageLayout>
   );
 }

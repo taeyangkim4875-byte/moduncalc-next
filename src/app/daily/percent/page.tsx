@@ -3,6 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSampleIO } from "@/components/SeoChart";
 import PercentCalc from "./PercentCalc";
 
 export const metadata: Metadata = {
@@ -24,6 +25,20 @@ export default function Page() {
       <CalculatorJsonLd name="퍼센트 계산기" description="비율, 변화율, 할인율을 빠르게 계산해요." url="https://moduncalc.com/daily/percent" />
       <FaqJsonLd items={[{q:"퍼센트포인트(%p)와 퍼센트(%)의 차이는?",a:"퍼센트포인트는 두 비율의 절대적 차이, 퍼센트는 상대적 변화율입니다. 예: 3%→5%는 2%p 증가, 약 66.7% 증가."},{q:"할인된 가격에서 원래 가격을 구하려면?",a:"할인된 가격 ÷ (1 - 할인율)로 역산합니다."}]} />
       <PercentCalc />
+
+      <SeoSampleIO
+        inputs={[
+          { label: '① A의 B%', value: '10,000의 10%' },
+          { label: '② 변화율', value: '100 → 130' },
+          { label: '③ A는 B의 몇 %', value: '30은 200의 몇 %' },
+        ]}
+        outputs={[
+          { label: '① 비율 값', value: '1,000' },
+          { label: '② 변화율', value: '+30%' },
+          { label: '③ 비율', value: '15%' },
+        ]}
+        note="세 계산은 위 화면의 ①·②·③ 칸에 각각 대응합니다. ②는 (130−100)÷100×100, ③은 30÷200×100으로 계산합니다."
+      />
 
       <SeoSection title="퍼센트 계산 공식 정리">
         <p>

@@ -11,7 +11,13 @@ export const metadata: Metadata = {
   title: "2026 연봉 실수령액 완전 정리 - 4대보험·소득세 공제 후 실수령액",
   description:
     "연봉별 실수령액과 공제 항목을 상세히 설명합니다. 4대보험 요율, 소득세 누진세율, 비과세 식대, 부양가족 공제까지 한눈에 정리.",
-  alternates: { canonical: "https://moduncalc.com/guide/salary-net-pay" },
+  alternates: {
+    canonical: "https://moduncalc.com/guide/salary-net-pay",
+    languages: {
+      ko: "https://moduncalc.com/guide/salary-net-pay",
+      en: "https://moduncalc.com/en/guide/salary-guide",
+    },
+  },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "2026 연봉 실수령액 완전 정리",

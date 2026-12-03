@@ -9,7 +9,13 @@ export const metadata: Metadata = {
   title: "Year-End Tax Settlement for Foreigners in Korea",
   description:
     "Step-by-step guide to year-end tax settlement for foreign workers: what to submit, what you can deduct, and how to get your refund.",
-  alternates: { canonical: "https://moduncalc.com/en/guide/year-end-settlement" },
+  alternates: {
+    canonical: "https://moduncalc.com/en/guide/year-end-settlement",
+    languages: {
+      ko: "https://moduncalc.com/guide/year-end-tax",
+      en: "https://moduncalc.com/en/guide/year-end-settlement",
+    },
+  },
   openGraph: {
     ...EN_OPEN_GRAPH,
     title: "Year-End Tax Settlement for Foreigners in Korea (연말정산 Guide)",

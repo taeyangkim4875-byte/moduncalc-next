@@ -3,6 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import { SeoSampleIO } from "@/components/SeoChart";
 import VatCalc from "./VatCalc";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -26,6 +27,19 @@ export default function Page() {
       <FaqJsonLd items={[{q:"부가세 포함가에서 공급가를 구하는 공식은?",a:"합계금액 ÷ 1.1 = 공급가액, 합계금액 - 공급가액 = 부가세입니다."},{q:"부가세가 면제되는 품목이 있나요?",a:"기본 식료품, 의료, 교육, 도서 등은 부가세가 면제됩니다."}]} />
       <VatCalc />
       <ShareButtons title="부가세 계산 결과" />
+
+      <SeoSampleIO
+        inputs={[
+          { label: '입력 방식', value: '합계금액 (역산)' },
+          { label: '합계금액', value: '1,100,000원' },
+        ]}
+        outputs={[
+          { label: '공급가액', value: '1,000,000원' },
+          { label: '부가세 (10%)', value: '100,000원' },
+          { label: '합계금액', value: '1,100,000원' },
+        ]}
+        note="공급가액 1,000,000 × 10% = 부가세 100,000원. 반대로 합계금액 1,100,000 ÷ 1.1 = 공급가액 1,000,000원이 됩니다."
+      />
 
       <SeoSection title="부가가치세의 구조와 신고 일정">
         <p>

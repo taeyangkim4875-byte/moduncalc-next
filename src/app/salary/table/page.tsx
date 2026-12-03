@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from '@/components/PageLayout';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from '@/components/SeoContent';
 import NetPayTable from './NetPayTable';
 import ShareButtons from '@/components/ShareButtons';
 
@@ -76,6 +76,7 @@ export default function NetPayTablePage() {
           연말정산 환급액을 늘리는 방법은 <SeoLink href="/guide/year-end-tax">연말정산 초보 가이드</SeoLink>에서 확인할 수 있습니다.
         </p>
       </SeoSection>
+      <SeoSource route="/salary/table" />
     </PageLayout>
   );
 }

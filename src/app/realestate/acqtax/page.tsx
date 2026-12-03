@@ -3,7 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
-import { SeoBarChart } from "@/components/SeoChart";
+import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import { ogImageUrl } from "@/utils/og";
 import { won } from "@/utils/format";
 import AcqTaxCalc from "./AcqTaxCalc";
@@ -60,6 +60,21 @@ export default function Page() {
       <CalculatorJsonLd name="취득세 계산기" description="주택 매매 시 납부할 취득세, 농어촌특별세, 지방교육세를 계산하세요." url="https://moduncalc.com/realestate/acqtax" />
       <FaqJsonLd items={[{q:"생애 첫 주택 취득세 감면이 있나요?",a:"생애최초로 주택을 취득하는 경우 요건을 충족하면 취득세를 최대 200만원까지 감면받을 수 있습니다. 소득·주택가액 요건이 적용되며 감면 요건은 수시로 바뀌므로 계약 전 관할 시군구청에 확인해야 합니다."},{q:"다주택자 중과세율은 어떻게 되나요?",a:"조정대상지역 2주택은 8%, 3주택 이상은 12%가 적용됩니다."},{q:"전용면적 85㎡ 이하이면 어떤 혜택이 있나요?",a:"농어촌특별세 0.2%가 면제됩니다."}]} />
       <AcqTaxCalc />
+
+      <SeoSampleIO
+        inputs={[
+          { label: '매매가격', value: '50,000만원 (5억)' },
+          { label: '주택 수', value: '1주택' },
+          { label: '면적', value: '85㎡ (농특세 면제)' },
+        ]}
+        outputs={[
+          { label: '취득세 (1%)', value: '5,000,000원' },
+          { label: '농어촌특별세', value: '0원' },
+          { label: '지방교육세 (취득세의 10%)', value: '500,000원' },
+          { label: '총 납부세액', value: '5,500,000원' },
+        ]}
+        note="6억원 이하 1주택은 1% 정률입니다. 6억~9억 구간은 1~3% 사이에서 매매가에 비례해 세율이 올라가고, 9억원 초과는 3%입니다. 전용면적 85㎡ 초과 주택은 농특세 0.2%가 추가됩니다."
+      />
 
       <SeoBarChart
         title="주택 취득세율 (2026)"
