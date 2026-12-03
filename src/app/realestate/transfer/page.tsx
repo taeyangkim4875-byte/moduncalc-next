@@ -94,7 +94,7 @@ export default function Page() {
                 <td className="p-2 text-right font-bold">0원</td>
               </tr>
               <tr className="border-t border-[var(--line)]">
-                <td className="p-2">5억 → 8억<br /><span className="text-[12px] text-[var(--sub)]">다주택 · 1년 미만 보유 (45% 단일세율)</span></td>
+                <td className="p-2">5억 → 8억<br /><span className="text-[12px] text-[var(--sub)]">다주택 · 1년 미만 보유 (계산기 45%, 법정 70%)</span></td>
                 <td className="p-2 text-right">3억원</td>
                 <td className="p-2 text-right">0원</td>
                 <td className="p-2 text-right">2억 9,750만원</td>
