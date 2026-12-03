@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import GiftTaxCalc from "./GiftTaxCalc";
 
 export const metadata: Metadata = {
@@ -61,6 +61,65 @@ export default function Page() {
         </p>
       </SeoSection>
 
+      <SeoSection title="증여 유형별 계산 예시">
+        <p>
+          아래 값은 이 페이지 계산기에 증여재산가액과 관계를 그대로 넣어 나온 결과입니다.
+          신고기한(증여받은 달의 말일부터 3개월) 안에 신고한 경우에 적용되는 신고세액공제 3%까지 반영했습니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">증여 관계 · 금액</th>
+                <th className="text-right p-2 font-bold">공제</th>
+                <th className="text-right p-2 font-bold">과세표준</th>
+                <th className="text-right p-2 font-bold">산출세액</th>
+                <th className="text-right p-2 font-bold">납부세액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">성인 자녀 3억원</td>
+                <td className="p-2 text-right">5,000만원</td>
+                <td className="p-2 text-right">2억 5,000만원</td>
+                <td className="p-2 text-right">4,000만원</td>
+                <td className="p-2 text-right font-bold">3,880만원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">성인 자녀 1억 5,000만원<br /><span className="text-[12px] text-[var(--sub)]">혼인·출산 공제 적용</span></td>
+                <td className="p-2 text-right">1억 5,000만원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right font-bold">0원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">배우자 9억원</td>
+                <td className="p-2 text-right">6억원</td>
+                <td className="p-2 text-right">3억원</td>
+                <td className="p-2 text-right">5,000만원</td>
+                <td className="p-2 text-right font-bold">4,850만원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">미성년 자녀 5,000만원</td>
+                <td className="p-2 text-right">2,000만원</td>
+                <td className="p-2 text-right">3,000만원</td>
+                <td className="p-2 text-right">300만원</td>
+                <td className="p-2 text-right font-bold">291만원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          두 번째 줄처럼 <strong>공제 한도 안이면 세금이 0원</strong>입니다. 반대로 배우자 증여는 한도가 6억원이라
+          9억원을 받아도 3억원에 대해서만 세금이 붙습니다. 같은 금액이라도 관계에 따라 결과가 크게 달라지는 이유입니다.
+        </p>
+        <p>
+          <strong>자주 틀리는 부분</strong> — 공제는 증여자별로 적용되고, 부모는 한 사람으로 봅니다.
+          아버지에게 5,000만원, 어머니에게 5,000만원을 받아도 10년 합산 5,000만원까지만 공제됩니다.
+          또 부동산을 증여하면 이 증여세와 별도로 취득세(무상취득 3.5%)가 함께 발생합니다.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="증여세, 이런 점도 확인하세요"
         items={[
@@ -81,6 +140,7 @@ export default function Page() {
           전반적인 세금 일정은 <SeoLink href="/guide/year-end-tax">연말정산 가이드</SeoLink>에서 정리해 두었습니다.
         </p>
       </SeoSection>
+      <SeoSource route="/tax/gift" />
     </PageLayout>
   );
 }

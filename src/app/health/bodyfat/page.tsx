@@ -24,6 +24,62 @@ export default function Page() {
         <p>남성은 체지방률 15~20%가 건강한 범위이고, 복근이 보이려면 12% 이하로 내려가야 해요. 여성은 20~25%가 건강한 범위입니다. 근데 여성이 18% 미만으로 내려가면 호르몬 불균형이 올 수 있어서 너무 낮추는 건 좋지 않습니다.</p>
       </SeoSection>
 
+      <SeoSection title="둘레로 계산하는 공식과 예시">
+        <p>
+          미 해군 공식은 키·허리·목 둘레를 로그로 조합해 체지방률을 추정합니다. 여성은 엉덩이 둘레가 추가됩니다.
+          아래 값은 이 페이지 계산기에 그대로 넣어 나온 결과입니다.
+        </p>
+        <div className="bg-[var(--bg)] rounded-xl p-3.5 mb-1 text-[13px] leading-relaxed">
+          <div>남성 = 495 ÷ (1.0324 − 0.19077 × log10(허리 − 목) + 0.15456 × log10(키)) − 450</div>
+          <div>여성 = 495 ÷ (1.29579 − 0.35004 × log10(허리 + 엉덩이 − 목) + 0.221 × log10(키)) − 450</div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">성별 · 신체 치수</th>
+                <th className="text-right p-2 font-bold">체지방률</th>
+                <th className="text-right p-2 font-bold">판정</th>
+                <th className="text-right p-2 font-bold">체지방량</th>
+                <th className="text-right p-2 font-bold">제지방량</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">남 175cm · 허리 84 · 목 37<br /><span className="text-[12px] text-[var(--sub)]">75kg</span></td>
+                <td className="p-2 text-right">16.9%</td>
+                <td className="p-2 text-right">보통</td>
+                <td className="p-2 text-right">12.7kg</td>
+                <td className="p-2 text-right">62.3kg</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">남 180cm · 허리 95 · 목 40<br /><span className="text-[12px] text-[var(--sub)]">90kg</span></td>
+                <td className="p-2 text-right">21.9%</td>
+                <td className="p-2 text-right">평균</td>
+                <td className="p-2 text-right">19.7kg</td>
+                <td className="p-2 text-right">70.3kg</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">여 162cm · 허리 70 · 목 32 · 엉덩이 95<br /><span className="text-[12px] text-[var(--sub)]">58kg</span></td>
+                <td className="p-2 text-right">25.7%</td>
+                <td className="p-2 text-right">평균</td>
+                <td className="p-2 text-right">14.9kg</td>
+                <td className="p-2 text-right">43.1kg</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          같은 남성이라도 허리가 11cm 늘고 몸무게가 15kg 늘면 체지방률이 16.9%에서 21.9%로 올라갑니다.
+          반대로 체중이 같아도 허리둘레가 줄면 체지방률이 내려갑니다. <strong>몸무게보다 허리둘레가 핵심</strong>인 이유입니다.
+        </p>
+        <p>
+          <strong>주의할 점</strong> — 줄자 측정 위치가 1cm만 달라도 결과가 1~2%p 흔들립니다.
+          배꼽 높이에서 숨을 내쉰 상태로, 줄자가 피부를 누르지 않게 수평으로 재세요.
+          목은 후두 아래 가장 굵은 부분, 엉덩이는 가장 튀어나온 부분입니다.
+        </p>
+      </SeoSection>
+
       <SeoSection title="남녀별 이상 체지방률 — 내 숫자는 어느 구간?">
         <SeoList>
           <li><strong>남성 필수 지방</strong> — 2~5%. 이 아래로 내려가면 장기 기능에 문제가 생김</li>

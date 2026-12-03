@@ -76,6 +76,30 @@ export default function Page() {
       </Card>
 
       <Card>
+        <h2 className="text-base font-extrabold mb-3">🧭 편집 원칙과 데이터 검증</h2>
+        <div className="flex flex-col gap-2.5 text-sm text-[#4E5968] leading-relaxed">
+          <p>
+            계산기 페이지의 설명은 &ldquo;얼마인지&rdquo;만 보여주고 끝나지 않도록, <b>계산 근거 법령</b>,
+            <b>적용 기준 시점</b>, <b>실제 숫자로 검산한 예시</b>, <b>자주 틀리는 부분</b>을 함께 적습니다.
+            예시 금액은 화면의 계산기와 같은 로직을 그대로 옮긴 검산 스크립트로 확인한 뒤 게시합니다.
+          </p>
+          <p>
+            세율·요율은 사이트 전체가 <b>한 곳의 기준값</b>을 바라보도록 관리하고, 값이 바뀌면{' '}
+            <Link href="/changelog" className="text-[var(--primary)] font-bold no-underline hover:underline">변경 이력</Link>
+            에 시행일·근거·영향받은 페이지를 남깁니다. 고시가 나오면 해당 페이지의 기준 시점 표기도 함께 고칩니다.
+          </p>
+          <p>
+            본문에 오류를 발견하시면 <Link href="/contact" className="text-[var(--primary)] font-bold no-underline hover:underline">문의하기</Link>
+            로 알려주세요. 접수 후 영업일 2~3일 안에 계산 로직과 본문을 대조해 확인하고, 수정한 내용은 변경 이력에 기록합니다.
+          </p>
+          <p>
+            광고는 운영비를 위해 싣지만, 광고의 내용이나 배치가 계산 결과와 본문의 판단에 영향을 주지 않습니다.
+            계산 결과를 근거로 한 결정은 이용자 본인의 판단이며, 중요한 금액은 소관 기관이나 전문가의 확인을 권합니다.
+          </p>
+        </div>
+      </Card>
+
+      <Card>
         <h2 className="text-base font-extrabold mb-3">📋 계산 기준 및 출처</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed mb-3">
           모든 계산기의 세율·요율·공식은 아래 공식 출처를 기반으로 합니다:
@@ -122,7 +146,7 @@ export default function Page() {
         </div>
       </Card>
 
-      <p className="text-xs text-[var(--sub)] text-center mt-4">최종 수정일: 2026년 10월 6일</p>
+      <p className="text-xs text-[var(--sub)] text-center mt-4">최종 수정일: 2026년 12월 4일</p>
     </PageLayout>
   );
 }

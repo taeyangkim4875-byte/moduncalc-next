@@ -69,7 +69,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default function Page() {
   return (
     <PageLayout eyebrow="2026 과세 기준" title="종합부동산세 계산기" description="공시가격을 입력하면 종부세와 농어촌특별세를 계산해 드려요.">
-      <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '세금', href: '/tax/income' }, { name: '종부세', href: '/tax/property' }]} />
+      <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '세금', href: '/tax' }, { name: '종부세', href: '/tax/property' }]} />
       <CalculatorJsonLd name="종합부동산세 계산기" description="주택 공시가격을 입력하면 종합부동산세와 농어촌특별세를 자동 계산합니다. 2026년 공정시장가액비율 60% 반영." url="https://moduncalc.com/tax/property" />
       <FaqJsonLd items={[
         { q: "종합부동산세는 누가 내나요?", a: "매년 6월 1일 기준 공시가격 합계가 공제 금액(1세대 1주택 12억원, 일반 9억원)을 초과하는 주택 소유자가 납부합니다." },
@@ -112,6 +112,59 @@ export default function Page() {
           <li>50~94억: 1주택 <strong>2.0%</strong> / 일반 <strong>3.0%</strong></li>
           <li>94억 초과: 1주택 <strong>2.7%</strong> / 일반 <strong>5.0%</strong></li>
         </SeoList>
+      </SeoSection>
+
+      <SeoSection title="공시가격별 계산 예시">
+        <p>
+          공시가격 합계를 이 페이지 계산기에 넣어 나온 결과입니다. 공정시장가액비율 60%와
+          농어촌특별세 20%까지 반영했고, 고령자·장기보유 세액공제와 세부담 상한은 적용하지 않았습니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">보유 형태 · 공시가격</th>
+                <th className="text-right p-2 font-bold">과세표준</th>
+                <th className="text-right p-2 font-bold">종부세</th>
+                <th className="text-right p-2 font-bold">농특세</th>
+                <th className="text-right p-2 font-bold">합계</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">1세대 1주택 15억원</td>
+                <td className="p-2 text-right">1억 8,000만원</td>
+                <td className="p-2 text-right">900,000원</td>
+                <td className="p-2 text-right">180,000원</td>
+                <td className="p-2 text-right font-bold">1,080,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">1세대 1주택 25억원</td>
+                <td className="p-2 text-right">7억 8,000만원</td>
+                <td className="p-2 text-right">5,400,000원</td>
+                <td className="p-2 text-right">1,080,000원</td>
+                <td className="p-2 text-right font-bold">6,480,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">일반 30억원<br /><span className="text-[12px] text-[var(--sub)]">다주택·법인</span></td>
+                <td className="p-2 text-right">12억 6,000만원</td>
+                <td className="p-2 text-right">10,380,000원</td>
+                <td className="p-2 text-right">2,076,000원</td>
+                <td className="p-2 text-right font-bold">12,456,000원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          같은 15억원이라도 1주택이면 12억원이 공제되어 108만원이지만, 다주택자로 9억원만 공제되면
+          과세표준이 (15억 − 9억) × 60% = 3억 6,000만원으로 커져 합계가 108만원에서 230만 4,000원으로
+          두 배 이상 늘어납니다. <strong>공제 3억원 차이가 세액 차이의 대부분</strong>을 만드는 구조입니다.
+        </p>
+        <p>
+          <strong>자주 틀리는 부분</strong> — 1세대 1주택자는 만 60세 이상·5년 이상 보유 시
+          고령자·장기보유 세액공제(합계 최대 80%)가 적용되고, 재산세를 이미 냈다면 그 일부가 종부세에서 공제됩니다.
+          이 계산기는 그 두 가지를 반영하지 않으므로 실제 고지액은 위 금액보다 낮을 수 있습니다.
+        </p>
       </SeoSection>
 
       <SeoSection title="세부담 상한과 합산 배제">

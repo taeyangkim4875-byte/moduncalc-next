@@ -4,7 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { ogImageUrl } from "@/utils/og";
 import { won } from "@/utils/format";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import PensionCalculator from "./PensionCalculator";
 
 type Props = {
@@ -68,6 +68,68 @@ export default function Page() {
           연기수령을 하면 1년 늦출 때마다 7.2%씩 연금이 늘어납니다. 5년 미루면 36% 증가.
           반대로 조기수령은 1년당 6%씩 감액돼서 5년 앞당기면 30% 깎입니다.
           건강 상태랑 다른 소득원이 있는지에 따라 판단이 달라지는 부분이에요.
+        </p>
+      </SeoSection>
+
+      <SeoSection title="소득·가입기간별 예상 연금액">
+        <p>
+          이 페이지 계산기에 나이·월 소득·가입기간을 그대로 넣어 나온 결과입니다.
+          기본연금액은 <strong>1.29 × (A값 + 본인 기준소득월액) × 가입기간 비율</strong>로 계산하고,
+          가입기간 20년을 넘는 해마다 5%씩 가산합니다. A값은 2026년 3,193,511원을 적용했습니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">나이 · 월 소득 · 가입기간</th>
+                <th className="text-right p-2 font-bold">기준소득월액</th>
+                <th className="text-right p-2 font-bold">예상 월 연금</th>
+                <th className="text-right p-2 font-bold">소득 대비</th>
+                <th className="text-right p-2 font-bold">수급 개시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">35세 · 300만원 · 30년</td>
+                <td className="p-2 text-right">3,000,000원</td>
+                <td className="p-2 text-right font-bold">998,704원</td>
+                <td className="p-2 text-right">33.3%</td>
+                <td className="p-2 text-right">65세</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">45세 · 500만원 · 25년</td>
+                <td className="p-2 text-right">5,000,000원</td>
+                <td className="p-2 text-right font-bold">1,101,003원</td>
+                <td className="p-2 text-right">22.0%</td>
+                <td className="p-2 text-right">65세</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">30세 · 659만원 · 20년<br /><span className="text-[12px] text-[var(--sub)]">상한액 소득</span></td>
+                <td className="p-2 text-right">6,590,000원</td>
+                <td className="p-2 text-right font-bold">1,051,727원</td>
+                <td className="p-2 text-right">16.0%</td>
+                <td className="p-2 text-right">65세</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">55세 · 300만원 · 10년</td>
+                <td className="p-2 text-right">3,000,000원</td>
+                <td className="p-2 text-right font-bold">332,901원</td>
+                <td className="p-2 text-right">11.1%</td>
+                <td className="p-2 text-right">65세</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          월 소득이 2배가 되어도 연금은 2배가 되지 않습니다. A값과 합산해 계산하는 소득재분배 구조 때문입니다.
+          반면 가입기간은 연금액에 거의 비례해서, 10년 가입자는 332,901원, 30년 가입자는 998,704원으로
+          <strong>3배 차이</strong>가 납니다.
+        </p>
+        <p>
+          <strong>주의할 점</strong> — 계산기는 앞으로의 소득과 가입기간이 지금과 같다고 가정합니다.
+          실제 수령액은 가입 이력 전체의 기준소득월액, 추가 가입기간, 수급 개시 연령(출생연도에 따라 60~65세),
+          연금개혁에 따른 소득대체율 변동에 따라 달라집니다. 정확한 금액은 국민연금공단의
+          &lsquo;내 연금 알아보기&rsquo;에서 확인하세요.
         </p>
       </SeoSection>
 

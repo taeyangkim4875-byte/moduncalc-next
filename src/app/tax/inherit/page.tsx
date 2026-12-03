@@ -33,6 +33,67 @@ export default function Page() { return (<PageLayout eyebrow="세금" title="상
         </p>
       </SeoSection>
 
+      <SeoSection title="상속재산 규모별 계산 예시">
+        <p>
+          이 페이지 계산기에 상속재산·채무·배우자 유무·자녀 수를 그대로 넣어 나온 결과입니다.
+          배우자공제는 법정상속분(배우자 1.5, 자녀 1인당 1)을 기준으로 계산되고,
+          기초공제 2억 + 자녀 1인당 5,000만원과 일괄공제 5억 중 큰 금액이 적용됩니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">상속재산 · 상속인</th>
+                <th className="text-right p-2 font-bold">공제 합계</th>
+                <th className="text-right p-2 font-bold">과세표준</th>
+                <th className="text-right p-2 font-bold">산출세액</th>
+                <th className="text-right p-2 font-bold">납부세액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">10억원<br /><span className="text-[12px] text-[var(--sub)]">배우자 + 자녀 2명</span></td>
+                <td className="p-2 text-right">10억원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right font-bold">0원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">15억원<br /><span className="text-[12px] text-[var(--sub)]">배우자 없음 · 자녀 2명</span></td>
+                <td className="p-2 text-right">5억원</td>
+                <td className="p-2 text-right">10억원</td>
+                <td className="p-2 text-right">2억 4,000만원</td>
+                <td className="p-2 text-right font-bold">2억 3,280만원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">20억원<br /><span className="text-[12px] text-[var(--sub)]">배우자 + 자녀 1명</span></td>
+                <td className="p-2 text-right">17억원</td>
+                <td className="p-2 text-right">3억원</td>
+                <td className="p-2 text-right">5,000만원</td>
+                <td className="p-2 text-right font-bold">4,850만원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">15억원 · 채무 1억원<br /><span className="text-[12px] text-[var(--sub)]">배우자 + 자녀 2명</span></td>
+                <td className="p-2 text-right">11억원</td>
+                <td className="p-2 text-right">3억원</td>
+                <td className="p-2 text-right">5,000만원</td>
+                <td className="p-2 text-right font-bold">4,850만원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          첫 줄처럼 10억원이면 배우자공제(5억원)와 일괄공제(5억원)가 겹쳐 과세표준이 0원이 됩니다.
+          반대로 배우자가 없으면 같은 15억원이라도 5억원만 공제되어 2억 3,280만원을 내야 합니다.
+          <strong>배우자 유무가 세액을 수억원 단위로 바꾸는 이유</strong>입니다.
+        </p>
+        <p>
+          <strong>자주 틀리는 부분</strong> — 배우자공제는 법정상속분이 아니라 <strong>실제 상속받은 금액</strong>을 한도로 합니다.
+          배우자가 포기하면 공제도 사라집니다. 또 상속개시 전 10년 내 증여한 재산은 상속재산에 합산되고,
+          금융재산공제·동거주택공제·감정평가 등은 이 계산기에 반영되지 않습니다.
+        </p>
+      </SeoSection>
+
       <SeoSection title="상속세 vs 증여세, 뭐가 유리할까?">
         <p>
           많은 분들이 궁금해하는 건데, 정답은 &quot;재산 규모와 상속인 수에 따라 다르다&quot;입니다.

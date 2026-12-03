@@ -54,6 +54,65 @@ export default function Page() {
         <p>한국은 WHO 아시아태평양 기준을 씁니다. 서양 기준(25 이상 과체중)보다 엄격해서 23 이상이면 과체중이에요. 사실 한국인은 같은 BMI에서도 내장지방이 더 많다는 연구 결과 때문에 기준이 낮습니다. 체지방률까지 같이 보면 더 정확하니까 체지방률 계산기도 함께 써보세요.</p>
       </SeoSection>
 
+      <SeoSection title="키·체중별 BMI 계산 예시">
+        <p>
+          이 페이지 계산기에 키와 체중을 그대로 넣어 나온 결과입니다.
+          판정은 WHO 아시아태평양 기준(18.5 미만 저체중, 23 이상 과체중, 25 이상 비만)을 따릅니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">키 · 체중</th>
+                <th className="text-right p-2 font-bold">BMI</th>
+                <th className="text-right p-2 font-bold">판정</th>
+                <th className="text-right p-2 font-bold">정상 체중 범위</th>
+                <th className="text-right p-2 font-bold">표준체중</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">165cm · 48kg</td>
+                <td className="p-2 text-right">17.6</td>
+                <td className="p-2 text-right">저체중</td>
+                <td className="p-2 text-right">50.4~62.3kg</td>
+                <td className="p-2 text-right">58.5kg</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">160cm · 55kg</td>
+                <td className="p-2 text-right">21.5</td>
+                <td className="p-2 text-right">정상</td>
+                <td className="p-2 text-right">47.4~58.6kg</td>
+                <td className="p-2 text-right">54.0kg</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">170cm · 70kg</td>
+                <td className="p-2 text-right">24.2</td>
+                <td className="p-2 text-right">과체중</td>
+                <td className="p-2 text-right">53.5~66.2kg</td>
+                <td className="p-2 text-right">63.0kg</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">180cm · 95kg</td>
+                <td className="p-2 text-right">29.3</td>
+                <td className="p-2 text-right">비만 1단계</td>
+                <td className="p-2 text-right">59.9~74.2kg</td>
+                <td className="p-2 text-right">72.0kg</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          170cm·70kg은 서양 기준(25 미만 정상)으로는 정상이지만, 아시아태평양 기준으로는 23을 넘어 <strong>과체중</strong>입니다.
+          같은 몸무게라도 어느 기준을 쓰느냐에 따라 판정이 달라지니, 국내 건강검진 결과와 비교할 때는 아시아 기준을 보세요.
+        </p>
+        <p>
+          <strong>주의할 점</strong> — BMI는 근육과 지방을 구분하지 못합니다. 근력 운동을 꾸준히 하는 사람은
+          BMI가 25를 넘어도 체지방률이 낮을 수 있고, 반대로 마른 비만은 BMI가 정상이어도 위험이 있습니다.
+          어린이·청소년은 성별·나이별 백분위로 판정해야 하므로 성인 기준을 적용하면 안 됩니다.
+        </p>
+      </SeoSection>
+
       <SeoSection title="마른 비만, BMI로는 모릅니다">
         <p>
           BMI 22인데 체지방률이 30%가 넘는 경우가 있어요. 이걸 &quot;마른 비만&quot;이라고 하는데, 특히 운동 없이 식이조절만으로 다이어트한 분들에게 많습니다.

@@ -61,7 +61,12 @@ export default function AcqTaxCalc(){
     else rate=0.12;
     const acqTax=Math.round(priceWon*rate);
     const nongTax=area<=85?0:Math.round(priceWon*0.002);
-    const eduTax=Math.round(acqTax*0.1);
+    /*
+     * 지방교육세율은 취득세액의 10%가 원칙이지만, 2주택 이상 중과세율(8%·12%)
+     * 구간은 지방세법상 0.4% 정률입니다. 취득세의 10%로 계산하면 중과 시
+     * 실제 고지액보다 두 배 가까이 크게 나옵니다.
+     */
+    const eduTax=houseCount>=2?Math.round(priceWon*0.004):Math.round(acqTax*0.1);
     setResult({acqTax,nongTax,eduTax,total:acqTax+nongTax+eduTax,rate});
     setParams({price,houseType,houseCount,area}, { primaryOutput: won(acqTax+nongTax+eduTax) });
     trackCalcComplete('acqtax', won(acqTax+nongTax+eduTax), calcSource.current);
@@ -102,7 +107,7 @@ export default function AcqTaxCalc(){
         <div className="mt-4 border-t border-[var(--line)] pt-3.5 flex flex-col gap-2.5 text-[13.5px]">
           <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">취득세</span><span className="font-bold">{won(result.acqTax)}</span></div>
           <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">농어촌특별세{area<=85?' (면제)':''}</span><span className="font-bold">{won(result.nongTax)}</span></div>
-          <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">지방교육세</span><span className="font-bold">{won(result.eduTax)}</span></div>
+          <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">지방교육세{houseCount>=2?' (0.4%)':' (취득세의 10%)'}</span><span className="font-bold">{won(result.eduTax)}</span></div>
         </div>
       </div>
     </div>}

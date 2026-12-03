@@ -18,7 +18,7 @@ import { isEnPath } from '@/utils/locale';
  * 변경 이력(changelog)만 한국어 단일 발행이라 그 점을 한 줄로 알립니다.
  */
 
-/** 같은 운영자가 만든 '모든 시리즈' 사이트. 새 사이트를 열면 세 곳 모두에 추가할 것. */
+/** 같은 운영자가 만든 '모든 시리즈' 사이트. 새 사이트를 열면 네 곳 모두에 추가할 것. */
 const SERIES = [
   {
     key: 'calc',
@@ -41,13 +41,20 @@ const SERIES = [
     href: 'https://youth.moduncalc.com',
     domain: 'youth.moduncalc.com',
   },
+  {
+    key: 'form',
+    name: '모든 서식',
+    tagline: '계약서·통지서 무료 작성',
+    href: 'https://form.moduncalc.com',
+    domain: 'form.moduncalc.com',
+  },
 ] as const;
 
 function SeriesNav() {
   return (
     <nav aria-label="모든 시리즈" className="mb-4 text-left no-print">
       <p className="m-0 mb-2 text-[11px] font-bold tracking-wide text-[var(--sub)]">모든 시리즈</p>
-      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 md:grid-cols-4">
         {SERIES.map(s => {
           const current = s.key === 'calc';
           const inner = (

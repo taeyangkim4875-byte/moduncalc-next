@@ -42,7 +42,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     else rate = 0.12;
     const acqTax = Math.round(priceWon * rate);
     const nongTax = area <= 85 ? 0 : Math.round(priceWon * 0.002);
-    const eduTax = Math.round(acqTax * 0.1);
+    const eduTax = houseCount >= 2 ? Math.round(priceWon * 0.004) : Math.round(acqTax * 0.1);
     const total = acqTax + nongTax + eduTax;
 
     base.openGraph = {
@@ -121,6 +121,71 @@ export default function Page() {
           세율은 2%, 취득세는 1,500만원, 지방교육세 150만원을 더해 <strong>총 1,650만원</strong>입니다.
           같은 집을 3주택자로 취득하면 12%가 적용돼 취득세만 9,000만원으로 뛰어오릅니다.
           주택 수 산정에는 분양권·입주권·주거용 오피스텔도 포함되므로 계약 전에 반드시 확인하세요.
+        </p>
+      </SeoSection>
+
+      <SeoSection title="취득가액·주택 수별 계산 예시">
+        <p>
+          이 페이지 계산기에 매매가·주택 수·면적을 그대로 넣어 나온 결과입니다.
+          지방교육세는 1주택이면 취득세의 10%, 2주택 이상 중과 구간이면 취득가액의 0.4%로 계산됩니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">매매가 · 주택 수 · 면적</th>
+                <th className="text-right p-2 font-bold">세율</th>
+                <th className="text-right p-2 font-bold">취득세</th>
+                <th className="text-right p-2 font-bold">농특세</th>
+                <th className="text-right p-2 font-bold">지방교육세</th>
+                <th className="text-right p-2 font-bold">합계</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">5억원 · 1주택 · 84㎡</td>
+                <td className="p-2 text-right">1%</td>
+                <td className="p-2 text-right">5,000,000원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right">500,000원</td>
+                <td className="p-2 text-right font-bold">5,500,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">7억 5,000만원 · 1주택 · 101㎡</td>
+                <td className="p-2 text-right">2%</td>
+                <td className="p-2 text-right">15,000,000원</td>
+                <td className="p-2 text-right">1,500,000원</td>
+                <td className="p-2 text-right">1,500,000원</td>
+                <td className="p-2 text-right font-bold">18,000,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">8억원 · 2주택 · 84㎡</td>
+                <td className="p-2 text-right">8%</td>
+                <td className="p-2 text-right">64,000,000원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right">3,200,000원</td>
+                <td className="p-2 text-right font-bold">67,200,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">12억원 · 3주택 · 84㎡</td>
+                <td className="p-2 text-right">12%</td>
+                <td className="p-2 text-right">144,000,000원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right">4,800,000원</td>
+                <td className="p-2 text-right font-bold">148,800,000원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          8%·12%는 <strong>조정대상지역 다주택자에게 적용되는 중과세율</strong>입니다. 이 계산기는 선택한 주택 수에 대해
+          중과세율을 그대로 적용하므로, 조정대상지역이 아니거나 중과 배제 조치가 시행되는 기간에는 실제 세율이
+          1~3% 구간일 수 있습니다. 계약 전에 위택스나 관할 시·군·구청에서 적용 세율을 확인하세요.
+        </p>
+        <p>
+          <strong>자주 틀리는 부분</strong> — 농어촌특별세는 면적이 85㎡를 넘을 때 취득가액의 0.2%가 붙습니다.
+          같은 7억 5,000만원이라도 84㎡면 합계 1,650만원, 101㎡면 1,800만원으로 150만원 차이가 납니다.
+          생애최초 감면(최대 200만원)은 이 계산기에 반영되지 않습니다.
         </p>
       </SeoSection>
 

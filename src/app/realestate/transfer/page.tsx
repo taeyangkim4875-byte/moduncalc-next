@@ -57,6 +57,64 @@ export default function Page() {
         </p>
       </SeoSection>
 
+      <SeoSection title="양도가액·보유기간별 계산 예시">
+        <p>
+          이 페이지 계산기에 매수가·매도가·보유기간·1세대1주택 여부를 그대로 넣어 나온 결과입니다.
+          필요경비는 반영하지 않았고, 지방소득세 10%까지 더한 금액입니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">매수 → 매도 · 조건</th>
+                <th className="text-right p-2 font-bold">과세대상 차익</th>
+                <th className="text-right p-2 font-bold">장특공제</th>
+                <th className="text-right p-2 font-bold">과세표준</th>
+                <th className="text-right p-2 font-bold">총 납부세액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">5억 → 8억<br /><span className="text-[12px] text-[var(--sub)]">다주택 · 2년 이상 보유</span></td>
+                <td className="p-2 text-right">3억원</td>
+                <td className="p-2 text-right">9,000만원</td>
+                <td className="p-2 text-right">2억 750만원</td>
+                <td className="p-2 text-right font-bold">64,801,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">10억 → 15억<br /><span className="text-[12px] text-[var(--sub)]">1세대1주택 · 2년 이상 보유</span></td>
+                <td className="p-2 text-right">1억원<br /><span className="text-[12px] text-[var(--sub)]">12억 초과분만</span></td>
+                <td className="p-2 text-right">8,000만원</td>
+                <td className="p-2 text-right">1,750만원</td>
+                <td className="p-2 text-right font-bold">1,501,500원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">5억 → 8억<br /><span className="text-[12px] text-[var(--sub)]">1세대1주택 · 2년 이상 보유</span></td>
+                <td className="p-2 text-right" colSpan={3}>양도가액 12억원 이하 — 비과세</td>
+                <td className="p-2 text-right font-bold">0원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">5억 → 8억<br /><span className="text-[12px] text-[var(--sub)]">다주택 · 1년 미만 보유 (45% 단일세율)</span></td>
+                <td className="p-2 text-right">3억원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right">2억 9,750만원</td>
+                <td className="p-2 text-right font-bold">147,262,500원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          같은 3억원 차익인데 2년 이상 보유하면 6,480만원, 1년 미만이면 1억 4,726만원으로 두 배 이상 차이가 납니다.
+          보유기간이 세율 자체를 바꾸기 때문입니다.
+        </p>
+        <p>
+          <strong>이 계산기의 한계</strong> — 필요경비(취득세·중개보수·자본적 지출)를 빼지 않고,
+          2년 이상 보유하면 1세대1주택 80%·일반 30%의 장기보유특별공제를 한꺼번에 적용합니다.
+          실제 제도는 3년 이상 보유부터 연 2%(1세대1주택은 보유·거주 각 연 4%)씩 늘어나므로,
+          보유기간이 3~10년이면 실제 세액이 계산 결과보다 클 수 있습니다. 정확한 금액은 국세청 홈택스 모의계산으로 확인하세요.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="양도세, 이런 점도 확인하세요"
         items={[

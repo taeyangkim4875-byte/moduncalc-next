@@ -61,6 +61,65 @@ export default function Page() {
         </p>
       </SeoSection>
 
+      <SeoSection title="거래 유형별 중개보수 예시">
+        <p>
+          이 페이지 계산기에 거래 유형과 금액을 그대로 넣어 나온 값입니다. 상한 요율을 100% 적용한 최대치이고,
+          부가세 10%를 더한 금액은 <strong>매도인·매수인(임대인·임차인) 각각이 부담하는 금액</strong>입니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">거래</th>
+                <th className="text-right p-2 font-bold">적용 요율</th>
+                <th className="text-right p-2 font-bold">중개보수</th>
+                <th className="text-right p-2 font-bold">부가세</th>
+                <th className="text-right p-2 font-bold">한쪽 부담액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">매매 5억원</td>
+                <td className="p-2 text-right">0.4%</td>
+                <td className="p-2 text-right">2,000,000원</td>
+                <td className="p-2 text-right">200,000원</td>
+                <td className="p-2 text-right font-bold">2,200,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">매매 12억원</td>
+                <td className="p-2 text-right">0.6%</td>
+                <td className="p-2 text-right">7,200,000원</td>
+                <td className="p-2 text-right">720,000원</td>
+                <td className="p-2 text-right font-bold">7,920,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">전세 3억원</td>
+                <td className="p-2 text-right">0.3%</td>
+                <td className="p-2 text-right">900,000원</td>
+                <td className="p-2 text-right">90,000원</td>
+                <td className="p-2 text-right font-bold">990,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">월세 보증금 3억 · 월 50만원<br /><span className="text-[12px] text-[var(--sub)]">환산 3억 5,000만원</span></td>
+                <td className="p-2 text-right">0.3%</td>
+                <td className="p-2 text-right">1,050,000원</td>
+                <td className="p-2 text-right">105,000원</td>
+                <td className="p-2 text-right font-bold">1,155,000원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          월세는 보증금에 월차임의 100배를 더해 거래금액을 만듭니다. 보증금 3억원에 월 50만원이면
+          3억원 + 5,000만원 = 3억 5,000만원이 기준이 됩니다.
+        </p>
+        <p>
+          <strong>자주 틀리는 부분</strong> — 12억원 매매가 0.5%가 아니라 0.6%인 이유는 구간이
+          &ldquo;9억~12억 0.5%, 12억~15억 0.6%&rdquo;로 나뉘고, 12억원은 위 구간에 걸치기 때문입니다.
+          경계 금액에서는 1원 차이로 요율이 바뀌므로 계약금액을 정확히 넣어 확인하세요.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="복비, 이런 점도 확인하세요"
         items={[

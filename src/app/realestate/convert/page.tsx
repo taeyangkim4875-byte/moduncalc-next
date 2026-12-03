@@ -3,7 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import AdFitBanner from "@/components/AdFitBanner";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoSource } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoLink, SeoSource } from "@/components/SeoContent";
 import SeriesLinks from "@/components/SeriesLinks";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import ConvertCalc from "./ConvertCalc";
@@ -49,7 +49,8 @@ export default function Page() { return (<PageLayout eyebrow="2026 법정전환�
           법정전환율로 계산해보니 실제로는 월세 17만원만 깎아주는 게 맞는 금액이었습니다.
         </p>
         <p>
-          2026년 법정전월세전환율 상한은 기준금리(3.5%) + 2%p = 5.5%입니다.
+          법정 전월세전환율 상한은 <strong>한국은행 기준금리 + 2%p</strong>와 <strong>연 10%</strong> 중 낮은 값입니다.
+          2026년 11월 기준금리가 3.25%이므로 지금 계약이라면 상한은 <strong>5.25%</strong>입니다.
           임대인이 이 비율을 초과해서 전환하면 임차인이 초과분을 거부할 수 있어요.
           근데 현실에서는 이 비율을 아는 세입자가 많지 않아서, 집주인 말대로 따라가는 경우가 태반이에요.
         </p>
@@ -60,17 +61,56 @@ export default function Page() { return (<PageLayout eyebrow="2026 법정전환�
         </p>
       </SeoSection>
 
-      <SeoSection title="보증금 1억 줄이면 월세가 얼마나 오를까?">
+      <SeoSection title="보증금을 줄이면 월세가 얼마나 오를까?">
         <p>
-          예를 들어 전세 3억짜리에서 보증금을 2억으로 1억 줄인다고 합시다.
-          법정전환율 5.5% 기준이면 1억 × 5.5% ÷ 12 = <strong>월 약 45만 8천원</strong>을 월세로 내야 해요.
-          이 월세가 부담되면 보증금을 더 높게 유지하는 편이 낫고, 1억으로 연 5% 이상 수익을 낼 자신이 있으면 보증금을 줄이는 게 유리합니다.
+          법정 상한 5.25%를 적용해 이 계산기로 계산한 값입니다. 보증금을 줄인 만큼 다음 식으로 월세가 붙습니다.
+          <strong>(줄어든 보증금 × 전환율 ÷ 12)</strong>
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">전세 → 보증금</th>
+                <th className="text-right p-2 font-bold">줄어든 보증금</th>
+                <th className="text-right p-2 font-bold">월세 (5.25%)</th>
+                <th className="text-right p-2 font-bold">연 환산</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">3억 → 1억</td>
+                <td className="p-2 text-right">2억원</td>
+                <td className="p-2 text-right font-bold">875,000원</td>
+                <td className="p-2 text-right">10,500,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">3억 → 5,000만원</td>
+                <td className="p-2 text-right">2억 5,000만원</td>
+                <td className="p-2 text-right font-bold">1,093,750원</td>
+                <td className="p-2 text-right">13,125,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">4억 → 1억</td>
+                <td className="p-2 text-right">3억원</td>
+                <td className="p-2 text-right font-bold">1,312,500원</td>
+                <td className="p-2 text-right">15,750,000원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          전세 3억원에서 보증금을 1억원으로 낮추면 월세가 87만 5,000원까지 붙습니다.
+          이 월세가 부담되면 보증금을 더 높게 유지하는 편이 낫고, 줄어든 보증금으로 연 5.25% 이상 수익을 낼 자신이 있으면
+          보증금을 낮추는 게 유리합니다. 반대로 임대인은 보증금 1억원을 돌려주는 대신 연 5.25% 수익을 얻게 됩니다.
         </p>
         <p>
-          임대인 입장에서도 계산을 해봐야 합니다. 보증금 1억을 돌려주는 대신 월 45만원을 받으면 연 5.5% 수익이니,
-          시중 예금 금리보다 높으면 보증금을 돌려주고 월세를 받는 게 유리해요.
-          결국 <strong>기준금리가 전환 판단의 핵심</strong>입니다.
-          취득세까지 비교하려면 <a href="/realestate/acqtax">취득세 계산기</a>도 같이 써보세요.
+          월세에서 전세로 되돌릴 때는 <strong>보증금 + (월세 × 12 ÷ 전환율)</strong>로 계산합니다.
+          보증금 5,000만원에 월 50만원이면 5,000만원 + 1억 1,429만원 = 약 <strong>1억 6,429만원</strong>의 전세와 같은 조건입니다.
+        </p>
+        <p>
+          결국 <strong>기준금리가 전환 판단의 핵심</strong>입니다. 기준금리가 바뀌면 법정 상한도 함께 바뀌므로,
+          계약 전에 한국은행 기준금리를 확인하세요.
+          취득세까지 비교하려면 <SeoLink href="/realestate/acqtax">취득세 계산기</SeoLink>도 같이 써보세요.
         </p>
       </SeoSection>
 

@@ -61,6 +61,60 @@ export default function Page() {
         </p>
       </SeoSection>
 
+      <SeoSection title="조건별 DSR과 대출 한도 예시">
+        <p>
+          이 페이지 계산기에 연소득·기존 대출 연간 원리금·신규 대출 조건을 그대로 넣어 나온 결과입니다.
+          한도는 DSR 40% 기준으로 역산한 금액입니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">소득 · 대출 조건</th>
+                <th className="text-right p-2 font-bold">월 상환액</th>
+                <th className="text-right p-2 font-bold">DSR</th>
+                <th className="text-right p-2 font-bold">DSR 40% 한도</th>
+                <th className="text-right p-2 font-bold">판정</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">연소득 5,000만원 · 기존 500만원<br /><span className="text-[12px] text-[var(--sub)]">3억원 4.0% 30년 원리금균등</span></td>
+                <td className="p-2 text-right">1,432,246원</td>
+                <td className="p-2 text-right">44.4%</td>
+                <td className="p-2 text-right font-bold">261,826,551원</td>
+                <td className="p-2 text-right">주의</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">연소득 7,000만원 · 기존 없음<br /><span className="text-[12px] text-[var(--sub)]">4억원 4.5% 30년 원리금균등</span></td>
+                <td className="p-2 text-right">2,026,741원</td>
+                <td className="p-2 text-right">34.7%</td>
+                <td className="p-2 text-right font-bold">460,509,371원</td>
+                <td className="p-2 text-right">통과</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">연소득 5,000만원 · 기존 500만원<br /><span className="text-[12px] text-[var(--sub)]">3억원 4.0% 30년 원금균등</span></td>
+                <td className="p-2 text-right">1,833,333원</td>
+                <td className="p-2 text-right">54.0%</td>
+                <td className="p-2 text-right font-bold">204,545,455원</td>
+                <td className="p-2 text-right">초과</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          첫 줄과 셋째 줄은 대출 금액·금리·기간이 같고 <strong>상환 방식만 다릅니다</strong>.
+          원금균등은 초기 원금 상환이 많아 월 상환액이 40만원 가까이 높고, 그만큼 DSR이 44.4%에서 54.0%로 뛰어
+          은행권 40% 기준을 넘깁니다. 같은 조건이라도 상환 방식을 바꾸면 한도가 달라지는 이유입니다.
+        </p>
+        <p>
+          <strong>주의할 점</strong> — 실제 심사에서는 변동금리 대출에 스트레스 금리를 더하고,
+          신용대출은 실제 만기와 무관하게 통상 5년 만기로, 마이너스통장은 한도 전액을 빌린 것으로 봅니다.
+          이 계산기는 입력한 조건 그대로만 계산하므로, 기존 대출에 마이너스통장·신용대출이 있다면
+          실제 한도는 위 표보다 낮아질 수 있습니다.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="DSR, 이런 점도 확인하세요"
         items={[

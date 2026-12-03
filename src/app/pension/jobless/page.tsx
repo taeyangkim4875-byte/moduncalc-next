@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoLink, SeoSource } from "@/components/SeoContent";
 import SeriesLinks from "@/components/SeriesLinks";
 import { SeoBarChart } from "@/components/SeoChart";
 import JoblessCalculator from "./JoblessCalculator";
@@ -50,15 +50,66 @@ export default function Page() {
         </p>
       </SeoSection>
 
-      <SeoSection title="연봉 3,000만원이면 실업급여 얼마나 받을까">
-        <p>월급 250만원(연봉 3,000만원) 기준으로 시뮬레이션해보겠습니다. 퇴직 전 3개월 평균임금을 일수로 나눈 평균임금이 약 83,333원이에요.</p>
-        <SeoFormula>
-          <div>구직급여 1일액 = 퇴직 전 평균임금 × 60% = 약 50,000원</div>
-          <div>상한액(68,100원) 이내이므로 50,000원 그대로 적용</div>
-          <div>하한액(66,048원)보다 낮으므로 → 실제 지급액: 66,048원</div>
-        </SeoFormula>
-        <p>이게 좀 아이러니한 구조인데, 월급 250만원인 사람이나 200만원인 사람이나 실업급여 1일액이 거의 같습니다. 둘 다 하한액에 걸리거든요. 2026년 하한액이 66,048원(최저시급 10,320원 × 8시간 × 80%)이라서 웬만한 직장인은 다 하한액을 받게 됩니다. 상한액 68,100원과의 차이가 하루 2,052원밖에 안 되니, 월 단위로 봐도 6만원 남짓 차이입니다.</p>
-        <p>수급 기간은 나이와 근속에 따라 다릅니다. 30세 미만이고 고용보험 3년 가입이면 120일(약 4개월), 50세 이상 20년 가입이면 270일(약 9개월)이에요. 퇴사 전에 본인 예상 수령액을 꼭 확인하세요. 퇴직금은 <SeoLink href="/salary/severance">퇴직금 계산기</SeoLink>에서 별도로 확인할 수 있습니다.</p>
+      <SeoSection title="나이·월급별 예상 수령액">
+        <p>
+          이 페이지 계산기에 나이·퇴사 전 월 평균임금·고용보험 가입기간을 그대로 넣어 나온 결과입니다.
+          계산기는 평균임금을 <strong>월급 ÷ 30.4일</strong>로 추정하고, 여기에 60%를 곱한 뒤 상·하한을 적용합니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">나이 · 월급 · 가입기간</th>
+                <th className="text-right p-2 font-bold">1일 평균임금</th>
+                <th className="text-right p-2 font-bold">1일 지급액</th>
+                <th className="text-right p-2 font-bold">소정급여일수</th>
+                <th className="text-right p-2 font-bold">총 수령액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">35세 · 300만원 · 2년<br /><span className="text-[12px] text-[var(--sub)]">하한 적용</span></td>
+                <td className="p-2 text-right">98,684원</td>
+                <td className="p-2 text-right">66,048원</td>
+                <td className="p-2 text-right">150일</td>
+                <td className="p-2 text-right font-bold">9,907,200원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">52세 · 500만원 · 7년<br /><span className="text-[12px] text-[var(--sub)]">상한 적용</span></td>
+                <td className="p-2 text-right">164,474원</td>
+                <td className="p-2 text-right">68,100원</td>
+                <td className="p-2 text-right">240일</td>
+                <td className="p-2 text-right font-bold">16,344,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">28세 · 200만원 · 1년 미만<br /><span className="text-[12px] text-[var(--sub)]">하한 적용</span></td>
+                <td className="p-2 text-right">65,789원</td>
+                <td className="p-2 text-right">66,048원</td>
+                <td className="p-2 text-right">120일</td>
+                <td className="p-2 text-right font-bold">7,925,760원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">45세 · 800만원 · 12년<br /><span className="text-[12px] text-[var(--sub)]">상한 적용</span></td>
+                <td className="p-2 text-right">263,158원</td>
+                <td className="p-2 text-right">68,100원</td>
+                <td className="p-2 text-right">240일</td>
+                <td className="p-2 text-right font-bold">16,344,000원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          흥미로운 점은 <strong>월급 300만원과 200만원의 1일 지급액이 같다</strong>는 것입니다.
+          둘 다 하한액 66,048원에 걸리기 때문입니다. 하한액은 최저시급 10,320원 × 8시간 × 80%로 정해지고,
+          상한액 68,100원과의 차이는 하루 2,052원뿐입니다. 그래서 월급이 아주 높지 않다면
+          실업급여 1일액은 거의 비슷하고, <strong>총액은 소정급여일수가 좌우</strong>합니다.
+        </p>
+        <p>
+          <strong>주의할 점</strong> — 실제 1일 평균임금은 퇴직 전 3개월 임금총액을 그 기간의 총 일수로 나눠 계산하므로
+          상여금·수당이 많으면 계산 결과보다 높아질 수 있습니다. 소정급여일수는 가입기간과 퇴사 당시 만 나이 기준표에 따라
+          정해지고, 50세 이상이거나 장애인인 경우 최대 270일까지 늘어납니다.
+          퇴직금은 <SeoLink href="/salary/severance">퇴직금 계산기</SeoLink>에서 별도로 확인할 수 있습니다.
+        </p>
       </SeoSection>
 
       <SeoFaq

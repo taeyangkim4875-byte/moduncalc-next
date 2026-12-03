@@ -77,6 +77,62 @@ export default function Page() {
         </p>
       </SeoSection>
 
+      <SeoSection title="소득 구간별 계산 예시">
+        <p>
+          이 페이지 계산기에 총수입금액·필요경비(소득공제)·인적공제 인원을 그대로 넣었을 때 나오는 값입니다.
+          인적공제는 1명당 150만원이 빠지고, 산출세액에 지방소득세 10%가 더해집니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">총수입 · 공제</th>
+                <th className="text-right p-2 font-bold">과세표준</th>
+                <th className="text-right p-2 font-bold">소득세</th>
+                <th className="text-right p-2 font-bold">지방소득세</th>
+                <th className="text-right p-2 font-bold">총 세금</th>
+                <th className="text-right p-2 font-bold">실효세율</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">5,000만원<br /><span className="text-[12px] text-[var(--sub)]">공제 1,000만 · 1명</span></td>
+                <td className="p-2 text-right">3,850만원</td>
+                <td className="p-2 text-right">4,515,000원</td>
+                <td className="p-2 text-right">451,500원</td>
+                <td className="p-2 text-right font-bold">4,966,500원</td>
+                <td className="p-2 text-right">9.9%</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">8,000만원<br /><span className="text-[12px] text-[var(--sub)]">공제 2,000만 · 2명</span></td>
+                <td className="p-2 text-right">5,700만원</td>
+                <td className="p-2 text-right">7,920,000원</td>
+                <td className="p-2 text-right">792,000원</td>
+                <td className="p-2 text-right font-bold">8,712,000원</td>
+                <td className="p-2 text-right">10.9%</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">1억 5,000만원<br /><span className="text-[12px] text-[var(--sub)]">공제 3,000만 · 3명</span></td>
+                <td className="p-2 text-right">1억 1,550만원</td>
+                <td className="p-2 text-right">24,985,000원</td>
+                <td className="p-2 text-right">2,498,500원</td>
+                <td className="p-2 text-right font-bold">27,483,500원</td>
+                <td className="p-2 text-right">18.3%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          세 번째 줄을 보면 과세표준 1억 1,550만원에 35% 구간이 적용되지만, 총수입 대비 실제 부담은 18.3%입니다.
+          누진공제와 인적공제가 함께 빠지기 때문입니다. <strong>실효세율로 비교해야 실제 부담이 보입니다.</strong>
+        </p>
+        <p>
+          <strong>주의할 점</strong> — 이 계산기는 입력한 공제액을 그대로 빼는 단순 구조입니다.
+          근로소득공제, 연금계좌 세액공제, 자녀세액공제처럼 신고 때 자동으로 적용되는 항목은 사용자가 직접 계산해
+          공제액에 더해야 합니다. 실제 결정세액은 국세청 홈택스의 모의계산으로 확인하세요.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="종합소득세, 이런 점도 확인하세요"
         items={[

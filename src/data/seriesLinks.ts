@@ -1,14 +1,14 @@
 /**
- * 자매 사이트(모든 체크 · 모든 지원금)로 이어지는 문맥 링크.
+ * 자매 사이트(모든 체크 · 모든 지원금 · 모든 서식)로 이어지는 문맥 링크.
  *
- * 계산기에서 숫자를 확인한 다음에 실제로 해야 할 일(서류 점검, 신청 자격)이
- * 남아 있는 페이지에만 붙입니다. 링크는 모두 라이브에서 200 을 확인한 주소만
- * 넣었습니다. 새 링크를 추가할 때도 먼저 응답을 확인하세요.
+ * 계산기에서 숫자를 확인한 다음에 실제로 해야 할 일(서류 점검, 신청 자격,
+ * 계약서·통지서 작성)이 남아 있는 페이지에만 붙입니다. 링크는 모두 라이브에서
+ * 200 을 확인한 주소만 넣었습니다. 새 링크를 추가할 때도 먼저 응답을 확인하세요.
  */
 
 export type SeriesLink = {
   /** 어느 사이트인지 — 카드에 표시 */
-  site: '모든 체크' | '모든 지원금';
+  site: '모든 체크' | '모든 지원금' | '모든 서식';
   href: string;
   /** 도착 페이지의 실제 제목 */
   title: string;
@@ -18,6 +18,7 @@ export type SeriesLink = {
 
 const CHECK_URL = 'https://check.moduncalc.com';
 const YOUTH_URL = 'https://youth.moduncalc.com';
+const FORM_URL = 'https://form.moduncalc.com';
 
 export const SERIES_LINKS: Record<string, SeriesLink[]> = {
   '/salary': [
@@ -27,6 +28,12 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       title: '사회초년생 정책 체크리스트',
       desc: '첫 월급을 받기 시작했다면 챙겨야 할 청년 지원금과 세금 항목',
     },
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/geunro-gyeyakseo`,
+      title: '표준 근로계약서 무료 작성',
+      desc: '연봉·임금 지급일·근로시간이 계약서에 적혀 있는지 확인하며 작성',
+    },
   ],
   '/salary/severance': [
     {
@@ -34,6 +41,12 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       href: `${CHECK_URL}/leaving-job`,
       title: '퇴직 전후 필수 체크리스트',
       desc: '퇴직금·연차수당·4대보험 정산에서 빠뜨리기 쉬운 항목 점검',
+    },
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/sajikseo`,
+      title: '사직서 무료 작성',
+      desc: '퇴직일과 사직 사유를 남겨 퇴직금 정산 기준일을 분명히 하기',
     },
   ],
   '/salary/holiday-pay': [
@@ -50,6 +63,12 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       href: `${CHECK_URL}/part-time-rights`,
       title: '알바·단기 근로자 근로 권리 체크리스트',
       desc: '최저임금보다 적게 받고 있지는 않은지 항목별로 점검',
+    },
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/geunro-gyeyakseo`,
+      title: '표준 근로계약서 무료 작성',
+      desc: '시급과 근로시간을 계약서에 명시해 최저임금 위반을 예방',
     },
   ],
   '/salary/insurance': [
@@ -72,6 +91,12 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       href: `${CHECK_URL}/leaving-job`,
       title: '퇴직 전후 필수 체크리스트',
       desc: '남은 연차수당과 퇴직 정산을 함께 챙기는 순서',
+    },
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/yeoncha-sincheongseo`,
+      title: '연차휴가 신청서 무료 작성',
+      desc: '사용할 날짜를 미리 신청해 연차 사용 기록을 남기기',
     },
   ],
   '/pension/jobless': [
@@ -111,6 +136,12 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       title: '프리랜서·1인 사업자 세금 신고 체크리스트',
       desc: '부가세 신고 뒤에 이어지는 종합소득세 준비 점검',
     },
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/yeongsujeung`,
+      title: '영수증·거래사실확인서 무료 작성',
+      desc: '거래 일시·금액·부가세를 남겨 신고 증빙으로 쓰기',
+    },
   ],
   '/realestate/convert': [
     {
@@ -124,6 +155,12 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       href: `${YOUTH_URL}/guide/housing`,
       title: '청년 주거정책 신청 가이드',
       desc: '월세 지원·전세임대 자격과 신청 방법 정리',
+    },
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/hapwiseo`,
+      title: '합의서 무료 작성',
+      desc: '전환율과 보증금·월세 변경 내용을 서면으로 남기기',
     },
   ],
   '/realestate/acqtax': [
@@ -147,6 +184,20 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       title: '전세 계약 안전 체크리스트',
       desc: '계약금을 보내기 전에 확인해야 할 항목 정리',
     },
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/naeyongjeungmyeong`,
+      title: '내용증명 무료 작성',
+      desc: '상한요율을 넘는 중개보수를 돌려받을 때 보낼 문서',
+    },
+  ],
+  '/realestate/move-out': [
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/imdaecha-haeji-tongji`,
+      title: '임대차 계약 해지 통지서 무료 작성',
+      desc: '이사·퇴거 일정을 서면으로 통지하고 보증금 반환을 요구',
+    },
   ],
   '/loan': [
     {
@@ -154,6 +205,12 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       href: `${YOUTH_URL}/guide/housing-loan`,
       title: '청년 전세·주거 대출 비교',
       desc: '버팀목·중소기업 전세대출 등 청년 대출 상품 비교',
+    },
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/chaeyongjeung`,
+      title: '차용증(금전소비대차계약서) 무료 작성',
+      desc: '지인 간 금전 거래라면 이자와 변제기한을 문서로 남기기',
     },
   ],
   '/loan/dsr': [

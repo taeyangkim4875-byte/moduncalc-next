@@ -160,6 +160,28 @@ export interface ChangeEntry {
 /** 최신순 */
 export const CHANGELOG: ChangeEntry[] = [
   {
+    appliedDate: '2026-12-04',
+    type: 'correction',
+    category: '부동산',
+    title: '취득세·등기비용의 지방교육세와 농어촌특별세 산식 정정',
+    before: '지방교육세를 모든 구간에서 취득세의 10%로, 등기비용의 농특세를 취득세의 20%로 계산',
+    after: '2주택 이상 중과 구간의 지방교육세는 취득가액의 0.4%, 농특세는 취득가액의 0.2%(85㎡ 이하 면제)로 통일',
+    basis: '지방세법(취득세·지방교육세), 농어촌특별세법',
+    affected: ['/realestate/acqtax', '/realestate/registration'],
+    note: '8억원 2주택 기준 취득세 총액이 7,040만원에서 6,720만원으로, 12억원 1주택 등기비용은 4,796만원에서 4,316만원으로 바뀝니다. 같은 세금을 다루는 두 계산기가 서로 다른 값을 내던 부분도 함께 맞췄습니다.',
+  },
+  {
+    appliedDate: '2026-12-04',
+    type: 'correction',
+    category: '주거',
+    title: '법정 전월세전환율 상한의 기준금리 정정',
+    before: '기준금리 3.5% + 2%p = 5.5%',
+    after: '기준금리 3.25% + 2%p = 5.25% (2026.11.26 기준)',
+    basis: '주택임대차보호법 시행령 제9조, 한국은행 기준금리 결정(2026.11.26)',
+    affected: ['/realestate/convert'],
+    note: '기준금리는 인상·인하 때마다 바뀌므로 본문에 숫자를 고정하지 않고 계산식과 함께 안내하도록 고쳤습니다. 보증금 1억원을 월세로 전환할 때 월 45만 8,000원이 아니라 43만 7,500원이 상한입니다.',
+  },
+  {
     appliedDate: '2026-10-12',
     type: 'correction',
     category: '근로',
@@ -364,4 +386,4 @@ export const UPCOMING: UpcomingChange[] = [
   },
 ];
 
-export const CHANGELOG_UPDATED = '2026년 10월 6일';
+export const CHANGELOG_UPDATED = '2026년 12월 4일';

@@ -39,6 +39,8 @@ const MOHW: Authority = { name: '보건복지부', url: 'https://www.mohw.go.kr'
 const KNS: Authority = { name: '한국영양학회', url: 'https://www.kns.or.kr' };
 const SDWATER: Authority = { name: '서울특별시 상수도사업본부', url: 'https://arisu.seoul.go.kr' };
 const POLICE: Authority = { name: '경찰청', url: 'https://www.police.go.kr' };
+/** 전월세 전환율의 기준이 되는 기준금리 고시 주체 */
+const BOK: Authority = { name: '한국은행', url: 'https://www.bok.or.kr' };
 
 /** 법령 원문은 국가법령정보센터에서 확인할 수 있습니다. */
 export const LAW_PORTAL = { name: '국가법령정보센터', url: 'https://www.law.go.kr' };
@@ -99,6 +101,11 @@ export const CALC_SOURCES: Record<string, SourceEntry> = {
     authorities: [NTS],
     basis: '2026년 세율·공제 기준',
   },
+  '/tax/gift': {
+    laws: ['상속세 및 증여세법'],
+    authorities: [NTS],
+    basis: '2026년 세율·증여재산공제 기준 (10년 합산, 신고세액공제 3%)',
+  },
   '/tax/property': {
     laws: ['지방세법', '종합부동산세법'],
     authorities: [MOIS, NTS],
@@ -131,8 +138,8 @@ export const CALC_SOURCES: Record<string, SourceEntry> = {
   },
   '/realestate/convert': {
     laws: ['주택임대차보호법'],
-    authorities: [MOJ, MOLIT],
-    basis: '2026년 법정 전환율 기준',
+    authorities: [MOJ, MOLIT, BOK],
+    basis: '2026년 11월 기준금리 3.25% · 법정 전환율 상한 = 기준금리 + 2%p(연 10% 한도)',
   },
   '/realestate/move-out': {
     laws: ['공동주택관리법'],

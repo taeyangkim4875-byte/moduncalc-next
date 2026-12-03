@@ -56,6 +56,70 @@ export default function Page() {
         </p>
       </SeoSection>
 
+      <SeoSection title="상품·과세 유형별 만기 수령액 예시">
+        <p>
+          이 페이지 계산기에 납입액·금리·기간·과세 유형을 그대로 넣어 나온 결과입니다.
+          적금은 매달 같은 금액을 넣는 월 단리, 예금은 목돈을 한 번에 맡기는 단리로 계산됩니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">상품 · 조건</th>
+                <th className="text-right p-2 font-bold">원금 합계</th>
+                <th className="text-right p-2 font-bold">세전 이자</th>
+                <th className="text-right p-2 font-bold">이자소득세</th>
+                <th className="text-right p-2 font-bold">세후 이자</th>
+                <th className="text-right p-2 font-bold">만기 수령액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">적금 월 100만원 · 3.5% · 12개월<br /><span className="text-[12px] text-[var(--sub)]">일반과세</span></td>
+                <td className="p-2 text-right">12,000,000원</td>
+                <td className="p-2 text-right">227,500원</td>
+                <td className="p-2 text-right">35,035원</td>
+                <td className="p-2 text-right">192,465원</td>
+                <td className="p-2 text-right font-bold">12,192,465원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">예금 1,000만원 · 3.5% · 12개월<br /><span className="text-[12px] text-[var(--sub)]">일반과세</span></td>
+                <td className="p-2 text-right">10,000,000원</td>
+                <td className="p-2 text-right">350,000원</td>
+                <td className="p-2 text-right">53,900원</td>
+                <td className="p-2 text-right">296,100원</td>
+                <td className="p-2 text-right font-bold">10,296,100원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">적금 월 50만원 · 4.0% · 24개월<br /><span className="text-[12px] text-[var(--sub)]">세금우대(9.5%)</span></td>
+                <td className="p-2 text-right">12,000,000원</td>
+                <td className="p-2 text-right">500,000원</td>
+                <td className="p-2 text-right">47,500원</td>
+                <td className="p-2 text-right">452,500원</td>
+                <td className="p-2 text-right font-bold">12,452,500원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">적금 월 100만원 · 3.5% · 12개월<br /><span className="text-[12px] text-[var(--sub)]">비과세</span></td>
+                <td className="p-2 text-right">12,000,000원</td>
+                <td className="p-2 text-right">227,500원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right">227,500원</td>
+                <td className="p-2 text-right font-bold">12,227,500원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          같은 1,200만원을 같은 3.5%로 굴려도 적금은 세후 이자 192,465원, 예금은 296,100원입니다.
+          적금은 마지막 달에 넣은 돈이 한 달치 이자만 받기 때문입니다.
+          비과세 상품이면 세금 35,035원이 그대로 남아 <strong>세후 이자가 18% 늘어납니다</strong>.
+        </p>
+        <p>
+          <strong>주의할 점</strong> — 이 계산기는 단리 기준이고, 우대금리 조건 충족 여부·중도해지·만기 자동 재예치까지는
+          반영하지 않습니다. 실제 적금은 우대금리를 다 받아야 표시 금리가 나오므로, 가입 전에 조건을 확인하세요.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="적금 가입 전에 이런 점도 확인하세요"
         items={[

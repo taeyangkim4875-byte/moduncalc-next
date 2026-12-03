@@ -24,12 +24,16 @@ function getStampDuty(priceMan: number): number {
   return 350000;
 }
 
-function getNongTax(priceMan: number, area: number, houseCount: HouseCount, acqTax: number): number {
-  // 전용면적 85㎡ 이하 1주택은 비과세
-  if (houseCount === '1' && area <= 85) return 0;
-  // 85㎡ 초과 또는 다주택: 취득세의 20% (6억 이하 면제 구간 제외)
-  if (priceMan <= 60000 && houseCount === '1') return 0;
-  return Math.round(acqTax * 0.2);
+/**
+ * 농어촌특별세.
+ *
+ * 전용면적 85㎡ 이하(국민주택 규모)는 면제되고, 그 밖에는 취득가액의 0.2%입니다.
+ * 취득세액의 20%로 계산하면 세율이 낮은 구간에서 실제보다 적게, 중과 구간에서
+ * 훨씬 크게 나오므로 취득가액 기준으로 계산합니다. /realestate/acqtax 와 같은 식입니다.
+ */
+function getNongTax(priceMan: number, area: number): number {
+  if (area <= 85) return 0;
+  return Math.round(priceMan * 10000 * 0.002);
 }
 
 export default function RegistrationCalc() {
@@ -44,8 +48,9 @@ export default function RegistrationCalc() {
   // 계산
   const acqTaxRate = getAcqTaxRate(priceMan, houseCount);
   const acqTax = Math.round(priceWon * acqTaxRate);
-  const eduTax = Math.round(acqTax * 0.1);
-  const nongTax = getNongTax(priceMan, areaNum, houseCount, acqTax);
+  // 2주택 이상 중과 구간의 지방교육세는 취득세의 10%가 아니라 0.4% 정률이다.
+  const eduTax = houseCount === '1' ? Math.round(acqTax * 0.1) : Math.round(priceWon * 0.004);
+  const nongTax = getNongTax(priceMan, areaNum);
   const stampDuty = getStampDuty(priceMan);
   const courtFee = 15000;
   const lawyerFee = priceMan <= 30000 ? 500000 : priceMan <= 100000 ? 600000 : 800000;
@@ -55,7 +60,7 @@ export default function RegistrationCalc() {
   const items = [
     { label: '취득세', amount: acqTax, note: `${(acqTaxRate * 100).toFixed(1)}%` },
     { label: '지방교육세', amount: eduTax, note: '취득세의 10%' },
-    { label: '농어촌특별세', amount: nongTax, note: areaNum <= 85 && houseCount === '1' ? '면제 (85㎡ 이하)' : '취득세의 20%' },
+    { label: '농어촌특별세', amount: nongTax, note: areaNum <= 85 ? '면제 (85㎡ 이하)' : '취득가액의 0.2%' },
     { label: '인지세', amount: stampDuty, note: priceWon <= 100000000 ? '면제 (1억 이하)' : '' },
     { label: '증지대', amount: courtFee, note: '고정' },
     { label: '법무사 수수료 (예상)', amount: lawyerFee, note: '셀프등기 시 절약 가능' },

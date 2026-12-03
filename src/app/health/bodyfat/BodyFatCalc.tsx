@@ -11,8 +11,13 @@ import ProfileBanner from '@/components/ProfileBanner';
 import SavePrompt from '@/components/SavePrompt';
 import NextStepCards from '@/components/NextStepCards';
 
-const MALE_CATS=[{min:2,max:5,label:'필수지방',color:'#3182F6'},{min:6,max:13,label:'운동선수',color:'#00C271'},{min:14,max:17,label:'보통',color:'#22C55E'},{min:18,max:24,label:'평균',color:'#F59E0B'},{min:25,max:Infinity,label:'비만',color:'#E5484D'}];
-const FEMALE_CATS=[{min:10,max:13,label:'필수지방',color:'#3182F6'},{min:14,max:20,label:'운동선수',color:'#00C271'},{min:21,max:24,label:'보통',color:'#22C55E'},{min:25,max:31,label:'평균',color:'#F59E0B'},{min:32,max:Infinity,label:'비만',color:'#E5484D'}];
+/*
+ * 구간은 위쪽 경계(max)만 두고 연속으로 잇는다.
+ * 예전에는 min·max를 모두 두어 17~18%처럼 사이에 떨어지는 값이 어느 구간에도
+ * 걸리지 않고 마지막 구간(비만)으로 떨어졌다.
+ */
+const MALE_CATS=[{max:5,label:'필수지방',color:'#3182F6'},{max:13,label:'운동선수',color:'#00C271'},{max:17,label:'보통',color:'#22C55E'},{max:24,label:'평균',color:'#F59E0B'},{max:Infinity,label:'비만',color:'#E5484D'}];
+const FEMALE_CATS=[{max:13,label:'필수지방',color:'#3182F6'},{max:20,label:'운동선수',color:'#00C271'},{max:24,label:'보통',color:'#22C55E'},{max:31,label:'평균',color:'#F59E0B'},{max:Infinity,label:'비만',color:'#E5484D'}];
 
 export default function BodyFatCalc(){
   const [gender,setGender]=useState<'male'|'female'>('male');
@@ -61,7 +66,7 @@ export default function BodyFatCalc(){
     }
     bf=Math.max(0,bf);
     const cats=gender==='male'?MALE_CATS:FEMALE_CATS;
-    const cat=cats.find(c=>bf>=c.min&&bf<=c.max)||cats[cats.length-1];
+    const cat=cats.find(c=>bf<=c.max)||cats[cats.length-1];
     const fatMass=Math.round(wt*bf/100*10)/10;
     const leanMass=Math.round((wt-fatMass)*10)/10;
     setResult({bf:Math.round(bf*10)/10,category:cat.label,color:cat.color,leanMass,fatMass});
@@ -127,7 +132,7 @@ export default function BodyFatCalc(){
       <div className="text-[13px] font-extrabold mb-2">📊 체지방률 분류 ({gender==='male'?'남성':'여성'} 기준)</div>
       <table className="w-full border-collapse text-[13px]">
         <thead><tr className="border-b-[1.5px] border-[var(--line)]"><th className="text-left py-2 text-xs text-[var(--sub)] font-bold">분류</th><th className="text-right py-2 text-xs text-[var(--sub)] font-bold">체지방률</th></tr></thead>
-        <tbody>{(gender==='male'?MALE_CATS:FEMALE_CATS).map(c=><tr key={c.label} className="border-b border-[var(--line)]"><td className="py-2 font-bold" style={{color:c.color}}>{c.label}</td><td className="text-right py-2 font-bold">{c.max===Infinity?`${c.min}% 이상`:`${c.min}~${c.max}%`}</td></tr>)}</tbody>
+        <tbody>{(gender==='male'?MALE_CATS:FEMALE_CATS).map((c,i,arr)=><tr key={c.label} className="border-b border-[var(--line)]"><td className="py-2 font-bold" style={{color:c.color}}>{c.label}</td><td className="text-right py-2 font-bold">{i===0?`${c.max}% 이하`:c.max===Infinity?`${arr[i-1].max}% 초과`:`${arr[i-1].max}% 초과 ~ ${c.max}%`}</td></tr>)}</tbody>
       </table>
     </Card>
     <Card>

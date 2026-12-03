@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoSource } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoLink, SeoSource } from "@/components/SeoContent";
 import RegistrationCalc from "./RegistrationCalc";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -63,13 +63,71 @@ export default function Page() {
 
       <SeoSection title="취득세와 등기비용 합산하면 실제 얼마?">
         <p>
-          5억짜리 1주택 매매 기준으로 합산해보면: 취득세 550만원(1.1%) + 인지세 15만원 + 증지대 1만 3천원 + 법무사 약 60만원 = <strong>총 약 626만원</strong>입니다.
-          매매가의 1.25% 정도인데, 10억이면 1,300만원 이상이에요.
+          이 페이지 계산기에 매매가·전용면적·주택 수를 그대로 넣어 나온 결과입니다.
+          법무사 수수료는 계산기가 쓰는 추정치(3억 이하 50만원, 10억 이하 60만원, 10억 초과 80만원)입니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">매매가 · 면적</th>
+                <th className="text-right p-2 font-bold">취득세</th>
+                <th className="text-right p-2 font-bold">지방교육세</th>
+                <th className="text-right p-2 font-bold">농특세</th>
+                <th className="text-right p-2 font-bold">인지세·증지</th>
+                <th className="text-right p-2 font-bold">법무사</th>
+                <th className="text-right p-2 font-bold">총비용</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">3억원 · 59㎡<br /><span className="text-[12px] text-[var(--sub)]">1주택</span></td>
+                <td className="p-2 text-right">3,000,000원</td>
+                <td className="p-2 text-right">300,000원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right">165,000원</td>
+                <td className="p-2 text-right">500,000원</td>
+                <td className="p-2 text-right font-bold">3,965,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">5억원 · 84㎡<br /><span className="text-[12px] text-[var(--sub)]">1주택</span></td>
+                <td className="p-2 text-right">5,000,000원</td>
+                <td className="p-2 text-right">500,000원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right">165,000원</td>
+                <td className="p-2 text-right">600,000원</td>
+                <td className="p-2 text-right font-bold">6,265,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">12억원 · 101㎡<br /><span className="text-[12px] text-[var(--sub)]">1주택</span></td>
+                <td className="p-2 text-right">36,000,000원</td>
+                <td className="p-2 text-right">3,600,000원</td>
+                <td className="p-2 text-right">2,400,000원</td>
+                <td className="p-2 text-right">365,000원</td>
+                <td className="p-2 text-right">800,000원</td>
+                <td className="p-2 text-right font-bold">43,165,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">8억원 · 84㎡<br /><span className="text-[12px] text-[var(--sub)]">2주택 (8%)</span></td>
+                <td className="p-2 text-right">64,000,000원</td>
+                <td className="p-2 text-right">3,200,000원</td>
+                <td className="p-2 text-right">0원</td>
+                <td className="p-2 text-right">165,000원</td>
+                <td className="p-2 text-right">600,000원</td>
+                <td className="p-2 text-right font-bold">67,965,000원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          5억원 1주택이면 총비용이 매매가의 약 1.25%인 626만원이지만, 8억원 2주택이면 6,796만원으로
+          매매가의 8.5%까지 올라갑니다. <strong>세율 구간이 바뀌면 등기비용 비중이 완전히 달라집니다.</strong>
         </p>
         <p>
-          다주택자라면 8~12%의 취득세가 적용되니 등기비용이 매매가의 10%를 넘길 수도 있습니다.
-          취득세를 먼저 <a href="/realestate/acqtax">취득세 계산기</a>에서 확인하고, 여기서 등기 총비용을 합산하는 순서를 추천합니다.
-          복비까지 포함한 총 매수 비용이 궁금하면 <a href="/realestate/commission">복비 계산기</a>도 함께 써보세요.
+          <strong>자주 틀리는 부분</strong> — 생애최초·신혼부부·다자녀 취득세 감면은 이 계산기에 반영되지 않습니다.
+          해당되면 계산 결과에서 감면액을 따로 빼야 합니다. 법무사 수수료는 시장가라 견적에 따라 10~20만원 차이가 납니다.
+          취득세를 먼저 <SeoLink href="/realestate/acqtax">취득세 계산기</SeoLink>에서 확인하고, 여기서 등기 총비용을 합산하는 순서를 추천합니다.
+          복비까지 포함한 총 매수 비용이 궁금하면 <SeoLink href="/realestate/commission">복비 계산기</SeoLink>도 함께 써보세요.
         </p>
       </SeoSection>
 

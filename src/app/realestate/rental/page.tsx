@@ -46,15 +46,55 @@ export default function Page() {
 
       <SeoSection title="총수익률 vs 순수익률, 구체적으로 얼마나 차이 날까?">
         <p>
-          매매가 3억, 보증금 5천만원, 월세 80만원인 원룸 오피스텔을 예로 들어볼게요.
-          총수익률은 월세 80만원 × 12 ÷ 3억 = <strong>3.2%</strong>입니다.
-          근데 여기서 연간 관리비 약 180만원, 재산세 약 30만원, 수선비 50만원, 공실 1개월분 80만원을 빼면
-          순수익은 960만원 - 340만원 = 620만원, <strong>순수익률 2.07%</strong>까지 떨어져요.
+          이 계산기는 <strong>총수익률 = 연 임대료 ÷ (매매가 − 보증금)</strong>,
+          <strong>순수익률 = (연 임대료 − 대출이자 − 연간 비용) ÷ (매매가 − 보증금 − 대출)</strong>로 계산합니다.
+          보증금과 대출을 뺀 &lsquo;내가 실제로 넣은 돈&rsquo;을 기준으로 보는 방식입니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">매매가 · 보증금 · 월세</th>
+                <th className="text-left p-2 font-bold">대출 · 연간 비용</th>
+                <th className="text-right p-2 font-bold">총수익률</th>
+                <th className="text-right p-2 font-bold">순수익률</th>
+                <th className="text-right p-2 font-bold">회수기간</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">3억원 · 5,000만원 · 80만원</td>
+                <td className="p-2">대출 없음 · 200만원</td>
+                <td className="p-2 text-right">3.84%</td>
+                <td className="p-2 text-right font-bold">3.04%</td>
+                <td className="p-2 text-right">32.9년</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">5억원 · 1억원 · 80만원</td>
+                <td className="p-2">2억원 4.0% · 200만원</td>
+                <td className="p-2 text-right">2.40%</td>
+                <td className="p-2 text-right font-bold">−0.20%</td>
+                <td className="p-2 text-right">—</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">6억원 · 1억원 · 95만원</td>
+                <td className="p-2">대출 없음 · 250만원</td>
+                <td className="p-2 text-right">2.28%</td>
+                <td className="p-2 text-right font-bold">1.78%</td>
+                <td className="p-2 text-right">56.2년</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          두 번째 줄이 레버리지의 함정입니다. 총수익률은 2.40%로 양수인데, 대출이자 800만원과 비용 200만원을 빼면
+          연 순수익이 −40만원이 되어 <strong>순수익률이 마이너스</strong>가 됩니다. 대출금리가 임대수익률보다 높으면
+          투자할수록 손해가 커지는 역레버리지입니다.
         </p>
         <p>
-          사실 은행 정기예금 이율이 3.5%인 시기에 2%대 수익률이면 솔직히 의미가 없습니다.
-          시세 차익을 기대하는 투자가 아니라면, 순수익률 기준으로 최소 4% 이상 나오는 물건을 찾아야 해요.
-          양도소득세까지 미리 계산하려면 <a href="/realestate/transfer">양도세 계산기</a>를 참고하세요.
+          참고로 위 계산에는 <strong>공실 기간, 취득세, 재산세, 양도소득세, 감가상각</strong>이 반영되지 않았습니다.
+          연 1개월 공실만 생겨도 3억원·월 80만원 기준 순수익이 80만원 줄어듭니다.
+          매도 시 세금까지 미리 계산하려면 <a href="/realestate/transfer">양도세 계산기</a>를 참고하세요.
         </p>
       </SeoSection>
 
