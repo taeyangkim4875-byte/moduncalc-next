@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import AdFitBanner from "@/components/AdFitBanner";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoSource } from "@/components/SeoContent";
+import SeriesLinks from "@/components/SeriesLinks";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import ConvertCalc from "./ConvertCalc";
 export const metadata: Metadata = { title: "전월세 전환 계산기 - 전세↔월세 변환", description: "전세 3억이면 월세로 얼마? 법정전환율 기준으로 전세↔월세를 바로 변환합니다. 보증금을 줄이면 월세가 얼마나 오르는지, 계약서 체크포인트까지 확인하세요.", alternates: { canonical: "https://moduncalc.com/realestate/convert" },
@@ -97,6 +98,7 @@ export default function Page() { return (<PageLayout eyebrow="2026 법정전환�
         ]}
       />
       <SeoSource route="/realestate/convert" />
+      <SeriesLinks route="/realestate/convert" />
     </PageLayout>
   );
 }

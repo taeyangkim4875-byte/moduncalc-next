@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import SeriesLinks from "@/components/SeriesLinks";
 import { ogImageUrl } from "@/utils/og";
 import { won } from "@/utils/format";
 import EitcCalc from "./EitcCalc";
@@ -164,6 +165,8 @@ export default function Page() {
           실직 상태라면 <SeoLink href="/pension/jobless">실업급여 계산기</SeoLink>도 함께 확인해 보세요.
         </p>
       </SeoSection>
+      <SeoSource route="/tax/eitc" />
+      <SeriesLinks route="/tax/eitc" />
     </PageLayout>
   );
 }

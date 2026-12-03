@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import SeriesLinks from "@/components/SeriesLinks";
 import CarTaxCalc from "./CarTaxCalc";
 export const metadata: Metadata = { title: "자동차세 계산기 - 2026 배기량·연식별 자동차세 계산", description: "내 차 자동차세는 얼마? 배기량과 연식만 넣으면 연간 세액이 바로 나옵니다. 1월 연납 신청 할인율과 배기량별 세액 차이까지 확인하세요.", alternates: { canonical: "https://moduncalc.com/daily/cartax" },
   openGraph: {
@@ -71,4 +72,6 @@ export default function Page() { return <PageLayout eyebrow="생활" title="자�
           { q: '법인 차량도 자동차세를 내나요?', a: '네, 법인 명의 차량도 동일하게 자동차세가 부과됩니다. 다만 영업용 차량은 비영업용보다 세율이 훨씬 낮습니다. 택시(영업용)는 같은 배기량이어도 비영업용의 약 1/5 수준이에요.' },
         ]}
       />
+      <SeoSource route="/daily/cartax" />
+      <SeriesLinks route="/daily/cartax" />
     </PageLayout>; }

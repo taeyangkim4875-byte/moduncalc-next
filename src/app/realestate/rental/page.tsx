@@ -3,6 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq } from "@/components/SeoContent";
+import SeriesLinks from "@/components/SeriesLinks";
 import RentalCalc from "./RentalCalc";
 
 export const metadata: Metadata = {
@@ -79,6 +80,7 @@ export default function Page() {
           { q: '오피스텔과 아파트 임대 수익률 중 뭐가 높나요?', a: '일반적으로 오피스텔이 월세 수익률은 높지만, 시세 차익은 아파트가 유리합니다. 오피스텔은 관리비가 높고 감가상각도 빨라서 총수익은 케이스별로 다릅니다.' },
         ]}
       />
+      <SeriesLinks route="/realestate/rental" />
     </PageLayout>
   );
 }

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import SeriesLinks from "@/components/SeriesLinks";
 import { ogImageUrl } from "@/utils/og";
 import { won } from "@/utils/format";
 import LoanCalculator from "./LoanCalculator";
@@ -86,6 +87,54 @@ export default function Page() {
         </p>
       </SeoSection>
 
+      <SeoSection title="상환 방식별 계산 예시">
+        <p>
+          같은 조건이라도 상환 방식을 바꾸면 매달 내는 돈과 총 이자가 크게 달라집니다.
+          아래는 이 계산기에 금액·금리·기간을 넣었을 때 나오는 값입니다(거치기간 없음).
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">대출 조건</th>
+                <th className="text-right p-2 font-bold">원리금균등<br />월 상환액</th>
+                <th className="text-right p-2 font-bold">원리금균등<br />총 이자</th>
+                <th className="text-right p-2 font-bold">원금균등<br />첫 달 상환액</th>
+                <th className="text-right p-2 font-bold">원금균등<br />총 이자</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">3억 · 3.5% · 30년</td>
+                <td className="p-2 text-right font-bold">1,347,134원</td>
+                <td className="p-2 text-right">184,968,263원</td>
+                <td className="p-2 text-right">1,708,333원</td>
+                <td className="p-2 text-right">157,937,500원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">1억 · 4.5% · 20년</td>
+                <td className="p-2 text-right font-bold">632,649원</td>
+                <td className="p-2 text-right">51,835,850원</td>
+                <td className="p-2 text-right">791,667원</td>
+                <td className="p-2 text-right">45,187,500원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">5,000만 · 5.0% · 10년</td>
+                <td className="p-2 text-right font-bold">530,328원</td>
+                <td className="p-2 text-right">13,639,309원</td>
+                <td className="p-2 text-right">625,000원</td>
+                <td className="p-2 text-right">12,604,167원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          3억원·30년 예시에서 원금균등을 택하면 첫 달은 36만원 더 내지만 총 이자가
+          약 <strong>2,700만원</strong> 줄어듭니다. 초반 현금 흐름이 버틸 수 있다면 원금균등이
+          유리하고, 월 납입액을 고정하고 싶다면 원리금균등이 편합니다.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="대출받기 전에 확인할 것들"
         items={[
@@ -105,6 +154,9 @@ export default function Page() {
           전세 자금이 필요하다면 <SeoLink href="/guide/jeonse">전세 계약 완전 가이드</SeoLink>를 참고하세요.
         </p>
       </SeoSection>
+
+      <SeoSource route="/loan" />
+      <SeriesLinks route="/loan" />
     </PageLayout>
   );
 }

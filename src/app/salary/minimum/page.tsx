@@ -3,6 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from '@/components/PageLayout';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from '@/components/SeoContent';
+import SeriesLinks from "@/components/SeriesLinks";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import MinWageCalculator from './MinWageCalculator';
 
@@ -106,6 +107,7 @@ export default function MinWagePage() {
         route="/salary/minimum"
         disclaimer="최저임금은 업종·지역 구분 없이 모든 사업장에 적용되지만, 실제 지급액은 소정근로시간·수습 감액·가산수당에 따라 달라집니다. 최저임금 미달이 의심되면 고용노동부 고객상담센터(1350)에 상담하세요."
       />
+      <SeriesLinks route="/salary/minimum" />
     </PageLayout>
   );
 }

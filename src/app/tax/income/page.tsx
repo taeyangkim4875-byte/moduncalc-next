@@ -3,6 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import SeriesLinks from "@/components/SeriesLinks";
 import { SeoBarChart } from "@/components/SeoChart";
 import IncomeTaxCalc from "./IncomeTaxCalc";
 
@@ -97,6 +98,7 @@ export default function Page() {
         </p>
       </SeoSection>
       <SeoSource route="/tax/income" />
+      <SeriesLinks route="/tax/income" />
     </PageLayout>
   );
 }

@@ -3,6 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import SeriesLinks from "@/components/SeriesLinks";
 import CommissionCalc from "./CommissionCalc";
 
 export const metadata: Metadata = {
@@ -81,6 +82,7 @@ export default function Page() {
         </p>
       </SeoSection>
       <SeoSource route="/realestate/commission" />
+      <SeriesLinks route="/realestate/commission" />
     </PageLayout>
   );
 }

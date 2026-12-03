@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from '@/components/PageLayout';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from '@/components/SeoContent';
+import SeriesLinks from '@/components/SeriesLinks';
 import { ogImageUrl } from '@/utils/og';
 import { won, fmtSalary } from '@/utils/format';
 import { netPay } from '@/utils/tax';
@@ -91,6 +92,49 @@ export default function SalaryPage() {
         </p>
       </SeoSection>
 
+      <SeoSection title="연봉별 실수령액 예시">
+        <p>
+          부양가족 1명(본인 포함)·비과세 식대 월 20만원을 적용했을 때, 이 계산기가 내는 값입니다.
+          같은 연봉이라도 부양가족이 늘거나 식대를 적용하지 않으면 달라집니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">세전 연봉</th>
+                <th className="text-right p-2 font-bold">4대보험료(연)</th>
+                <th className="text-right p-2 font-bold">소득세+지방세(연)</th>
+                <th className="text-right p-2 font-bold">월 실수령액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">3,000만원</td>
+                <td className="p-2 text-right">2,681,998원</td>
+                <td className="p-2 text-right">417,879원</td>
+                <td className="p-2 text-right font-bold">2,241,677원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">5,000만원</td>
+                <td className="p-2 text-right">4,625,474원</td>
+                <td className="p-2 text-right">2,729,847원</td>
+                <td className="p-2 text-right font-bold">3,553,723원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">8,000만원</td>
+                <td className="p-2 text-right">7,540,689원</td>
+                <td className="p-2 text-right">7,615,338원</td>
+                <td className="p-2 text-right font-bold">5,403,664원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          3,000만원에서 8,000만원으로 연봉이 2.67배 늘 때 월 실수령액은 2.4배 남짓만 늘어납니다.
+          4대보험료가 소득에 비례해 늘고, 소득세는 누진세율이라 구간을 넘을수록 더 빠르게 늘기 때문입니다.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="실수령액에 대해 이런 점도 궁금하실 거예요"
         items={[
@@ -110,6 +154,9 @@ export default function SalaryPage() {
           퇴사를 앞두고 있다면 <SeoLink href="/salary/severance">퇴직금 계산기</SeoLink>로 예상 퇴직금도 함께 확인해 보세요.
         </p>
       </SeoSection>
+
+      <SeoSource route="/salary" />
+      <SeriesLinks route="/salary" />
     </PageLayout>
   );
 }

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import SeriesLinks from "@/components/SeriesLinks";
 import SeveranceCalc from "./SeveranceCalc";
 
 export const metadata: Metadata = {
@@ -59,6 +60,50 @@ export default function Page() {
         </p>
       </SeoSection>
 
+      <SeoSection title="계산 예시 세 가지">
+        <p>
+          아래 값은 이 페이지 계산기에 입사일·퇴사일·임금을 그대로 넣었을 때 나오는 결과입니다.
+          세액 공제 전 금액이고, 3개월 임금총액은 실제 월력 대신 92일로 나눕니다(실제 달력 기준으로는 하루이틀 차이가 날 수 있습니다).
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">재직 기간</th>
+                <th className="text-left p-2 font-bold">월평균 임금</th>
+                <th className="text-right p-2 font-bold">1일 평균임금</th>
+                <th className="text-right p-2 font-bold">예상 퇴직금</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">2023.01.01~2025.12.31<br /><span className="text-[12px] text-[var(--sub)]">1,095일</span></td>
+                <td className="p-2">300만원</td>
+                <td className="p-2 text-right">97,826원</td>
+                <td className="p-2 text-right font-bold">8,804,348원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">2021.03.02~2025.12.31<br /><span className="text-[12px] text-[var(--sub)]">1,765일</span></td>
+                <td className="p-2">350만원<br /><span className="text-[12px] text-[var(--sub)]">+ 상여 400만·연차 120만</span></td>
+                <td className="p-2 text-right">128,261원</td>
+                <td className="p-2 text-right font-bold">18,606,611원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">2022.07.01~2025.06.30<br /><span className="text-[12px] text-[var(--sub)]">1,095일</span></td>
+                <td className="p-2">400만원</td>
+                <td className="p-2 text-right">130,435원</td>
+                <td className="p-2 text-right font-bold">11,739,130원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          두 번째 예시처럼 <strong>상여금과 연차수당</strong>을 연간 금액으로 넣으면 3/12 만큼
+          평균임금에 반영되어 퇴직금이 늘어납니다. 상여와 연차수당을 빼고 계산하면
+          16,556,730원으로, 약 200만원 차이가 납니다. 정기 상여를 받고 있다면 반드시 입력하세요.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="퇴직금, 이런 점도 확인하세요"
         items={[
@@ -77,6 +122,9 @@ export default function Page() {
           재취업 시 연봉 협상에 참고할 세후 금액은 <SeoLink href="/salary">연봉 실수령액 계산기</SeoLink>에서 볼 수 있습니다.
         </p>
       </SeoSection>
+
+      <SeoSource route="/salary/severance" />
+      <SeriesLinks route="/salary/severance" />
     </PageLayout>
   );
 }

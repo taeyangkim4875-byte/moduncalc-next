@@ -54,6 +54,21 @@ export const CALC_SOURCES: Record<string, SourceEntry> = {
     authorities: [MINWAGE, MOEL],
     basis: '2026년 시급 10,320원 · 2027년 시급 10,700원 (2026년 7월 14일 의결, 2027년 1월 1일 시행)',
   },
+  '/salary': {
+    laws: ['소득세법', '지방세법', '국민연금법', '국민건강보험법', '고용보험법'],
+    authorities: [NTS, NPS, NHIS, MOEL],
+    basis: '2026년 근로자 부담 4대보험 요율 · 소득세 누진세율 기준',
+  },
+  '/salary/severance': {
+    laws: ['근로자퇴직급여 보장법', '근로기준법', '소득세법'],
+    authorities: [MOEL, COMWEL, NTS],
+    basis: '2026년 기준 (평균임금 산정 3개월·92일, 퇴직소득세 산식)',
+  },
+  '/salary/holiday-pay': {
+    laws: ['근로기준법'],
+    authorities: [MOEL],
+    basis: '2026년 최저임금 시급 10,320원 기준',
+  },
   '/salary/table': {
     laws: ['소득세법', '지방세법', '국민연금법', '국민건강보험법', '고용보험법'],
     authorities: [NTS, NPS, NHIS],
@@ -88,6 +103,11 @@ export const CALC_SOURCES: Record<string, SourceEntry> = {
     laws: ['지방세법', '종합부동산세법'],
     authorities: [MOIS, NTS],
     basis: '2026년 세율·공정시장가액비율 기준',
+  },
+  '/tax/eitc': {
+    laws: ['조세특례제한법'],
+    authorities: [NTS],
+    basis: '2026년 지급분 기준 (가구 유형별 소득 기준·최대 지급액)',
   },
   '/tax/vat': {
     laws: ['부가가치세법'],
@@ -159,6 +179,11 @@ export const CALC_SOURCES: Record<string, SourceEntry> = {
     authorities: [MOIS],
     basis: '2026년 자동차 취득세 기준',
   },
+  '/loan': {
+    laws: [],
+    authorities: [FSC, FSS],
+    basis: '2026년 기준 (원리금균등·원금균등·만기일시 상환 산식)',
+  },
   '/loan/dsr': {
     laws: ['은행업감독규정'],
     authorities: [FSC, FSS],
@@ -189,6 +214,11 @@ export const CALC_SOURCES: Record<string, SourceEntry> = {
    * 수도요금은 국가 세율이 아니라 지방자치단체 조례로 정해지고,
    * 물이용부담금만 한강수계법에 근거합니다. 이 계산기는 서울 요금표를 씁니다.
    */
+  '/daily/cartax': {
+    laws: ['지방세법'],
+    authorities: [MOIS],
+    basis: '2026년 자동차세 세율·연식 경감 기준',
+  },
   '/daily/water': {
     laws: ['서울특별시 수도 조례', '한강수계 상수원수질개선 및 주민지원 등에 관한 법률'],
     authorities: [SDWATER],

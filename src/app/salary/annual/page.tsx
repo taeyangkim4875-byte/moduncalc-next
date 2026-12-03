@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import AdFitBanner from "@/components/AdFitBanner";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import SeriesLinks from "@/components/SeriesLinks";
 import AnnualCalc from "./AnnualCalc";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -86,6 +87,7 @@ export default function Page() {
         </p>
       </SeoSection>
       <SeoSource route="/salary/annual" />
+      <SeriesLinks route="/salary/annual" />
     </PageLayout>
   );
 }

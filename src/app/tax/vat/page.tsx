@@ -3,6 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import SeriesLinks from "@/components/SeriesLinks";
 import { SeoSampleIO } from "@/components/SeoChart";
 import VatCalc from "./VatCalc";
 import ShareButtons from '@/components/ShareButtons';
@@ -81,6 +82,42 @@ export default function Page() {
           매출 5,500만원(부가세 500만원), 매입 3,300만원(부가세 300만원)인 사업자의
           납부세액은 500만 − 300만 = <strong>200만원</strong>입니다.
         </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">계산 방향</th>
+                <th className="text-right p-2 font-bold">공급가액</th>
+                <th className="text-right p-2 font-bold">부가세(10%)</th>
+                <th className="text-right p-2 font-bold">합계금액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">공급가 → 합계</td>
+                <td className="p-2 text-right">1,000,000원</td>
+                <td className="p-2 text-right">100,000원</td>
+                <td className="p-2 text-right font-bold">1,100,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">공급가 → 합계</td>
+                <td className="p-2 text-right">33,000,000원</td>
+                <td className="p-2 text-right">3,300,000원</td>
+                <td className="p-2 text-right font-bold">36,300,000원</td>
+              </tr>
+              <tr className="border-t border-[var(--line)]">
+                <td className="p-2">합계 → 공급가(역산)</td>
+                <td className="p-2 text-right font-bold">10,000,000원</td>
+                <td className="p-2 text-right">1,000,000원</td>
+                <td className="p-2 text-right">11,000,000원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[12.5px] text-[var(--sub)]">
+          합계금액을 11로 나누면 부가세, 1.1로 나누면 공급가액이 나옵니다. 원 단위 미만은
+          실제 세금계산서에서 반올림 또는 버림으로 처리되므로 1원 정도 차이가 날 수 있습니다.
+        </p>
       </SeoSection>
 
       <SeoFaq
@@ -104,6 +141,7 @@ export default function Page() {
         </p>
       </SeoSection>
       <SeoSource route="/tax/vat" />
+      <SeriesLinks route="/tax/vat" />
     </PageLayout>
   );
 }

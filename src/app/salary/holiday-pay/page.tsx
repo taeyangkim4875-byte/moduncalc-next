@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from '@/components/PageLayout';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from '@/components/SeoContent';
+import SeriesLinks from "@/components/SeriesLinks";
 import HolidayPayCalc from './HolidayPayCalc';
 import { SMALL_WORKPLACE_APPLIES, SMALL_WORKPLACE_EXEMPT } from '@/data/labor';
 
@@ -237,6 +238,8 @@ export default function Page() {
           제도 전반은 <SeoLink href="/guide/minimum-wage">2026 최저시급 완전 정리</SeoLink>에 정리해 두었습니다.
         </p>
       </SeoSection>
+      <SeoSource route="/salary/holiday-pay" />
+      <SeriesLinks route="/salary/holiday-pay" />
     </PageLayout>
   );
 }

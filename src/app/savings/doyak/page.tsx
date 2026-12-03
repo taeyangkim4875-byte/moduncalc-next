@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import AdFitBanner from "@/components/AdFitBanner";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
+import SeriesLinks from "@/components/SeriesLinks";
 import DoyakCalculator from "./DoyakCalculator";
 
 export const metadata: Metadata = {
@@ -63,6 +64,7 @@ export default function Page() {
         ]}
       />
       <SeoSource route="/savings/doyak" />
+      <SeriesLinks route="/savings/doyak" />
     </PageLayout>
   );
 }
