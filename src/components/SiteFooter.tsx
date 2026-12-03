@@ -17,6 +17,81 @@ import { isEnPath } from '@/utils/locale';
  *
  * 변경 이력(changelog)만 한국어 단일 발행이라 그 점을 한 줄로 알립니다.
  */
+
+/** 같은 운영자가 만든 '모든 시리즈' 사이트. 새 사이트를 열면 세 곳 모두에 추가할 것. */
+const SERIES = [
+  {
+    key: 'calc',
+    name: '모든 계산기',
+    tagline: '연봉·적금·대출·세금 계산',
+    href: 'https://moduncalc.com',
+    domain: 'moduncalc.com',
+  },
+  {
+    key: 'check',
+    name: '모든 체크',
+    tagline: '놓치기 쉬운 절차 점검',
+    href: 'https://check.moduncalc.com',
+    domain: 'check.moduncalc.com',
+  },
+  {
+    key: 'youth',
+    name: '모든 지원금',
+    tagline: '청년 지원금·정책 매칭',
+    href: 'https://youth.moduncalc.com',
+    domain: 'youth.moduncalc.com',
+  },
+] as const;
+
+function SeriesNav() {
+  return (
+    <nav aria-label="모든 시리즈" className="mb-4 text-left no-print">
+      <p className="m-0 mb-2 text-[11px] font-bold tracking-wide text-[var(--sub)]">모든 시리즈</p>
+      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+        {SERIES.map(s => {
+          const current = s.key === 'calc';
+          const inner = (
+            <>
+              <span className="flex items-center gap-1.5">
+                <span className="text-[12px] font-extrabold text-[var(--ink)]">{s.name}</span>
+                {current ? (
+                  <span className="rounded px-1 py-0.5 text-[9px] font-bold text-[var(--primary-dark)] bg-[var(--primary-weak)]">
+                    현재
+                  </span>
+                ) : (
+                  <span aria-hidden="true" className="text-[10px] text-[var(--sub)]">
+                    ↗
+                  </span>
+                )}
+              </span>
+              <span className="mt-0.5 block text-[10.5px] text-[var(--sub)]">{s.tagline}</span>
+            </>
+          );
+
+          return current ? (
+            <div
+              key={s.key}
+              className="rounded-xl border border-[var(--primary)] bg-[var(--primary-weak)] px-3 py-2"
+            >
+              {inner}
+            </div>
+          ) : (
+            <a
+              key={s.key}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-[var(--line)] px-3 py-2 no-underline transition-colors hover:border-[var(--primary)] hover:bg-[var(--primary-weak)]"
+            >
+              {inner}
+            </a>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
 export default function SiteFooter() {
   const isEn = isEnPath(usePathname());
 
@@ -42,6 +117,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="mt-8 pt-6 border-t border-[var(--line)] text-center text-xs text-[var(--sub)]">
+      <SeriesNav />
       <nav className="flex flex-wrap justify-center gap-x-3 gap-y-1 mb-3">
         {links.map(l => (
           <Link key={l.href} href={l.href} className="text-[var(--sub)] no-underline hover:text-[var(--ink)]">
