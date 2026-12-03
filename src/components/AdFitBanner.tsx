@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { isAdFree } from '@/utils/ads';
+import { ENABLE_ADFIT, isAdFree } from '@/utils/ads';
 
 /**
  * 카카오 애드핏 배너.
@@ -12,6 +12,10 @@ import { isAdFree } from '@/utils/ads';
  *   middle 300x250  본문 끝, 관련 계산기 위
  * 728x90 은 쓰지 않습니다. PageLayout 이 max-w-[560px] + px-4 라 실제 콘텐츠
  * 폭이 528px 이어서 넘칩니다.
+ *
+ * 현재는 utils/ads 의 ENABLE_ADFIT = false 로 노출을 멈춰 둔 상태입니다
+ * (애드센스 재심사 대응). 아래 단위 ID 와 배치는 그대로 두었으니, 애드센스
+ * 승인 후 플래그만 true 로 바꾸면 바로 되살아납니다.
  *
  * 구조 주의:
  * 애드핏 스크립트는 로드 시점에 document 의 .kakao_ad_area 를 훑어 채웁니다.
@@ -29,6 +33,7 @@ const AD_SCRIPT = 'https://t1.kakaocdn.net/kas/static/ba.min.js';
 
 export default function AdFitBanner({ slot }: { slot: keyof typeof SLOTS }) {
   const pathname = usePathname();
+  if (!ENABLE_ADFIT) return null;
   if (isAdFree(pathname ?? '')) return null;
 
   const { unit, width, height } = SLOTS[slot];
@@ -57,7 +62,7 @@ export function AdFitLoader() {
   const adFree = isAdFree(pathname ?? '');
 
   useEffect(() => {
-    if (adFree) return;
+    if (!ENABLE_ADFIT || adFree) return;
 
     const script = document.createElement('script');
     script.src = AD_SCRIPT;

@@ -1,25 +1,25 @@
-'use client';
-
-import Script from 'next/script';
-import { usePathname } from 'next/navigation';
-import { isAdFree } from '@/utils/ads';
-
 /**
- * 애드센스 스크립트는 "실질적인 콘텐츠가 있는 페이지"에만 싣습니다.
- * 게재 범위 판단은 utils/ads 의 isAdFree 가 갖고 있고, 애드핏 배너도 같은
- * 함수를 씁니다. 근거와 제외 목록은 그쪽 주석에 적어 두었습니다.
+ * 애드센스 로더 스크립트.
  *
- * 참고: 이 계정은 아직 애드센스 승인 전이라 스크립트가 광고를 채우지 않습니다.
- * 승인되면 그대로 동작합니다.
+ * 애드센스 심사 크롤러는 **초기 HTML 의 <head>** 에서 이 스크립트 태그를 찾습니다.
+ * 예전처럼 'use client' + next/script(afterInteractive) 로 두면 초기 HTML 에는
+ * <link rel="preload"> 만 남고 실제 <script> 는 하이드레이션 뒤에 붙어서,
+ * "사이트에서 애드센스 코드를 찾을 수 없다"로 반려됩니다.
+ *
+ * 그래서 클라이언트 훅 없이 서버 컴포넌트로 두고, layout.tsx 의 <head> 안에서
+ * 그대로 렌더해 정적 HTML 에 박히게 합니다. async 라 렌더를 막지 않습니다.
+ *
+ * 경로별 제외(utils/ads 의 isAdFree)는 이 스크립트에 적용하지 않습니다.
+ * 이건 광고를 그리는 코드가 아니라 로더이고, 경로를 서버에서 알 수 없는
+ * 정적 <head> 에서는 판단할 수 없습니다. 광고 단위를 다는 쪽에서만 경로를
+ * 가리면 됩니다(현재 애드센스 광고 단위는 없고, 애드핏은 AdFitBanner 가
+ * isAdFree 로 거릅니다).
  */
 export default function AdsenseScript() {
-  const pathname = usePathname();
-  if (isAdFree(pathname ?? '')) return null;
-
   return (
-    <Script
+    <script
+      async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3741035032582828"
-      strategy="afterInteractive"
       crossOrigin="anonymous"
     />
   );
