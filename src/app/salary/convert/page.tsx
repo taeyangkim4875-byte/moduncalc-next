@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import SalaryConverter from "./SalaryConverter";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -46,6 +46,29 @@ export default function Page() {
         <p>근데 세전이랑 세후 차이가 무시 못 할 수준이에요. 연봉 5,000만원 기준으로 세전 일당은 19.8만원인데 세후는 14.5만원이거든요. 세전으로 계산하면 &quot;나 이 정도면 금방 사겠네&quot; 싶지만, 세후로 보면 현실이 다릅니다. 그래서 이 환산기에 넣을 때 실수령액을 넣는 게 정확해요.</p>
       </SeoSection>
 
+      <SeoSection title="환산의 기준 — 근무일 252일과 근무시간">
+        <p>
+          월급을 하루치나 시간당으로 바꾸려면 <strong>1년에 몇 일 일하는지</strong>를 정해야 합니다.
+          주 5일 근무면 365일에서 토·일 104일을 빼고 261일이 남고, 여기에 설·추석·법정공휴일을 빼면 250일 안팎이 됩니다.
+          이 계산기는 관행적으로 쓰이는 <strong>연 252일</strong>을 가정합니다.
+        </p>
+        <SeoFormula>
+          <div>하루치 = 연봉 ÷ 252</div>
+          <div>시간당(주 40시간 기준) = 연봉 ÷ (252 × 8) = 연봉 ÷ 2,016</div>
+          <div>예) 연봉 5,000만원 → 하루 약 19만 8,400원 · 시간당 약 2만 4,800원</div>
+        </SeoFormula>
+        <p>
+          같은 5,000만원이라도 <strong>세전과 세후가 다릅니다.</strong> 4대보험과 소득세를 빼면
+          시간당 금액은 20~30% 줄어들기 때문에, &ldquo;내 시간당 임금&rdquo;을 이야기할 때는
+          어느 기준인지 밝혀야 합니다. 이 계산기에는 세후 기준으로 보는 옵션이 있습니다.
+        </p>
+        <p>
+          주 40시간을 넘게 일하는 직장이라면 실제 시간당 금액은 더 낮아집니다.
+          연장근로가 월 20시간씩 있다면 연간 근무시간은 2,016시간이 아니라 2,256시간에 가까우므로,
+          같은 연봉이라도 시간당으로는 <strong>10% 이상</strong> 차이가 납니다.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="연봉 환산 관련 팁"
         items={[
@@ -56,6 +79,7 @@ export default function Page() {
           { q: '커플이나 가족 단위로 환산도 되나요?', a: '맞벌이 부부라면 두 사람 연봉을 합쳐서 입력하면 가구 기준 환산이 됩니다. 서울 아파트 같은 큰 구매는 가구 소득 기준으로 보는 게 현실적이에요.' },
         ]}
       />
+      <SeoSource route="/salary/convert" />
     </PageLayout>
   );
 }

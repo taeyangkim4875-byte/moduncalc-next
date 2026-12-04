@@ -7,7 +7,7 @@ import { PersonJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "소개 - 모든 계산기 (moduncalc.com)",
-  description: "모든 계산기(moduncalc.com)는 2026년 최신 세법·요율을 반영한 무료 계산기 82종을 제공하는 웹 서비스입니다. 운영자 김태양 소개, 계산 기준, 출처를 안내합니다.",
+  description: "모든 계산기(moduncalc.com)는 2026년 최신 세법·요율을 반영한 무료 계산기 85종을 제공하는 웹 서비스입니다. 운영자 김태양 소개, 계산 기준, 출처를 안내합니다.",
   alternates: { canonical: "https://moduncalc.com/about" },
   openGraph: {
     ...KO_OPEN_GRAPH,
@@ -30,7 +30,7 @@ export default function Page() {
           2026년 최신 세법·보험 요율·정책을 반영하여 정확한 계산 결과를 제공합니다.
         </p>
         <p className="text-sm text-[#4E5968] leading-relaxed">
-          현재 <b>한국어 계산기 82종</b>과 <b>한국어 가이드 15편</b>을 제공하고 있습니다. 여기에 한국에 거주하는 외국인을 위한 <b>영문 계산기 46종</b>과 <b>영문 가이드 30편</b>을 더해 모두 173개 페이지를 운영하며, 새로운 계산기와 콘텐츠를 지속적으로 추가하고 있습니다.
+          현재 <b>한국어 계산기 85종</b>과 <b>한국어 가이드 15편</b>을 제공하고 있습니다. 여기에 한국에 거주하는 외국인을 위한 <b>영문 계산기 46종</b>과 <b>영문 가이드 30편</b>을 더해 모두 176개 페이지를 운영하며, 새로운 계산기와 콘텐츠를 지속적으로 추가하고 있습니다.
         </p>
       </Card>
 
@@ -95,6 +95,77 @@ export default function Page() {
           <p>
             광고는 운영비를 위해 싣지만, 광고의 내용이나 배치가 계산 결과와 본문의 판단에 영향을 주지 않습니다.
             계산 결과를 근거로 한 결정은 이용자 본인의 판단이며, 중요한 금액은 소관 기관이나 전문가의 확인을 권합니다.
+          </p>
+        </div>
+      </Card>
+
+      <Card>
+        <h2 className="text-base font-extrabold mb-3">🔍 데이터 검수 — 실제로 이렇게 확인합니다</h2>
+        <div className="flex flex-col gap-2.5 text-sm text-[#4E5968] leading-relaxed">
+          <p>
+            숫자를 다루는 사이트는 &ldquo;정확하다&rdquo;고 말하는 것보다 <b>어떻게 확인했는지</b>를 보여주는 편이 낫다고 생각해
+            아래 네 단계를 거칩니다. 한 단계라도 빠지면 그 계산기는 공개하지 않습니다.
+          </p>
+          <ol className="list-decimal pl-5 flex flex-col gap-2">
+            <li>
+              <b>근거 찾기</b> — 세율·요율·금액마다 법령 조문이나 소관 기관 고시를 찾아 링크와 기준 시점을 함께 기록합니다.
+              근거를 특정할 수 없는 숫자(시장 평균, 설문 분포)는 본문에 원자료 없이 적지 않고, 계산기 결과값으로도 쓰지 않습니다.
+            </li>
+            <li>
+              <b>한 값으로 모으기</b> — 요율은 사이트 전체가 한 파일(<span className="font-mono text-[12px]">src/data/constants.ts</span>)을 바라보게 합니다.
+              페이지마다 숫자를 따로 적으면 한 곳만 고치고 넘어가는 사고가 생기기 때문입니다.
+            </li>
+            <li>
+              <b>검산하기</b> — 페이지에 싣는 예시 금액은 화면의 계산기와 같은 로직을 돌려 나온 값만 씁니다.
+              급여·퇴직금·대출·주휴수당·전월세 정산처럼 자주 틀리는 계산은 자동 테스트로 값을 고정해 두었고,
+              배포 전에 요율 일관성 점검과 전체 페이지 점검 스크립트를 함께 돌립니다.
+            </li>
+            <li>
+              <b>다시 보기</b> — 요율이 바뀌면 해당 계산기의 기준 시점 표기와 본문 예시를 같이 고치고,
+              바뀐 내용은 <Link href="/changelog" className="text-[var(--primary)] font-bold no-underline hover:underline">변경 이력</Link>에
+              날짜·근거·영향받은 페이지까지 남깁니다.
+            </li>
+          </ol>
+        </div>
+      </Card>
+
+      <Card>
+        <h2 className="text-base font-extrabold mb-3">📅 언제 무엇을 갱신하나</h2>
+        <div className="text-sm text-[#4E5968] leading-relaxed flex flex-col gap-2.5">
+          <p>
+            기준이 바뀌는 시점이 정해져 있는 항목과, 고시가 나올 때마다 바뀌는 항목을 나눠서 관리합니다.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-[13px] border-collapse">
+              <thead>
+                <tr className="text-left text-[var(--sub)]">
+                  <th className="border-b border-[var(--line)] py-2 pr-3 font-bold">시점</th>
+                  <th className="border-b border-[var(--line)] py-2 font-bold">갱신 항목</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="border-b border-[var(--line)] py-2 pr-3 font-bold whitespace-nowrap">1월 1일</td>
+                  <td className="border-b border-[var(--line)] py-2">최저임금, 4대보험 요율, 소득세 과세표준 구간, 연말정산 제도</td>
+                </tr>
+                <tr>
+                  <td className="border-b border-[var(--line)] py-2 pr-3 font-bold whitespace-nowrap">7월 1일</td>
+                  <td className="border-b border-[var(--line)] py-2">국민연금 기준소득월액 상·하한, 하계 전기요금 개편, 지방세 개정</td>
+                </tr>
+                <tr>
+                  <td className="border-b border-[var(--line)] py-2 pr-3 font-bold whitespace-nowrap">신고 기간</td>
+                  <td className="border-b border-[var(--line)] py-2">종합소득세(5월), 부가세(1·7월), 연말정산(2월) 안내 문구</td>
+                </tr>
+                <tr>
+                  <td className="py-2 pr-3 font-bold whitespace-nowrap">수시</td>
+                  <td className="py-2">고시·개정 공포가 나오는 대로 해당 계산기와 가이드 동시 수정</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            페이지 하단의 &ldquo;최종 검토&rdquo; 날짜는 그 페이지의 숫자와 본문을 마지막으로 대조한 날입니다.
+            요율이 바뀌지 않은 달이라도 계산 로직이나 문장을 고치면 이 날짜를 함께 갱신합니다.
           </p>
         </div>
       </Card>

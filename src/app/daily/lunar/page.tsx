@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import LunarCalc from "./LunarCalc";
 
 export const metadata: Metadata = {
@@ -89,6 +89,29 @@ export default function Page() {
         <p>
           제사와 생일처럼 매년 반복되는 음력 날짜는 양력으로 고정되지 않으므로,
           해가 바뀔 때마다 위 변환기로 한 번 확인해 두는 편이 안전합니다.
+        </p>
+      </SeoSection>
+
+      <SeoSection title="음력 달력은 왜 매년 날짜가 바뀌는가">
+        <p>
+          음력은 달의 모양(삭망)을 기준으로 만든 달력입니다. 보름달에서 다음 보름달까지가
+          약 <strong>29.53일</strong>이라 한 달은 29일이나 30일이 되고, 12개월을 모으면 354일입니다.
+          태양력의 1년(365.24일)보다 약 11일이 짧습니다.
+        </p>
+        <SeoFormula>
+          <div>음력 12개월 = 29.53 × 12 ≒ 354일</div>
+          <div>태양년과 차이 ≒ 11일 → 3년에 한 번 윤달을 넣어 맞춥니다 (19년에 7번)</div>
+        </SeoFormula>
+        <p>
+          그래서 음력 생일은 양력으로 바꿀 때마다 날짜가 달라집니다. 설날이 1월 중순에서 2월 중순 사이를
+          움직이는 것도 같은 이유입니다. 윤달이 끼는 해에는 같은 달이 두 번 있는데, 이때 윤달에 태어난 사람은
+          <strong>같은 이름의 달이 두 번 있는 해에만 생일이 정확히 돌아옵니다.</strong>
+        </p>
+        <p>
+          가족 행사 날짜를 정할 때는 음력과 양력 중 무엇을 기준으로 할지 먼저 정하는 것이 중요합니다.
+          제사나 어른 생신처럼 음력으로 지내던 날은 음력 날짜를 고정해 둔 뒤 매년 양력으로 환산하고,
+          그 결과를 알림에 등록해 두면 빠뜨리지 않을 수 있습니다.
+          날짜 계산은 <SeoLink href="/daily/dday">D-day 계산기</SeoLink>로 이어서 확인할 수 있습니다.
         </p>
       </SeoSection>
 

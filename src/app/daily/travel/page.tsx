@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoList } from "@/components/SeoContent";
 import TravelCalc from "./TravelCalc";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -66,6 +66,27 @@ export default function Page() {
           렌터카 없으면 교통이 불편하니까 거의 필수예요.
           <strong>태국 4박 5일</strong>(2인 기준): 항공 50~80만원 + 숙소 20~40만원 + 식비 10~20만원 + 교통 5~10만원 = <strong>총 85~150만원</strong>.
           현지 물가가 저렴해서 같은 예산으로 더 여유롭게 다닐 수 있습니다.
+        </p>
+      </SeoSection>
+
+      <SeoSection title="예산이 새는 곳 — 계산기에 넣기 어려운 비용">
+        <p>
+          여행 경비가 예상을 넘기는 이유는 계산에서 빠뜨린 <strong>고정비 몇 가지</strong> 때문입니다.
+          아래 항목은 2인 3박 4일 기준으로 대략 10만원 안쪽이지만, 빠뜨리면 총액이 눈에 띄게 달라집니다.
+        </p>
+        <SeoList>
+          <li><strong>공항까지 가는 비용</strong> — 공항철도·리무진 왕복 1인 2만원 안팍, 자가용이면 주차비 3박 4일에 4~6만원이 나갑니다.</li>
+          <li><strong>통신</strong> — 유심·eSIM은 1인 1만원대부터, 로밍은 하루 요금제로 며칠 쓰면 유심보다 비싸집니다.</li>
+          <li><strong>여행자 보험</strong> — 1인 1만원 안팍이 대부분입니다. 미국·유럽처럼 의료비가 비싼 곳일수록 빠뜨리면 안 되는 항목입니다.</li>
+          <li><strong>해외 결제 수수료</strong> — 카드사별로 결제액의 1~2%가 붙고, 현지 ATM 인출은 건당 수수료가 따로 붙습니다.</li>
+          <li><strong>팁</strong> — 미국은 세전 금액의 15~20%가 관행입니다. 4일 일정이면 식비의 15%를 따로 잡아두는 게 안전합니다.</li>
+        </SeoList>
+        <p>
+          인원이 늘 때 주의할 점도 있습니다. <strong>숙소와 항공은 1/n로 줄지 않습니다.</strong>
+          2인 1실과 4인 1실은 단가가 다르고, 4인이면 보통 방이 두 개 필요합니다.
+          예를 들어 3박 숙소가 1실 40만원이면 2인은 1인당 20만원이지만, 4인이 2실을 쓰면 1인당 20만원 그대로입니다.
+          반면 식비·입장료·교통비는 1/n로 줄어드는 항목입니다. 인원을 바꿔 비교할 때는
+          <strong>방 수 단위로 늘어나는 비용</strong>과 <strong>1인당으로 줄어드는 비용</strong>을 나눠서 보셔야 합니다.
         </p>
       </SeoSection>
 

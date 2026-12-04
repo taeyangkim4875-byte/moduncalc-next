@@ -59,6 +59,29 @@ export default function Page() { return <PageLayout eyebrow="건강" title="칼�
         </p>
       </SeoSection>
 
+      <SeoSection title="활동량 계수 — 같은 사람도 1.2에서 1.9까지">
+        <p>
+          하루 소모 칼로리(TDEE)는 기초대사량에 활동량 계수를 곱해 구합니다.
+          계수를 하나 잘못 고르면 하루 500kcal 이상 차이가 나기 때문에, 다이어트 계획이 어긋나는 가장 흔한 원인입니다.
+        </p>
+        <SeoList>
+          <li><strong>1.2</strong> — 대부분 앉아서 지내는 사무직, 운동 거의 없음</li>
+          <li><strong>1.375</strong> — 주 1~3회 가볍게 운동하거나 출퇴근 걷기가 있는 경우</li>
+          <li><strong>1.55</strong> — 주 3~5회 운동, 서서 일하는 직업</li>
+          <li><strong>1.725</strong> — 주 6~7회 강도 높은 운동, 육체노동</li>
+          <li><strong>1.9</strong> — 하루 두 번 훈련하는 선수급</li>
+        </SeoList>
+        <p>
+          기초대사량이 1,600kcal라면 계수에 따라 하루 소모가 1,920~3,040kcal까지 벌어집니다.
+          감량을 목표로 한다면 소모량에서 하루 300~500kcal만 빼는 것이 안전하고,
+          이 정도 적자를 유지하면 <strong>주 0.3~0.45kg</strong>씩 줄어듭니다. 체지방 1kg을 줄이는 데 약 7,700kcal가 필요하기 때문입니다.
+        </p>
+        <p>
+          중요한 것은 계수를 정확히 고르는 일이 아니라, <strong>2주 단위로 체중 변화를 보고 계수를 조정</strong>하는 일입니다.
+          계산대로 500kcal를 줄였는데 체중이 그대로라면 활동량을 실제보다 높게 잡았을 가능성이 큽니다.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="칼로리 관련 궁금증"
         items={[

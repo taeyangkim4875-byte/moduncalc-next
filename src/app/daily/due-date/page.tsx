@@ -90,6 +90,26 @@ export default function Page() { return <PageLayout eyebrow="출산 계산" titl
         </p>
       </SeoSection>
 
+      <SeoSection title="주수와 개월 수는 같이 움직이지 않습니다">
+        <p>
+          임신 기간을 이야기할 때 <strong>주수</strong>와 <strong>개월 수</strong>를 섞어 쓰다 보면 계산이 어긋납니다.
+          1개월은 4주가 아니라 4주하고 2~3일이라, 40주를 4로 나눠 10개월이라고 부르는 것은
+          음력 기준의 관습적 표현입니다. 병원에서는 <strong>주수만</strong> 씁니다.
+        </p>
+        <SeoList>
+          <li><strong>12주</strong> — 1차 기형아 검사 시기. 개월로는 약 2개월 보름입니다.</li>
+          <li><strong>20주</strong> — 정밀 초음파 구간. 개월로는 4개월을 지나 5개월로 들어서는 즈음입니다.</li>
+          <li><strong>28주</strong> — 후기로 접어드는 기준. 개월로는 약 6개월 보름입니다.</li>
+          <li><strong>37주 미만</strong> — 조산으로 분류되고, <strong>42주 이상</strong>은 과숙으로 봅니다.</li>
+        </SeoList>
+        <p>
+          그래서 출산휴가·산전검사 일정을 잡을 때는 개월 수로 환산하지 말고 <strong>주수 그대로</strong> 확인하세요.
+          출산휴가 90일(다태아 120일)도 주 단위로 계산하는 것이 안전합니다.
+          초음파에서 아기 크기가 예정일과 차이를 보이면 의료진이 예정일을 다시 잡기도 하는데,
+          이때는 <strong>재측정된 예정일</strong>이 기준입니다. 이 계산기는 입력한 생리 시작일만 반영합니다.
+        </p>
+      </SeoSection>
+
       <SeoSection title="⚠️ 참고해 주세요">
         <p>
           이 계산기는 일반적으로 쓰이는 공식을 적용한 <strong>참고용 추정치</strong>이며 의학적 판단을 대신하지 않습니다.

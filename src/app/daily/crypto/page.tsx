@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import CryptoCalc from "./CryptoCalc";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -71,16 +71,45 @@ export default function Page() {
         </p>
       </SeoSection>
 
+      <SeoSection title="평단가와 본전까지 필요한 상승률">
+        <p>
+          손실이 커진 뒤 본전을 만드는 데 필요한 상승률은 손실률보다 훨씬 큽니다.
+          100만원이 50만원이 되는 데는 50% 하락이지만, 50만원이 100만원으로 돌아오려면 <strong>100% 상승</strong>이 필요합니다.
+        </p>
+        <SeoList>
+          <li>-20% → 본전까지 <strong>+25%</strong></li>
+          <li>-30% → 본전까지 <strong>+42.9%</strong></li>
+          <li>-50% → 본전까지 <strong>+100%</strong></li>
+          <li>-70% → 본전까지 <strong>+233%</strong></li>
+        </SeoList>
+        <p>
+          물타기가 위험한 이유가 여기 있습니다. <strong>평단을 낮추면 본전까지 필요한 상승률은 줄지만,
+          투입 금액 자체가 커져서 하락이 계속될 때 손실액은 더 빠르게 늘어납니다.</strong>
+          같은 금액을 나눠 사는 적립식은 이 함정을 피하는 방법입니다.
+        </p>
+        <SeoFormula>
+          <div>평단가 = 총 매수금액 ÷ 총 보유 수량</div>
+          <div>본전 상승률 = 1 ÷ (1 − 손실률) − 1</div>
+          <div>적립식 예시: 100만원씩 5만원·4만원·2.5만원에 매수 → 20 + 25 + 40 = 85개, 평단 3만 5,294원</div>
+        </SeoFormula>
+        <p>
+          위 예시에서 세 번의 매수가격을 단순 평균하면 3만 8,333원이지만, 같은 금액으로 나눠 샀기 때문에
+          실제 평단은 3만 5,294원까지 내려갑니다. <strong>싼 구간에서 더 많이 사지기 때문</strong>입니다.
+          다만 이 효과는 가격이 다시 오를 때만 의미가 있고, 계속 하락하면 투입금만 늘어납니다.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="가상자산 투자 궁금증"
         items={[
           { q: '업비트와 빗썸 수수료 차이가 크나요?', a: '업비트 0.05%, 빗썸 0.04%(쿠폰 적용 시 0.01%). 소액 투자에서는 큰 차이 없지만, 거래가 잦거나 금액이 크면 빗썸 쿠폰이 유리할 수 있습니다. 해외 거래소(바이낸스)는 0.1%입니다.' },
-          { q: '비트코인 평단가는 어떻게 계산하나요?', a: '총 매수금액 ÷ 총 보유 수량 = 평균 매수가. 예를 들어 5,000만원에 0.5개, 4,000만원에 0.5개 매수했으면 평단은 (5,000+4,000)만원 ÷ 1개 = 4,500만원입니다.' },
+          { q: '비트코인 평단가는 어떻게 계산하나요?', a: '평단가 = 총 매수금액 ÷ 총 보유 수량입니다. 비트코인 1개를 1억원에, 1개를 8,000만원에 샀다면 총 2개에 1억 8,000만원을 쓴 것이므로 평단은 9,000만원입니다. 수량을 넣지 않고 가격만 평균 내면 틀리는 경우가 많습니다.' },
           { q: '김치 프리미엄이 수익에 영향을 주나요?', a: '김치 프리미엄(국내 시세가 해외보다 높은 현상)이 있을 때 국내에서 매도하면 추가 수익이 생기지만, 프리미엄이 줄어들면 손실로 이어질 수 있습니다. 해외 거래소 이용 시에는 환전 비용도 고려해야 합니다.' },
           { q: '가상자산 거래 내역은 어떻게 관리해야 하나요?', a: '과세 시행에 대비해서 매수·매도 일시, 가격, 수량, 수수료를 기록해 두세요. 거래소 앱에서 CSV로 다운받을 수 있고, 과세 시작되면 이 자료로 신고서를 작성해야 합니다.' },
           { q: '가상자산 수익이 건강보험료에 영향을 주나요?', a: '과세가 시행되면 기타소득으로 분류되어 연 2,000만원 초과 수익 시 건강보험료 피부양자 자격에 영향을 줄 수 있습니다. 직장가입자는 보수 외 소득으로 추가 보험료가 부과될 수 있어요.' },
         ]}
       />
+      <SeoSource route="/daily/crypto" />
     </PageLayout>
   );
 }

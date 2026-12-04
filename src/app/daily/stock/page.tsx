@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoSection, SeoFormula, SeoFaq, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoLink } from "@/components/SeoContent";
 import StockCalc from "./StockCalc";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -28,8 +28,35 @@ export default function Page() {
       <ShareButtons title="주식 수익률 계산 결과" />
 
       <SeoSection title="물타기, 할까 말까 고민될 때">
-        <p>삼성전자 6만원에 100주 샀는데 5만원으로 떨어졌다고 해봐요. 물타기해서 평단을 5.5만원으로 낮출지, 그냥 버틸지 진짜 고민되잖아요. 사실 물타기가 효과 있으려면 그 회사가 다시 올라갈 근거가 있어야 합니다. 단순히 "많이 빠졌으니까"는 이유가 안 돼요.</p>
-        <p>2026년 1월부터 증권거래세가 올랐습니다. 코스피는 증권거래세 0.05%에 농어촌특별세 0.15%를 더해 0.20%, 코스닥도 0.20%입니다. 대주주(종목당 10억 이상 보유)면 양도소득세도 붙고요. 대부분의 개인 투자자는 거래세만 내면 되니까 수익률 계산할 때 0.2%만 빼면 거의 정확해요. 키움, 토스증권 같은 앱에서 평균단가 보는 것보다 물타기 전후를 비교해보는 게 도움이 됩니다.</p>
+        <p>
+          삼성전자 6만원에 100주를 사고 나서 5만원으로 떨어졌다고 해보겠습니다.
+          여기서 5만원에 100주를 더 사면 총 200주, 투입금은 1,100만원이 되어 <strong>평단은 5만 5,000원</strong>으로 내려갑니다.
+          본전까지 필요한 상승률은 10%로 줄어듭니다. 물타기를 하지 않았다면 20%가 필요했습니다.
+        </p>
+        <p>
+          다만 <strong>평단이 내려가는 것과 손실이 줄어드는 것은 다른 이야기</strong>입니다.
+          물타기는 투입금을 늘리는 행동이라, 주가가 더 떨어지면 손실 금액 자체는 오히려 커집니다.
+          그래서 물타기 전에는 <b>왜 떨어졌는지</b>와 <b>얼마까지 더 넣을 수 있는지</b>를 먼저 정해야 합니다.
+          &ldquo;많이 빠졌으니까&rdquo;만으로는 근거가 되지 않습니다.
+        </p>
+      </SeoSection>
+
+      <SeoSection title="2026년 거래세와 수익률 계산">
+        <p>
+          2026년 1월부터 증권거래세가 올랐습니다. 코스피는 증권거래세 0.05%에 농어촌특별세 0.15%를 더해
+          <strong>0.20%</strong>, 코스닥과 K-OTC도 0.20%, 코넥스는 0.10%입니다. 대주주(종목당 10억원 이상 보유)라면
+          양도소득세도 별도로 붙습니다. 대부분의 개인 투자자는 <strong>매도할 때 거래세만</strong> 부담합니다.
+        </p>
+        <SeoFormula>
+          <div>실현 수익 = (매도가 − 평단가) × 수량 − 매도 거래세(매도금액 × 0.20%) − 수수료</div>
+          <div>예) 평단 5만 5,000원 200주를 6만원에 매도 → 매도금액 1,200만원, 거래세 2만 4,000원</div>
+        </SeoFormula>
+        <p>
+          위 예시의 매매차익은 100만원이고, 여기서 거래세 2만 4,000원과 증권사 수수료를 빼면
+          실수익은 97만원 안팎이 됩니다. 수익률이 한 자릿수일 때는 <strong>거래세와 수수료가
+          체감보다 큰 비중</strong>을 차지하므로, 앱에 표시되는 평균단가만 보지 말고
+          세금까지 넣은 금액으로 비교하시는 편이 정확합니다.
+        </p>
       </SeoSection>
 
       <SeoSection title="수익률 -30%면 40% 올라야 본전인 이유">
@@ -68,6 +95,7 @@ export default function Page() {
           { q: '주식 양도세는 누가 내나요?', a: '2026년 기준 대주주(종목당 10억 이상 보유)만 양도세를 냅니다. 금융투자소득세(5천만원 초과 시 20~25%)는 시행이 유예된 상태입니다.' },
         ]}
       />
+      <SeoSource route="/daily/stock" />
     </PageLayout>
   );
 }

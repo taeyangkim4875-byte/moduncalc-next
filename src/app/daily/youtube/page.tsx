@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula } from "@/components/SeoContent";
 import YouTubeCalc from "./YouTubeCalc";
 
 export const metadata: Metadata = {
@@ -75,6 +75,28 @@ export default function Page() {
           { q: '유튜브 광고 수익 지급 통화는?', a: '미국 달러(USD)로 정산되고, 한국 계좌로 받으면 입금 시점 환율이 적용됩니다. 송금 수수료는 무료지만, 수취 은행에서 중계 수수료가 붙을 수 있어요.' },
         ]}
       />
+      <SeoSection title="CPM에서 통장에 들어오는 돈까지">
+        <p>
+          유튜브 수익 계산에서 가장 많이 틀리는 부분은 <strong>CPM과 실제 수령액을 같은 것으로 보는 것</strong>입니다.
+          CPM은 광고주가 <b>광고 노출 1,000회</b>에 지불하는 금액이고, 크리에이터 몫은 여기서 나옵니다.
+        </p>
+        <SeoFormula>
+          <div>① 광고 수입 = (광고 노출 횟수 ÷ 1,000) × CPM</div>
+          <div>② 크리에이터 수익 = 광고 수입 × 55% (롱폼 광고 기준)</div>
+          <div>③ RPM = 크리에이터 수익 ÷ 총 조회수 × 1,000</div>
+          <div>예) CPM 4,000원 · 광고 노출 25만 회 · 총 조회 50만 회 → 100만원 × 55% = 55만원, RPM 1,100원</div>
+        </SeoFormula>
+        <p>
+          위 예시처럼 <strong>조회수와 광고 노출 수가 다르기 때문에</strong> RPM이 CPM의 절반도 안 되는 일이 흔합니다.
+          광고 차단 프로그램, 광고주가 없는 주제, 시청자가 많은 지역의 광고 단가가 모두 RPM을 끌어내립니다.
+          그래서 유튜브 스튜디오에서 보이는 예상 수익과 이 계산기의 광고 단가 기반 추정치가 다를 수 있습니다.
+        </p>
+        <p>
+          쇼츠는 구조가 또 다릅니다. 개별 영상에 광고가 붙는 방식이 아니라 <strong>월별 수익 풀을 조회수 비중으로 나누는 방식</strong>이라,
+          같은 조회수라도 롱폼보다 단가가 낮게 나옵니다. 쇼츠로 유입을 만들고 롱폼에서 수익을 내는 구조가 일반적인 이유입니다.
+        </p>
+      </SeoSection>
+
     </PageLayout>
   );
 }

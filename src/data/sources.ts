@@ -41,6 +41,11 @@ const SDWATER: Authority = { name: '서울특별시 상수도사업본부', url:
 const POLICE: Authority = { name: '경찰청', url: 'https://www.police.go.kr' };
 /** 전월세 전환율의 기준이 되는 기준금리 고시 주체 */
 const BOK: Authority = { name: '한국은행', url: 'https://www.bok.or.kr' };
+const KEPCO: Authority = { name: '한국전력공사', url: 'https://www.kepco.co.kr' };
+const MOTIE: Authority = { name: '산업통상자원부', url: 'https://www.motie.go.kr' };
+const ME: Authority = { name: '환경부', url: 'https://www.me.go.kr' };
+const KDCA: Authority = { name: '질병관리청', url: 'https://www.kdca.go.kr' };
+const HUG: Authority = { name: '주택도시보증공사', url: 'https://www.khug.or.kr' };
 
 /** 법령 원문은 국가법령정보센터에서 확인할 수 있습니다. */
 export const LAW_PORTAL = { name: '국가법령정보센터', url: 'https://www.law.go.kr' };
@@ -245,5 +250,116 @@ export const CALC_SOURCES: Record<string, SourceEntry> = {
     laws: ['도로교통법 시행규칙'],
     authorities: [POLICE],
     basis: '2026년 제한속도 기준 (고속도로 편도 2차로 100km/h, 3차로 이상 110km/h)',
+  },
+  '/daily/alcohol': {
+    laws: ['도로교통법', '도로교통법 시행규칙'],
+    authorities: [POLICE],
+    basis: '2026년 음주운전 처벌 기준 (혈중알코올농도 0.03% 이상 면허 정지, 0.08% 이상 취소)',
+  },
+  '/daily/stock': {
+    laws: ['증권거래세법', '소득세법'],
+    authorities: [NTS, FSC],
+    basis: '2026년 증권거래세율 기준 (코스피 0.20%, 코스닥 0.20%, 코넥스 0.10%)',
+  },
+  '/daily/crypto': {
+    laws: ['소득세법'],
+    authorities: [NTS, FSC],
+    basis: '2027년 시행 예정인 가상자산 소득 과세 기준 (연 250만원 초과분 22%)',
+  },
+  '/daily/electric': {
+    laws: ['전기사업법'],
+    authorities: [KEPCO, MOTIE],
+    basis: '2026년 주택용 전력(저압) 누진 요금표 기준',
+  },
+  '/daily/gas': {
+    laws: ['도시가스사업법'],
+    authorities: [MOTIE],
+    basis: '2026년 서울 도시가스 가정용 요금 기준 (열량 단가 방식)',
+  },
+  '/health/bmi': {
+    laws: [],
+    authorities: [MOHW],
+    basis: 'WHO 아시아태평양 BMI 기준 (정상 18.5~22.9, 과체중 23~24.9, 비만 25 이상)',
+  },
+  '/daily/bmi-child': {
+    laws: [],
+    authorities: [KDCA, MOHW],
+    basis: '질병관리청 소아·청소년 성장도표(2023 개정) 기준',
+  },
+  '/salary/calendar': {
+    laws: ['근로기준법'],
+    authorities: [MOEL],
+    basis: '2026년 근로기준법상 임금 지급 원칙(매월 1회 이상 정기 지급) 기준',
+  },
+  '/salary/convert': {
+    laws: ['근로기준법'],
+    authorities: [MOEL],
+    basis: '2026년 최저임금 시급 10,320원 · 연간 근무일 252일 가정',
+  },
+  '/realestate/rental': {
+    laws: ['소득세법', '주택임대차보호법', '민간임대주택에 관한 특별법'],
+    authorities: [NTS, MOLIT],
+    basis: '2026년 주택임대소득 과세·분리과세 기준',
+  },
+  '/pension/nps/reverse': {
+    laws: ['국민연금법'],
+    authorities: [NPS],
+    basis: '2026년 국민연금 급여 산식(A값 3,193,511원) 기준',
+  },
+  /* ── 가이드 ─────────────────────────────────────────── */
+  '/guide/4-insurance': {
+    laws: ['국민연금법', '국민건강보험법', '노인장기요양보험법', '고용보험법', '산업재해보상보험법'],
+    authorities: [NPS, NHIS, MOEL, COMWEL],
+    basis: '2026년 근로자·사업주 부담 요율 기준',
+  },
+  '/guide/salary-net-pay': {
+    laws: ['소득세법', '지방세법', '국민연금법', '국민건강보험법', '고용보험법'],
+    authorities: [NTS, NPS, NHIS, MOEL],
+    basis: '2026년 4대보험 요율·근로소득 간이세액표 기준',
+  },
+  '/guide/severance-pay': {
+    laws: ['근로자퇴직급여 보장법', '근로기준법', '소득세법'],
+    authorities: [MOEL, COMWEL, NTS],
+    basis: '2026년 기준 (평균임금 3개월·퇴직소득세 산식)',
+  },
+  '/guide/minimum-wage': {
+    laws: ['최저임금법', '근로기준법'],
+    authorities: [MINWAGE, MOEL],
+    basis: '2026년 시급 10,320원 · 2027년 시급 10,700원 (2026년 7월 의결)',
+  },
+  '/guide/year-end-tax': {
+    laws: ['소득세법', '조세특례제한법'],
+    authorities: [NTS],
+    basis: '2026년 귀속 근로소득 연말정산 기준',
+  },
+  '/guide/investment-tax': {
+    laws: ['소득세법', '조세특례제한법', '증권거래세법'],
+    authorities: [NTS, FSC],
+    basis: '2026년 양도소득세·배당소득세·증권거래세 기준',
+  },
+  '/guide/jeonse': {
+    laws: ['주택임대차보호법', '주택도시기금법'],
+    authorities: [MOJ, MOLIT, HUG],
+    basis: '2026년 전세보증금 반환보증·계약갱신요구권 기준',
+  },
+  '/guide/doyak-vs-mirae': {
+    laws: ['조세특례제한법'],
+    authorities: [FSC, KINFA],
+    basis: '2026년 청년도약계좌·청년미래적금 정부기여금·비과세 기준',
+  },
+  '/guide/loan-comparison': {
+    laws: [],
+    authorities: [FSC, FSS],
+    basis: '2026년 기준 (원리금균등·원금균등·만기일시 상환 산식)',
+  },
+  '/guide/ev-subsidy': {
+    laws: [],
+    authorities: [ME],
+    basis: '2026년 무공해차 구매보조금 공고 기준 (국고·지자체 이중 구조)',
+  },
+  '/guide/ev-charging-cost': {
+    laws: ['전기사업법'],
+    authorities: [KEPCO, ME],
+    basis: '2026년 주택용 전력 요금표·급속충전기 요금 기준',
   },
 };

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoList } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import AirfryerCalc from "./AirfryerCalc";
 export const metadata: Metadata = { title: "에어프라이어 시간·온도 변환기 - 오븐 레시피 변환", description: "오븐 레시피를 에어프라이어용으로 변환하세요. 온도 10~15도 낮추고, 시간 20% 줄이면 됩니다.", alternates: { canonical: "https://moduncalc.com/daily/airfryer" },
   openGraph: {
@@ -64,4 +64,22 @@ export default function Page() { return <PageLayout eyebrow="요리 변환" titl
           { q: '에어프라이어 전기세가 많이 나오나요?', a: '일반적으로 1,400W 모델 기준 20분 사용 시 약 70~80원입니다. 오븐(2,000~3,000W)보다 전기 소비가 적고 예열 시간도 짧아서 에너지 효율은 더 좋은 편이에요.' },
         ]}
       />
+      <SeoSection title="전기요금은 생각보다 크지 않습니다">
+        <p>
+          에어프라이어 소비전력은 보통 1,300~1,800W입니다. 1,500W 모델로 20분 돌리면 <strong>0.5kWh</strong>를 쓰고,
+          주택용 전력 기준으로 <strong>한 번에 75~100원</strong> 정도입니다. 한 달에 30번 쓰면 2,300~3,000원 수준입니다.
+        </p>
+        <p>
+          이 계산에서 빠지기 쉬운 것이 <strong>누진제</strong>입니다. 주택용 전력은 사용량이 구간을 넘으면 단가가 올라가서,
+          에어프라이어 자체가 쓰는 전기는 적어도 이미높은 구간에 걸려 있으면 체감 단가가 더 비쌀 수 있습니다.
+          여름철 에어컨과 겹치는 달이라면 <SeoLink href="/daily/electric">전기요금 계산기</SeoLink>로
+          전체 사용량을 먼저 확인해 보는 편이 정확합니다.
+        </p>
+        <p>
+          오븐과 비교하면 200℃까지 올리는 데 걸리는 시간이 짧아 총 소비전력은 에어프라이어가 적은 편입니다.
+          다만 한 번에 넣을 수 있는 양이 적어 두 번 나눠 돌리면 차이가 줄어듭니다.
+          <strong>소량을 빠르게</strong>할 때 유리하다고 기억하시면 됩니다.
+        </p>
+      </SeoSection>
+
     </PageLayout>; }

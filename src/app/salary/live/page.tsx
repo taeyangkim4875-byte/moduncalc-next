@@ -3,7 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import AdFitBanner from "@/components/AdFitBanner";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import LiveCounter from "./LiveCounter";
 import ShareButtons from '@/components/ShareButtons';
@@ -73,6 +73,28 @@ export default function Page() {
         </SeoList>
         <p>매주 10명짜리 회의를 한 번씩 하면 한 달에 100만원, 1년이면 1,200만원입니다. 사실 여기에 회의 준비 시간, 집중력 끊기는 비용까지 합하면 실제 손실은 더 큽니다. 슬랙 메시지로 끝날 일을 회의로 잡는 건, 말 그대로 돈을 태우는 거예요.</p>
         <p>본인 연봉의 실수령액이 궁금하면 <SeoLink href="/salary">연봉 실수령액 계산기</SeoLink>를, 연봉을 물건값으로 환산하고 싶으면 <SeoLink href="/salary/convert">연봉 환산기</SeoLink>를 써보세요.</p>
+      </SeoSection>
+
+      <SeoSection title="초당 금액을 볼 때 함께 봐야 하는 것">
+        <p>
+          이 화면의 금액은 <strong>세전 연봉을 연 252일·하루 8시간으로 나눈 값</strong>입니다.
+          실제 통장에 들어오는 돈을 기준으로 보려면 4대보험(근로자 부담 합계 약 9.7%)과 소득세를
+          빼고 다시 계산해야 합니다.
+        </p>
+        <SeoFormula>
+          <div>초당 금액 = 연봉 ÷ 252일 ÷ 8시간 ÷ 3,600초</div>
+          <div>연봉 4,000만원 → 4,000만 ÷ 7,257,600초 ≒ 초당 5.5원</div>
+        </SeoFormula>
+        <p>
+          숫자가 작아 보이는 것은 정상입니다. 초당 5.5원은 1분에 330원, 한 시간에 1만 9,800원이고,
+          한 달(근무일 21일)로 바꾸면 333만원입니다. <strong>단위를 바꾸면 체감이 완전히 달라지기 때문에</strong>
+          이 화면은 소비 판단용으로만 쓰시는 편이 좋습니다.
+        </p>
+        <p>
+          &ldquo;이 돈이면 몇 시간짜리인가&rdquo;로 판단할 때 빠지는 것이 있습니다.
+          세전 금액이라 실제로는 20~30% 적게 벌고 있고, 야근·주말근무가 있으면 시간당 단가는 더 낮아집니다.
+          구매 결정을 할 때는 <SeoLink href="/salary">연봉 실수령액 계산기</SeoLink>로 세후 금액을 먼저 확인하세요.
+        </p>
       </SeoSection>
 
       <SeoFaq
