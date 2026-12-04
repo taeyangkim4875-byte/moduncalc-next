@@ -3,7 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from '@/components/PageLayout';
 import { BreadcrumbJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import { HubGroups } from '@/components/CategoryHub';
-import { SeoSection, SeoFaq, SeoFormula, SeoLink } from '@/components/SeoContent';
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
 
 export const metadata: Metadata = {
   title: '건강 계산기 모음 - BMI·기초대사량·체지방률·칼로리·수면',
@@ -101,6 +101,27 @@ export default function Page() {
           <strong>4단계.</strong> 체중계 숫자만 보지 말고 <SeoLink href="/health/bodyfat">체지방률</SeoLink>을 함께 확인하세요.
           근력운동을 병행하면 체중은 그대로인데 체지방만 줄어드는 시기가 반드시 옵니다.
           그때 체중만 보면 &ldquo;정체기&rdquo;로 오해하고 포기하기 쉽습니다.
+        </p>
+      </SeoSection>
+
+      <SeoSection title="계산 결과를 병원에서 그대로 쓰면 안 되는 이유">
+        <p>
+          이 사이트의 BMI·기초대사량·체지방률은 <strong>신체 계측값으로 계산한 추정치</strong>입니다.
+          진단 기준이 아니고, 같은 숫자라도 사람에 따라 의미가 달라집니다.
+        </p>
+        <SeoList>
+          <li><strong>BMI</strong> — 근육량과 지방량을 구분하지 못합니다. 근력 운동을 많이 하는 사람은 정상 체지방인데도 BMI가 25를 넘을 수 있습니다.</li>
+          <li><strong>체지방률</strong> — 둘레로 구하는 방식(미 해군 공식)은 자세와 줄자 위치에 따라 몇 %p 씨 차이가 납니다. 인바디 같은 생체전기저항 측정도 수분 상태에 영향을 받습니다.</li>
+          <li><strong>기초대사량</strong> — 같은 체중·키라도 근육량, 호르몬, 약물, 수면에 따라 달라집니다. 계산치보다 200kcal 이상 차이 나는 경우도 흔합니다.</li>
+        </SeoList>
+        <p>
+          그래서 이 숫자는 <strong>같은 방법으로 반복 측정해 변화 추세를 보는 데</strong> 쓰는 것이 맞습니다.
+          한 번 잰 값이 기준선과 다르다고 걱정할 필요는 없습니다.
+        </p>
+        <p>
+          반대로 병원 진료가 필요한 신호도 있습니다. 짧은 기간에 체중이 크게 변했거나, 먹는 양은 그대로인데 체중이 계속 줄거나,
+          허리둘레가 급격히 늘었다면 계산기 결과와 별개로 진료를 받으세요.
+          고혈압·당뇨·이상지질혈증이 있다면 목표 체중을 임의로 정하지 말고 담당 의료진과 상의하는 것이 안전합니다.
         </p>
       </SeoSection>
 

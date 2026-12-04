@@ -12,6 +12,7 @@
     "prebuild": "node scripts/check-rates.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "gsc:status": "node scripts/gsc-index-status.mjs",
+    "audit:content": "node scripts/audit-content.mjs",
     "postbuild": "node scripts/indexnow.mjs --changed --auto"
   },
   "dependencies": {

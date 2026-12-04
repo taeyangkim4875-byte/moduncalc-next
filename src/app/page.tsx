@@ -119,6 +119,23 @@ export default function Home() {
         </SeoList>
       </SeoSection>
 
+      <SeoSection title="이런 상황에서 이렇게 쓰세요">
+        <p>
+          계산기가 많아서 어디서 시작할지 모를 때, 실제로 가장 많이 찾는 세 가지 상황으로 정리했습니다.
+        </p>
+        <SeoList>
+          <li><strong>이직·연봉 협상 앞두고</strong> — 먼저 <SeoLink href="/salary">연봉 실수령액 계산기</SeoLink>로 제시받은 연봉의 세후 금액을 확인하고, 받고 싶은 실수령액이 있다면 <SeoLink href="/salary/reverse">실수령액 역산 계산기</SeoLink>로 필요 연봉을 구합니다. 협상 중 연봉이 어느 정도 수준인지 감이 필요하면 <SeoLink href="/salary/table">연봉별 실수령액표</SeoLink>를 같이 봅니다.</li>
+          <li><strong>이사·집을 구할 때</strong> — 전세를 월세로 바꾸는 조건은 <SeoLink href="/realestate/convert">전월세 전환 계산기</SeoLink>, 매매라면 <SeoLink href="/realestate/acqtax">취득세</SeoLink>와 <SeoLink href="/realestate/commission">중개보수</SeoLink>를 함께 계산합니다. 면적이 헷갈리면 <SeoLink href="/daily/pyeong">평수 계산기</SeoLink>를 쓰세요.</li>
+          <li><strong>연말정산·5월 신고 때</strong> — 직장인은 <SeoLink href="/guide/year-end-tax">연말정산 가이드</SeoLink>로 공제 항목을 점검하고, 부수입이 있으면 <SeoLink href="/tax/income">종합소득세 계산기</SeoLink>로 추가 세금을 미리 가늠해 봅니다.</li>
+        </SeoList>
+        <p>
+          결과가 예상과 다를 때는 먼저 <strong>기준 시점</strong>을 확인하세요. 요율은 연도와 월(국민연금 상·하한은 매년 7월)에 따라
+          바뀝니다. 그다음 <strong>비과세·공제 항목</strong>을 봅니다. 식대·차량유지비가 비과세로 잡혀 있으면
+          같은 연봉이라도 실수령액이 달라집니다. 그래도 차이가 크면 계산기별로 마련된
+          <SeoLink href="/contact">문의하기</SeoLink>로 알려주세요.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="모든 계산기 이용 안내"
         items={[
