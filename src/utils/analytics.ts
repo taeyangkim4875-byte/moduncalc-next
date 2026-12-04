@@ -49,3 +49,11 @@ export function trackShareClick(method: string, calculator: string) {
 export function trackEmbedCopy(calculator: string) {
   send('embed_copy', { calculator });
 }
+
+export function trackCompareAdd(calculator: string, count: number) {
+  send('compare_add', { calculator, count });
+}
+
+export function trackCompareRemove(calculator: string) {
+  send('compare_remove', { calculator });
+}

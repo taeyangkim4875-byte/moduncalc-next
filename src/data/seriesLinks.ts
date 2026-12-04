@@ -23,6 +23,12 @@ const FORM_URL = 'https://form.moduncalc.com';
 export const SERIES_LINKS: Record<string, SeriesLink[]> = {
   '/salary': [
     {
+      site: '모든 체크',
+      href: `${CHECK_URL}/paystub-insurance`,
+      title: '급여명세서·4대보험 점검 체크리스트',
+      desc: '이 연봉이면 공제가 얼마여야 하는지 항목별로 대조 — 연봉이 함께 넘어갑니다',
+    },
+    {
       site: '모든 지원금',
       href: `${YOUTH_URL}/guide/first-job`,
       title: '사회초년생 정책 체크리스트',
@@ -36,6 +42,12 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
     },
   ],
   '/salary/severance': [
+    {
+      site: '모든 체크',
+      href: `${CHECK_URL}/jobless-benefit`,
+      title: '실업급여 수급 자격·신청 체크리스트',
+      desc: '월급과 근속 개월이 함께 넘어가 수급 요건을 바로 점검할 수 있어요',
+    },
     {
       site: '모든 체크',
       href: `${CHECK_URL}/leaving-job`,
@@ -148,7 +160,13 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       site: '모든 체크',
       href: `${CHECK_URL}/jeonse-safety`,
       title: '전세 계약 안전 체크리스트',
-      desc: '전월세 전환 전에 등기부등본·보증보험·특약을 확인',
+      desc: '전월세 전환 전에 등기부등본·보증보험·특약을 확인 — 보증금이 함께 넘어갑니다',
+    },
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/imdaecha-haeji-tongji`,
+      title: '임대차 계약 해지 통지서 무료 작성',
+      desc: '전환이 아니라 퇴거를 고민 중이라면 보증금을 넣어 통지서를 바로 작성',
     },
     {
       site: '모든 지원금',
@@ -192,6 +210,12 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
     },
   ],
   '/realestate/move-out': [
+    {
+      site: '모든 체크',
+      href: `${CHECK_URL}/jeonse-safety`,
+      title: '전세 계약 안전 체크리스트',
+      desc: '보증금을 돌려받기 전에 확인할 등기·보증보험 항목 — 보증금이 함께 넘어갑니다',
+    },
     {
       site: '모든 서식',
       href: `${FORM_URL}/imdaecha-haeji-tongji`,

@@ -5,7 +5,8 @@ import CtaButton from '@/components/CtaButton';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, readNum, clampNum } from '@/utils/params';
+import RentExtras from './RentExtras';
 import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import ProfileBanner from '@/components/ProfileBanner';
@@ -29,11 +30,15 @@ export default function ConvertCalc(){
   useEffect(()=>{
     const { params: p, profileKeys } = getParamsWithProfile();
     if(!Object.keys(p).length)return;
-    if(p.dir)setDir(p.dir as 'j2m'|'m2j');
-    if(p.jeonse)setJeonse(+p.jeonse);
-    if(p.deposit)setDeposit(+p.deposit);
-    if(p.rent)setRent(+p.rent);
-    if(p.rate)setRate(+p.rate);
+    if(p.dir === 'j2m' || p.dir === 'm2j')setDir(p.dir);
+    const jeonseParam = readNum(p.jeonse);
+    const depositParam = readNum(p.deposit);
+    const rentParam = readNum(p.rent);
+    const rateParam = readNum(p.rate);
+    if(jeonseParam !== undefined)setJeonse(clampNum(jeonseParam, 0, 500000));
+    if(depositParam !== undefined)setDeposit(clampNum(depositParam, 0, 500000));
+    if(rentParam !== undefined)setRent(clampNum(rentParam, 0, 1000));
+    if(rateParam !== undefined)setRate(clampNum(rateParam, 0, 30));
     setProfileFilled(profileKeys.filter(k => ['jeonse','deposit'].includes(k)));
     setAutoCalc(true);
   },[]);
@@ -85,6 +90,9 @@ export default function ConvertCalc(){
         <div className="text-sm text-[var(--sub)]">연간 {won(result.annual)}</div>
       </div>
     </div>}
+    {result && (
+      <RentExtras dir={dir} jeonse={jeonse} deposit={deposit} rent={rent} rate={rate} />
+    )}
     {result && <NextStepCards from="/realestate/convert" outputs={{ jeonse }} />}
     <SavePrompt />
     {result && <ShareButtons title="전월세 전환 결과" />}

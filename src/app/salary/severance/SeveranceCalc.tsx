@@ -5,7 +5,14 @@ import CtaButton from '@/components/CtaButton';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParams, setParams } from '@/utils/params';
+import { getParams, setParams, readNum, clampNum } from '@/utils/params';
+import { addMonthsToDate, calcSeverance, daysBetween } from '@/utils/severance';
+import SeveranceExtras from './SeveranceExtras';
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+function dateParam(v: string | undefined): string | undefined {
+  return v && DATE_RE.test(v) ? v : undefined;
+}
 
 function toDateStr(d: Date) {
   return d.toISOString().slice(0, 10);
@@ -31,11 +38,21 @@ export default function SeveranceCalc() {
   useEffect(() => {
     const p = getParams();
     if (!Object.keys(p).length) return;
-    if (p.startDate) setStartDate(p.startDate);
-    if (p.endDate) setEndDate(p.endDate);
-    if (p.wage) setWage(+p.wage);
-    if (p.bonus) setBonus(+p.bonus);
-    if (p.annualLeave) setAnnualLeave(+p.annualLeave);
+    const start = dateParam(p.startDate);
+    const end = dateParam(p.endDate);
+    const wageParam = readNum(p.wage) ?? readNum(p.salary);
+    const monthsParam = readNum(p.months);
+    if (start) setStartDate(start);
+    if (end) setEndDate(end);
+    else if (start && monthsParam !== undefined && monthsParam > 0) {
+      /* 모든 체크의 실업급여 점검처럼 "월급 + 근속 개월"만 넘어오는 경우를 받아 준다. */
+      setEndDate(addMonthsToDate(start, clampNum(monthsParam, 0, 600)));
+    }
+    if (wageParam !== undefined) setWage(clampNum(wageParam, 0, 100000));
+    const bonusParam = readNum(p.bonus);
+    const leaveParam = readNum(p.annualLeave);
+    if (bonusParam !== undefined) setBonus(clampNum(bonusParam, 0, 100000));
+    if (leaveParam !== undefined) setAnnualLeave(clampNum(leaveParam, 0, 100000));
     setAutoCalc(true);
   }, []);
 
@@ -46,30 +63,16 @@ export default function SeveranceCalc() {
   /* eslint-enable react-hooks/set-state-in-effect */
 
   function calc() {
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    const diffMs = end.getTime() - start.getTime();
-    const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
+    const totalDays = daysBetween(startDate, endDate);
     if (totalDays <= 0) return;
 
-    const years = Math.floor(totalDays / 365);
-    const months = Math.floor((totalDays % 365) / 30);
-
-    const wageTotal3m = (wage || 0) * 10000 * 3;
-    const bonusPortion = ((bonus || 0) * 10000 / 12) * 3;
-    const leavePortion = ((annualLeave || 0) * 10000 / 12) * 3;
-    const totalPay3m = wageTotal3m + bonusPortion + leavePortion;
-
-    const dailyAvg = totalPay3m / 92;
-    const severance = dailyAvg * 30 * (totalDays / 365);
-
+    const computed = calcSeverance(totalDays, wage, bonus, annualLeave);
     setResult({
-      severance: Math.round(severance),
-      days: totalDays,
-      dailyAvg: Math.round(dailyAvg),
-      years,
-      months,
+      severance: computed.severance,
+      days: computed.days,
+      dailyAvg: computed.dailyAvg,
+      years: computed.years,
+      months: computed.months,
     });
     setParams({ startDate, endDate, wage, bonus, annualLeave });
     scrollToResult();
@@ -130,6 +133,15 @@ export default function SeveranceCalc() {
           </div>
         </div>
       </div>
+    )}
+    {result && (
+      <SeveranceExtras
+        startDate={startDate}
+        endDate={endDate}
+        wage={wage}
+        bonus={bonus}
+        annualLeave={annualLeave}
+      />
     )}
     {result && <ShareButtons title="퇴직금 계산 결과" />}
 

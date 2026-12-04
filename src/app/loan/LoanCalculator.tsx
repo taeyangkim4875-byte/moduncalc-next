@@ -7,7 +7,9 @@ import ResultRow from '@/components/ResultRow';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, readNum, clampNum } from '@/utils/params';
+import { calcLoan } from '@/utils/loan';
+import LoanExtras from './LoanExtras';
 import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import ProfileBanner from '@/components/ProfileBanner';
@@ -35,10 +37,14 @@ export default function LoanCalculator(){
   useEffect(()=>{
     const { params: p, profileKeys } = getParamsWithProfile();
     if(!Object.keys(p).length)return;
-    if(p.amount)setAmount(+p.amount);
-    if(p.rate)setRate(+p.rate);
-    if(p.term)setTerm(+p.term);
-    if(p.grace)setGrace(+p.grace);
+    const amountParam = readNum(p.amount);
+    const rateParam = readNum(p.rate);
+    const termParam = readNum(p.term);
+    const graceParam = readNum(p.grace);
+    if(amountParam !== undefined)setAmount(clampNum(amountParam, 0, 100000));
+    if(rateParam !== undefined)setRate(clampNum(rateParam, 0, 30));
+    if(termParam !== undefined)setTerm(clampNum(termParam, 1, 50));
+    if(graceParam !== undefined)setGrace(clampNum(graceParam, 0, 120));
     const filled = profileKeys.filter(k => ['amount', 'rate', 'term'].includes(k));
     setProfileFilled(filled);
     trackPrefillUsed(filled);
@@ -53,19 +59,15 @@ export default function LoanCalculator(){
   /* eslint-enable react-hooks/set-state-in-effect */
 
   function calc() {
-    const P=amount*10000,r=rate/100/12,totalM=term*12,graceM=grace,payM=Math.max(1,totalM-graceM);
-    const graceInt=P*r*graceM;
-    let eqM:number,eqTotalInt:number;
-    if(r>0){eqM=P*r*Math.pow(1+r,payM)/(Math.pow(1+r,payM)-1);eqTotalInt=eqM*payM-P;}
-    else{eqM=P/payM;eqTotalInt=0;}
-    const prPrincipal=P/payM;
-    const prFirst=prPrincipal+P*r;
-    const prLast=prPrincipal+prPrincipal*r;
-    const prTotalInt=P*r*(payM+1)/2;
-    const saving=eqTotalInt-prTotalInt;
-    setResult({eq:{monthly:eqM,totalInt:eqTotalInt+graceInt,total:P+eqTotalInt+graceInt},pr:{first:prFirst,last:prLast,totalInt:prTotalInt+graceInt,total:P+prTotalInt+graceInt},graceInt,saving});
-    setParams({amount,rate,term,grace}, { primaryOutput: `월 ${won(eqM)}` });
-    trackCalcComplete('loan', `월 ${won(eqM)}`, calcSource.current);
+    const plan = calcLoan(amount, rate, term, grace);
+    setResult({
+      eq: { monthly: plan.eqMonthly, totalInt: plan.eqTotalInterest, total: plan.eqTotal },
+      pr: { first: plan.prFirst, last: plan.prLast, totalInt: plan.prTotalInterest, total: plan.prTotal },
+      graceInt: plan.graceInterest,
+      saving: plan.saving,
+    });
+    setParams({amount,rate,term,grace}, { primaryOutput: `월 ${won(plan.eqMonthly)}` });
+    trackCalcComplete('loan', `월 ${won(plan.eqMonthly)}`, calcSource.current);
     calcSource.current = 'manual';
     scrollToResult();
   }
@@ -138,6 +140,7 @@ export default function LoanCalculator(){
       </div>}
       {grace>0&&<div className="text-xs text-[var(--sub)] text-center">거치기간 {grace}개월 이자: {won(result.graceInt)}</div>}
     </div>}
+    {result && <LoanExtras amount={amount} rate={rate} term={term} grace={grace} />}
     {result && <NextStepCards from="/loan" outputs={{ amount }} />}
     <SavePrompt />
     {result && <ShareButtons title="대출 상환 비교" />}

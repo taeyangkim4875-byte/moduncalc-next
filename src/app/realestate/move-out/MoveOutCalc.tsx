@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import MoneyInput from '@/components/MoneyInput';
 import { won } from '@/utils/format';
@@ -17,6 +17,9 @@ import {
   type SettlementRole,
 } from '@/utils/moveOutSettlement';
 import SettlementLetter from './SettlementLetter';
+import { getParams, readNum, clampNum, setUrlParam } from '@/utils/params';
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** 공제/수취 항목 한 줄. 계산식이 있으면 펼쳐볼 수 있다. */
 function LineRow({ line, sign }: { line: SettlementLine; sign: '+' | '−' }) {
@@ -134,6 +137,28 @@ export default function MoveOutCalc() {
   const [unpaidRent, setUnpaidRent] = useState(0);
   const [utilities, setUtilities] = useState<NamedAmount[]>([]);
   const [agreed, setAgreed] = useState<NamedAmount[]>([]);
+
+  /* 주소로 들어온 보증금·월세를 초기값으로 받는다(전월세 계산기·체크리스트에서 이어질 때).
+     브라우저 전용 값이라 렌더 중에는 읽을 수 없어 effect 에서 채운다. */
+  const urlReady = useRef(false);
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const p = getParams();
+    const depositParam = readNum(p.deposit);
+    const rentParam = readNum(p.monthlyRent);
+    if (depositParam !== undefined) setDeposit(clampNum(depositParam, 0, 500000));
+    if (rentParam !== undefined) setMonthlyRent(clampNum(rentParam, 0, 5000));
+    if (p.moveOutDate && DATE_RE.test(p.moveOutDate)) setMoveOutDate(p.moveOutDate);
+    urlReady.current = true;
+  }, []);
+
+  /* 이 페이지에는 계산 버튼이 없어 주소에 값이 남지 않는다. 보증금만은 주소에 맞춰 두어
+     아래 '이어서 확인하면 좋은 것' 링크가 지금 보증금을 그대로 넘길 수 있게 한다. */
+  useEffect(() => {
+    if (!urlReady.current) return;
+    setUrlParam('deposit', deposit > 0 ? deposit : null);
+  }, [deposit]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const moveOut = useMemo(() => {
     if (!moveOutDate) return null;

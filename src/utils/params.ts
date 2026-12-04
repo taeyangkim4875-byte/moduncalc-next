@@ -86,6 +86,7 @@ export function setParams(
   }
   const newUrl = `${window.location.pathname}?${params.toString()}`;
   window.history.replaceState(null, '', newUrl);
+  notifyParamsChanged();
 
   const calcId = options?.calcId ?? window.location.pathname;
   saveProfile(state, calcId);
@@ -100,3 +101,42 @@ export function hasParams(): boolean {
   if (typeof window === 'undefined') return false;
   return window.location.search.length > 1;
 }
+
+/**
+ * 쿼리스트링 숫자 파싱 — 주소로 들어온 값은 무엇이든 올 수 있다.
+ * "abc"·""·"1e999" 같은 값이 NaN 으로 화면을 망가뜨리지 않도록 걸러 낸다.
+ */
+export function readNum(raw: string | null | undefined): number | undefined {
+  if (raw === null || raw === undefined) return undefined;
+  const trimmed = String(raw).trim();
+  if (!trimmed) return undefined;
+  const n = Number(trimmed);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+/** 범위를 벗어난 입력값을 계산기가 감당할 수 있는 구간으로 당긴다. */
+export function clampNum(n: number, min: number, max: number): number {
+  if (!Number.isFinite(n)) return min;
+  return Math.min(Math.max(n, min), max);
+}
+
+/**
+ * 주소의 쿼리 파라미터 하나만 바꾼다. (프로필·계산 기록은 건드리지 않는다)
+ * 시리즈 링크가 "지금 화면의 입력값"을 읽을 수 있도록, 값이 바뀔 때마다 주소를 맞춰 둔다.
+ */
+export function setUrlParam(key: string, value: string | number | null | undefined): void {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  if (value === null || value === undefined || value === '') url.searchParams.delete(key);
+  else url.searchParams.set(key, String(value));
+  window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+  notifyParamsChanged();
+}
+
+/** 주소의 입력값이 바뀌었다는 사실을 화면 안의 다른 컴포넌트에 알린다. */
+export function notifyParamsChanged(): void {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new Event('moduncalc:urlchange'));
+}
+
+export const PARAMS_EVENT = 'moduncalc:urlchange';

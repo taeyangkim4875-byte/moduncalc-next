@@ -10,7 +10,8 @@ import { won, fmtSalary } from '@/utils/format';
 import { netPay, type NetPayResult } from '@/utils/tax';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, readNum, clampNum } from '@/utils/params';
+import SalaryExtras from './SalaryExtras';
 import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import NextStepCards from '@/components/NextStepCards';
@@ -93,12 +94,15 @@ export default function SalaryCalculator() {
   useEffect(() => {
     const { params: p, profileKeys } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
+    const age = readNum(p.age);
+    const salary = readNum(p.salary);
+    const dependents = readNum(p.dependents);
     setState(prev => ({
       ...prev,
-      ...(p.age ? { age: +p.age } : {}),
-      ...(p.salary ? { salary: +p.salary } : {}),
+      ...(age !== undefined ? { age: clampNum(age, 15, 80) } : {}),
+      ...(salary !== undefined ? { salary: clampNum(salary, 0, 50000) } : {}),
       ...(p.nontax !== undefined ? { nontax: p.nontax === 'true' } : {}),
-      ...(p.dependents ? { dependents: +p.dependents } : {}),
+      ...(dependents !== undefined ? { dependents: clampNum(dependents, 1, 10) } : {}),
     }));
     const filled = profileKeys.filter(k => ['age', 'salary', 'dependents'].includes(k));
     setProfileFilled(filled);
@@ -337,6 +341,9 @@ export default function SalaryCalculator() {
         <Card className="text-center text-[var(--sub)] text-sm py-8">
           계산하기 버튼을 누르면 실수령액과 백분위를 알려드려요.
         </Card>
+      )}
+      {result && (
+        <SalaryExtras salary={state.salary} dependents={state.dependents} nontax={state.nontax} />
       )}
       {result && <NextStepCards from="/salary" outputs={{ salary: state.salary, age: state.age }} />}
       <SavePrompt />

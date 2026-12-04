@@ -5,7 +5,7 @@ import CtaButton from '@/components/CtaButton';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, readNum, clampNum } from '@/utils/params';
 import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import ProfileBanner from '@/components/ProfileBanner';
@@ -35,9 +35,13 @@ export default function JoblessCalculator(){
   useEffect(()=>{
     const { params: p, profileKeys }=getParamsWithProfile();
     if(!Object.keys(p).length)return;
-    if(p.age)setAge(+p.age);
-    if(p.wage)setWage(+p.wage);
-    if(p.years)setYears(+p.years);
+    const ageParam = readNum(p.age);
+    /* 다른 계산기·체크리스트에서 "월급"을 salary 로 넘기는 경우를 함께 받아 준다. */
+    const wageParam = readNum(p.wage) ?? readNum(p.salary);
+    const yearsParam = readNum(p.years);
+    if(ageParam !== undefined)setAge(clampNum(ageParam, 15, 70));
+    if(wageParam !== undefined)setWage(clampNum(wageParam, 0, 2000));
+    if(yearsParam !== undefined)setYears(clampNum(yearsParam, 0, 40));
     setProfileFilled(profileKeys.filter(k => ['age', 'wage'].includes(k)));
     setAutoCalc(true);
   },[]);
