@@ -5,6 +5,7 @@ import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/Json
 import { SeoSection, SeoFaq, SeoLink, SeoSource } from "@/components/SeoContent";
 import RegistrationCalc from "./RegistrationCalc";
 import ShareButtons from '@/components/ShareButtons';
+import SeriesLinks from '@/components/SeriesLinks';
 
 export const metadata: Metadata = {
   title: "등기비용 계산기 - 취득세·인지세·법무사비 포함 총비용 (2026)",
@@ -30,6 +31,7 @@ export default function Page() {
       ]} />
       <RegistrationCalc />
       <ShareButtons title="등기비용 계산 결과" />
+      <SeriesLinks route="/realestate/registration" />
 
       <SeoSection title="등기비용, 예상보다 많이 나와서 당황했던 경험">
         <p>

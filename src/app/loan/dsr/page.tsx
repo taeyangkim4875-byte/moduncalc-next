@@ -25,6 +25,7 @@ export default function Page() {
       <CalculatorJsonLd name="DSR 계산기" description="연소득과 기존 대출로 DSR을 계산하고 대출 가능 한도를 확인하세요. 40% / 50% / 60% 규제 기준 반영." url="https://moduncalc.com/loan/dsr" />
       <FaqJsonLd items={[{q:"DSR과 DTI의 차이는?",a:"DTI는 주담대의 원리금 + 기타 대출의 이자만 합산하지만, DSR은 모든 대출의 원리금을 합산합니다. DSR이 더 엄격한 기준입니다."},{q:"전세자금대출도 DSR에 포함되나요?",a:"네, 전세자금대출의 원리금 상환액도 DSR 계산에 포함됩니다. 다만 일부 정책 대출은 예외가 있을 수 있습니다."},{q:"카드론·마이너스통장도 포함되나요?",a:"네, 카드론은 만기 일시상환으로 간주해 원리금을 계산하며, 마이너스통장 한도도 DSR에 포함됩니다."}]} />
       <DsrCalc />
+      <SeriesLinks route="/loan/dsr" />
 
       <SeoSection title="DSR이 대출 한도를 결정하는 방식">
         <p>
@@ -135,7 +136,6 @@ export default function Page() {
         </p>
       </SeoSection>
       <SeoSource route="/loan/dsr" />
-      <SeriesLinks route="/loan/dsr" />
     </PageLayout>
   );
 }

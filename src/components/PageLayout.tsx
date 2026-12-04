@@ -4,6 +4,7 @@
 // 사각형 배너를 거기 두는 건 손해라, 트래픽 상위 페이지의 계산기 직후에
 // 개별로 배치합니다.
 import AdFitBanner, { AdFitLoader } from './AdFitBanner';
+import FamilyBar from './FamilyBar';
 import SearchBar from './SearchBar';
 import RelatedCalcs from './RelatedCalcs';
 import RelatedGuides from './RelatedGuides';
@@ -20,22 +21,26 @@ interface PageLayoutProps {
 
 export default function PageLayout({ eyebrow, title, description, children }: PageLayoutProps) {
   return (
-    <div className="max-w-[560px] mx-auto px-4 py-5">
-      <SearchBar />
-      <header className="px-1 pb-5">
-        <div className="text-[13px] font-bold text-[var(--primary)] tracking-wide">{eyebrow}</div>
-        <h1 className="mt-1.5 mb-2 text-2xl font-extrabold leading-tight tracking-tight">{title}</h1>
-        <p className="m-0 text-sm text-[var(--sub)]">{description}</p>
-      </header>
-      <AdFitBanner slot="top" />
-      {children}
-      <RelatedGuides />
-      <RelatedCalcs />
-      <FirstSaveNotice />
-      <PageMeta />
-      <SiteFooter />
-      {/* ins 가 모두 DOM 에 올라간 뒤 스크립트가 실행되도록 마지막에 둔다 */}
-      <AdFitLoader />
+    <div className="max-w-[560px] mx-auto">
+      {/* 모든 페이지 맨 위, 검색창보다 먼저 — 본문 폭(560px)에 맞춰 한 줄로 둔다 */}
+      <FamilyBar />
+      <div className="px-4 py-5">
+        <SearchBar />
+        <header className="px-1 pb-5">
+          <div className="text-[13px] font-bold text-[var(--primary)] tracking-wide">{eyebrow}</div>
+          <h1 className="mt-1.5 mb-2 text-2xl font-extrabold leading-tight tracking-tight">{title}</h1>
+          <p className="m-0 text-sm text-[var(--sub)]">{description}</p>
+        </header>
+        <AdFitBanner slot="top" />
+        {children}
+        <RelatedGuides />
+        <RelatedCalcs />
+        <FirstSaveNotice />
+        <PageMeta />
+        <SiteFooter />
+        {/* ins 가 모두 DOM 에 올라간 뒤 스크립트가 실행되도록 마지막에 둔다 */}
+        <AdFitLoader />
+      </div>
     </div>
   );
 }

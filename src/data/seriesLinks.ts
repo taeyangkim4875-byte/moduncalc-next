@@ -41,6 +41,20 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       desc: '연봉·임금 지급일·근로시간이 계약서에 적혀 있는지 확인하며 작성',
     },
   ],
+  '/salary/table': [
+    {
+      site: '모든 체크',
+      href: `${CHECK_URL}/paystub-insurance`,
+      title: '급여명세서·4대보험 점검 체크리스트',
+      desc: '표에서 내 연봉 구간의 공제액을 봤다면, 실제 급여명세서와 항목별로 대조 — 연봉이 함께 넘어갑니다',
+    },
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/geunro-gyeyakseo`,
+      title: '표준 근로계약서 무료 작성',
+      desc: '연봉·임금 지급일·근로시간이 계약서에 적혀 있는지 확인하며 작성',
+    },
+  ],
   '/salary/severance': [
     {
       site: '모든 체크',
@@ -195,6 +209,20 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       desc: '버팀목·전세대출 금리와 조건 비교',
     },
   ],
+  '/realestate/registration': [
+    {
+      site: '모든 체크',
+      href: `${CHECK_URL}/home-purchase`,
+      title: '주택 매수·취득세 체크리스트',
+      desc: '등기 전에 취득세·대출·보증금까지 한 번에 점검 — 매매가가 함께 넘어갑니다',
+    },
+    {
+      site: '모든 서식',
+      href: `${FORM_URL}/wiimjang`,
+      title: '위임장 무료 작성',
+      desc: '잔금·등기를 대리로 진행할 때 필요한 위임장을 바로 작성',
+    },
+  ],
   '/realestate/commission': [
     {
       site: '모든 체크',
@@ -237,6 +265,14 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       desc: '지인 간 금전 거래라면 이자와 변제기한을 문서로 남기기',
     },
   ],
+  '/loan/car': [
+    {
+      site: '모든 체크',
+      href: `${CHECK_URL}/car-cost`,
+      title: '자동차 구매·유지비 체크리스트',
+      desc: '할부 월 납입액 말고도 보험·자동차세·유지비까지 1년 총비용 점검',
+    },
+  ],
   '/loan/dsr': [
     {
       site: '모든 지원금',
@@ -251,6 +287,14 @@ export const SERIES_LINKS: Record<string, SeriesLink[]> = {
       href: `${YOUTH_URL}/guide/finance`,
       title: '청년도약계좌 vs 청년미래적금',
       desc: '정부기여금·수익률·만기금액 비교로 유리한 쪽 고르기',
+    },
+  ],
+  '/savings/interest': [
+    {
+      site: '모든 지원금',
+      href: `${YOUTH_URL}/guide/finance`,
+      title: '청년도약계좌 vs 청년미래적금',
+      desc: '같은 돈을 넣어도 정부기여금과 우대금리에 따라 만기 수령액이 달라집니다',
     },
   ],
   '/savings/mirae': [

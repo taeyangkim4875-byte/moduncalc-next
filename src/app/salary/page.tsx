@@ -55,6 +55,7 @@ export default function SalaryPage() {
       <CalculatorJsonLd name="연봉 실수령액 계산기" description="2026년 연봉 실수령액과 급여 백분위를 한번에 계산하세요." url="https://moduncalc.com/salary" />
       <FaqJsonLd items={[{q:"4대보험은 어떻게 계산되나요?",a:"2026년 근로자 부담분 기준으로 국민연금 4.75%, 건강보험 3.595%, 장기요양보험 건강보험료의 13.14%, 고용보험 0.9%가 적용됩니다."},{q:"연봉 백분위는 무엇인가요?",a:"같은 연령대에서 내 연봉이 상위 몇 %인지 보여주는 지표입니다."}]} />
       <SalaryCalculator />
+      <SeriesLinks route="/salary" />
 
       <SeoSection title="2026년 4대보험 요율과 공제 기준">
         <p>
@@ -156,7 +157,6 @@ export default function SalaryPage() {
       </SeoSection>
 
       <SeoSource route="/salary" />
-      <SeriesLinks route="/salary" />
     </PageLayout>
   );
 }

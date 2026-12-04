@@ -28,6 +28,7 @@ export default function Page() {
       <FaqJsonLd items={[{q:"부가세 포함가에서 공급가를 구하는 공식은?",a:"합계금액 ÷ 1.1 = 공급가액, 합계금액 - 공급가액 = 부가세입니다."},{q:"부가세가 면제되는 품목이 있나요?",a:"기본 식료품, 의료, 교육, 도서 등은 부가세가 면제됩니다."}]} />
       <VatCalc />
       <ShareButtons title="부가세 계산 결과" />
+      <SeriesLinks route="/tax/vat" />
 
       <SeoSampleIO
         inputs={[
@@ -141,7 +142,6 @@ export default function Page() {
         </p>
       </SeoSection>
       <SeoSource route="/tax/vat" />
-      <SeriesLinks route="/tax/vat" />
     </PageLayout>
   );
 }

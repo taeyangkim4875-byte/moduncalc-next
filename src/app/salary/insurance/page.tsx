@@ -59,6 +59,7 @@ export default function Page() {
         { q: "4대보험은 누가 내나요?", a: "근로자와 사업주가 절반씩 부담합니다. 다만 고용보험은 사업주가 근로자보다 약간 더 부담합니다 (150인 미만 기준 사업주 1.35%)." },
       ]} />
       <InsuranceCalc />
+      <SeriesLinks route="/salary/insurance" />
 
       <SeoSampleIO
         inputs={[{ label: '월 급여 (세전)', value: '300만원' }]}
@@ -202,7 +203,6 @@ export default function Page() {
         </p>
       </SeoSection>
       <SeoSource route="/salary/insurance" />
-      <SeriesLinks route="/salary/insurance" />
     </PageLayout>
   );
 }

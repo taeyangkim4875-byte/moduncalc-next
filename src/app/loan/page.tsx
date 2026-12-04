@@ -53,6 +53,7 @@ export default function Page() {
       <CalculatorJsonLd name="대출 이자 계산기" description="대출 금액, 금리, 기간으로 원리금균등·원금균등 상환 방식별 월 납입액과 총 이자를 비교하세요." url="https://moduncalc.com/loan" />
       <FaqJsonLd items={[{q:"어떤 상환 방식이 유리한가요?",a:"총 이자를 줄이려면 원금균등, 초기 부담을 낮추려면 원리금균등이 유리합니다."},{q:"거치기간이란 무엇인가요?",a:"원금 상환을 유예하고 이자만 납부하는 기간입니다. 거치기간이 길수록 총 이자가 늘어납니다."}]} />
       <LoanCalculator />
+      <SeriesLinks route="/loan" />
 
       <SeoSection title="상환 방식에 따라 총 이자가 달라지는 이유">
         <p>
@@ -156,7 +157,6 @@ export default function Page() {
       </SeoSection>
 
       <SeoSource route="/loan" />
-      <SeriesLinks route="/loan" />
     </PageLayout>
   );
 }

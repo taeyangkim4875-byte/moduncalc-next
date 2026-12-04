@@ -25,6 +25,7 @@ export default function Page() {
       <CalculatorJsonLd name="임대수익률 계산기" description="매매가, 보증금, 월세, 대출 조건으로 총수익률·순수익률·회수기간을 계산합니다." url="https://moduncalc.com/realestate/rental" />
       <FaqJsonLd items={[{q:"총수익률과 순수익률의 차이는?",a:"총수익률은 연 임대료÷매매가, 순수익률은 경비·대출이자를 뺀 실질 수익률입니다."},{q:"적정 임대수익률은 어느 정도인가요?",a:"일반적으로 연 4~6%면 양호, 3% 미만은 은행 금리 대비 메리트가 낮습니다."},{q:"공실 리스크는 어떻게 대비하나요?",a:"연 1~2개월 공실을 감안하여 수익률을 산정하는 것이 현실적입니다."}]} />
       <RentalCalc />
+      <SeriesLinks route="/realestate/rental" />
 
       <SeoSection title="임대수익률, 광고 수익률과 실제 수익률은 다릅니다">
         <p>
@@ -120,7 +121,6 @@ export default function Page() {
           { q: '오피스텔과 아파트 임대 수익률 중 뭐가 높나요?', a: '일반적으로 오피스텔이 월세 수익률은 높지만, 시세 차익은 아파트가 유리합니다. 오피스텔은 관리비가 높고 감가상각도 빨라서 총수익은 케이스별로 다릅니다.' },
         ]}
       />
-      <SeriesLinks route="/realestate/rental" />
     </PageLayout>
   );
 }

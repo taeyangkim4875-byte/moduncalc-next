@@ -68,6 +68,7 @@ export default function Page() {
       />
 
       <MoveOutCalc />
+      <SeriesLinks route="/realestate/move-out" />
 
       <SeoSection title="장기수선충당금이란">
         <p>
@@ -229,7 +230,6 @@ export default function Page() {
         </p>
       </SeoSection>
       <SeoSource route="/realestate/move-out" />
-      <SeriesLinks route="/realestate/move-out" />
     </PageLayout>
   );
 }

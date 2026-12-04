@@ -51,6 +51,7 @@ export default function Page() {
         { q: "언제 신청하나요?", a: "정기 신청은 매년 5월 1일~31일이며, 반기 신청은 상반기분 9월, 하반기분 3월에 합니다. 기한 후 신청(6~11월)도 가능하지만 10% 감액됩니다." },
       ]} />
       <EitcCalc />
+      <SeriesLinks route="/tax/eitc" />
 
       <SeoSection title="근로장려금이란?">
         <p>
@@ -166,7 +167,6 @@ export default function Page() {
         </p>
       </SeoSection>
       <SeoSource route="/tax/eitc" />
-      <SeriesLinks route="/tax/eitc" />
     </PageLayout>
   );
 }

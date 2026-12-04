@@ -69,6 +69,7 @@ export default function Page() {
       />
 
       <HolidayPayCalc />
+      <SeriesLinks route="/salary/holiday-pay" />
 
       <SeoSection title="주휴수당이란">
         <p>
@@ -239,7 +240,6 @@ export default function Page() {
         </p>
       </SeoSection>
       <SeoSource route="/salary/holiday-pay" />
-      <SeriesLinks route="/salary/holiday-pay" />
     </PageLayout>
   );
 }
