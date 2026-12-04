@@ -115,7 +115,7 @@ export default function RentExtras({
               onChange={v => setCmpRent(v || 0)}
               min={0}
               max={Math.max(300, standardRent * 2)}
-              step={5}
+              step={1}
               unit="만원"
               minLabel="0만원"
               maxLabel={`${Math.max(300, standardRent * 2).toLocaleString()}만원`}
