@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Getting a Phone in Korea - Plans & SIM for Foreigners",
@@ -45,7 +45,7 @@ export default function PhoneGuidePage() {
       title="Getting a Phone in Korea"
       description="Everything foreigners need to know about Korean mobile plans, SIM cards, essential apps, and staying connected in one of the world's most connected countries."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

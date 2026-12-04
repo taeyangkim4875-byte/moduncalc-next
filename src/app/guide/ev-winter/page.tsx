@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoFaq, SeoLink } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoLink } from "@/components/SeoContent";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
@@ -215,6 +215,15 @@ export default function Page() {
           <SeoLink href="/guide/ev-running-cost">전기차 5년 유지비 비교</SeoLink>에 있습니다.
         </p>
       </Card>
+    
+      <SeoFaq
+        title="자주 묻는 질문"
+        items={[
+        { q: "겨울에 전기차 전비는 얼마나 떨어지나요?", a: "일반적으로 여름 대비 20~30% 떨어집니다. 여름에 5.5km/kWh가 나오는 차라면 겨울에는 대략 4.4~3.85km/kWh 수준이 됩니다. 저온 자체의 영향과 실내 난방 전력 소비가 겹쳐서 생기는 현상입니다." },
+        { q: "겨울에 충전비는 얼마나 더 드나요?", a: "완속 350원/kWh 기준으로 100km당 여름 약 6,364원에서 겨울 7,955~9,091원이 됩니다. 급속 500원/kWh로만 충전하면 겨울 100km당 11,364~12,987원까지 올라가, 휘발유차 13,750원과 큰 차이가 없어집니다." },
+        { q: "배터리가 영구적으로 손상되는 건가요?", a: "아닙니다. 저온에서 전비가 떨어지는 것은 일시적인 효율 저하이고, 기온이 올라가면 원래 수준으로 돌아옵니다. 다만 저온에서 급속 충전을 반복하는 것은 배터리에 부담이 되므로, 가능하면 예열 후 충전하는 쪽이 좋습니다." },
+      ]}
+      />
     </PageLayout>
   );
 }

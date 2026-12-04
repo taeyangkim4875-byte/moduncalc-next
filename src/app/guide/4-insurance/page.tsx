@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoFaq } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoFaq } from "@/components/SeoContent";
 import { SeoBarChart } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
@@ -235,6 +235,7 @@ export default function FourInsuranceGuidePage() {
           { q: '프리랜서도 4대보험에 가입해야 하나요?', a: '사업소득자(3.3% 원천징수)는 의무 가입 대상이 아니지만, 국민연금과 건강보험은 지역가입자로 의무 가입입니다. 고용보험은 자영업자 임의가입이 가능하고, 나중에 실업급여를 받을 수 있어요.' },
         ]}
       />
+      <SeoSource route="/guide/4-insurance" />
     </PageLayout>
   );
 }

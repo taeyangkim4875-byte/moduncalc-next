@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Korea Income Tax Guide for Foreigners (2026)",
@@ -45,7 +45,7 @@ export default function TaxGuidePage() {
       title="Korea Income Tax Guide for Foreigners"
       description="Everything you need to know about Korean income tax as a foreign worker: progressive rates, the flat tax option, deductions, and filing deadlines."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

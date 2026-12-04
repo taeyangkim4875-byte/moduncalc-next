@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoFaq, SeoLink } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoLink } from "@/components/SeoContent";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
@@ -221,6 +221,15 @@ export default function Page() {
           <SeoLink href="/guide/ev-charging-cost">전기차 충전 요금 정리</SeoLink>에 있습니다.
         </p>
       </Card>
+    
+      <SeoFaq
+        title="자주 묻는 질문"
+        items={[
+        { q: "전기차와 내연차의 5년 유지비 차이는 얼마인가요?", a: "연 15,000km 주행 기준으로 연료비와 자동차세만 더하면 전기차 약 542만원, 2,000cc 휘발유차 약 1,291만원으로 5년간 약 749만원 차이가 납니다. 다만 급속 충전에 의존하면 전기차 쪽이 747만원까지 올라가 차이가 544만원으로 줄어듭니다." },
+        { q: "차값이 더 비싼 건 언제 회수되나요?", a: "보조금을 반영한 뒤에도 전기차가 500만원 비싸다면, 연간 약 150만원을 절감하므로 3년 4개월쯤에 회수됩니다. 급속에만 의존하는 환경이라면 연 109만원 절감이라 4년 7개월로 늘어납니다." },
+        { q: "전기차는 정비비가 더 싼가요?", a: "소모품 항목이 적습니다. 엔진오일, 미션오일, 점화플러그, 타이밍벨트, 배기 계통 정비가 없습니다. 반대로 차체가 무거워 타이어 교체 주기가 짧고, 차량 가액이 높아 자동차 보험료는 더 나올 수 있습니다." },
+      ]}
+      />
     </PageLayout>
   );
 }

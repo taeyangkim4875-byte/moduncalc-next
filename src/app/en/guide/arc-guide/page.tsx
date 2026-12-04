@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "How to Get Your ARC in Korea - Alien Registration Card",
@@ -45,7 +45,7 @@ export default function ArcGuidePage() {
       title="How to Get Your ARC in Korea"
       description="Everything foreigners need to know about getting an Alien Registration Card (외국인등록증), now officially called the Residence Card: documents, cost, timeline, and what to do after you receive it."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

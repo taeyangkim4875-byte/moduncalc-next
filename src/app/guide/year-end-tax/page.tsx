@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoFaq } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoFaq } from "@/components/SeoContent";
 
 export const metadata: Metadata = {
   title: "연말정산 초보 가이드 - 환급 많이 받는 법 (2026년 귀속)",
@@ -267,6 +267,7 @@ export default function YearEndTaxGuidePage() {
           { q: '맞벌이 부부 공제 분배는 어떻게 하는 게 유리한가요?', a: '인적공제(부양가족)는 소득이 높은 쪽이, 의료비 세액공제는 소득이 낮은 쪽이 유리한 경우가 많습니다. 의료비는 총급여의 3%를 넘어야 공제가 시작되니까 급여가 낮은 쪽이 문턱을 넘기 쉽거든요.' },
         ]}
       />
+      <SeoSource route="/guide/year-end-tax" />
     </PageLayout>
   );
 }

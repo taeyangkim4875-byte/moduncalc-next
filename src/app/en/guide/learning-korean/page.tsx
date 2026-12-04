@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Learning Korean as a Foreigner - Free Resources (2026)",
@@ -39,7 +39,7 @@ export default function LearningKoreanPage() {
       title="Learning Korean as a Foreigner"
       description="The best free and paid resources for learning Korean — apps, government programs, TOPIK preparation, and tips for building real Korean language skills."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

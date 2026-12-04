@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from '@/components/PageLayout';
 import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from '@/components/SeoContent';
 import PensionReverse from './PensionReverse';
 
 export const metadata: Metadata = {
@@ -115,6 +115,7 @@ export default function Page() {
           제도 전반은 <SeoLink href="/guide/4-insurance">4대보험 완전 정리</SeoLink>에 정리해 두었습니다.
         </p>
       </SeoSection>
+      <SeoSource route="/pension/nps/reverse" />
     </PageLayout>
   );
 }

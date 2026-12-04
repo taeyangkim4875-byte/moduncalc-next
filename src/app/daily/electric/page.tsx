@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import ElectricCalc from "./ElectricCalc";
 import ShareButtons from '@/components/ShareButtons';
@@ -140,6 +140,7 @@ export default function Page() {
           { q: '오피스텔도 주택용 요금이 적용되나요?', a: '주거용 오피스텔은 입주자가 한전에 주거용 신청을 하면 주택용 요금이 적용됩니다. 미신청 시 일반용(상업용) 요금이 부과되어 훨씬 비쌉니다.' },
         ]}
       />
+      <SeoSource route="/daily/electric" />
     </PageLayout>
   );
 }

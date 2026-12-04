@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoFaq, SeoSource, SeoLink } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoLink } from "@/components/SeoContent";
 import { SeoBarChart } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
@@ -212,6 +212,16 @@ export default function Page() {
           함께 쓰시면 됩니다.
         </p>
       </Card>
+    
+      <SeoFaq
+        title="자주 묻는 질문"
+        items={[
+        { q: "전기차 충전비는 100km당 얼마인가요?", a: "전비 5.5km/kWh 차량 기준으로 집 완속(350원/kWh)은 약 6,364원, 공용 완속(400원)은 약 7,273원, 급속(500원)은 약 9,091원입니다. 같은 거리를 연비 12km/L 내연차로 가면 1,650원/L 기준 약 13,750원입니다." },
+        { q: "집에서 충전하면 전기요금이 많이 오르나요?", a: "주택용 전기요금은 누진제라 기존 사용량에 따라 다릅니다. 월 1,500km를 주행하면 약 273kWh가 추가되는데, 기존 사용량이 150kWh인 집은 대부분 2구간 안에서 처리되고 350kWh인 집은 3구간으로 넘어가 단가가 크게 올라갑니다." },
+        { q: "급속 충전만 써도 전기차가 이득인가요?", a: "이득은 줄어들지만 남습니다. 급속(500원/kWh)으로만 충전하면 100km당 약 9,091원으로, 내연차 13,750원보다는 저렴합니다. 다만 집 완속 대비 100km당 2,727원을 더 쓰게 됩니다." },
+      ]}
+      />
+      <SeoSource route="/guide/ev-charging-cost" />
     </PageLayout>
   );
 }

@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Sending Money from Korea - Best Remittance Options",
@@ -45,7 +45,7 @@ export default function RemittanceGuidePage() {
       title="Sending Money from Korea"
       description="A complete comparison of remittance options for foreign workers in Korea: bank transfers, Wise, SentBe, Western Union, and more. Find the cheapest and fastest way to send money home."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

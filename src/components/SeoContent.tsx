@@ -18,19 +18,47 @@ export function SeoSection({ title, children }: { title: string; children: React
 }
 
 export function SeoFaq({ title, items }: { title: string; items: { q: string; a: React.ReactNode }[] }) {
+  // 화면에 그리는 항목 그대로 FAQPage 구조화 데이터를 함께 출력합니다.
+  // 구조화 데이터와 본문이 어긋나지 않도록 만든 장치라, FAQ 를 추가할 때
+  // 여기(items)만 고치면 마크업도 자동으로 따라옵니다.
+  // 답변이 JSX 일 수 있어 문자열은 텍스트만 추출해 넣습니다.
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map(item => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: textOf(item.a) },
+    })),
+  };
+
   return (
-    <Card>
-      <h2 className="text-base font-extrabold mb-3">{title}</h2>
-      <div className="flex flex-col gap-4">
-        {items.map(item => (
-          <div key={item.q}>
-            <div className="text-sm font-bold text-[var(--ink)] mb-1">Q. {item.q}</div>
-            <div className="text-sm text-[#4E5968] leading-relaxed">A. {item.a}</div>
-          </div>
-        ))}
-      </div>
-    </Card>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <Card>
+        <h2 className="text-base font-extrabold mb-3">{title}</h2>
+        <div className="flex flex-col gap-4">
+          {items.map(item => (
+            <div key={item.q}>
+              <div className="text-sm font-bold text-[var(--ink)] mb-1">Q. {item.q}</div>
+              <div className="text-sm text-[#4E5968] leading-relaxed">A. {item.a}</div>
+            </div>
+          ))}
+        </div>
+      </Card>
+    </>
   );
+}
+
+/** JSX 답변에서 구조화 데이터용 평문을 뽑아냅니다. */
+function textOf(node: React.ReactNode): string {
+  if (node === null || node === undefined || typeof node === 'boolean') return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  if (typeof node === 'object' && 'props' in (node as { props?: { children?: React.ReactNode } })) {
+    return textOf((node as { props: { children?: React.ReactNode } }).props?.children);
+  }
+  return '';
 }
 
 /** 계산 공식·산식을 강조해서 보여주는 박스 */

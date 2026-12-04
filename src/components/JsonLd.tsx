@@ -27,6 +27,26 @@ export function WebsiteJsonLd() {
 }
 
 export function FaqJsonLd({ items }: { items: { q: string; a: string }[] }) {
+  // 폐기 예정(deprecated).
+  //
+  // 예전에는 이 컴포넌트가 화면에 없는 Q&A 까지 FAQPage 로 마크업했습니다.
+  // 구조화 데이터 가이드라인은 마크업한 질문·답변이 페이지에 실제로 보여야 한다고
+  // 정하고 있어, 화면에 없는 항목을 마크업하면 리치 결과에서 제외되거나
+  // 스팸으로 분류될 수 있습니다. 2026-12 감사에서 131개 페이지가 이 상태였습니다.
+  //
+  // 지금은 화면에 그리는 SeoFaq 가 같은 항목으로 FAQPage 를 함께 출력합니다.
+  // (src/components/SeoContent.tsx) 호출부를 한 번에 지우지 않으려고 남겨 둔
+  // 빈 컴포넌트이며, 아무것도 렌더하지 않습니다.
+  void items;
+  return null;
+}
+
+/**
+ * 화면에 FAQ 를 직접 그리는 페이지용 마크업 전용 컴포넌트.
+ * (SeoFaq 를 쓰지 않고 자체 UI 로 Q&A 를 렌더하는 영문 가이드에서 사용)
+ * 항목은 반드시 그 페이지에 보이는 것과 같은 배열을 넘겨야 합니다.
+ */
+export function FaqSchema({ items }: { items: { q: string; a: string }[] }) {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -77,7 +97,7 @@ export function OrganizationJsonLd() {
     alternateName: 'Moduncalc',
     url: 'https://moduncalc.com',
     logo: 'https://moduncalc.com/icons/icon.svg',
-    description: '2026년 최신 세법·요율을 반영한 무료 계산기 82종을 제공하는 웹 서비스',
+    description: '2026년 최신 세법·요율을 반영한 무료 계산기 85종을 제공하는 웹 서비스',
     founder: { '@type': 'Person', name: '김태양', url: 'https://moduncalc.com/about' },
     contactPoint: {
       '@type': 'ContactPoint',

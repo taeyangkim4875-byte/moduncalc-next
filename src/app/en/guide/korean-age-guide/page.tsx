@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Korean Age System Explained - How Age Works in Korea",
@@ -41,7 +41,7 @@ export default function KoreanAgeGuidePage() {
       title="Korean Age System Explained"
       description="Why Koreans are 'older' than you think: the three Korean age systems, the 2023 law change, and when each system is still used in practice."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

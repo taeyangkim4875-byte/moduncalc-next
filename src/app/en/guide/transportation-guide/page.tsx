@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Korea Transportation Guide - Subway, Bus & KTX",
@@ -45,7 +45,7 @@ export default function TransportationGuidePage() {
       title="Korea Transportation Guide"
       description="A complete guide for foreigners on getting around Korea: T-money cards, Seoul subway, buses, KTX high-speed trains, taxis, intercity travel, and airport transportation."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

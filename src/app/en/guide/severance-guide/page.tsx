@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Severance Pay in Korea - Foreign Worker Rights (2026)",
@@ -51,7 +51,7 @@ export default function SeveranceGuidePage() {
       title="Severance Pay in Korea"
       description="Your complete guide to Korean severance pay (퇴직금) as a foreign worker: eligibility, calculation, tax treatment, and how to claim what you are owed."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

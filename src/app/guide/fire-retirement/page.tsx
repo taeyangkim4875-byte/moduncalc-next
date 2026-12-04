@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
+import { SeoFaq } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
@@ -237,6 +238,15 @@ export default function Page() {
           </Link>
         </div>
       </Card>
+    
+      <SeoFaq
+        title="자주 묻는 질문"
+        items={[
+          { q: "FIRE를 달성하려면 얼마가 필요한가요?", a: "4% 룰에 따르면 연간 지출의 25배에 해당하는 자산이 필요합니다. 예를 들어 월 지출이 300만원(연 3,600만원)이라면 약 9억원의 자산이 필요합니다." },
+          { q: "한국에서 FIRE가 현실적으로 가능한가요?", a: "높은 주거비와 교육비로 인해 쉽지 않지만, 저축률을 50% 이상 유지하고 투자 수익률을 확보한다면 15~20년 내 달성 가능합니다. Barista FIRE처럼 부분적 은퇴도 현실적인 대안입니다." },
+          { q: "국민연금은 FIRE 계획에 어떻게 반영하나요?", a: "국민연금은 만 63~65세부터 수령 가능하므로, 조기 은퇴 후 연금 수령 시점까지의 생활비는 별도로 준비해야 합니다. 연금 수령 이후에는 필요 인출액이 줄어드는 효과가 있습니다." },
+        ]}
+      />
     </PageLayout>
   );
 }

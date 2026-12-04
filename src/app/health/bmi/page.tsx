@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoSection, SeoFaq, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import { ogImageUrl } from "@/utils/og";
 import BmiCalculator from "./BmiCalculator";
 
@@ -152,6 +152,7 @@ export default function Page() {
           { q: '다이어트 중인데 BMI를 얼마나 자주 재야 하나요?', a: '주 1회, 같은 시간(아침 공복)에 재는 게 좋습니다. 매일 재면 수분량 변화 때문에 스트레스만 받아요. 한 달 단위로 추이를 보는 게 정신 건강에도 이롭습니다.' },
         ]}
       />
+      <SeoSource route="/health/bmi" />
     </PageLayout>
   );
 }

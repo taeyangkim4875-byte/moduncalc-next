@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Opening a Bank Account in Korea as a Foreigner",
@@ -45,7 +45,7 @@ export default function BankingGuidePage() {
       title="Opening a Bank Account in Korea"
       description="A complete guide for foreigners: which banks to choose, what documents you need, how to set up online banking, and the best ways to send money internationally."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

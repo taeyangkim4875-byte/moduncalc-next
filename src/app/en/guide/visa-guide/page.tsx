@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Korea Visa Types for Foreign Workers (2026)",
@@ -45,7 +45,7 @@ export default function VisaGuidePage() {
       title="Korea Visa Types for Foreign Workers"
       description="A comprehensive guide to Korean visa categories for foreign workers: types, requirements, duration, renewal, and how to navigate the immigration system in 2026."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

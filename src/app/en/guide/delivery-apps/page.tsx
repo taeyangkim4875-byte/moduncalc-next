@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Korean Delivery Apps Guide - How to Order Food in Korea",
@@ -41,7 +41,7 @@ export default function DeliveryAppsGuidePage() {
       title="Korean Delivery Apps Guide"
       description="How to order food delivery in Korea as a foreigner: app comparisons, step-by-step ordering guide, payment methods, and tips for navigating Korean-language interfaces."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

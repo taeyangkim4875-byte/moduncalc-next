@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoSection, SeoFaq, SeoList, SeoLink } from '@/components/SeoContent';
 import AdFitBanner from "@/components/AdFitBanner";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import SalaryCalendar from "./SalaryCalendar";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -106,6 +106,7 @@ export default function Page() {
           세금을 뺀 실제 입금액이 궁금하다면 <SeoLink href="/salary">연봉 실수령액 계산기</SeoLink>를 이용해 보세요.
         </p>
       </SeoSection>
+      <SeoSource route="/salary/calendar" />
     </PageLayout>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import EnCalcNote from '@/components/EnCalcNote';
+import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import TaxComparator from "./TaxComparator";
 
@@ -28,7 +30,10 @@ export default function Page() {
         description="Compare 19% flat tax vs progressive tax rates for foreign workers in Korea. Calculate take-home pay under both methods."
         url="https://moduncalc.com/en/tax-comparison"
       />
-      <FaqJsonLd items={[
+      <EnCalcNote route="/en/tax-comparison" />
+
+      <SeoFaq
+        title="Frequently asked questions" items={[
         { q: "What is the flat tax rate for foreigners in Korea?", a: "Foreign workers can elect a flat 19% income tax rate (+ 1.9% local tax = 20.9% total) instead of the progressive rates (6%–45%). This is available for up to 20 years from your first working day in Korea." },
         { q: "When is flat tax better than progressive?", a: "Flat tax becomes advantageous when your annual salary exceeds approximately ₩160 million. Below that, progressive taxation with deductions is usually cheaper." },
         { q: "Can I switch between flat and progressive every year?", a: "Yes. You choose your tax method during year-end settlement each year. You are not locked in." },

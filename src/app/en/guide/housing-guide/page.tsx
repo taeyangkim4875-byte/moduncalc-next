@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Renting in Korea as a Foreigner - Jeonse vs Wolse",
@@ -45,7 +45,7 @@ export default function HousingGuidePage() {
       title="Renting in Korea as a Foreigner"
       description="Understand jeonse, wolse, and banjeonse rental systems, find apartments, protect your deposit, and avoid common scams."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

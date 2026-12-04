@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoFaq, SeoSource, SeoLink } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoLink } from "@/components/SeoContent";
 import { SeoBarChart } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
@@ -223,6 +223,16 @@ export default function Page() {
           따로 정리해 두었습니다.
         </p>
       </Card>
+    
+      <SeoFaq
+        title="자주 묻는 질문"
+        items={[
+        { q: "전기차 보조금은 얼마인가요?", a: "하나의 금액으로 답할 수 없습니다. 국고 보조금과 지자체 보조금이 따로 산정되고, 지자체 금액은 지역별 공고로 매년 새로 정해지기 때문입니다. 차종과 거주지를 정한 뒤 무공해차 통합누리집의 해당 연도 공고에서 확인해야 합니다." },
+        { q: "보조금은 언제 신청해야 유리한가요?", a: "지자체 예산은 배정된 물량이 소진되면 그 해 접수가 끝납니다. 연초 공고 직후가 가장 여유 있고, 하반기로 갈수록 대기가 생기거나 다음 해로 밀립니다. 차를 정했다면 공고가 뜨는 시점에 맞춰 움직이는 쪽이 유리합니다." },
+        { q: "보조금을 받으면 차를 바로 팔 수 있나요?", a: "아닙니다. 보조금을 받은 차량에는 의무운행기간이 설정되고, 기간 안에 처분하면 보조금의 일부 또는 전부를 반환해야 합니다. 기간과 반환 비율은 해당 연도 공고에 적혀 있으므로 계약 전에 확인하세요." },
+      ]}
+      />
+      <SeoSource route="/guide/ev-subsidy" />
     </PageLayout>
   );
 }

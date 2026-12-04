@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Cost of Living in Korea 2026 - Budget Guide for Foreigners",
@@ -45,7 +45,7 @@ export default function CostOfLivingGuidePage() {
       title="Cost of Living in Korea 2026"
       description="A detailed breakdown of what it actually costs to live in Korea as a foreigner: rent, food, transport, utilities, and practical money-saving tips."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

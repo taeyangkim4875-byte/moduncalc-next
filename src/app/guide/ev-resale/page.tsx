@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoFaq, SeoLink } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoLink } from "@/components/SeoContent";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
@@ -212,6 +212,15 @@ export default function Page() {
           쪽이 가장 정확합니다.
         </p>
       </Card>
+    
+      <SeoFaq
+        title="자주 묻는 질문"
+        items={[
+        { q: "중고 전기차 값이 빨리 떨어지는 이유가 뭔가요?", a: "신차에 보조금이 붙기 때문입니다. 중고차는 보조금을 받을 수 없으므로, 보조금을 반영한 신차 실구매가가 중고 시세의 천장이 됩니다. 여기에 배터리 수명에 대한 불확실성과 신모델의 주행거리 개선이 겹쳐 하락폭이 커집니다." },
+        { q: "배터리 보증은 다음 소유자에게 넘어가나요?", a: "제조사 정책에 따라 다릅니다. 승계되는 경우가 많지만 조건이 붙기도 하고, 최초 구매자 한정인 항목이 섞여 있을 수 있습니다. 차대번호로 제조사 서비스센터에 조회하면 남은 보증 기간과 승계 여부를 확인할 수 있습니다." },
+        { q: "SOH가 몇 퍼센트면 괜찮은 건가요?", a: "숫자 하나로 판단하기보다 보증 기준과 비교해야 합니다. 제조사는 보증 기간 내에 배터리 성능이 일정 수준 아래로 떨어지면 교체 또는 수리를 보장하는데, 그 기준선이 몇 퍼센트인지는 차종별 보증서에 적혀 있습니다. 보증 기준에 가까운 차는 오히려 보증 수리를 받을 가능성이 있습니다." },
+      ]}
+      />
     </PageLayout>
   );
 }

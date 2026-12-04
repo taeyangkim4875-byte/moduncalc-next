@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Dating in Korea as a Foreigner - Culture & Apps (2026)",
@@ -39,7 +39,7 @@ export default function DatingCulturePage() {
       title="Dating in Korea as a Foreigner"
       description="Everything foreigners should know about Korean dating culture — how people meet, couple traditions, social expectations, and navigating relationships."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

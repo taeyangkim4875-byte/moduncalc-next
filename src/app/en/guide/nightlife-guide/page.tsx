@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Korea Nightlife Guide for Foreigners - Bars & Clubs",
@@ -39,7 +39,7 @@ export default function NightlifeGuidePage() {
       title="Korea Nightlife Guide for Foreigners"
       description="Best nightlife areas, Korean drinking culture, 노래방 (karaoke), pojangmacha street bars, and essential safety tips for a night out in Korea."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

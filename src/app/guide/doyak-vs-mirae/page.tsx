@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoFaq } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoFaq } from "@/components/SeoContent";
 
 export const metadata: Metadata = {
   title: "청년도약계좌 vs 청년미래적금 비교 - 어떤 게 유리할까? (2026)",
@@ -298,6 +298,7 @@ export default function DoyakVsMiraeGuidePage() {
           { q: '소득이 올라서 도약계좌 기여금 구간이 바뀌면?', a: '매년 소득을 재심사해서 기여금 구간이 조정됩니다. 소득이 올라가면 기여금이 줄어들 수 있지만, 총급여 7,500만원을 초과하지 않는 한 가입 자격 자체는 유지돼요.' },
         ]}
       />
+      <SeoSource route="/guide/doyak-vs-mirae" />
     </PageLayout>
   );
 }

@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Tax Refund When Leaving Korea - What Foreigners Can Claim",
@@ -45,7 +45,7 @@ export default function TaxRefundLeavingPage() {
       title="Tax Refund When Leaving Korea"
       description="A comprehensive checklist for foreigners leaving Korea: what refunds you can claim, what to cancel, and how to make sure you do not leave money behind."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

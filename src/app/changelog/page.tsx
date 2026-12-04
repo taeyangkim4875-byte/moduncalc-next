@@ -4,7 +4,7 @@ import Link from 'next/link';
 import PageLayout from '@/components/PageLayout';
 import Card from '@/components/Card';
 import { BreadcrumbJsonLd, FaqJsonLd } from '@/components/JsonLd';
-import { SeoSection, SeoLink } from '@/components/SeoContent';
+import { SeoSection, SeoLink, SeoFaq } from '@/components/SeoContent';
 import { getCalc } from '@/data/calculators';
 import {
   CURRENT_RATES,
@@ -274,6 +274,28 @@ export default function Page() {
           전체 목록은 <SeoLink href="/guide">가이드</SeoLink>에서 볼 수 있습니다.
         </p>
       </SeoSection>
+    
+      <SeoFaq
+        title="자주 묻는 질문"
+        items={[
+          {
+            q: '2026년 최저시급은 얼마인가요?',
+            a: '10,320원입니다. 2025년 10,030원 대비 290원(2.9%) 올랐으며, 월 209시간 기준 2,156,880원입니다. 2027년 1월 1일부터는 10,700원이 적용됩니다.',
+          },
+          {
+            q: '2026년 4대보험 요율은 어떻게 되나요?',
+            a: '국민연금 9.5%(근로자 4.75%), 건강보험 7.19%(근로자 3.595%), 장기요양보험은 건강보험료의 13.14%, 고용보험 실업급여분은 근로자 0.9%입니다. 국민연금 보험료율은 2033년 13%가 될 때까지 매년 0.5%p씩 오릅니다.',
+          },
+          {
+            q: '국민연금 기준소득월액 상한은 언제 바뀌나요?',
+            a: '매년 7월에 전체 가입자 평균소득 변동률을 반영해 조정됩니다. 2026년 7월부터 2027년 6월까지는 상한 659만원, 하한 41만원이 적용됩니다.',
+          },
+          {
+            q: '2026년 증권거래세는 얼마인가요?',
+            a: '2026년 1월 1일부터 코스피는 증권거래세 0.05%에 농어촌특별세 0.15%를 더해 0.20%, 코스닥과 K-OTC는 0.20%, 코넥스는 0.10%입니다. 금융투자소득세 폐지와 맞물려 인상됐습니다.',
+          },
+        ]}
+      />
     </PageLayout>
   );
 }

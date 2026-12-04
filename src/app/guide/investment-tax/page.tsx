@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
+import { SeoFaq, SeoSource } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
@@ -277,6 +278,16 @@ export default function Page() {
           대부분의 개인 투자자에게는 해당되지 않지만, 퇴직금을 한꺼번에 예치한 경우 등에서는 넘길 수 있습니다.
         </p>
       </Card>
+    
+      <SeoFaq
+        title="자주 묻는 질문"
+        items={[
+          { q: "국내 주식 매매 시 세금은 얼마나 내나요?", a: "일반 개인투자자는 매도할 때 증권거래세만 부담합니다. 2026년 1월 1일부터 세율이 올라 코스피는 증권거래세 0.05%에 농어촌특별세 0.15%를 더해 0.20%, 코스닥과 K-OTC는 0.20%, 코넥스는 0.10%입니다. 대주주에 해당하면 양도소득세 22~27.5%가 추가로 과세됩니다." },
+          { q: "해외주식 양도소득세는 어떻게 계산하나요?", a: "해외주식은 연간 양도차익에서 250만원을 공제한 후 22%(지방세 포함)의 세율로 과세됩니다. 매년 5월에 확정신고·납부해야 합니다." },
+          { q: "배당소득세는 어떻게 부과되나요?", a: "배당소득에 대해 14%의 소득세와 1.4%의 지방소득세, 총 15.4%가 원천징수됩니다. 금융소득이 연간 2,000만원을 초과하면 종합과세 대상이 됩니다." },
+        ]}
+      />
+      <SeoSource route="/guide/investment-tax" />
     </PageLayout>
   );
 }

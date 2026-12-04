@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Korea Healthcare Guide for Foreigners - NHI & Hospitals",
@@ -39,7 +39,7 @@ export default function HealthcareGuidePage() {
       title="Korea Healthcare Guide for Foreigners"
       description="How Korean healthcare works — NHI enrollment, finding a doctor, prescriptions, dental care, health checkups, and what foreigners need to know."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

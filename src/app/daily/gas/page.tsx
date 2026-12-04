@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import GasCalc from "./GasCalc";
 
 export const metadata: Metadata = {
@@ -112,6 +112,7 @@ export default function Page() {
           여름 냉방비는 <SeoLink href="/daily/aircon">에어컨 전기요금 계산기</SeoLink>에서 계산할 수 있습니다.
         </p>
       </SeoSection>
+      <SeoSource route="/daily/gas" />
     </PageLayout>
   );
 }

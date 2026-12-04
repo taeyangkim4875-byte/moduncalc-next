@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from 'next/link';
 import PageLayout from '@/components/PageLayout';
 import Card from '@/components/Card';
-import { FaqJsonLd } from '@/components/JsonLd';
+import { FaqJsonLd, FaqSchema } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Korean Pension Refund by Nationality (2026)',
@@ -96,7 +96,7 @@ export default function Page() {
       title="Pension Refund by Nationality"
       description="Whether you get your Korean pension contributions back depends on your passport and your visa. Here is the full list."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
 
       <Card>
         <h2 className="text-base font-extrabold mb-3">The short answer</h2>

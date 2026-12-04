@@ -4,7 +4,7 @@ import Link from 'next/link';
 import PageLayout from '@/components/PageLayout';
 import Card from '@/components/Card';
 import { BreadcrumbJsonLd, FaqJsonLd } from '@/components/JsonLd';
-import { SeoSection, SeoList, SeoLink } from '@/components/SeoContent';
+import { SeoSection, SeoList, SeoLink, SeoFaq } from '@/components/SeoContent';
 
 export const metadata: Metadata = {
   title: 'Living in Korea - Guides for Foreigners (Visa, Tax)',
@@ -92,7 +92,8 @@ export default function Page() {
       description="Visas, taxes, housing, healthcare and daily life — written for people actually living here."
     >
       <BreadcrumbJsonLd items={[{ name: 'Home', href: '/' }, { name: 'English', href: '/en' }, { name: 'Guides', href: '/en/guide' }]} />
-      <FaqJsonLd
+      <SeoFaq
+        title="Frequently asked questions"
         items={[
           { q: 'Do foreigners pay the same income tax as Koreans in 2026?', a: 'Yes, the same progressive rates from 6% to 45% apply. Foreign workers may instead elect a flat 19% rate (plus 1.9% local tax) under Article 18-2 of the Income Tax Act, but with no deductions at all. On a single-dependent basis the crossover sits at roughly 160 million KRW of annual salary.' },
           { q: 'Can I get my Korean pension contributions back when I leave?', a: 'It depends on your nationality. Citizens of countries with a social security agreement or reciprocity with Korea can claim a lump-sum refund of their own contributions plus interest. The employer half stays in the fund.' },

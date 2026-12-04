@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoFaq } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoFaq } from "@/components/SeoContent";
 
 export const metadata: Metadata = {
   title: "전세 계약 완전 가이드 - 보증금 보호·계약 체크리스트 (2026)",
@@ -244,6 +244,7 @@ export default function JeonseGuidePage() {
           { q: '전세금 못 돌려받으면 임차권등기명령은 어떻게 하나요?', a: '계약 만료 후 보증금을 돌려받지 못하면 관할 법원에 임차권등기명령을 신청할 수 있습니다. 등기가 되면 이사를 가더라도 대항력과 우선변제권이 유지돼요. 비용은 법원 수수료 포함 약 5만원 수준입니다.' },
         ]}
       />
+      <SeoSource route="/guide/jeonse" />
     </PageLayout>
   );
 }

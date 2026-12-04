@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoFaq } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoFaq } from "@/components/SeoContent";
 import { SeoBarChart } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
@@ -288,6 +288,7 @@ export default function SalaryNetPayGuidePage() {
           { q: '연봉이 같은데 동료와 실수령이 다른 이유가 있나요?', a: '부양가족 수, 비과세 항목 설정, 간이세액표 적용 비율(80%/100%/120%)에 따라 원천징수액이 달라집니다. 연말정산 후 최종 세액은 비슷해지지만 매월 실수령은 차이가 날 수 있어요.' },
         ]}
       />
+      <SeoSource route="/guide/salary-net-pay" />
     </PageLayout>
   );
 }

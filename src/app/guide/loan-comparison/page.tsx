@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
+import { SeoFaq, SeoSource } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
@@ -274,6 +275,16 @@ export default function Page() {
           </li>
         </ul>
       </Card>
+    
+      <SeoFaq
+        title="자주 묻는 질문"
+        items={[
+          { q: "원리금균등과 원금균등 중 어떤 게 이자를 덜 내나요?", a: "총 이자 부담은 원금균등 상환이 더 적습니다. 원금을 빨리 갚아 이자 계산 기준이 되는 잔액이 빠르게 줄어들기 때문입니다. 3억원, 연 3.5%, 30년 기준 약 1,400만원 차이가 납니다." },
+          { q: "거치기간이란 무엇인가요?", a: "거치기간은 원금 상환 없이 이자만 납부하는 기간입니다. 초기 상환 부담을 줄일 수 있지만, 총 이자 부담이 늘어나는 단점이 있습니다." },
+          { q: "고정금리와 변동금리 중 어떤 것을 선택해야 하나요?", a: "금리 상승이 예상되면 고정금리, 금리 하락이 예상되면 변동금리가 유리합니다. 장기 대출일수록 고정금리가 안정적이며, 변동금리는 초기 금리가 낮은 대신 금리 변동 리스크가 있습니다." },
+        ]}
+      />
+      <SeoSource route="/guide/loan-comparison" />
     </PageLayout>
   );
 }

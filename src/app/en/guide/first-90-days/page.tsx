@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "First 90 Days in Korea - Checklist for New Foreigners",
@@ -45,7 +45,7 @@ export default function First90DaysPage() {
       title="First 90 Days in Korea"
       description="Just arrived in Korea? This complete checklist covers everything you need to do in your first 90 days: ARC registration, bank account, phone, insurance, housing, and essential apps."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

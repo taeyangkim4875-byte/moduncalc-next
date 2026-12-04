@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Foreign Worker Rights in Korea - Labor Laws",
@@ -45,7 +45,7 @@ export default function WorkingRightsPage() {
       title="Foreign Worker Rights in Korea"
       description="Essential Korean labor laws every foreign worker should know: minimum wage, working hours, overtime, annual leave, and what to do when your rights are violated."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

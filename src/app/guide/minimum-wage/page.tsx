@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
+import { SeoFaq, SeoSource } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { SeoBarChart } from "@/components/SeoChart";
 import { FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
@@ -233,6 +234,16 @@ export default function Page() {
           <li>상담이 필요하면 <strong>고용노동부 고객상담센터(☎ 1350)</strong>를 이용하세요. 익명 상담도 가능합니다.</li>
         </ul>
       </Card>
+    
+      <SeoFaq
+        title="자주 묻는 질문"
+        items={[
+          { q: "2026년 최저시급은 얼마인가요?", a: "2026년 최저시급은 10,320원입니다. 2025년 10,030원 대비 290원(약 2.9%) 인상되었습니다." },
+          { q: "주휴수당 포함하면 실질 시급은 얼마인가요?", a: "주 40시간 근무 기준, 주휴수당을 포함한 실질 시급은 약 12,384원입니다. 주휴 8시간분이 추가로 지급되기 때문입니다." },
+          { q: "수습기간에도 최저시급을 받나요?", a: "1년 이상 근로계약을 체결한 경우, 수습 시작일부터 3개월간 최저임금의 90%(9,288원)를 적용할 수 있습니다. 단순노무직은 감액 적용이 불가합니다." },
+        ]}
+      />
+      <SeoSource route="/guide/minimum-wage" />
     </PageLayout>
   );
 }

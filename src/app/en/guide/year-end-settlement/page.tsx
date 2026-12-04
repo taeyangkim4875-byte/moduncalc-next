@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Year-End Tax Settlement for Foreigners in Korea",
@@ -51,7 +51,7 @@ export default function YearEndSettlementPage() {
       title="Year-End Tax Settlement (연말정산)"
       description="A complete guide for foreign workers in Korea: understand the year-end tax settlement process, know what deductions you can claim, and maximize your tax refund."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

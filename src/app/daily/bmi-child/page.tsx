@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import { SeoSource, SeoSection, SeoFaq, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import BmiChildCalc from "./BmiChildCalc";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -91,6 +91,7 @@ export default function Page() {
           { q: '부모가 비만이면 아이도 비만이 되나요?', a: '유전적 소인이 있긴 합니다. 부모 모두 비만인 경우 자녀 비만 확률이 70~80%라는 연구도 있어요. 하지만 식습관과 생활환경의 영향이 유전보다 큽니다. 가족 전체가 함께 식습관을 바꾸는 게 가장 효과적이에요.' },
         ]}
       />
+      <SeoSource route="/daily/bmi-child" />
     </PageLayout>
   );
 }

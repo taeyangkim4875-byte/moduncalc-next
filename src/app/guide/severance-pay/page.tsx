@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
+import { SeoFaq, SeoSource } from '@/components/SeoContent';
 import Card from "@/components/Card";
 import { FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
@@ -239,6 +240,16 @@ export default function Page() {
           </li>
         </ul>
       </Card>
+    
+      <SeoFaq
+        title="자주 묻는 질문"
+        items={[
+          { q: "퇴직금은 언제 받을 수 있나요?", a: "1년 이상 근무하고 주 15시간 이상 일한 근로자라면 퇴직 시 퇴직금을 받을 수 있습니다. 사용자는 퇴직일로부터 14일 이내에 지급해야 합니다." },
+          { q: "퇴직금에 세금이 얼마나 붙나요?", a: "퇴직소득세가 부과되며, 근속연수공제와 환산급여를 기반으로 세율이 결정됩니다. 근속연수가 길수록 세금 부담이 줄어듭니다." },
+          { q: "퇴직금을 안 주면 어떻게 하나요?", a: "고용노동부에 진정(신고)을 접수할 수 있습니다. 사업주가 퇴직금을 미지급하면 3년 이하 징역 또는 3천만원 이하 벌금에 처해질 수 있습니다." },
+        ]}
+      />
+      <SeoSource route="/guide/severance-pay" />
     </PageLayout>
   );
 }

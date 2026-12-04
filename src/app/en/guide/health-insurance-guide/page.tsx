@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Korean Health Insurance for Foreigners - NHI Costs (2026)",
@@ -45,7 +45,7 @@ export default function HealthInsuranceGuidePage() {
       title="Korean Health Insurance for Foreigners"
       description="Understand National Health Insurance enrollment, premiums, coverage, and how to navigate the Korean medical system as a foreigner."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

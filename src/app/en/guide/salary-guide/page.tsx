@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
-import { FaqJsonLd } from "@/components/JsonLd";
+import { FaqJsonLd, FaqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Korean Payslip Explained - Deductions for Foreigners",
@@ -51,7 +51,7 @@ export default function SalaryGuidePage() {
       title="Understanding Your Korean Payslip"
       description="A line-by-line breakdown of Korean payslip deductions for foreign workers: what each item means, how much you should pay, and common errors to watch for."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

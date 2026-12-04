@@ -3,7 +3,7 @@ import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from 'next/link';
 import PageLayout from '@/components/PageLayout';
 import Card from '@/components/Card';
-import { FaqJsonLd } from '@/components/JsonLd';
+import { FaqJsonLd, FaqSchema } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Leaving Korea Checklist - The 90-Day Timeline (2026)',
@@ -137,7 +137,7 @@ export default function Page() {
       title="Leaving Korea Checklist"
       description="The order matters more than the list. A 90-day plan for getting your money out."
     >
-      <FaqJsonLd items={faqItems} />
+      <FaqSchema items={faqItems} />
 
       <Card>
         <h2 className="text-base font-extrabold mb-3">Why the order matters more than the list</h2>
