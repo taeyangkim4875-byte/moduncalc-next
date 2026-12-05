@@ -9,13 +9,13 @@ import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from "@/components/Json
 export const metadata: Metadata = {
   title: "전세 계약 완전 가이드 - 보증금 보호·계약 체크리스트 (2026)",
   description:
-    "전세 계약 전 꼭 알아야 할 보증금 보호 방법과 체크리스트. 전세사기 예방법, 전월세 전환율, 계약갱신청구권까지 총정리.",
+    "전세 보증금, 계약 전에 뭘 확인해야 안전한지. 등기부등본과 보증보험, 계약갱신청구권, 전월세 전환율까지 순서대로 정리했습니다.",
   alternates: { canonical: "https://moduncalc.com/guide/jeonse" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "전세 계약 완전 가이드 (2026)",
     description:
-      "보증금 보호 방법, 계약 체크리스트, 전세사기 예방법을 총정리합니다.",
+      "전세 보증금, 계약 전에 뭘 확인해야 안전한지. 등기부등본과 보증보험, 계약갱신청구권, 전월세 전환율까지 순서대로 정리했습니다.",
     url: "https://moduncalc.com/guide/jeonse",
   },
 };

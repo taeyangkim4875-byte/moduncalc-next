@@ -7,12 +7,12 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "이용약관",
-  description: "모든 계산기(moduncalc.com) 서비스 이용약관입니다. 서비스 제공 범위, 이용자의 의무, 계산 결과의 효력과 책임 한계, 약관 변경 절차를 안내합니다.",
+  description: "서비스 제공 범위, 이용자의 의무, 계산 결과의 효력과 책임 한계, 약관을 바꿀 때의 절차. 모든 계산기를 쓰기 전에 알아둘 조건을 담았습니다.",
   alternates: { canonical: "https://moduncalc.com/terms" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "이용약관 - 모든 계산기",
-    description: "모든 계산기(moduncalc.com) 서비스 이용에 관한 약관입니다.",
+    description: "서비스 제공 범위, 이용자의 의무, 계산 결과의 효력과 책임 한계, 약관을 바꿀 때의 절차. 모든 계산기를 쓰기 전에 알아둘 조건을 담았습니다.",
     url: "https://moduncalc.com/terms",
   },
 };

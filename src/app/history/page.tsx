@@ -4,7 +4,7 @@ import HistoryClient from './HistoryClient';
 
 export const metadata: Metadata = {
   title: '계산 기록 - 모든 계산기',
-  description: '지금까지 사용한 계산 기록을 확인하고, 이전 결과를 복원하거나 비교해 보세요.',
+  description: '아까 그 계산, 다시 하기 귀찮죠. 이 브라우저에 남은 계산 기록을 불러와 이전 결과를 복원하거나 나란히 비교할 수 있습니다.',
   alternates: { canonical: 'https://moduncalc.com/history' },
   robots: { index: false, follow: true },
 };

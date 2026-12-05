@@ -8,12 +8,12 @@ import DsrCalc from "./DsrCalc";
 
 export const metadata: Metadata = {
   title: "DSR 계산기 - 대출 한도 확인 · 총부채원리금상환비율 (2026)",
-  description: "내 DSR은 몇 %? 대출 얼마까지 가능할까? 연소득·기존 대출 입력하면 한도 바로 확인.",
+  description: "내 DSR이 몇 %인지, 대출을 얼마까지 더 받을 수 있는지. 연소득과 기존 대출을 넣으면 2026년 기준으로 한도를 계산해 드립니다.",
   alternates: { canonical: "https://moduncalc.com/loan/dsr" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "DSR 계산기 - 대출 한도 확인 · 총부채원리금상환비율 (2026)",
-    description: "내 DSR은 몇 %? 대출 얼마까지 가능할까? 연소득·기존 대출 입력하면 한도 바로 확인.",
+    description: "내 DSR이 몇 %인지, 대출을 얼마까지 더 받을 수 있는지. 연소득과 기존 대출을 넣으면 2026년 기준으로 한도를 계산해 드립니다.",
     url: "https://moduncalc.com/loan/dsr",
   },
 };

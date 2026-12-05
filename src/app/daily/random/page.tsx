@@ -8,9 +8,9 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "랜덤 번호 뽑기 - 숫자 추첨 · 로또 번호 생성기",
-  description: "공정한 추첨이 필요할 때. 랜덤 숫자 뽑기와 로또 번호 생성, 목록 섞기를 무료로. 브라우저 암호화 난수를 쓰는 이유도 함께 설명합니다.",
+  description: "점심 메뉴를 정할 때도, 로또 번호가 필요할 때도. 랜덤 숫자 뽑기와 로또 생성, 목록 섞기를 브라우저 암호화 난수로 처리합니다.",
   alternates: { canonical: "https://moduncalc.com/daily/random" },
-  openGraph: { ...KO_OPEN_GRAPH, title: "랜덤 번호 뽑기 - 숫자 추첨 · 로또 번호 생성기", description: "랜덤 숫자 추첨, 로또 번호 생성, 순서 섞기.", url: "https://moduncalc.com/daily/random" },
+  openGraph: { ...KO_OPEN_GRAPH, title: "랜덤 번호 뽑기 - 숫자 추첨 · 로또 번호 생성기", description: "점심 메뉴를 정할 때도, 로또 번호가 필요할 때도. 랜덤 숫자 뽑기와 로또 생성, 목록 섞기를 브라우저 암호화 난수로 처리합니다.", url: "https://moduncalc.com/daily/random" },
 };
 
 export default function Page() {

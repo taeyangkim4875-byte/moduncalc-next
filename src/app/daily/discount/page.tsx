@@ -7,12 +7,12 @@ import DiscountCalc from "./DiscountCalc";
 
 export const metadata: Metadata = {
   title: "할인가 계산기 - 할인율·이중할인·1+1 단가 비교",
-  description: "정가와 할인율을 입력하면 할인가를 바로 계산. 이중 할인, 1+1·2+1 행사 단가 비교까지 한번에.",
+  description: "정가 39,000원에 30% 할인하면 얼마인지, 1+1이 20% 할인보다 싼지. 이중 할인과 행사 단가를 같은 자로 비교해 드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/discount" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "할인가 계산기 - 할인율·이중할인·1+1 단가 비교",
-    description: "정가와 할인율을 입력하면 할인가를 바로 계산. 이중 할인, 1+1·2+1 행사 단가 비교까지 한번에.",
+    description: "정가 39,000원에 30% 할인하면 얼마인지, 1+1이 20% 할인보다 싼지. 이중 할인과 행사 단가를 같은 자로 비교해 드립니다.",
     url: "https://moduncalc.com/daily/discount",
   },
 };

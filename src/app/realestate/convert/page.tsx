@@ -7,11 +7,11 @@ import { SeoSection, SeoFaq, SeoLink, SeoSource } from "@/components/SeoContent"
 import SeriesLinks from "@/components/SeriesLinks";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import ConvertCalc from "./ConvertCalc";
-export const metadata: Metadata = { title: "전월세 전환 계산기 - 전세↔월세 변환", description: "전세 3억이면 월세로 얼마? 법정전환율 기준으로 전세↔월세를 바로 변환합니다. 보증금을 줄이면 월세가 얼마나 오르는지, 계약서 체크포인트까지 확인하세요.", alternates: { canonical: "https://moduncalc.com/realestate/convert" },
+export const metadata: Metadata = { title: "전월세 전환 계산기 - 전세↔월세 변환", description: "전세 3억을 월세로 바꾸면 월세가 얼마인지, 법정 전환율로 계산합니다. 보증금을 줄일 때 월세가 얼마나 오르는지, 계약서에서 볼 지점까지 짚었습니다.", alternates: { canonical: "https://moduncalc.com/realestate/convert" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "전월세 전환 계산기 - 전세↔월세 변환",
-    description: "전세 3억이면 월세로 얼마? 법정전환율 기준으로 전세↔월세를 바로 변환합니다. 보증금을 줄이면 월세가 얼마나 오르는지, 계약서 체크포인트까지 확인하세요.",
+    description: "전세 3억을 월세로 바꾸면 월세가 얼마인지, 법정 전환율로 계산합니다. 보증금을 줄일 때 월세가 얼마나 오르는지, 계약서에서 볼 지점까지 짚었습니다.",
     url: "https://moduncalc.com/realestate/convert",
   },};
 export default function Page() { return (<PageLayout eyebrow="2026 법정전환율 기준" title="전월세 전환 계산기" description="전세와 월세를 법정전환율 기준으로 전환해 드려요.">

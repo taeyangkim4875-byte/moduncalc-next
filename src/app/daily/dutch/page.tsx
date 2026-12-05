@@ -7,12 +7,12 @@ import DutchCalc from "./DutchCalc";
 
 export const metadata: Metadata = {
   title: "더치페이 계산기 - N분의1 · 팁 포함 정산",
-  description: "모임 총 금액과 인원수를 입력하면 1인당 금액을 바로 계산. 팁 비율 적용, 10원·100원 단위 올림까지.",
+  description: "회식비 38만원을 5명이 나누면 1인당 얼마인지, 팁은 어떻게 붙는지. 10원·100원 단위 올림까지 맞춰서 계산해 드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/dutch" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "더치페이 계산기 - N분의1 · 팁 포함 정산",
-    description: "모임 총 금액과 인원수를 입력하면 1인당 금액을 바로 계산. 팁 비율 적용, 10원·100원 단위 올림까지.",
+    description: "회식비 38만원을 5명이 나누면 1인당 얼마인지, 팁은 어떻게 붙는지. 10원·100원 단위 올림까지 맞춰서 계산해 드립니다.",
     url: "https://moduncalc.com/daily/dutch",
   },
 };

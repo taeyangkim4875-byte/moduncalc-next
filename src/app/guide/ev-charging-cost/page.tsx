@@ -8,12 +8,12 @@ import { SeoBarChart } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
   title: "전기차 충전 요금 완전 정리 - 완속·공용·급속 단가와 100km당 비용",
-  description: "전기차 충전비는 어디서 충전하느냐로 결정됩니다. 완속·공용·급속 단가, 100km당 실제 비용, 집 충전 시 전기요금 누진 구간까지 계산해 정리했습니다.",
+  description: "전기차 충전비는 차가 아니라 어디서 충전하느냐로 정해집니다. 완속·공용·급속 단가와 100km당 실제 비용, 집 충전이 누진에 미치는 영향까지 계산해 정리했습니다.",
   alternates: { canonical: "https://moduncalc.com/guide/ev-charging-cost" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "전기차 충전 요금 완전 정리 - 100km당 얼마인가",
-    description: "완속·공용·급속 단가별 100km 비용과, 집 충전이 누진 구간에 미치는 영향.",
+    description: "전기차 충전비는 차가 아니라 어디서 충전하느냐로 정해집니다. 완속·공용·급속 단가와 100km당 실제 비용, 집 충전이 누진에 미치는 영향까지 계산해 정리했습니다.",
     url: "https://moduncalc.com/guide/ev-charging-cost",
   },
 };

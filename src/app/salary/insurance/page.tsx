@@ -19,12 +19,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
   const base: Metadata = {
     title: "4대보험 계산기 - 국민연금·건강보험·고용보험 보험료 계산 (2026)",
-    description: "월 급여를 입력하면 국민연금, 건강보험, 장기요양, 고용보험 4대보험료를 근로자·사업주 부담분으로 나눠 계산합니다. 2026년 최신 요율 반영.",
+    description: "월급 300만원이면 4대보험으로 얼마가 빠질까요? 국민연금·건강보험·장기요양·고용보험을 근로자와 사업주 부담으로 나눠 계산합니다.",
     alternates: { canonical: "https://moduncalc.com/salary/insurance" },
     openGraph: {
       ...KO_OPEN_GRAPH,
       title: "4대보험 계산기 - 국민연금·건강보험·고용보험 보험료 (2026)",
-      description: "월급 입력하면 4대보험료 상세 내역을 근로자·사업주 부담분으로 계산. 2026년 요율 적용.",
+      description: "월급 300만원이면 4대보험으로 얼마가 빠질까요? 국민연금·건강보험·장기요양·고용보험을 근로자와 사업주 부담으로 나눠 계산합니다.",
       url: "https://moduncalc.com/salary/insurance",
     },
   };

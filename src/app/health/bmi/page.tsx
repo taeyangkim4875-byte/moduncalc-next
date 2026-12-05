@@ -17,12 +17,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
   const base: Metadata = {
     title: "BMI 계산기 - 체질량지수·비만도 판정",
-    description: "키·체중만 입력하면 BMI + 비만도 판정 바로 확인. WHO 아시아태평양 기준. 정상 범위와 개선 방법까지.",
+    description: "키와 체중만 넣으면 BMI가 나옵니다. 한국은 23부터 과체중으로 보는 아시아태평양 기준을 씁니다. 근육이 많으면 BMI가 높게 나오는 이유까지 설명합니다.",
     alternates: { canonical: "https://moduncalc.com/health/bmi" },
     openGraph: {
       ...KO_OPEN_GRAPH,
       title: "BMI 계산기 - 체질량지수·비만도 판정",
-      description: "키·체중만 입력하면 BMI + 비만도 판정 바로 확인. WHO 아시아태평양 기준.",
+      description: "키와 체중만 넣으면 BMI가 나옵니다. 한국은 23부터 과체중으로 보는 아시아태평양 기준을 씁니다. 근육이 많으면 BMI가 높게 나오는 이유까지 설명합니다.",
       url: "https://moduncalc.com/health/bmi",
     },
   };
@@ -32,7 +32,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     base.openGraph = {
       ...KO_OPEN_GRAPH,
       title: "BMI 계산기 - 체질량지수·비만도 판정",
-      description: "키·체중만 입력하면 BMI + 비만도 판정 바로 확인. WHO 아시아태평양 기준.",
+      description: "키와 체중만 넣으면 BMI가 나옵니다. 한국은 23부터 과체중으로 보는 아시아태평양 기준을 씁니다. 근육이 많으면 BMI가 높게 나오는 이유까지 설명합니다.",
       url: "https://moduncalc.com/health/bmi",
       images: [{ url: ogImageUrl({ title: 'BMI 계산기', result: `BMI ${bmi.toFixed(1)}`, inputs: `${height}cm · ${weight}kg` }), width: 1200, height: 630 }],
     };

@@ -8,12 +8,12 @@ import WaterCalc from "./WaterCalc";
 
 export const metadata: Metadata = {
   title: "수도요금 계산기 - 2026 가정용 수도요금 자동 계산",
-  description: "월 사용량으로 수도요금을 계산하세요. 상수도 + 하수도 + 물이용부담금 포함. 서울 기준 누진제 반영.",
+  description: "월 사용량으로 상수도·하수도·물이용부담금이 각각 얼마인지. 서울 누진제 기준으로 계산하고, 요금이 갑자기 늘었을 때 볼 순서도 적었습니다.",
   alternates: { canonical: "https://moduncalc.com/daily/water" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "수도요금 계산기 - 2026 가정용 수도요금 자동 계산",
-    description: "월 사용량으로 수도요금을 계산하세요. 상수도 + 하수도 + 물이용부담금 포함. 서울 기준 누진제 반영.",
+    description: "월 사용량으로 상수도·하수도·물이용부담금이 각각 얼마인지. 서울 누진제 기준으로 계산하고, 요금이 갑자기 늘었을 때 볼 순서도 적었습니다.",
     url: "https://moduncalc.com/daily/water",
   },
 };

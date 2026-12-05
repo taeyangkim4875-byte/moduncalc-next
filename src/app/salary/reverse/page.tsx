@@ -7,12 +7,12 @@ import SalaryReverse from './SalaryReverse';
 
 export const metadata: Metadata = {
   title: '실수령액으로 연봉 역산 - 희망 실수령 연봉 계산기',
-  description: '원하는 월 실수령액을 입력하면 필요한 세전 연봉을 역산합니다. 실수령 300만원이면 연봉 4,140만원. 2026년 4대보험·소득세 반영.',
+  description: '월 300만원 실수령을 원한다면 연봉이 얼마여야 할까요? 원하는 실수령액에서 거꾸로 세전 연봉을 계산합니다. 4대보험과 소득세까지 반영합니다.',
   alternates: { canonical: 'https://moduncalc.com/salary/reverse' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '실수령액으로 필요 연봉 역산하기 (2026)',
-    description: '희망 월 실수령액으로 세전 연봉 역산. 4대보험·소득세 자동 반영.',
+    description: '월 300만원 실수령을 원한다면 연봉이 얼마여야 할까요? 원하는 실수령액에서 거꾸로 세전 연봉을 계산합니다. 4대보험과 소득세까지 반영합니다.',
     url: 'https://moduncalc.com/salary/reverse',
   },
 };

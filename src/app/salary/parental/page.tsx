@@ -4,11 +4,11 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import ParentalCalc from "./ParentalCalc";
-export const metadata: Metadata = { title: "육아휴직 급여 계산기 - 6+6 부모육아휴직제 반영", description: "육아휴직하면 월급 얼마 받을까? 2026 하반기 상한 250만원 반영. 6+6 부모휴직 최대 450만원.", alternates: { canonical: "https://moduncalc.com/salary/parental" },
+export const metadata: Metadata = { title: "육아휴직 급여 계산기 - 6+6 부모육아휴직제 반영", description: "육아휴직 동안 월급이 얼마나 들어오는지, 2026년 상한 250만원과 6+6 부모육아휴직제(최대 450만원)를 반영해 기간별로 계산합니다.", alternates: { canonical: "https://moduncalc.com/salary/parental" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "육아휴직 급여 계산기 - 6+6 부모육아휴직제 반영",
-    description: "육아휴직하면 월급 얼마 받을까? 2026 하반기 상한 250만원 반영. 6+6 부모휴직 최대 450만원.",
+    description: "육아휴직 동안 월급이 얼마나 들어오는지, 2026년 상한 250만원과 6+6 부모육아휴직제(최대 450만원)를 반영해 기간별로 계산합니다.",
     url: "https://moduncalc.com/salary/parental",
   },};
 export default function Page() { return (<PageLayout eyebrow="2026 육아휴직 기준" title="육아휴직 급여 계산기" description="월 급여와 휴직 기간으로 예상 급여를 계산해 드려요.">

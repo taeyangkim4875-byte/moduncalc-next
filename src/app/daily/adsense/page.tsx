@@ -7,13 +7,13 @@ import AdSenseCalc from "./AdSenseCalc";
 
 export const metadata: Metadata = {
   title: "애드센스 수익 계산기 - 블로그 예상 수익 시뮬레이션",
-  description: "일일 방문자 수와 페이지 RPM, CTR, CPC로 블로그 애드센스 예상 수익을 시뮬레이션하세요.",
+  description: "하루 방문자 1,000명이면 블로그 수익이 얼마일까요? 방문자·RPM·CTR·CPC 네 숫자로 계산하고, 수익이 안 늘어나는 이유까지 짚어드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/adsense" },
   robots: { index: false, follow: true },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "애드센스 수익 계산기 - 블로그 예상 수익 시뮬레이션",
-    description: "일일 방문자 수와 페이지 RPM, CTR, CPC로 블로그 애드센스 예상 수익을 시뮬레이션하세요.",
+    description: "하루 방문자 1,000명이면 블로그 수익이 얼마일까요? 방문자·RPM·CTR·CPC 네 숫자로 계산하고, 수익이 안 늘어나는 이유까지 짚어드립니다.",
     url: "https://moduncalc.com/daily/adsense",
   },
 };

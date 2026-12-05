@@ -7,12 +7,12 @@ import { PersonJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "소개 - 모든 계산기 (moduncalc.com)",
-  description: "모든 계산기(moduncalc.com)는 2026년 최신 세법·요율을 반영한 무료 계산기 85종을 제공하는 웹 서비스입니다. 운영자 김태양 소개, 계산 기준, 출처를 안내합니다.",
+  description: "계산기 85종을 혼자 만들고 굴리는 사람이 쓴 소개입니다. 어떤 기준과 출처로 숫자를 맞추는지, 틀렸을 때 어떻게 고치는지 솔직하게 적었습니다.",
   alternates: { canonical: "https://moduncalc.com/about" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "소개 - 모든 계산기",
-    description: "모든 계산기(moduncalc.com)의 운영자 소개, 서비스 특징, 계산 기준 및 공식 출처를 안내합니다.",
+    description: "계산기 85종을 혼자 만들고 굴리는 사람이 쓴 소개입니다. 어떤 기준과 출처로 숫자를 맞추는지, 틀렸을 때 어떻게 고치는지 솔직하게 적었습니다.",
     url: "https://moduncalc.com/about",
   },
 };

@@ -9,12 +9,12 @@ import SeriesLinks from '@/components/SeriesLinks';
 
 export const metadata: Metadata = {
   title: "등기비용 계산기 - 취득세·인지세·법무사비 포함 총비용 (2026)",
-  description: "부동산 매매 시 등기에 필요한 총비용을 계산. 취득세, 지방교육세, 인지세, 증지대, 법무사비 포함.",
+  description: "집을 사면 집값 말고도 취득세, 지방교육세, 인지세, 증지대, 법무사비가 줄줄이 붙습니다. 다 합쳐서 등기 총비용이 얼마인지 계산합니다.",
   alternates: { canonical: "https://moduncalc.com/realestate/registration" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "등기비용 계산기 - 취득세·인지세·법무사비 포함 총비용 (2026)",
-    description: "부동산 매매 시 등기에 필요한 총비용을 계산. 취득세, 지방교육세, 인지세, 증지대, 법무사비 포함.",
+    description: "집을 사면 집값 말고도 취득세, 지방교육세, 인지세, 증지대, 법무사비가 줄줄이 붙습니다. 다 합쳐서 등기 총비용이 얼마인지 계산합니다.",
     url: "https://moduncalc.com/realestate/registration",
   },
 };

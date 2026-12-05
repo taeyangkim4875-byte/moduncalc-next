@@ -9,12 +9,12 @@ import PyeongCalc from "./PyeongCalc";
 
 export const metadata: Metadata = {
   title: "평수 계산기 - 평↔㎡(제곱미터) 변환 · 부동산 면적 환산",
-  description: "33평은 몇 제곱미터? 평↔㎡를 바로 변환합니다. 전용면적·공급면적·계약면적의 차이와 전용률 계산까지 함께 확인하세요.",
+  description: "33평이 몇 제곱미터인지, 전용 84㎡가 몇 평인지. 평↔㎡ 변환과 함께 전용·공급·계약면적 차이와 전용률까지 짚어드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/pyeong" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "평수 계산기 - 평↔㎡(제곱미터) 변환 · 부동산 면적 환산",
-    description: "33평은 몇 제곱미터? 평↔㎡를 바로 변환합니다. 전용면적·공급면적·계약면적의 차이와 전용률 계산까지 함께 확인하세요.",
+    description: "33평이 몇 제곱미터인지, 전용 84㎡가 몇 평인지. 평↔㎡ 변환과 함께 전용·공급·계약면적 차이와 전용률까지 짚어드립니다.",
     url: "https://moduncalc.com/daily/pyeong",
   },
 };

@@ -9,13 +9,13 @@ import ShareButtons from '@/components/ShareButtons';
 export const metadata: Metadata = {
   title: "에어컨 전기요금 계산기 - 하루 몇 시간 틀면 얼마? (2026 여름)",
   description:
-    "에어컨 하루 8시간 틀면 전기세 얼마? 인버터·정속형 비교, 여름 누진 완화 반영. 사용시간별 요금표까지.",
+    "에어컨 하루 8시간 틀면 전기세가 얼마나 나올까요? 인버터·정속형 차이와 여름 누진 완화 구간까지 반영해서 사용시간별로 계산합니다.",
   alternates: { canonical: "https://moduncalc.com/daily/aircon" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "에어컨 전기요금 계산기 - 2026 여름 누진 완화 반영",
     description:
-      "에어컨 하루 사용 시간과 소비전력으로 월 전기요금을 계산하세요. 인버터·정속형 비교, 여름 누진 완화 구간 반영.",
+      "에어컨 하루 8시간 틀면 전기세가 얼마나 나올까요? 인버터·정속형 차이와 여름 누진 완화 구간까지 반영해서 사용시간별로 계산합니다.",
     url: "https://moduncalc.com/daily/aircon",
     type: "website",
     siteName: "모든 계산기",

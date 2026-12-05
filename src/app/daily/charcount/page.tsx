@@ -9,12 +9,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "글자수 세기 - 공백 포함·제외 · 바이트 · 키워드 분석 · 플랫폼별 체크",
-  description: "자소서 글자수 제한 초과? 붙여넣기만 하면 글자수·바이트·단어수 + 플랫폼별 제한 체크 + 키워드 분석까지 무료.",
+  description: "자소서 글자수 제한에 걸렸을 때. 붙여넣으면 공백 포함·제외 글자수, 바이트, 단어수는 물론 플랫폼별 제한 초과까지 잡아냅니다.",
   alternates: { canonical: "https://moduncalc.com/daily/charcount" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "글자수 세기 - 자소서·블로그·SNS 글자수 실시간 카운터",
-    description: "글자수(공백 포함/제외), 바이트, 단어수, 키워드 빈도까지. 플랫폼별 제한 초과 체크 + 읽기 시간 + 원고지 환산.",
+    description: "자소서 글자수 제한에 걸렸을 때. 붙여넣으면 공백 포함·제외 글자수, 바이트, 단어수는 물론 플랫폼별 제한 초과까지 잡아냅니다.",
     url: "https://moduncalc.com/daily/charcount",
   },
 };

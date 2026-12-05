@@ -9,12 +9,12 @@ import FuelCalc from "./FuelCalc";
 
 export const metadata: Metadata = {
   title: "자동차 연비 계산기 - 실연비 측정 · 유류비 · 구간별 기름값 (2026)",
-  description: "내 차 실제 연비는? 주행거리·주유량만 넣으면 바로 측정. 서울→부산 같은 주요 구간 유류비와 차종별 평균 연비까지 확인하세요.",
+  description: "내 차 실연비가 공인연비보다 얼마나 나쁜지, 서울→부산 한 번에 기름값이 얼마인지. 주행거리와 주유량만 넣으면 바로 측정됩니다.",
   alternates: { canonical: "https://moduncalc.com/daily/fuel" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "자동차 연비 계산기 - 실연비 측정 · 유류비 (2026)",
-    description: "연비 측정 + 여행 유류비 계산 + 차종별 평균 연비 비교.",
+    description: "내 차 실연비가 공인연비보다 얼마나 나쁜지, 서울→부산 한 번에 기름값이 얼마인지. 주행거리와 주유량만 넣으면 바로 측정됩니다.",
     url: "https://moduncalc.com/daily/fuel",
   },
 };

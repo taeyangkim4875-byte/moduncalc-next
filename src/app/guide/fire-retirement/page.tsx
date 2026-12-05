@@ -8,12 +8,12 @@ import { FaqJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "FIRE 조기 은퇴 가이드 - 경제적 자유 달성 전략",
-  description: "FIRE(Financial Independence, Retire Early) 개념과 실현 방법을 단계별로 설명합니다.",
+  description: "경제적 자유는 연봉이 아니라 저축률에서 갈립니다. FIRE 개념부터 은퇴 자금 계산, 한국에서 현실적인 나이까지 단계별로 풀었습니다.",
   alternates: { canonical: "https://moduncalc.com/guide/fire-retirement" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "FIRE 조기 은퇴 가이드 - 경제적 자유 달성 전략",
-    description: "FIRE(Financial Independence, Retire Early) 개념과 실현 방법을 단계별로 설명합니다.",
+    description: "경제적 자유는 연봉이 아니라 저축률에서 갈립니다. FIRE 개념부터 은퇴 자금 계산, 한국에서 현실적인 나이까지 단계별로 풀었습니다.",
     url: "https://moduncalc.com/guide/fire-retirement",
   },
 };

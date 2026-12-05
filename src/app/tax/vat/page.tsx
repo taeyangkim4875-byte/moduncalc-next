@@ -10,12 +10,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "부가세 계산기 - 공급가액·부가세 역산",
-  description: "공급가액에 부가세 더하기, 합계금액에서 부가세 역산까지 한 번에. 10% 세율 계산 공식과 일반·간이과세자 신고 일정까지 정리했습니다.",
+  description: "공급가액 100만원에 부가세를 붙이면 110만원. 반대로 110만원에서 부가세만 빼려면? 더하기와 역산을 한 번에 하고 신고 일정까지 정리했습니다.",
   alternates: { canonical: "https://moduncalc.com/tax/vat" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "부가세 계산기 - 공급가액·부가세 역산",
-    description: "공급가액에 부가세 더하기, 합계금액에서 부가세 역산까지 한 번에. 10% 세율 계산 공식과 일반·간이과세자 신고 일정까지 정리했습니다.",
+    description: "공급가액 100만원에 부가세를 붙이면 110만원. 반대로 110만원에서 부가세만 빼려면? 더하기와 역산을 한 번에 하고 신고 일정까지 정리했습니다.",
     url: "https://moduncalc.com/tax/vat",
   },
 };

@@ -7,11 +7,11 @@ import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/S
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import LiveCounter from "./LiveCounter";
 import ShareButtons from '@/components/ShareButtons';
-export const metadata: Metadata = { title: "월급 카운터 - 지금 이 순간 벌고 있는 돈", description: "지금 이 순간에도 돈을 벌고 있습니다. 연봉을 넣으면 초당·분당 버는 돈을 실시간으로 보여드려요. 연봉별 초당 금액 비교와 회의 비용 환산까지.", alternates: { canonical: "https://moduncalc.com/salary/live" },
+export const metadata: Metadata = { title: "월급 카운터 - 지금 이 순간 벌고 있는 돈", description: "지금 이 순간에도 통장에 돈이 쌓이고 있습니다. 연봉을 넣으면 초당·분당 버는 돈을 실시간으로 보여드립니다. 회의 비용으로 바꿔 보는 재미도.", alternates: { canonical: "https://moduncalc.com/salary/live" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "월급 카운터 - 지금 이 순간 벌고 있는 돈",
-    description: "지금 이 순간에도 돈을 벌고 있습니다. 연봉을 넣으면 초당·분당 버는 돈을 실시간으로 보여드려요. 연봉별 초당 금액 비교와 회의 비용 환산까지.",
+    description: "지금 이 순간에도 통장에 돈이 쌓이고 있습니다. 연봉을 넣으면 초당·분당 버는 돈을 실시간으로 보여드립니다. 회의 비용으로 바꿔 보는 재미도.",
     url: "https://moduncalc.com/salary/live",
   },};
 export default function Page() {

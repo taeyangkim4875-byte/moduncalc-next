@@ -5,11 +5,11 @@ import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/Json
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import SeriesLinks from "@/components/SeriesLinks";
 import CarTaxCalc from "./CarTaxCalc";
-export const metadata: Metadata = { title: "자동차세 계산기 - 2026 배기량·연식별 자동차세 계산", description: "내 차 자동차세는 얼마? 배기량과 연식만 넣으면 연간 세액이 바로 나옵니다. 1월 연납 신청 할인율과 배기량별 세액 차이까지 확인하세요.", alternates: { canonical: "https://moduncalc.com/daily/cartax" },
+export const metadata: Metadata = { title: "자동차세 계산기 - 2026 배기량·연식별 자동차세 계산", description: "내 차 자동차세, 배기량과 연식만 넣으면 연간 세액이 나옵니다. 1월에 연납하면 얼마 아끼는지, 차급별로 얼마나 차이 나는지도 같이 보여드립니다.", alternates: { canonical: "https://moduncalc.com/daily/cartax" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "자동차세 계산기 - 2026 배기량·연식별 자동차세 계산",
-    description: "내 차 자동차세는 얼마? 배기량과 연식만 넣으면 연간 세액이 바로 나옵니다. 1월 연납 신청 할인율과 배기량별 세액 차이까지 확인하세요.",
+    description: "내 차 자동차세, 배기량과 연식만 넣으면 연간 세액이 나옵니다. 1월에 연납하면 얼마 아끼는지, 차급별로 얼마나 차이 나는지도 같이 보여드립니다.",
     url: "https://moduncalc.com/daily/cartax",
   },};
 export default function Page() { return <PageLayout eyebrow="생활" title="자동차세 계산기" description="배기량과 연식을 입력하면 연간 자동차세를 실시간으로 계산합니다.">

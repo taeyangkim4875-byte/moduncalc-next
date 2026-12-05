@@ -6,12 +6,12 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "면책조항 - 모든 계산기",
-  description: "모든 계산기(moduncalc.com)의 면책 고지입니다. 계산 결과는 참고용 추정치이며 법적·세무적 효력이 없다는 점과, 실제 신고·계약 전 전문가 확인이 필요한 이유를 안내합니다.",
+  description: "계산 결과는 참고용 추정치이고 법적·세무적 효력이 없습니다. 신고나 계약 전에 왜 전문가 확인이 필요한지, 이 사이트가 책임지는 범위를 적어 두었습니다.",
   alternates: { canonical: "https://moduncalc.com/disclaimer" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "면책조항 - 모든 계산기",
-    description: "모든 계산기(moduncalc.com)의 면책 고지입니다. 계산 결과는 참고용 추정치이며 법적·세무적 효력이 없다는 점과, 실제 신고·계약 전 전문가 확인이 필요한 이유를 안내합니다.",
+    description: "계산 결과는 참고용 추정치이고 법적·세무적 효력이 없습니다. 신고나 계약 전에 왜 전문가 확인이 필요한지, 이 사이트가 책임지는 범위를 적어 두었습니다.",
     url: "https://moduncalc.com/disclaimer",
   },
 };

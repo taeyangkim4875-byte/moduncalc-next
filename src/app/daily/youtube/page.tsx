@@ -7,12 +7,12 @@ import YouTubeCalc from "./YouTubeCalc";
 
 export const metadata: Metadata = {
   title: "유튜브 수익 계산기 - 조회수별 예상 수익",
-  description: "조회수와 CPM만 입력하면 유튜브 예상 광고 수익이 바로. 카테고리별 CPM 차이와 구독자 수별 현실적인 월 수익까지 함께 확인하세요.",
+  description: "조회수 10만 회면 유튜브 수익이 얼마일까요? CPM과 카테고리별 단가 차이, 구독자 수별 현실적인 월 수익까지 숫자로 보여드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/youtube" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "유튜브 수익 계산기 - 조회수별 예상 수익",
-    description: "조회수와 CPM만 입력하면 유튜브 예상 광고 수익이 바로. 카테고리별 CPM 차이와 구독자 수별 현실적인 월 수익까지 함께 확인하세요.",
+    description: "조회수 10만 회면 유튜브 수익이 얼마일까요? CPM과 카테고리별 단가 차이, 구독자 수별 현실적인 월 수익까지 숫자로 보여드립니다.",
     url: "https://moduncalc.com/daily/youtube",
   },
 };

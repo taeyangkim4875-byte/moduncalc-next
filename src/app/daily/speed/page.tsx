@@ -8,12 +8,12 @@ import SpeedCalc from "./SpeedCalc";
 
 export const metadata: Metadata = {
   title: "속도·시간 계산기 - 소요시간·평균속도·속도변환",
-  description: "거리와 속도로 소요 시간을 계산하고 평균 속도를 역산합니다. km/h↔m/s 단위 변환과, 평균 속도가 단순 평균이 아닌 이유까지 설명합니다.",
+  description: "거리와 속도만 알면 소요 시간이 나옵니다. 평균 속도를 역산하고 km/h↔m/s도 바꿔 드립니다. 평균 속도가 산술평균이 아닌 이유까지 설명합니다.",
   alternates: { canonical: "https://moduncalc.com/daily/speed" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "속도·시간 계산기 - 소요시간·평균속도·속도변환",
-    description: "거리와 속도로 소요 시간을 계산하고 평균 속도를 역산합니다. km/h↔m/s 단위 변환과, 평균 속도가 단순 평균이 아닌 이유까지 설명합니다.",
+    description: "거리와 속도만 알면 소요 시간이 나옵니다. 평균 속도를 역산하고 km/h↔m/s도 바꿔 드립니다. 평균 속도가 산술평균이 아닌 이유까지 설명합니다.",
     url: "https://moduncalc.com/daily/speed",
   },
 };

@@ -8,12 +8,12 @@ import { SeoSection, SeoLink } from '@/components/SeoContent';
 
 export const metadata: Metadata = {
   title: '가이드 - 연봉·4대보험·전세·연말정산·퇴직금·전기차 완전 정리',
-  description: '연봉 실수령액, 4대보험, 전세 계약, 연말정산, 퇴직금, 최저시급, 대출 상환, 주식 세금, 전기차 충전비와 유지비까지. 계산기만으로는 알기 어려운 배경을 정리한 가이드 15편.',
+  description: '계산기 숫자만으로는 답이 안 나올 때. 연봉·4대보험·전세·연말정산·퇴직금·전기차까지, 제도와 배경을 15편으로 풀어 썼습니다.',
   alternates: { canonical: 'https://moduncalc.com/guide' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '모든 계산기 가이드',
-    description: '연봉·4대보험·전세·연말정산·퇴직금을 제대로 이해하는 가이드 모음.',
+    description: '계산기 숫자만으로는 답이 안 나올 때. 연봉·4대보험·전세·연말정산·퇴직금·전기차까지, 제도와 배경을 15편으로 풀어 썼습니다.',
     url: 'https://moduncalc.com/guide',
   },
 };

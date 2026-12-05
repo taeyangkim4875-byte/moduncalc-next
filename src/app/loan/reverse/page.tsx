@@ -7,9 +7,9 @@ import LoanReverse from "./LoanReverse";
 
 export const metadata: Metadata = {
   title: "월 상환액으로 대출 한도 역산 - 대출 역방향 계산기",
-  description: "월 납입 가능 금액으로 대출 한도를 역산합니다. 원리금균등 기준 최대 대출 금액을 바로 확인.",
+  description: "매달 갚을 수 있는 돈이 정해져 있다면, 그걸로 대출을 얼마나 받을 수 있을까요? 월 상환액에서 거꾸로 최대 대출 금액을 계산해 드립니다.",
   alternates: { canonical: "https://moduncalc.com/loan/reverse" },
-  openGraph: { ...KO_OPEN_GRAPH, title: "월 상환액으로 대출 한도 역산하기 (2026)", description: "내가 낼 수 있는 월 상환액으로 대출 가능 금액을 역산. 금리·기간 조건별 비교.", url: "https://moduncalc.com/loan/reverse" },
+  openGraph: { ...KO_OPEN_GRAPH, title: "월 상환액으로 대출 한도 역산하기 (2026)", description: "매달 갚을 수 있는 돈이 정해져 있다면, 그걸로 대출을 얼마나 받을 수 있을까요? 월 상환액에서 거꾸로 최대 대출 금액을 계산해 드립니다.", url: "https://moduncalc.com/loan/reverse" },
 };
 
 export default function Page() {

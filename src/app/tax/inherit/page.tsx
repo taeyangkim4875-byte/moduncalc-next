@@ -4,11 +4,11 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoSource } from "@/components/SeoContent";
 import InheritTaxCalc from "./InheritTaxCalc";
-export const metadata: Metadata = { title: "상속세 계산기 - 2026 상속세율 · 공제 자동 계산", description: "상속세 얼마 나올까? 상속재산만 넣으면 배우자공제와 일괄공제가 자동 적용되고 실효세율까지 나옵니다. 상속과 증여 중 유리한 쪽을 비교하는 기준도 정리했습니다.", alternates: { canonical: "https://moduncalc.com/tax/inherit" },
+export const metadata: Metadata = { title: "상속세 계산기 - 2026 상속세율 · 공제 자동 계산", description: "상속재산 10억이면 상속세가 얼마인지, 배우자공제와 일괄공제를 자동 적용해 계산합니다. 실효세율과 증여와 비교하는 기준까지 정리했습니다.", alternates: { canonical: "https://moduncalc.com/tax/inherit" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "상속세 계산기 - 2026 상속세율 · 공제 자동 계산",
-    description: "상속세 얼마 나올까? 상속재산만 넣으면 배우자공제와 일괄공제가 자동 적용되고 실효세율까지 나옵니다. 상속과 증여 중 유리한 쪽을 비교하는 기준도 정리했습니다.",
+    description: "상속재산 10억이면 상속세가 얼마인지, 배우자공제와 일괄공제를 자동 적용해 계산합니다. 실효세율과 증여와 비교하는 기준까지 정리했습니다.",
     url: "https://moduncalc.com/tax/inherit",
   },};
 export default function Page() { return (<PageLayout eyebrow="세금" title="상속세 계산기" description="상속재산과 상속인 정보를 입력하면 상속세를 실시간으로 계산합니다.">

@@ -8,12 +8,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "연봉 환산기 - 내 월급으로 ___까지 얼마나 일해야 할까?",
-  description: "내 월급으로 아이폰 사려면 며칠 일해야 할까? 연봉만 넣으면 물건별 필요 근무 일수가 바로 나옵니다. 연봉별 체감 환산표도 함께 확인하세요.",
+  description: "아이폰 하나 사려면 내 월급으로 며칠을 일해야 할까요? 연봉만 넣으면 물건값을 근무일수로 바꿔 드립니다. 소비 습관이 바뀝니다.",
   alternates: { canonical: "https://moduncalc.com/salary/convert" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "연봉 환산기 - 내 월급으로 ___까지 얼마나 일해야 할까?",
-    description: "내 월급으로 아이폰 사려면 며칠 일해야 할까? 연봉만 넣으면 물건별 필요 근무 일수가 바로 나옵니다. 연봉별 체감 환산표도 함께 확인하세요.",
+    description: "아이폰 하나 사려면 내 월급으로 며칠을 일해야 할까요? 연봉만 넣으면 물건값을 근무일수로 바꿔 드립니다. 소비 습관이 바뀝니다.",
     url: "https://moduncalc.com/salary/convert",
   },
 };

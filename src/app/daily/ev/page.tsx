@@ -10,12 +10,12 @@ import EvCalc from "./EvCalc";
 
 export const metadata: Metadata = {
   title: "전기차 전비 계산기 - 연비 측정 · 충전요금 · 내연차 비교 (2026)",
-  description: "내 전기차 전비는 몇 km/kWh? 주행거리와 충전량을 넣으면 바로 측정. 완속·급속 충전요금과 내연차 대비 연간 절감액까지 비교합니다.",
+  description: "내 전기차가 실제로 몇 km/kWh를 뽑는지, 완속과 급속 충전비가 100km당 얼마 차이 나는지. 내연차와 비교한 연간 절감액까지 계산합니다.",
   alternates: { canonical: "https://moduncalc.com/daily/ev" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "전기차 전비 계산기 - 충전요금 · 내연차 비교 (2026)",
-    description: "전비(km/kWh) 측정 + 완속·급속 충전비 + 내연차 대비 연간 절감액.",
+    description: "내 전기차가 실제로 몇 km/kWh를 뽑는지, 완속과 급속 충전비가 100km당 얼마 차이 나는지. 내연차와 비교한 연간 절감액까지 계산합니다.",
     url: "https://moduncalc.com/daily/ev",
   },
 };

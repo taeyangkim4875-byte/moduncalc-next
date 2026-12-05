@@ -8,12 +8,12 @@ import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
   title: "전기차 중고 가격과 배터리 보증 - 가격을 정하는 건 남은 보증입니다",
-  description: "중고 전기차 값이 빠르게 떨어지는 구조적 이유, 배터리 보증이 가격을 결정하는 방식, SOH 진단서와 보증 승계 확인법, 차령별 자동차세까지 정리했습니다.",
+  description: "중고 전기차 가격을 정하는 건 주행거리가 아니라 남은 배터리 보증입니다. SOH 진단서와 보증 승계, 차령별 자동차세까지 정리했습니다.",
   alternates: { canonical: "https://moduncalc.com/guide/ev-resale" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "전기차 중고 가격과 배터리 보증",
-    description: "가격을 정하는 건 주행거리가 아니라 남은 보증 기간입니다.",
+    description: "중고 전기차 가격을 정하는 건 주행거리가 아니라 남은 배터리 보증입니다. SOH 진단서와 보증 승계, 차령별 자동차세까지 정리했습니다.",
     url: "https://moduncalc.com/guide/ev-resale",
   },
 };

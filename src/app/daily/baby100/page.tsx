@@ -7,12 +7,12 @@ import Baby100Calc from "./Baby100Calc";
 
 export const metadata: Metadata = {
   title: "아기 100일 계산기 - 백일·돌·개월 수 자동 계산",
-  description: "아기 생년월일을 입력하면 백일, 200일, 돌, 주요 기념일과 현재 개월 수를 자동 계산합니다.",
+  description: "아기 백일과 돌이 정확히 며칠인지, 태어난 지 몇 개월인지. 생년월일만 넣으면 100일·200일·돌 날짜를 한 번에 뽑아 드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/baby100" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "아기 100일 계산기 - 백일·돌·개월 수 자동 계산",
-    description: "아기 생년월일을 입력하면 백일, 200일, 돌, 주요 기념일과 현재 개월 수를 자동 계산합니다.",
+    description: "아기 백일과 돌이 정확히 며칠인지, 태어난 지 몇 개월인지. 생년월일만 넣으면 100일·200일·돌 날짜를 한 번에 뽑아 드립니다.",
     url: "https://moduncalc.com/daily/baby100",
   },
 };

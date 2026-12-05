@@ -8,9 +8,9 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "금 시세 계산기 - 금 1돈·1g 가격 환산 (2026)",
-  description: "금 무게(돈, g, oz)를 입력하면 현재 시세 기준 금액을 환산합니다. 1돈=3.75g. 금 투자 참고용.",
+  description: "금 1돈이 몇 g인지, 지금 시세로 얼마인지. 돈·g·온스로 무게를 넣으면 현재 금액으로 환산해 드립니다. 1돈은 3.75g입니다.",
   alternates: { canonical: "https://moduncalc.com/daily/gold" },
-  openGraph: { ...KO_OPEN_GRAPH, title: "금 시세 계산기 - 금 1돈·1g 가격 환산 (2026)", description: "금 무게(돈, g, oz)를 입력하면 현재 시세 기준 금액을 환산합니다.", url: "https://moduncalc.com/daily/gold" },
+  openGraph: { ...KO_OPEN_GRAPH, title: "금 시세 계산기 - 금 1돈·1g 가격 환산 (2026)", description: "금 1돈이 몇 g인지, 지금 시세로 얼마인지. 돈·g·온스로 무게를 넣으면 현재 금액으로 환산해 드립니다. 1돈은 3.75g입니다.", url: "https://moduncalc.com/daily/gold" },
 };
 
 export default function Page() {

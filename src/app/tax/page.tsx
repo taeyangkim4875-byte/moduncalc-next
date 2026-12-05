@@ -7,12 +7,12 @@ import { SeoSection, SeoFaq, SeoList, SeoLink } from '@/components/SeoContent';
 
 export const metadata: Metadata = {
   title: '세금 계산기 모음 - 부가세·종합소득세·증여세·상속세·종부세',
-  description: '부가세, 종합소득세, 증여세, 상속세, 종합부동산세, 근로장려금, 자동차세까지. 2026년 세법 기준 무료 세금 계산기 7종을 한 곳에서.',
+  description: '부가세, 종합소득세, 증여세, 상속세, 종부세, 근로장려금, 자동차세. 2026년 세법 기준으로 계산하는 세금 계산기 7종을 모았습니다.',
   alternates: { canonical: 'https://moduncalc.com/tax' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '세금 계산기 모음 (2026년 세법 기준)',
-    description: '부가세·종합소득세·증여세·상속세·종부세·근로장려금을 한 곳에서 계산하세요.',
+    description: '부가세, 종합소득세, 증여세, 상속세, 종부세, 근로장려금, 자동차세. 2026년 세법 기준으로 계산하는 세금 계산기 7종을 모았습니다.',
     url: 'https://moduncalc.com/tax',
   },
 };

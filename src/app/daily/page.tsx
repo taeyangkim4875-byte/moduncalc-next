@@ -7,12 +7,12 @@ import { SeoSection, SeoFaq, SeoLink } from '@/components/SeoContent';
 
 export const metadata: Metadata = {
   title: '일상 계산기 모음 - 전기요금·글자수·D-day·퍼센트·연비',
-  description: '에어컨 전기요금, 글자수 세기, D-day, 퍼센트, 연비, 자동차세, 더치페이까지. 매일 쓰는 생활 계산기 40여 종을 한 곳에서 무료로.',
+  description: '에어컨 전기요금, 글자수 세기, D-day, 퍼센트, 연비, 자동차세, 더치페이까지. 매일 쓰는 생활 계산기 40여 종을 한 줄로 모았습니다.',
   alternates: { canonical: 'https://moduncalc.com/daily' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '일상 계산기 모음',
-    description: '전기요금·글자수·D-day·퍼센트·연비 등 생활 계산기 40여 종.',
+    description: '에어컨 전기요금, 글자수 세기, D-day, 퍼센트, 연비, 자동차세, 더치페이까지. 매일 쓰는 생활 계산기 40여 종을 한 줄로 모았습니다.',
     url: 'https://moduncalc.com/daily',
   },
 };

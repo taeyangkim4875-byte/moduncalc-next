@@ -7,12 +7,12 @@ import AcqTaxReverse from './AcqTaxReverse';
 
 export const metadata: Metadata = {
   title: '취득세 예산으로 매수 가능 금액 역산 - 취득세 역방향 계산기',
-  description: '준비한 취득세 예산으로 살 수 있는 최대 집값을 역산합니다. 1주택 500만원 예산이면 약 4.5억, 2주택이면 약 5,700만원. 주택 수·면적별 세율 자동 적용.',
+  description: '취득세로 500만원을 준비했다면 1주택은 약 4.5억, 2주택은 5,700만원 수준까지 살 수 있습니다. 주택 수와 면적별 세율을 적용해 예산에서 거꾸로 계산합니다.',
   alternates: { canonical: 'https://moduncalc.com/realestate/acqtax/reverse' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '취득세 예산으로 매수 한도 역산하기 (2026)',
-    description: '취득세 예산 입력 → 매수 가능 최대 금액 역산. 1~3주택 세율 자동 반영.',
+    description: '취득세로 500만원을 준비했다면 1주택은 약 4.5억, 2주택은 5,700만원 수준까지 살 수 있습니다. 주택 수와 면적별 세율을 적용해 예산에서 거꾸로 계산합니다.',
     url: 'https://moduncalc.com/realestate/acqtax/reverse',
   },
 };

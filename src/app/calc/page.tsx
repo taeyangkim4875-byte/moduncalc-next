@@ -8,12 +8,12 @@ import SmartCalc from "./SmartCalc";
 
 export const metadata: Metadata = {
   title: "스마트 계산기 - 공학용 계산기 · 수식 입력 · 삼각함수 (무료)",
-  description: "cos, sin, sqrt, log 등 공학 함수를 텍스트로 입력하면 실시간으로 계산. 한국어 입력 지원. 버튼 계산기 + 수식 입력 모두 가능.",
+  description: "cos, sin, sqrt, log를 그대로 타이핑하면 답이 나옵니다. '루트 2'처럼 한국어로 써도 되고요. 폰에서 공학용 계산기 꺼내기 귀찮을 때 쓰는 페이지입니다.",
   alternates: { canonical: "https://moduncalc.com/calc" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "스마트 계산기 - 무료 온라인 공학용 계산기",
-    description: "삼각함수, 로그, 제곱근 등 공학 계산을 브라우저에서. 한국어 입력도 지원.",
+    description: "cos, sin, sqrt, log를 그대로 타이핑하면 답이 나옵니다. '루트 2'처럼 한국어로 써도 되고요. 폰에서 공학용 계산기 꺼내기 귀찮을 때 쓰는 페이지입니다.",
     url: "https://moduncalc.com/calc",
   },
 };

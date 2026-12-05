@@ -7,12 +7,12 @@ import TransferTaxCalc from "./TransferTaxCalc";
 
 export const metadata: Metadata = {
   title: "양도소득세 계산기 - 부동산 양도세",
-  description: "양도소득세 얼마 나올까? 매수가·매도가·보유기간만 넣으면 장기보유특별공제와 1세대1주택 비과세가 자동 반영됩니다. 매도 전 확인할 항목까지 정리했습니다.",
+  description: "8억에 산 집을 12억에 팔면 양도세가 얼마일까요? 보유기간에 따른 장기보유특별공제와 1세대 1주택 비과세를 반영해 계산합니다.",
   alternates: { canonical: "https://moduncalc.com/realestate/transfer" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "양도소득세 계산기 - 부동산 양도세",
-    description: "양도소득세 얼마 나올까? 매수가·매도가·보유기간만 넣으면 장기보유특별공제와 1세대1주택 비과세가 자동 반영됩니다. 매도 전 확인할 항목까지 정리했습니다.",
+    description: "8억에 산 집을 12억에 팔면 양도세가 얼마일까요? 보유기간에 따른 장기보유특별공제와 1세대 1주택 비과세를 반영해 계산합니다.",
     url: "https://moduncalc.com/realestate/transfer",
   },
 };

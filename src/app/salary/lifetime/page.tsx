@@ -4,11 +4,11 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoFormula, SeoLink } from "@/components/SeoContent";
 import LifetimeCalc from "./LifetimeCalc";
-export const metadata: Metadata = { title: "평생 근로소득 계산기 - 나는 평생 얼마를 벌까?", description: "은퇴까지 총 얼마를 벌 수 있을까? 현재 월급 기준 평생 근로소득 시뮬레이션. 세전·세후 모두.", alternates: { canonical: "https://moduncalc.com/salary/lifetime" },
+export const metadata: Metadata = { title: "평생 근로소득 계산기 - 나는 평생 얼마를 벌까?", description: "평생 일해서 버는 돈을 세어보면 생각보다 큽니다. 지금 월급과 임금 상승률, 은퇴 나이를 넣으면 세전·세후 평생 소득이 나옵니다. 3%와 5% 차이가 큽니다.", alternates: { canonical: "https://moduncalc.com/salary/lifetime" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "평생 근로소득 계산기 - 나는 평생 얼마를 벌까?",
-    description: "은퇴까지 총 얼마를 벌 수 있을까? 현재 월급 기준 평생 근로소득 시뮬레이션. 세전·세후 모두.",
+    description: "평생 일해서 버는 돈을 세어보면 생각보다 큽니다. 지금 월급과 임금 상승률, 은퇴 나이를 넣으면 세전·세후 평생 소득이 나옵니다. 3%와 5% 차이가 큽니다.",
     url: "https://moduncalc.com/salary/lifetime",
   },};
 export default function Page() {

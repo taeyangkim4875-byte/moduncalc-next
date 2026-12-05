@@ -21,12 +21,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
   const base: Metadata = {
     title: '연봉 실수령액 계산기 · 2026',
-    description: '내 연봉 실수령액은 얼마? 연봉 입력하면 4대보험·소득세 공제 후 월 실수령액과 상위 몇 %인지 바로 확인. 2026 최신 요율.',
+    description: '연봉 5,000만원이면 4대보험·소득세 떼고 매달 얼마 들어올까요? 실수령액과 같은 또래 상위 몇 %인지까지 한 번에 보여드립니다.',
     alternates: { canonical: "https://moduncalc.com/salary" },
     openGraph: {
       ...KO_OPEN_GRAPH,
       title: "2026 연봉 실수령액 계산기 - 4대보험 공제 후 실수령액",
-      description: "연봉만 입력하면 실수령액 + 동 연령대 백분위 바로 확인. 2026 4대보험 요율 반영.",
+      description: "연봉 5,000만원이면 4대보험·소득세 떼고 매달 얼마 들어올까요? 실수령액과 같은 또래 상위 몇 %인지까지 한 번에 보여드립니다.",
       url: "https://moduncalc.com/salary",
     },
   };

@@ -7,12 +7,12 @@ import LunarCalc from "./LunarCalc";
 
 export const metadata: Metadata = {
   title: "음력 양력 변환기 - 음력 양력 날짜 변환 (2026)",
-  description: "음력 날짜를 양력으로, 양력 날짜를 음력으로 변환. 설날, 추석, 음력 생일 양력 날짜를 확인하세요.",
+  description: "설날과 추석이 양력으로 언제인지, 음력 생일이 올해 몇 월 며칠인지. 음력↔양력 변환과 윤달 이야기까지 한 번에 정리했습니다.",
   alternates: { canonical: "https://moduncalc.com/daily/lunar" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "음력 양력 변환기 - 음력 양력 날짜 변환 (2026)",
-    description: "음력 날짜를 양력으로, 양력 날짜를 음력으로 변환. 설날, 추석, 음력 생일 양력 날짜를 확인하세요.",
+    description: "설날과 추석이 양력으로 언제인지, 음력 생일이 올해 몇 월 며칠인지. 음력↔양력 변환과 윤달 이야기까지 한 번에 정리했습니다.",
     url: "https://moduncalc.com/daily/lunar",
   },
 };

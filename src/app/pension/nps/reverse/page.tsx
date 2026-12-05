@@ -7,12 +7,12 @@ import PensionReverse from './PensionReverse';
 
 export const metadata: Metadata = {
   title: '목표 연금액으로 필요 가입기간 역산 - 국민연금 역방향 계산기',
-  description: '월 100만원 연금을 받으려면 몇 년 납입해야 할까? 소득 300만원이면 30년. 목표 연금액으로 필요 가입기간을 역산합니다.',
+  description: '노후에 월 100만원 연금을 받으려면 지금 소득으로 몇 년을 더 내야 하는지. 목표 연금액에서 거꾸로 필요한 가입기간을 계산합니다. 소득별 표도 있습니다.',
   alternates: { canonical: 'https://moduncalc.com/pension/nps/reverse' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '국민연금 목표액 역산하기 (2026)',
-    description: '희망 월 연금액 입력 → 필요 가입기간 역산. 소득별 시뮬레이션 표 포함.',
+    description: '노후에 월 100만원 연금을 받으려면 지금 소득으로 몇 년을 더 내야 하는지. 목표 연금액에서 거꾸로 필요한 가입기간을 계산합니다. 소득별 표도 있습니다.',
     url: 'https://moduncalc.com/pension/nps/reverse',
   },
 };

@@ -9,13 +9,13 @@ import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from "@/components/Json
 export const metadata: Metadata = {
   title: "청년도약계좌 vs 청년미래적금 비교 - 어떤 게 유리할까? (2026)",
   description:
-    "두 상품의 금리, 정부지원, 가입조건을 상세 비교합니다. 청년도약계좌와 청년미래적금 중 나에게 유리한 상품을 찾아보세요.",
+    "청년도약계좌와 청년미래적금, 둘 다 된다면 어디가 유리할까요? 2026년 금리와 정부지원, 가입조건을 같은 표에 놓고 비교했습니다.",
   alternates: { canonical: "https://moduncalc.com/guide/doyak-vs-mirae" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "청년도약계좌 vs 청년미래적금 비교 (2026)",
     description:
-      "금리, 정부지원, 가입조건을 한눈에 비교합니다.",
+      "청년도약계좌와 청년미래적금, 둘 다 된다면 어디가 유리할까요? 2026년 금리와 정부지원, 가입조건을 같은 표에 놓고 비교했습니다.",
     url: "https://moduncalc.com/guide/doyak-vs-mirae",
   },
 };

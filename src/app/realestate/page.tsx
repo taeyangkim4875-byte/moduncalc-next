@@ -7,12 +7,12 @@ import { SeoSection, SeoFaq, SeoList, SeoLink, SeoSource } from "@/components/Se
 
 export const metadata: Metadata = {
   title: '부동산 계산기 모음 - 취득세·등기비용·복비·양도세·전월세 전환',
-  description: '취득세, 등기비용, 중개수수료(복비), 양도소득세, 전월세 전환율, 임대수익률, 청약 가점까지. 집을 사고 팔 때 필요한 계산을 한 곳에서.',
+  description: '집을 살 때, 갖고 있을 때, 팔 때 드는 돈. 취득세·등기비용·복비·양도세·전월세 전환·청약 가점을 한곳에 모았습니다.',
   alternates: { canonical: 'https://moduncalc.com/realestate' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '부동산 계산기 모음 (2026년 기준)',
-    description: '취득세·등기비용·복비·양도세·전월세 전환까지 한 번에 계산하세요.',
+    description: '집을 살 때, 갖고 있을 때, 팔 때 드는 돈. 취득세·등기비용·복비·양도세·전월세 전환·청약 가점을 한곳에 모았습니다.',
     url: 'https://moduncalc.com/realestate',
   },
 };

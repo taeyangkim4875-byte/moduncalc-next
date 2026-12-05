@@ -10,13 +10,13 @@ import { SeoBarChart } from "@/components/SeoChart";
 export const metadata: Metadata = {
   title: "4대보험 완전 정리 - 2026년 요율·계산 방법·혜택",
   description:
-    "국민연금, 건강보험, 고용보험, 산재보험의 요율과 혜택을 총정리합니다. 2026년 변경사항과 절약 팁까지.",
+    "월급에서 4대보험이 얼마나 빠지고, 그 돈으로 무엇을 받는지. 2026년 요율과 사업주 부담, 산재보험까지 항목별로 정리했습니다.",
   alternates: { canonical: "https://moduncalc.com/guide/4-insurance" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "4대보험 완전 정리 - 2026년 요율·계산 방법·혜택",
     description:
-      "국민연금, 건강보험, 고용보험, 산재보험의 요율과 혜택을 총정리합니다.",
+      "월급에서 4대보험이 얼마나 빠지고, 그 돈으로 무엇을 받는지. 2026년 요율과 사업주 부담, 산재보험까지 항목별로 정리했습니다.",
     url: "https://moduncalc.com/guide/4-insurance",
   },
 };

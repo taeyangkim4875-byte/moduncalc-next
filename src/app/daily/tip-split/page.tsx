@@ -8,12 +8,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "모임 정산 계산기 - N분의1 · 차등 정산 · 송금 최소화",
-  description: "회식비·모임비를 참석자별로 깔끔하게 정산하세요. N분의1 균등 분배와 차등 정산, 송금 횟수를 최소화하는 계산까지 지원합니다.",
+  description: "회식비 47만원, 6명인데 한 명은 안 마셨을 때. 균등 분배와 차등 정산, 송금 횟수를 가장 적게 만드는 방법까지 계산해 드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/tip-split" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "모임 정산 계산기 - N분의1 · 차등 정산 · 송금 최소화",
-    description: "회식비·모임비를 참석자별로 깔끔하게 정산하세요. N분의1 균등 분배와 차등 정산, 송금 횟수를 최소화하는 계산까지 지원합니다.",
+    description: "회식비 47만원, 6명인데 한 명은 안 마셨을 때. 균등 분배와 차등 정산, 송금 횟수를 가장 적게 만드는 방법까지 계산해 드립니다.",
     url: "https://moduncalc.com/daily/tip-split",
   },
 };

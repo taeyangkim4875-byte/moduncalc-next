@@ -8,12 +8,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "주식 수익률 계산기 - 손익·물타기 계산",
-  description: "내 주식 수익률은 몇 %? 매수가·현재가만 넣으면 손익이 바로. 물타기 시뮬레이션과, -30%에서 본전까지 40%가 필요한 이유까지 함께 확인하세요.",
+  description: "내 주식 수익률이 몇 %인지, 물타기하면 평단이 얼마로 내려가는지. -30%에서 본전까지 40%가 필요한 이유도 숫자로 보여드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/stock" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "주식 수익률 계산기 - 손익·물타기 계산",
-    description: "내 주식 수익률은 몇 %? 매수가·현재가만 넣으면 손익이 바로. 물타기 시뮬레이션과, -30%에서 본전까지 40%가 필요한 이유까지 함께 확인하세요.",
+    description: "내 주식 수익률이 몇 %인지, 물타기하면 평단이 얼마로 내려가는지. -30%에서 본전까지 40%가 필요한 이유도 숫자로 보여드립니다.",
     url: "https://moduncalc.com/daily/stock",
   },
 };

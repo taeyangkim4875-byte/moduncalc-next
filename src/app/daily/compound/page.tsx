@@ -4,11 +4,11 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import CompoundCalc from "./CompoundCalc";
-export const metadata: Metadata = { title: "복리 계산기 - 원금 · 이자 · 투자 기간별 수익 시뮬레이션", description: "1,000만원을 10년 투자하면 얼마 될까? 복리 수익 시뮬레이션 + 72의 법칙. 월 적립도 가능.", alternates: { canonical: "https://moduncalc.com/daily/compound" },
+export const metadata: Metadata = { title: "복리 계산기 - 원금 · 이자 · 투자 기간별 수익 시뮬레이션", description: "1,000만원을 연 7%로 10년 굴리면 약 1,970만원이 됩니다. 복리 수익과 72의 법칙을 같이 보여드리고, 매달 적립하는 경우도 계산합니다.", alternates: { canonical: "https://moduncalc.com/daily/compound" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "복리 계산기 - 원금 · 이자 · 투자 기간별 수익 시뮬레이션",
-    description: "1,000만원을 10년 투자하면 얼마 될까? 복리 수익 시뮬레이션 + 72의 법칙. 월 적립도 가능.",
+    description: "1,000만원을 연 7%로 10년 굴리면 약 1,970만원이 됩니다. 복리 수익과 72의 법칙을 같이 보여드리고, 매달 적립하는 경우도 계산합니다.",
     url: "https://moduncalc.com/daily/compound",
   },};
 export default function Page() { return <PageLayout eyebrow="투자 계산" title="복리 계산기" description="원금, 연이율, 투자 기간을 입력하면 복리 수익과 72의 법칙 결과를 보여드립니다.">

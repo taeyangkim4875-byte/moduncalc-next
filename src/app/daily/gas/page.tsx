@@ -7,12 +7,12 @@ import GasCalc from "./GasCalc";
 
 export const metadata: Metadata = {
   title: "도시가스 요금 계산기 - 난방비·가스비 자동 계산 (2026)",
-  description: "월 도시가스 사용량으로 가스요금을 계산하세요. 난방용·취사용 구분, MJ 기준 요금 자동 계산. 겨울 난방비 미리 확인.",
+  description: "겨울 난방비가 얼마 나올지 미리 알고 싶을 때. 월 사용량과 난방·취사 구분으로 도시가스 요금을 MJ 기준으로 계산해 드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/gas" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "도시가스 요금 계산기 - 난방비·가스비 자동 계산 (2026)",
-    description: "월 도시가스 사용량으로 가스요금을 계산하세요. 난방용·취사용 구분, MJ 기준 요금 자동 계산. 겨울 난방비 미리 확인.",
+    description: "겨울 난방비가 얼마 나올지 미리 알고 싶을 때. 월 사용량과 난방·취사 구분으로 도시가스 요금을 MJ 기준으로 계산해 드립니다.",
     url: "https://moduncalc.com/daily/gas",
   },
 };

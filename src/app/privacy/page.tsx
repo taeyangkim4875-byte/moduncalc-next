@@ -6,12 +6,12 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "개인정보처리방침 - 모든 계산기",
-  description: "모든 계산기(moduncalc.com)의 개인정보처리방침입니다. 수집하는 정보와 목적, 보유 기간, 쿠키와 구글 애널리틱스·애드센스 이용 내역, 이용자 권리와 행사 방법을 안내합니다.",
+  description: "이 사이트가 어떤 정보를 받고, 얼마나 보관하고, 쿠키와 구글 애널리틱스·애드센스를 어떻게 쓰는지. 내 정보를 달라고 할 때의 절차까지 적었습니다.",
   alternates: { canonical: "https://moduncalc.com/privacy" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "개인정보처리방침 - 모든 계산기",
-    description: "모든 계산기(moduncalc.com)의 개인정보처리방침입니다. 수집하는 정보와 목적, 보유 기간, 쿠키와 구글 애널리틱스·애드센스 이용 내역, 이용자 권리와 행사 방법을 안내합니다.",
+    description: "이 사이트가 어떤 정보를 받고, 얼마나 보관하고, 쿠키와 구글 애널리틱스·애드센스를 어떻게 쓰는지. 내 정보를 달라고 할 때의 절차까지 적었습니다.",
     url: "https://moduncalc.com/privacy",
   },
 };

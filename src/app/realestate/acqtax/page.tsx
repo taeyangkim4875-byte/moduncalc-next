@@ -21,12 +21,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
   const base: Metadata = {
     title: "취득세 계산기 - 주택 매매 취득세·농특세·교육세",
-    description: "집 사면 취득세 얼마? 매매가와 주택 수만 넣으면 취득세·농어촌특별세·지방교육세가 한 번에 나옵니다. 6억~9억 구간 세율 계산식까지 정리했습니다.",
+    description: "6억짜리 집을 사면 취득세가 얼마일까요? 매매가와 주택 수만 넣으면 취득세·농어촌특별세·지방교육세가 나옵니다. 6억~9억 구간 계산식까지 정리했습니다.",
     alternates: { canonical: "https://moduncalc.com/realestate/acqtax" },
     openGraph: {
       ...KO_OPEN_GRAPH,
       title: "취득세 계산기 - 주택 매매 취득세·농특세·교육세 (2026)",
-      description: "주택 매매가와 주택 수를 입력하면 취득세·농어촌특별세·지방교육세를 자동 계산. 다주택 중과세율 반영.",
+      description: "6억짜리 집을 사면 취득세가 얼마일까요? 매매가와 주택 수만 넣으면 취득세·농어촌특별세·지방교육세가 나옵니다. 6억~9억 구간 계산식까지 정리했습니다.",
       url: "https://moduncalc.com/realestate/acqtax",
     },
   };

@@ -8,12 +8,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "비트코인 수익률 계산기 - 가상자산 투자 손익 계산",
-  description: "매수가와 현재가만 넣으면 비트코인·가상자산 수익률이 바로. 투자금·수량·거래 수수료를 반영하고, 물타기 시뮬레이션과 가상자산 과세까지 확인하세요.",
+  description: "매수가와 현재가만 넣으면 비트코인 수익률이 바로 나옵니다. 거래 수수료까지 반영한 실수익과 물타기 후 평단, 2026년 과세 기준까지 함께 다룹니다.",
   alternates: { canonical: "https://moduncalc.com/daily/crypto" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "비트코인 수익률 계산기 - 가상자산 투자 손익 계산",
-    description: "매수가와 현재가만 넣으면 비트코인·가상자산 수익률이 바로. 투자금·수량·거래 수수료를 반영하고, 물타기 시뮬레이션과 가상자산 과세까지 확인하세요.",
+    description: "매수가와 현재가만 넣으면 비트코인 수익률이 바로 나옵니다. 거래 수수료까지 반영한 실수익과 물타기 후 평단, 2026년 과세 기준까지 함께 다룹니다.",
     url: "https://moduncalc.com/daily/crypto",
   },
 };

@@ -9,9 +9,9 @@ import SeriesLinks from '@/components/SeriesLinks';
 
 export const metadata: Metadata = {
   title: "적금 이자 계산기 - 예금·적금 만기 수령액",
-  description: "적금·예금 만기 수령액을 자동 계산합니다. 월 납입액, 이자율, 기간, 이자과세를 입력하면 세후 수령액을 바로 확인하세요.",
+  description: "월 50만원씩 3년 적금이면 만기에 얼마 받는지, 이자와 15.4% 세금을 빼고 계산합니다. 단리·복리와 비과세 상품도 넣어볼 수 있습니다.",
   alternates: { canonical: "https://moduncalc.com/savings/interest" },
-  openGraph: { ...KO_OPEN_GRAPH, title: "적금·예금 이자 계산기 - 만기 수령액 자동 계산 (2026)", description: "월 납입액, 이자율, 기간 입력하면 세후 만기 수령액을 바로 계산. 단리·복리, 일반과세·비과세 지원.", url: "https://moduncalc.com/savings/interest" },
+  openGraph: { ...KO_OPEN_GRAPH, title: "적금·예금 이자 계산기 - 만기 수령액 자동 계산 (2026)", description: "월 50만원씩 3년 적금이면 만기에 얼마 받는지, 이자와 15.4% 세금을 빼고 계산합니다. 단리·복리와 비과세 상품도 넣어볼 수 있습니다.", url: "https://moduncalc.com/savings/interest" },
 };
 
 export default function Page() {

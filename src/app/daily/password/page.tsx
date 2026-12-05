@@ -8,12 +8,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "비밀번호 생성기 - 안전한 랜덤 비밀번호 만들기",
-  description: "해킹에 안전한 랜덤 비밀번호를 1초 만에 생성합니다. 길이·특수문자·숫자 조합을 설정하고 강도를 바로 확인하세요. 길이별 해독 소요시간도 함께 정리했습니다.",
+  description: "같은 비밀번호를 5년째 쓰고 있다면. 길이와 문자 조합으로 랜덤 비밀번호를 만들고, 그 비밀번호가 뚫리는 데 걸리는 시간까지 보여드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/password" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "비밀번호 생성기 - 안전한 랜덤 비밀번호 만들기",
-    description: "강력한 랜덤 비밀번호를 즉시 생성. 길이, 대소문자, 숫자, 특수문자 옵션 설정. 비밀번호 강도 표시.",
+    description: "같은 비밀번호를 5년째 쓰고 있다면. 길이와 문자 조합으로 랜덤 비밀번호를 만들고, 그 비밀번호가 뚫리는 데 걸리는 시간까지 보여드립니다.",
     url: "https://moduncalc.com/daily/password",
   },
 };

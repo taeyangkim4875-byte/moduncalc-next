@@ -8,12 +8,12 @@ import { SeoBarChart } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
   title: "전기차 보조금 계산 방법 - 국고·지자체 이중 구조와 확인 경로",
-  description: "전기차 보조금은 국고와 지자체에서 따로 나옵니다. 금액이 미리 정해지지 않는 이유, 계산 순서, 공고를 확인하는 경로와 신청에서 놓치기 쉬운 조건을 정리했습니다.",
+  description: "전기차 보조금은 국고와 지자체에서 따로 나옵니다. 금액이 미리 정해지지 않는 이유와 계산 순서, 공고를 찾는 경로, 놓치기 쉬운 조건까지 짚었습니다.",
   alternates: { canonical: "https://moduncalc.com/guide/ev-subsidy" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "전기차 보조금 계산 방법 - 금액보다 구조를 봐야 합니다",
-    description: "국고와 지자체 이중 구조, 계산 순서, 공고 확인 경로.",
+    description: "전기차 보조금은 국고와 지자체에서 따로 나옵니다. 금액이 미리 정해지지 않는 이유와 계산 순서, 공고를 찾는 경로, 놓치기 쉬운 조건까지 짚었습니다.",
     url: "https://moduncalc.com/guide/ev-subsidy",
   },
 };

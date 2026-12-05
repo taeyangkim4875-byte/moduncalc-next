@@ -9,9 +9,9 @@ import SeriesLinks from '@/components/SeriesLinks';
 
 export const metadata: Metadata = {
   title: '연봉 실수령액표 · 2026',
-  description: '연봉 2,000만~1.5억까지 월 실수령액을 한눈에 비교. 4대보험·소득세 공제 후 내 연봉은 월 얼마?',
+  description: '연봉 2,000만원부터 1.5억까지, 월 실수령액을 표로 늘어놓았습니다. 줄을 누르면 4대보험과 소득세가 얼마씩 빠지는지 나옵니다.',
   alternates: { canonical: "https://moduncalc.com/salary/table" },
-  openGraph: { ...KO_OPEN_GRAPH, title: "2026 연봉 실수령액표 - 2천만~1.5억 한눈에 비교", description: "연봉별 월 실수령액을 한눈에 비교. 4대보험·소득세 공제 후 실수령액 표. 2026년 최신 요율 반영.", url: "https://moduncalc.com/salary/table" },
+  openGraph: { ...KO_OPEN_GRAPH, title: "2026 연봉 실수령액표 - 2천만~1.5억 한눈에 비교", description: "연봉 2,000만원부터 1.5억까지, 월 실수령액을 표로 늘어놓았습니다. 줄을 누르면 4대보험과 소득세가 얼마씩 빠지는지 나옵니다.", url: "https://moduncalc.com/salary/table" },
 };
 
 export default function NetPayTablePage() {

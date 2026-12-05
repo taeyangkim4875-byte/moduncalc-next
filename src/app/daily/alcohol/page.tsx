@@ -4,11 +4,11 @@ import PageLayout from "@/components/PageLayout";
 import { SeoSource, SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import AlcoholCalc from "./AlcoholCalc";
-export const metadata: Metadata = { title: "음주 후 운전 가능 시간 계산기 - 혈중알코올 분해 시간", description: "소주 한 병 마셨는데 언제 운전 가능? 음주량·체중 입력하면 혈중알코올 분해 시간 바로 계산.", alternates: { canonical: "https://moduncalc.com/daily/alcohol" },
+export const metadata: Metadata = { title: "음주 후 운전 가능 시간 계산기 - 혈중알코올 분해 시간", description: "소주 한 병 마셨는데 언제 운전 가능? 음주량과 체중으로 혈중알코올 분해 시간을 계산합니다. 위드마크 공식이 어디까지 맞는지도 적었습니다.", alternates: { canonical: "https://moduncalc.com/daily/alcohol" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "음주 후 운전 가능 시간 계산기 - 혈중알코올 분해 시간",
-    description: "소주 한 병 마셨는데 언제 운전 가능? 음주량·체중 입력하면 혈중알코올 분해 시간 바로 계산.",
+    description: "소주 한 병 마셨는데 언제 운전 가능? 음주량과 체중으로 혈중알코올 분해 시간을 계산합니다. 위드마크 공식이 어디까지 맞는지도 적었습니다.",
     url: "https://moduncalc.com/daily/alcohol",
   },};
 export default function Page() { return <PageLayout eyebrow="음주 계산" title="음주 후 운전 가능 시간 계산기" description="음주량, 체중, 성별을 입력하면 혈중알코올농도와 운전 가능 시간을 추정합니다.">

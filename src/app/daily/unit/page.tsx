@@ -7,12 +7,12 @@ import UnitCalc from "./UnitCalc";
 
 export const metadata: Metadata = {
   title: "단위 변환기 - 길이·무게·온도·면적 한번에 변환",
-  description: "1인치는 몇 cm? 1파운드는 몇 kg? 화씨 100도는 섭씨 몇 도? 길이·무게·온도·면적 단위를 한번에 변환하세요.",
+  description: "1인치는 2.54cm, 1파운드는 0.4536kg, 화씨 100도는 섭씨 37.8도. 길이·무게·온도·면적을 한 화면에서 바꿔 드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/unit" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "단위 변환기 - 길이·무게·온도·면적 한번에 변환",
-    description: "1인치는 몇 cm? 1파운드는 몇 kg? 화씨 100도는 섭씨 몇 도? 길이·무게·온도·면적 단위를 한번에 변환하세요.",
+    description: "1인치는 2.54cm, 1파운드는 0.4536kg, 화씨 100도는 섭씨 37.8도. 길이·무게·온도·면적을 한 화면에서 바꿔 드립니다.",
     url: "https://moduncalc.com/daily/unit",
   },
 };

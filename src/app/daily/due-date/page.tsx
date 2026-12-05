@@ -4,11 +4,11 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink, SeoFormula } from "@/components/SeoContent";
 import DueDateCalc from "./DueDateCalc";
-export const metadata: Metadata = { title: "출산 예정일 계산기 - 임신 주수 · 예정일 자동 계산", description: "마지막 생리 시작일로 출산 예정일과 현재 임신 주수를 계산하세요. 주요 검진 일정도 안내합니다.", alternates: { canonical: "https://moduncalc.com/daily/due-date" },
+export const metadata: Metadata = { title: "출산 예정일 계산기 - 임신 주수 · 예정일 자동 계산", description: "마지막 생리 시작일만 알면 출산 예정일과 지금 임신 몇 주인지 나옵니다. 네겔레 공식의 한계와 주수별 검진 일정도 함께 정리했습니다.", alternates: { canonical: "https://moduncalc.com/daily/due-date" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "출산 예정일 계산기 - 임신 주수 · 예정일 자동 계산",
-    description: "마지막 생리 시작일로 출산 예정일과 현재 임신 주수를 계산하세요. 주요 검진 일정도 안내합니다.",
+    description: "마지막 생리 시작일만 알면 출산 예정일과 지금 임신 몇 주인지 나옵니다. 네겔레 공식의 한계와 주수별 검진 일정도 함께 정리했습니다.",
     url: "https://moduncalc.com/daily/due-date",
   },};
 export default function Page() { return <PageLayout eyebrow="출산 계산" title="출산 예정일 계산기" description="마지막 생리일 또는 배란일로 출산 예정일과 현재 임신 주수를 계산합니다.">

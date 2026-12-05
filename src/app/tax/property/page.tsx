@@ -18,12 +18,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
   const base: Metadata = {
     title: "종합부동산세 계산기 - 1주택·다주택 종부세 시뮬레이션 (2026)",
-    description: "공시가격 입력하면 종부세 바로 계산. 1세대 1주택 공제 12억, 일반 9억. 공정시장가액비율 60% 반영.",
+    description: "공시가격 15억짜리 아파트, 종부세가 얼마일까요? 1주택 공제 12억과 공정시장가액비율 60%를 반영해 종부세와 농특세를 계산합니다.",
     alternates: { canonical: "https://moduncalc.com/tax/property" },
     openGraph: {
       ...KO_OPEN_GRAPH,
       title: "종합부동산세 계산기 - 1주택·다주택 종부세 시뮬레이션 (2026)",
-      description: "주택 공시가격을 입력하면 종합부동산세와 농어촌특별세를 자동 계산. 2026년 공정시장가액비율 60% 반영.",
+      description: "공시가격 15억짜리 아파트, 종부세가 얼마일까요? 1주택 공제 12억과 공정시장가액비율 60%를 반영해 종부세와 농특세를 계산합니다.",
       url: "https://moduncalc.com/tax/property",
     },
   };

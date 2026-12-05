@@ -10,12 +10,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "연차 계산기 - 입사일 기준 연차 일수 자동 계산",
-  description: "내 연차 며칠 남았을까? 입사일만 입력하면 발생 연차·잔여 연차 바로 확인. 근로기준법 기준.",
+  description: "입사일만 넣으면 올해 연차가 며칠 생겼는지, 얼마나 남았는지 나옵니다. 근로기준법 기준으로 1년 미만과 1년 이상을 나눠 계산합니다.",
   alternates: { canonical: "https://moduncalc.com/salary/annual" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "연차 계산기 - 입사일 기준 연차 일수 자동 계산",
-    description: "내 연차 며칠 남았을까? 입사일만 입력하면 발생 연차·잔여 연차 바로 확인. 근로기준법 기준.",
+    description: "입사일만 넣으면 올해 연차가 며칠 생겼는지, 얼마나 남았는지 나옵니다. 근로기준법 기준으로 1년 미만과 1년 이상을 나눠 계산합니다.",
     url: "https://moduncalc.com/salary/annual",
   },
 };

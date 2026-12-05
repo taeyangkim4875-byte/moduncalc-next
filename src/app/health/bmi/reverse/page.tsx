@@ -7,9 +7,9 @@ import BmiReverse from './BmiReverse';
 
 export const metadata: Metadata = {
   title: '목표 BMI 달성 체중 계산기 - BMI 역방향 계산',
-  description: '원하는 BMI를 달성하려면 몇 kg이어야 하는지 계산합니다. 170cm 정상 체중은 53.5~66.5kg. 키별 목표 체중표 포함.',
+  description: '170cm에서 정상 체중은 53.5~66.5kg입니다. 목표 BMI를 정하면 거기에 맞는 체중이 몇 kg인지 역산해 드립니다. 키별 목표 체중표도 있습니다.',
   alternates: { canonical: 'https://moduncalc.com/health/bmi/reverse' },
-  openGraph: { ...KO_OPEN_GRAPH, title: '목표 BMI 달성 체중 계산 (아시아태평양 기준)', description: '목표 BMI 입력 → 필요 체중 역산. 키별 정상 체중 범위도 함께 확인.', url: 'https://moduncalc.com/health/bmi/reverse' },
+  openGraph: { ...KO_OPEN_GRAPH, title: '목표 BMI 달성 체중 계산 (아시아태평양 기준)', description: '170cm에서 정상 체중은 53.5~66.5kg입니다. 목표 BMI를 정하면 거기에 맞는 체중이 몇 kg인지 역산해 드립니다. 키별 목표 체중표도 있습니다.', url: 'https://moduncalc.com/health/bmi/reverse' },
 };
 
 export default function Page() {

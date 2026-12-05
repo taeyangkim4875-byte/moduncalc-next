@@ -7,12 +7,12 @@ import PaintCalc from "./PaintCalc";
 
 export const metadata: Metadata = {
   title: "페인트 벽지 계산기 - 방 면적에 필요한 자재량 계산",
-  description: "방 크기를 입력하면 필요한 페인트량(L)과 벽지 롤 수를 자동 계산. 셀프 인테리어 필수 도구.",
+  description: "방 하나 칠하는 데 페인트가 몇 L 필요한지, 벽지가 몇 롤인지. 도포 횟수와 손실률까지 넣어서 셀프 인테리어 자재비를 잡아 드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/paint" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "페인트 벽지 계산기 - 방 면적에 필요한 자재량 계산",
-    description: "방 크기를 입력하면 필요한 페인트량(L)과 벽지 롤 수를 자동 계산. 셀프 인테리어 필수 도구.",
+    description: "방 하나 칠하는 데 페인트가 몇 L 필요한지, 벽지가 몇 롤인지. 도포 횟수와 손실률까지 넣어서 셀프 인테리어 자재비를 잡아 드립니다.",
     url: "https://moduncalc.com/daily/paint",
   },
 };

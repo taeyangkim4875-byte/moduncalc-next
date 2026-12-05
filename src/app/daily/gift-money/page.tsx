@@ -8,12 +8,12 @@ import GiftMoneyCalc from './GiftMoneyCalc';
 export const metadata: Metadata = {
   title: '축의금 계산기 - 관계·식대로 적정 범위 확인',
   description:
-    '친구 결혼식 축의금 얼마 내야 할까? 관계와 참석 여부, 예식장 식대를 넣으면 근거와 함께 범위를 알려드려요. 인크루트 설문과 한국소비자원 식대 조사 기준.',
+    '친구 결혼식에 축의금 얼마가 적당할까요? 관계와 식대를 넣으면 근거와 함께 범위를 알려드립니다. 정답은 없지만 기준선은 있습니다.',
   alternates: { canonical: 'https://moduncalc.com/daily/gift-money' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '축의금 계산기 - 관계·식대로 적정 범위 확인',
-    description: '설문 데이터와 예식장 식대를 근거로 축의금 범위를 판단해 드려요.',
+    description: '친구 결혼식에 축의금 얼마가 적당할까요? 관계와 식대를 넣으면 근거와 함께 범위를 알려드립니다. 정답은 없지만 기준선은 있습니다.',
     url: 'https://moduncalc.com/daily/gift-money',
   },
 };

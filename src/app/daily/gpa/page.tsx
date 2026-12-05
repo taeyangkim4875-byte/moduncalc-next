@@ -8,12 +8,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "학점 계산기 - GPA 평점 계산 (4.5 만점)",
-  description: "과목별 학점과 성적을 입력하면 4.5 만점 기준 평균 평점(GPA)을 자동 계산합니다. 전공/교양 구분 가능.",
+  description: "과목별 학점과 성적만 넣으면 4.5 만점 GPA가 나옵니다. 전공과 교양을 나눠 계산하고, 재수강 한 과목이 평점을 얼마나 올리는지도 보여드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/gpa" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "학점 계산기 - GPA 평점 계산 (4.5 만점)",
-    description: "과목별 학점과 성적을 입력하면 4.5 만점 기준 평균 평점(GPA)을 자동 계산합니다. 전공/교양 구분 가능.",
+    description: "과목별 학점과 성적만 넣으면 4.5 만점 GPA가 나옵니다. 전공과 교양을 나눠 계산하고, 재수강 한 과목이 평점을 얼마나 올리는지도 보여드립니다.",
     url: "https://moduncalc.com/daily/gpa",
   },
 };

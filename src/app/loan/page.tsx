@@ -20,12 +20,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
   const base: Metadata = {
     title: "대출 이자 계산기 - 원리금균등·원금균등 상환",
-    description: "대출 월 납입액 얼마? 원리금균등 vs 원금균등 비교, 총 이자 차이까지 한눈에. 거치기간 포함.",
+    description: "3억을 30년 원리금균등으로 빌리면 월 얼마일까요? 원금균등과 나란히 놓고 월 납입액과 총 이자 차이를 비교합니다. 거치기간도 넣을 수 있습니다.",
     alternates: { canonical: "https://moduncalc.com/loan" },
     openGraph: {
       ...KO_OPEN_GRAPH,
       title: "대출 이자 계산기 - 원리금균등 vs 원금균등 비교 (2026)",
-      description: "대출 금액·금리·기간 입력하면 월 납입액과 총 이자를 원리금균등·원금균등으로 비교. 거치기간 포함.",
+      description: "3억을 30년 원리금균등으로 빌리면 월 얼마일까요? 원금균등과 나란히 놓고 월 납입액과 총 이자 차이를 비교합니다. 거치기간도 넣을 수 있습니다.",
       url: "https://moduncalc.com/loan",
     },
   };

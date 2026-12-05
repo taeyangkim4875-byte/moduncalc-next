@@ -9,7 +9,7 @@ import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from "@/components/Json
 export const metadata: Metadata = {
   title: "연말정산 초보 가이드 - 환급 많이 받는 법 (2026년 귀속)",
   description:
-    "연말정산 절차와 공제 항목을 초보자도 이해하기 쉽게 정리합니다. 소득공제, 세액공제, 신용카드, 의료비, 월세 공제까지.",
+    "13월의 월급을 조금이라도 더 받으려면 연말정산에서 뭘 챙겨야 할지. 소득공제와 세액공제, 신용카드·의료비·월세 공제를 처음 하는 사람 눈높이로 풀었습니다.",
   alternates: {
     canonical: "https://moduncalc.com/guide/year-end-tax",
     languages: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     ...KO_OPEN_GRAPH,
     title: "연말정산 초보 가이드 (2026년 귀속)",
     description:
-      "환급 많이 받는 법을 초보자도 이해하기 쉽게 정리합니다.",
+      "13월의 월급을 조금이라도 더 받으려면 연말정산에서 뭘 챙겨야 할지. 소득공제와 세액공제, 신용카드·의료비·월세 공제를 처음 하는 사람 눈높이로 풀었습니다.",
     url: "https://moduncalc.com/guide/year-end-tax",
   },
 };

@@ -8,12 +8,12 @@ import CommissionCalc from "./CommissionCalc";
 
 export const metadata: Metadata = {
   title: "복비 계산기 - 부동산 중개수수료",
-  description: "복비(중개수수료) 얼마 내야 하나? 매매가·전세가 입력하면 수수료 바로 계산. 부가세 포함.",
+  description: "6억짜리 집을 사고팔면 복비가 얼마인지, 중개보수 요율표로 계산합니다. 매매·전세·월세별 요율과 부가세까지 붙여서 실제로 낼 금액을 보여드립니다.",
   alternates: { canonical: "https://moduncalc.com/realestate/commission" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "복비 계산기 - 부동산 중개수수료",
-    description: "복비(중개수수료) 얼마 내야 하나? 매매가·전세가 입력하면 수수료 바로 계산. 부가세 포함.",
+    description: "6억짜리 집을 사고팔면 복비가 얼마인지, 중개보수 요율표로 계산합니다. 매매·전세·월세별 요율과 부가세까지 붙여서 실제로 낼 금액을 보여드립니다.",
     url: "https://moduncalc.com/realestate/commission",
   },
 };

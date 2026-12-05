@@ -7,12 +7,12 @@ import SubscriptionCalc from "./SubscriptionCalc";
 
 export const metadata: Metadata = {
   title: "청약 가점 계산기 - 무주택 · 부양가족 · 청약통장 가점 (2026)",
-  description: "청약 가점을 자동 계산합니다. 무주택 기간, 부양가족 수, 청약통장 가입 기간별 점수 확인.",
+  description: "청약 가점 84점 만점, 내 점수가 몇 점인지. 무주택 기간과 부양가족 수, 통장 가입 기간으로 계산합니다. 1점 차이로 당락이 갈립니다.",
   alternates: { canonical: "https://moduncalc.com/realestate/subscription" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "청약 가점 계산기 - 무주택 · 부양가족 · 청약통장 가점 (2026)",
-    description: "청약 가점을 자동 계산합니다. 무주택 기간, 부양가족 수, 청약통장 가입 기간별 점수 확인.",
+    description: "청약 가점 84점 만점, 내 점수가 몇 점인지. 무주택 기간과 부양가족 수, 통장 가입 기간으로 계산합니다. 1점 차이로 당락이 갈립니다.",
     url: "https://moduncalc.com/realestate/subscription",
   },
 };

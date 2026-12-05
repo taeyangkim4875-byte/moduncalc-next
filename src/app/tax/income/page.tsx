@@ -9,9 +9,9 @@ import IncomeTaxCalc from "./IncomeTaxCalc";
 
 export const metadata: Metadata = {
   title: "종합소득세 계산기 - 2026 누진세율",
-  description: "종합소득세 얼마 나올까? 소득 입력하면 8구간 누진세율 자동 적용. 실효세율·인적공제까지 바로 확인.",
+  description: "종합소득 5,000만원이면 세금이 얼마일까요? 8구간 누진세율을 적용해 소득세와 지방소득세를 계산하고, 실효세율이 얼마인지 보여드립니다.",
   alternates: { canonical: "https://moduncalc.com/tax/income" },
-  openGraph: { ...KO_OPEN_GRAPH, title: "종합소득세 계산기 - 2026 누진세율 8구간 자동 계산", description: "과세표준 입력하면 소득세·지방소득세를 8구간 누진세율로 자동 계산. 인적공제, 실효세율 확인.", url: "https://moduncalc.com/tax/income" },
+  openGraph: { ...KO_OPEN_GRAPH, title: "종합소득세 계산기 - 2026 누진세율 8구간 자동 계산", description: "종합소득 5,000만원이면 세금이 얼마일까요? 8구간 누진세율을 적용해 소득세와 지방소득세를 계산하고, 실효세율이 얼마인지 보여드립니다.", url: "https://moduncalc.com/tax/income" },
 };
 
 export default function Page() {

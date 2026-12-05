@@ -8,12 +8,12 @@ import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
   title: "전기차 겨울 전비 - 왜 20~30% 떨어지고 비용은 얼마나 늘어나나",
-  description: "겨울에 전기차 전비가 떨어지는 두 가지 이유, 100km당 충전비가 얼마나 올라가는지, 그리고 주행거리 손실을 줄이는 실제 방법을 계산과 함께 정리했습니다.",
+  description: "겨울에 전기차 전비가 20~30% 떨어지는 건 배터리 용량이 아니라 효율 때문입니다. 100km당 충전비가 얼마나 오르는지 계산해 정리했습니다.",
   alternates: { canonical: "https://moduncalc.com/guide/ev-winter" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "전기차 겨울 전비 - 떨어지는 이유와 비용 차이",
-    description: "전비 20~30% 하락이 100km당 비용과 주행거리에 미치는 영향.",
+    description: "겨울에 전기차 전비가 20~30% 떨어지는 건 배터리 용량이 아니라 효율 때문입니다. 100km당 충전비가 얼마나 오르는지 계산해 정리했습니다.",
     url: "https://moduncalc.com/guide/ev-winter",
   },
 };

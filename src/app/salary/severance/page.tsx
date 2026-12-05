@@ -8,12 +8,12 @@ import SeveranceCalc from "./SeveranceCalc";
 
 export const metadata: Metadata = {
   title: "퇴직금 계산기 - 예상 퇴직금 조회",
-  description: "퇴직금 얼마 받을까? 입사일·퇴사일·월급만 넣으면 평균임금 기준 예상 퇴직금이 바로. 1년 이상 근무 요건과 퇴직소득세까지 함께 확인하세요.",
+  description: "3년 일하고 그만두면 퇴직금이 얼마인지, 입사일·퇴사일·월급으로 계산합니다. 평균임금 기준 퇴직금과 퇴직소득세까지 빼서 보여드립니다.",
   alternates: { canonical: "https://moduncalc.com/salary/severance" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "퇴직금 계산기 - 예상 퇴직금 조회",
-    description: "퇴직금 얼마 받을까? 입사일·퇴사일·월급만 넣으면 평균임금 기준 예상 퇴직금이 바로. 1년 이상 근무 요건과 퇴직소득세까지 함께 확인하세요.",
+    description: "3년 일하고 그만두면 퇴직금이 얼마인지, 입사일·퇴사일·월급으로 계산합니다. 평균임금 기준 퇴직금과 퇴직소득세까지 빼서 보여드립니다.",
     url: "https://moduncalc.com/salary/severance",
   },
 };

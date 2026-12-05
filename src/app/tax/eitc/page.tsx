@@ -19,12 +19,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
   const base: Metadata = {
     title: "근로장려금 계산기 - 자녀장려금 포함 예상 수령액 (2026)",
-    description: "2026년 근로장려금·자녀장려금 얼마 받을까? 총급여와 가구 유형만 입력하면 예상 지급액 바로 확인. 재산 감액까지 반영.",
+    description: "총급여 2,200만원 단독가구라면 근로장려금이 얼마 나오는지, 가구 유형과 재산으로 계산합니다. 자녀장려금과 재산 감액까지 반영합니다.",
     alternates: { canonical: "https://moduncalc.com/tax/eitc" },
     openGraph: {
       ...KO_OPEN_GRAPH,
       title: "근로장려금 계산기 - 자녀장려금 포함 예상 수령액 (2026)",
-      description: "총급여·가구 유형·재산을 입력하면 근로장려금과 자녀장려금 예상액을 바로 계산. 2026년 기준.",
+      description: "총급여 2,200만원 단독가구라면 근로장려금이 얼마 나오는지, 가구 유형과 재산으로 계산합니다. 자녀장려금과 재산 감액까지 반영합니다.",
       url: "https://moduncalc.com/tax/eitc",
     },
   };

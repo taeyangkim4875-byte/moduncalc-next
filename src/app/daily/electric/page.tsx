@@ -9,12 +9,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "전기요금 계산기 - 2026 누진제 요금 계산",
-  description: "2026년 전기요금 누진제 기준으로 월 전기요금을 계산합니다. 사용량과 시기를 입력하면 구간별 요금과 총 납부액을 확인하세요.",
+  description: "여름에 에어컨 좀 틀었다고 전기요금이 두 배가 되죠. 2026년 누진제 구간별로 얼마씩 붙는지, 1kWh 차이로 요금이 얼마나 뛰는지 보여드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/electric" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "전기요금 계산기 - 2026 누진제 요금 계산",
-    description: "2026년 전기요금 누진제 기준으로 월 전기요금을 계산합니다. 사용량과 시기를 입력하면 구간별 요금과 총 납부액을 확인하세요.",
+    description: "여름에 에어컨 좀 틀었다고 전기요금이 두 배가 되죠. 2026년 누진제 구간별로 얼마씩 붙는지, 1kWh 차이로 요금이 얼마나 뛰는지 보여드립니다.",
     url: "https://moduncalc.com/daily/electric",
   },
 };

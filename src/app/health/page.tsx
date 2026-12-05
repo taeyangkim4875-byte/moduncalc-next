@@ -7,12 +7,12 @@ import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/S
 
 export const metadata: Metadata = {
   title: '건강 계산기 모음 - BMI·기초대사량·체지방률·칼로리·수면',
-  description: 'BMI 체질량지수, 기초대사량(BMR), 체지방률, 하루 칼로리, 수면 사이클, 물 섭취량까지. 아시아태평양 기준을 적용한 무료 건강 계산기.',
+  description: 'BMI, 기초대사량, 체지방률, 하루 칼로리, 수면 주기, 물 섭취량. 다이어트와 건강검진 시즌에 쓰는 계산기를 한국 기준으로 모았습니다.',
   alternates: { canonical: 'https://moduncalc.com/health' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '건강 계산기 모음',
-    description: 'BMI·기초대사량·체지방률·칼로리·수면·물 섭취량을 한 곳에서.',
+    description: 'BMI, 기초대사량, 체지방률, 하루 칼로리, 수면 주기, 물 섭취량. 다이어트와 건강검진 시즌에 쓰는 계산기를 한국 기준으로 모았습니다.',
     url: 'https://moduncalc.com/health',
   },
 };

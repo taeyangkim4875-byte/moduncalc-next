@@ -7,12 +7,12 @@ import AnniversaryCalc from "./AnniversaryCalc";
 
 export const metadata: Metadata = {
   title: "기념일 계산기 - 연애 100일·200일·1000일 자동 계산",
-  description: "사귄 날짜를 입력하면 100일, 200일, 300일, 500일, 1000일 기념일을 자동 계산합니다. 다음 기념일까지 남은 일수도 확인.",
+  description: "사귄 날 100일, 200일, 1000일이 언제인지 헷갈릴 때. 시작일만 넣으면 다음 기념일까지 남은 날짜와 D-day를 세어 줍니다.",
   alternates: { canonical: "https://moduncalc.com/daily/anniversary" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "기념일 계산기 - 연애 100일·200일·1000일 자동 계산",
-    description: "사귄 날짜를 입력하면 100일, 200일, 300일, 500일, 1000일 기념일을 자동 계산합니다. 다음 기념일까지 남은 일수도 확인.",
+    description: "사귄 날 100일, 200일, 1000일이 언제인지 헷갈릴 때. 시작일만 넣으면 다음 기념일까지 남은 날짜와 D-day를 세어 줍니다.",
     url: "https://moduncalc.com/daily/anniversary",
   },
 };

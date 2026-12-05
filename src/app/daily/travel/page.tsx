@@ -9,12 +9,12 @@ import ShareButtons from '@/components/ShareButtons';
 export const metadata: Metadata = {
   title: "여행 경비 계산기 - 국내·해외 여행 예산 짜기 (2026)",
   description:
-    "여행 일수, 인원, 목적지를 선택하면 예상 경비를 자동 계산. 항공, 숙소, 식비, 교통, 관광 비용 포함.",
+    "항공·숙소·식비·교통·관광까지, 여행 경비가 어디서 새는지. 목적지와 일수, 인원, 스타일을 넣으면 현실적인 예산이 나옵니다.",
   alternates: { canonical: "https://moduncalc.com/daily/travel" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "여행 경비 계산기 - 국내·해외 여행 예산 짜기 (2026)",
-    description: "여행 일수, 인원, 목적지를 선택하면 예상 경비를 자동 계산. 항공, 숙소, 식비, 교통, 관광 비용 포함.",
+    description: "항공·숙소·식비·교통·관광까지, 여행 경비가 어디서 새는지. 목적지와 일수, 인원, 스타일을 넣으면 현실적인 예산이 나옵니다.",
     url: "https://moduncalc.com/daily/travel",
   },
 };

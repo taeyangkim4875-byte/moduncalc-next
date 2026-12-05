@@ -9,9 +9,9 @@ import MiraeCalculator from "./MiraeCalculator";
 
 export const metadata: Metadata = {
   title: "청년미래적금 계산기 - 지금까지 모은 돈 · 은행별 우대금리 비교 · 만기 수령액",
-  description: "내 미래적금에 지금 얼마 쌓였을까? 7개 은행 우대금리 한눈에 비교 + 정부기여금 포함 만기 수령액 계산.",
+  description: "청년미래적금은 은행별 우대금리 차이가 큽니다. 7개 은행 금리를 같은 표에 놓고, 정부기여금까지 더한 만기 수령액을 계산합니다.",
   alternates: { canonical: "https://moduncalc.com/savings/mirae" },
-  openGraph: { ...KO_OPEN_GRAPH, title: "청년미래적금 계산기 - 은행별 우대금리 비교 · 지금까지 모은 돈", description: "KB·NH·신한·하나·우리·기업·우체국 우대금리 비교 + 만기 수령액 바로 계산.", url: "https://moduncalc.com/savings/mirae" },
+  openGraph: { ...KO_OPEN_GRAPH, title: "청년미래적금 계산기 - 은행별 우대금리 비교 · 지금까지 모은 돈", description: "청년미래적금은 은행별 우대금리 차이가 큽니다. 7개 은행 금리를 같은 표에 놓고, 정부기여금까지 더한 만기 수령액을 계산합니다.", url: "https://moduncalc.com/savings/mirae" },
 };
 
 export default function Page() {

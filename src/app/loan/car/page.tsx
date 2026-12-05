@@ -8,12 +8,12 @@ import SeriesLinks from '@/components/SeriesLinks';
 
 export const metadata: Metadata = {
   title: "자동차 할부 계산기 - 월 납입액·취등록세·총 비용",
-  description: "자동차 할부 월 납입액은 얼마? 차량가·선수금·금리·기간만 넣으면 월 납입액과 총 이자, 취등록세까지 한 번에. 2026년 취득세 감면 기준도 반영했습니다.",
+  description: "차값 3,000만원, 선수금 500만원, 5년 할부. 월 납입액이 얼마인지 금리와 기간을 바꿔가며 계산합니다. 취등록세까지 한 번에 나옵니다.",
   alternates: { canonical: "https://moduncalc.com/loan/car" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "자동차 할부 계산기 - 월 납입액·취등록세·총 비용",
-    description: "자동차 할부 월 납입액은 얼마? 차량가·선수금·금리·기간만 넣으면 월 납입액과 총 이자, 취등록세까지 한 번에. 2026년 취득세 감면 기준도 반영했습니다.",
+    description: "차값 3,000만원, 선수금 500만원, 5년 할부. 월 납입액이 얼마인지 금리와 기간을 바꿔가며 계산합니다. 취등록세까지 한 번에 나옵니다.",
     url: "https://moduncalc.com/loan/car",
   },
 };

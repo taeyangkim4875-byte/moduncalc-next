@@ -7,12 +7,12 @@ import SleepCalc from "./SleepCalc";
 
 export const metadata: Metadata = {
   title: "수면 시간 계산기 - 몇 시에 자야 개운할까? · 수면 주기",
-  description: "몇 시에 자야 개운하게 일어날까? 90분 수면 주기에 맞춰 최적의 취침·기상 시각을 계산합니다. 나이별 권장 수면 시간과 숙면 팁까지 함께 보세요.",
+  description: "알람을 7시로 맞췄는데 더 피곤한 이유. 90분 수면 주기에 맞춰 몇 시에 자야 개운한지 계산합니다. 나이별 권장 수면 시간도 같이 볼 수 있습니다.",
   alternates: { canonical: "https://moduncalc.com/health/sleep" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "수면 시간 계산기 - 몇 시에 자야 개운할까? · 수면 주기",
-    description: "수면 주기(90분)에 맞춰 최적의 취침·기상 시간을 알려드립니다. 개운하게 일어나는 시간 계산.",
+    description: "알람을 7시로 맞췄는데 더 피곤한 이유. 90분 수면 주기에 맞춰 몇 시에 자야 개운한지 계산합니다. 나이별 권장 수면 시간도 같이 볼 수 있습니다.",
     url: "https://moduncalc.com/health/sleep",
   },
 };

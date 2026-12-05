@@ -7,12 +7,12 @@ import CoupangCalc from "./CoupangCalc";
 
 export const metadata: Metadata = {
   title: "쿠팡 파트너스 수익 계산기 - 예상 수익 시뮬레이션",
-  description: "클릭 수·전환율·평균 주문액으로 쿠팡 파트너스 예상 수익을 시뮬레이션하세요. 수익을 결정하는 네 가지 숫자와 현실적인 수익 구간, 세금 처리까지 함께 봅니다.",
+  description: "클릭 1,000번에 전환율 3%면 쿠팡 파트너스 수익이 얼마일까요? 수익을 가르는 네 가지 숫자와 현실적인 구간, 세금까지 짚습니다.",
   alternates: { canonical: "https://moduncalc.com/daily/coupang" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "쿠팡 파트너스 수익 계산기 - 예상 수익 시뮬레이션",
-    description: "클릭 수·전환율·평균 주문액으로 쿠팡 파트너스 예상 수익을 시뮬레이션하세요. 수익을 결정하는 네 가지 숫자와 현실적인 수익 구간, 세금 처리까지 함께 봅니다.",
+    description: "클릭 1,000번에 전환율 3%면 쿠팡 파트너스 수익이 얼마일까요? 수익을 가르는 네 가지 숫자와 현실적인 구간, 세금까지 짚습니다.",
     url: "https://moduncalc.com/daily/coupang",
   },
 };

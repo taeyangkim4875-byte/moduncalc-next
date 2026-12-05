@@ -7,12 +7,12 @@ import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/c
 
 export const metadata: Metadata = {
   title: '적금·예금 계산기 모음 - 청년도약계좌·청년미래적금·만기 이자',
-  description: '청년도약계좌 만기 수령액, 청년미래적금 우대금리 비교, 적금·예금 이자, 복리 계산까지. 이자소득세 15.4%까지 반영한 무료 계산기.',
+  description: '적금 이자가 왜 생각보다 적은지, 세금을 떼면 만기에 얼마가 남는지. 청년도약계좌·미래적금·복리까지 이자소득세 15.4% 반영해서 계산합니다.',
   alternates: { canonical: 'https://moduncalc.com/savings' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '적금·예금 계산기 모음',
-    description: '청년도약계좌·청년미래적금·적금 이자·복리 계산을 한 곳에서.',
+    description: '적금 이자가 왜 생각보다 적은지, 세금을 떼면 만기에 얼마가 남는지. 청년도약계좌·미래적금·복리까지 이자소득세 15.4% 반영해서 계산합니다.',
     url: 'https://moduncalc.com/savings',
   },
 };

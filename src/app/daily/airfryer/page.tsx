@@ -4,11 +4,11 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import AirfryerCalc from "./AirfryerCalc";
-export const metadata: Metadata = { title: "에어프라이어 시간·온도 변환기 - 오븐 레시피 변환", description: "오븐 레시피를 에어프라이어용으로 변환하세요. 온도 10~15도 낮추고, 시간 20% 줄이면 됩니다.", alternates: { canonical: "https://moduncalc.com/daily/airfryer" },
+export const metadata: Metadata = { title: "에어프라이어 시간·온도 변환기 - 오븐 레시피 변환", description: "오븐 레시피를 그대로 에어프라이어에 돌리면 겉만 타기 쉽죠. 온도는 10~15도 낮추고 시간은 20% 줄이는 규칙으로 바꿔 드립니다.", alternates: { canonical: "https://moduncalc.com/daily/airfryer" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "에어프라이어 시간·온도 변환기 - 오븐 레시피 변환",
-    description: "오븐 레시피를 에어프라이어용으로 변환하세요. 온도 10~15도 낮추고, 시간 20% 줄이면 됩니다.",
+    description: "오븐 레시피를 그대로 에어프라이어에 돌리면 겉만 타기 쉽죠. 온도는 10~15도 낮추고 시간은 20% 줄이는 규칙으로 바꿔 드립니다.",
     url: "https://moduncalc.com/daily/airfryer",
   },};
 export default function Page() { return <PageLayout eyebrow="요리 변환" title="에어프라이어 시간·온도 변환기" description="오븐 레시피의 온도와 시간을 에어프라이어에 맞게 변환합니다.">

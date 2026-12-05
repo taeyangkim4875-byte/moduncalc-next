@@ -7,12 +7,12 @@ import { SeoSection, SeoFaq, SeoList, SeoLink, SeoSource } from "@/components/Se
 
 export const metadata: Metadata = {
   title: '연금·보험 계산기 모음 - 국민연금 예상수령액·실업급여·4대보험',
-  description: '국민연금 예상 수령액, 실업급여(구직급여) 예상액, 4대보험료까지. 2026년 보험료율 9.5%와 기준소득월액 상한 659만원을 반영한 무료 계산기.',
+  description: '국민연금 예상 수령액, 실업급여, 4대보험료. 2026년 보험료율 9.5%와 기준소득월액 상한 659만원을 반영해 계산합니다.',
   alternates: { canonical: 'https://moduncalc.com/pension' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '연금·보험 계산기 모음 (2026년 기준)',
-    description: '국민연금 예상수령액, 실업급여, 4대보험료를 한 곳에서 계산하세요.',
+    description: '국민연금 예상 수령액, 실업급여, 4대보험료. 2026년 보험료율 9.5%와 기준소득월액 상한 659만원을 반영해 계산합니다.',
     url: 'https://moduncalc.com/pension',
   },
 };

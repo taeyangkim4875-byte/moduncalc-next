@@ -9,9 +9,9 @@ import JoblessCalculator from "./JoblessCalculator";
 
 export const metadata: Metadata = {
   title: "2026 실업급여 계산기 - 구직급여 예상 수령액",
-  description: "퇴사하면 실업급여 얼마 받을 수 있을까? 나이·근무기간 입력하면 예상 수령액·기간 바로 계산. 2026 상한 반영.",
+  description: "퇴사하면 실업급여를 얼마나, 몇 개월 받을 수 있을까요? 나이와 근무기간, 월급으로 예상 수령액을 계산합니다. 2026년 상한·하한을 반영합니다.",
   alternates: { canonical: "https://moduncalc.com/pension/jobless" },
-  openGraph: { ...KO_OPEN_GRAPH, title: "2026 실업급여 계산기 - 구직급여 예상 수령액 조회", description: "퇴사 후 받을 수 있는 실업급여 금액과 수급 기간을 계산. 2026년 상한·하한 반영. 자발적 퇴사 수급 조건도 안내.", url: "https://moduncalc.com/pension/jobless" },
+  openGraph: { ...KO_OPEN_GRAPH, title: "2026 실업급여 계산기 - 구직급여 예상 수령액 조회", description: "퇴사하면 실업급여를 얼마나, 몇 개월 받을 수 있을까요? 나이와 근무기간, 월급으로 예상 수령액을 계산합니다. 2026년 상한·하한을 반영합니다.", url: "https://moduncalc.com/pension/jobless" },
 };
 
 export default function Page() {

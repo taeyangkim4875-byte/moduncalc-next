@@ -8,12 +8,12 @@ import AgeCalc from "./AgeCalc";
 
 export const metadata: Metadata = {
   title: "나이 계산기 - 만 나이·한국 나이·띠·별자리",
-  description: "생년월일만 입력하면 만 나이·연 나이·한국 나이를 한 번에. 띠와 별자리까지 확인하고, 만 나이 통일법 이후 달라진 기준도 함께 보세요.",
+  description: "만 나이, 연 나이, 한국 나이, 띠, 별자리까지. 2023년 만 나이 통일법 이후 헷갈린 기준을 생년월일 하나로 정리해 드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/age" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "나이 계산기 - 만 나이·한국 나이·띠·별자리",
-    description: "생년월일만 입력하면 만 나이·연 나이·한국 나이를 한 번에. 띠와 별자리까지 확인하고, 만 나이 통일법 이후 달라진 기준도 함께 보세요.",
+    description: "만 나이, 연 나이, 한국 나이, 띠, 별자리까지. 2023년 만 나이 통일법 이후 헷갈린 기준을 생년월일 하나로 정리해 드립니다.",
     url: "https://moduncalc.com/daily/age",
   },
 };

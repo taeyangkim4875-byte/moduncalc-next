@@ -8,12 +8,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "어린이 BMI 계산기 - 소아 청소년 성장 백분위 (2026)",
-  description: "어린이·청소년의 BMI를 계산하고 성장 백분위를 확인하세요. 2~18세 소아 비만도 판정.",
+  description: "우리 아이가 살찐 건지 키가 작은 건지 헷갈릴 때. 2~18세 BMI를 같은 나이 또래 성장 백분위와 비교해서 판정합니다.",
   alternates: { canonical: "https://moduncalc.com/daily/bmi-child" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "어린이 BMI 계산기 - 소아 청소년 성장 백분위 (2026)",
-    description: "어린이·청소년의 BMI를 계산하고 성장 백분위를 확인하세요. 2~18세 소아 비만도 판정.",
+    description: "우리 아이가 살찐 건지 키가 작은 건지 헷갈릴 때. 2~18세 BMI를 같은 나이 또래 성장 백분위와 비교해서 판정합니다.",
     url: "https://moduncalc.com/daily/bmi-child",
   },
 };

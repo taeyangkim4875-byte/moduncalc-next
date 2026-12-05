@@ -8,12 +8,12 @@ import PercentCalc from "./PercentCalc";
 
 export const metadata: Metadata = {
   title: "퍼센트 계산기 - 비율·변화율·할인율 계산",
-  description: "100의 25%는? 80에서 120으로 변하면 몇 %? 비율, 변화율, 할인율, 역산까지 한번에 계산하세요.",
+  description: "100의 25%는 25. 그런데 80에서 120으로 오르면 몇 %일까요? 비율·변화율·할인율·역산을 헷갈리지 않게 한 번에 계산합니다.",
   alternates: { canonical: "https://moduncalc.com/daily/percent" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "퍼센트 계산기 - 비율·변화율·할인율 계산",
-    description: "100의 25%는? 80에서 120으로 변하면 몇 %? 비율, 변화율, 할인율, 역산까지 한번에 계산하세요.",
+    description: "100의 25%는 25. 그런데 80에서 120으로 오르면 몇 %일까요? 비율·변화율·할인율·역산을 헷갈리지 않게 한 번에 계산합니다.",
     url: "https://moduncalc.com/daily/percent",
   },
 };

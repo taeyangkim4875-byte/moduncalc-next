@@ -8,12 +8,12 @@ import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 
 export const metadata: Metadata = {
   title: "전기차 5년 유지비 - 내연차와 비교하면 실제로 얼마 차이 나나",
-  description: "연 15,000km를 5년 타는 기준으로 전기차와 휘발유차의 연료비·자동차세·정비비를 항목별로 계산했습니다. 차값 차이를 회수하는 데 걸리는 기간까지 정리합니다.",
+  description: "연 1만 5천km씩 5년 타면 전기차와 휘발유차 유지비 차이가 꽤 벌어집니다. 연료비·자동차세·정비비를 항목별로 계산해 차값 차이를 언제 회수하는지까지 정리했습니다.",
   alternates: { canonical: "https://moduncalc.com/guide/ev-running-cost" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "전기차 5년 유지비 - 내연차와 실제 차이",
-    description: "연료비·자동차세·정비비를 항목별로 계산한 5년 비교.",
+    description: "연 1만 5천km씩 5년 타면 전기차와 휘발유차 유지비 차이가 꽤 벌어집니다. 연료비·자동차세·정비비를 항목별로 계산해 차값 차이를 언제 회수하는지까지 정리했습니다.",
     url: "https://moduncalc.com/guide/ev-running-cost",
   },
 };

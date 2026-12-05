@@ -9,12 +9,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "물 섭취량 계산기 - 하루 권장 물 섭취량",
-  description: "체중과 활동량으로 하루 권장 물 섭취량을 계산하고 컵 수로 환산해 드립니다. '하루 8잔'이 정확한 기준이 아닌 이유와 운동 시 추가 수분량까지 설명합니다.",
+  description: "하루 8잔이 정확한 기준이 아닙니다. 체중과 활동량으로 필요한 물의 양을 계산하고 컵 수로 바꿔 드립니다. 운동할 때 추가량까지 계산합니다.",
   alternates: { canonical: "https://moduncalc.com/health/water" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "물 섭취량 계산기 - 하루 권장 물 섭취량",
-    description: "체중과 활동량으로 하루 권장 물 섭취량을 계산하고 컵 수로 환산해 드립니다. '하루 8잔'이 정확한 기준이 아닌 이유와 운동 시 추가 수분량까지 설명합니다.",
+    description: "하루 8잔이 정확한 기준이 아닙니다. 체중과 활동량으로 필요한 물의 양을 계산하고 컵 수로 바꿔 드립니다. 운동할 때 추가량까지 계산합니다.",
     url: "https://moduncalc.com/health/water",
   },
 };

@@ -8,12 +8,12 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
   title: "전역일 계산기 - 육군·해군·공군·해병대·사회복무 (2026)",
-  description: "입대일만 입력하면 전역일과 남은 복무일수를 자동 계산. 육군 18개월, 해군 20개월, 공군 21개월, 해병대 18개월 기준.",
+  description: "입대일만 넣으면 전역일이 나옵니다. 육군·해군·공군·해병대·사회복무 복무기간을 반영하고, 남은 복무일과 전역 후 챙길 것도 알려드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/military" },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: "전역일 계산기 - 육군·해군·공군·해병대·사회복무 (2026)",
-    description: "입대일만 입력하면 전역일과 남은 복무일수를 자동 계산. 육군 18개월, 해군 20개월, 공군 21개월, 해병대 18개월 기준.",
+    description: "입대일만 넣으면 전역일이 나옵니다. 육군·해군·공군·해병대·사회복무 복무기간을 반영하고, 남은 복무일과 전역 후 챙길 것도 알려드립니다.",
     url: "https://moduncalc.com/daily/military",
   },
 };
