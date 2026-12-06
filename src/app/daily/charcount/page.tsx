@@ -3,7 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import AdFitBanner from "@/components/AdFitBanner";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import CharCountCalc from "./CharCountCalc";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -77,6 +77,25 @@ export default function Page() {
         <p>
           공기업 자소서에서 &quot;2,000바이트&quot;라고 하면 한글만 쓸 경우 약 1,000자, 영문이 섞이면 더 많이 쓸 수 있습니다.
           제출 전에 이 도구로 바이트 수를 꼭 확인하세요.
+        </p>
+      </SeoSection>
+
+      <SeoSection title="바이트 수는 이렇게 계산합니다">
+        <SeoFormula>
+          <div>EUC-KR: 한글·한자 2바이트, 영문·숫자·공백 1바이트</div>
+          <div>UTF-8: 한글 3바이트, 영문·숫자·공백 1바이트, 이모지 4바이트</div>
+          <div>원고지 매수 = 글자수 ÷ 200 (200자 원고지 기준)</div>
+        </SeoFormula>
+        <p>
+          한글 1,000자로만 쓴 글은 EUC-KR로 2,000바이트, UTF-8로 3,000바이트입니다.
+          공기업 자소서에서 &ldquo;2,000바이트 이내&rdquo;라고 하면 한글만 쓸 경우 약 1,000자,
+          영문을 섞으면 그보다 더 많이 쓸 수 있습니다. 영문 이름이나 숫자를 늘리는 것만으로도
+          바이트를 아낄 수 있는 이유입니다.
+        </p>
+        <p>
+          A4 한 장은 200자 원고지 5~6매, 대략 1,000~1,200자 정도입니다.
+          보고서 분량을 원고지로 환산해 달라는 요청을 받으면 글자수를 200으로 나눠 올림하시면 됩니다.
+          공백 제외 글자수는 띄어쓰기를 뺀 값이라, 자소서 제출 화면의 카운터와 몇 자씩 차이가 날 수 있습니다.
         </p>
       </SeoSection>
 

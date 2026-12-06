@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import RandomPicker from "./RandomPicker";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -46,6 +46,28 @@ export default function Page() {
           <li><strong>로또 번호 생성</strong> — 1~45 중 6개 자동 생성</li>
           <li><strong>게임 / 내기</strong> — 주사위 대용, 동전 던지기 등</li>
         </SeoList>
+      </SeoSection>
+
+      <SeoSection title="뽑는 인원이 늘면 경우의 수는 이렇게 커집니다">
+        <p>
+          10명 중 3명을 뽑는 경우의 수는 순서를 따지지 않으면 120가지, 순서까지 따지면 720가지입니다.
+          추첨 방식에 따라 무엇을 세는지가 달라집니다.
+        </p>
+        <SeoFormula>
+          <div>조합 C(n, r) = n! ÷ (r! × (n−r)!) → C(10, 3) = 120</div>
+          <div>순열 P(n, r) = n! ÷ (n−r)! → P(10, 3) = 720</div>
+          <div>개인이 뽑힐 확률 = r ÷ n → 3 ÷ 10 = 30%</div>
+        </SeoFormula>
+        <p>
+          경품 추첨처럼 순서가 중요하지 않으면 조합으로 셉니다. 120가지 조합이 모두 같은 확률이라면
+          한 조합이 뽑힐 확률은 1/120이고, 사람마다 당첨될 확률은 3/10로 같습니다.
+          반면 발표 순서를 정하는 추첨은 순서가 결과를 바꾸므로 순열로 셉니다.
+        </p>
+        <p>
+          팀을 나눌 때는 한 명씩 번갈아 뽑는 방식보다 명단 전체를 한 번에 섞는 편이 공정합니다.
+          번갈아 뽑으면 먼저 뽑는 사람이 유리하다고 느끼기 쉽고, 실제로 순서를 정하는 절차가 끼면
+          결과를 설명하기도 어려워집니다. 명단을 쉼표로 구분해 넣고 섞은 뒤 앞에서부터 나누세요.
+        </p>
       </SeoSection>
 
       <SeoFaq

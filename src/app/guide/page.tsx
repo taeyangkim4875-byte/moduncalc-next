@@ -4,7 +4,7 @@ import Link from 'next/link';
 import PageLayout from '@/components/PageLayout';
 import Card from '@/components/Card';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
-import { SeoSection, SeoLink } from '@/components/SeoContent';
+import { SeoSection, SeoFaq, SeoLink } from '@/components/SeoContent';
 
 export const metadata: Metadata = {
   title: '가이드 - 연봉·4대보험·전세·연말정산·퇴직금·전기차 완전 정리',
@@ -144,6 +144,15 @@ export default function Page() {
           자세한 내용은 <SeoLink href="/disclaimer">면책조항</SeoLink>에 정리해 두었습니다.
         </p>
       </SeoSection>
+      <SeoFaq
+        title="가이드, 이렇게 읽으시면 됩니다"
+        items={[
+          { q: '계산기와 가이드 중 뭐부터 봐야 하나요?', a: '금액이 궁금하면 계산기부터 보세요. 결과가 예상과 다르거나, 지금 결정을 내려야 한다면 가이드를 읽는 편이 빠릅니다. 계산기는 숫자를 주고 가이드는 그 숫자를 어떻게 쓸지 알려줍니다. 예컨대 퇴직금 계산기로 금액을 본 뒤 퇴직금 가이드에서 지급 기한과 평균임금 산정 방식을 확인하는 식입니다.' },
+          { q: '가이드 내용은 언제 기준인가요?', a: '각 글에 기준 연도와 검토일을 적어 두었습니다. 세율·요율이 바뀌면 해당 가이드와 짝을 이루는 계산기를 함께 고칩니다. 실제로 바뀐 내용은 페이지 아래 변경 이력에서 날짜와 함께 확인할 수 있고, 오래된 기준이 남아 있으면 문의하기로 알려주세요.' },
+          { q: '법률·세무 상담을 받을 수 있나요?', a: '아니요. 가이드는 일반적인 정보를 정리한 글이고 개별 사안에 대한 자문이 아닙니다. 소득·재산·근로 조건이 조금만 달라도 결과가 달라지므로, 금액이 크거나 다툼이 있는 사안은 세무사·노무사·변호사나 관할 기관에 확인하세요. 국세청 126, 고용노동부 1350, 국민연금공단 1355에서 상담받을 수 있습니다.' },
+          { q: '영문 가이드도 같은 내용인가요?', a: '아니요. 영문 가이드는 한국에 사는 외국인을 위해 비자, 외국인등록증, 건강보험 가입, 연금 반환일시금, 전세 계약처럼 다른 주제를 다룹니다. 한국어 가이드는 국내 거주자를 기준으로 쓰였으니, 외국인 근로자에게 설명할 때는 영문 가이드를 보여주시는 편이 정확합니다.' },
+        ]}
+      />
     </PageLayout>
   );
 }

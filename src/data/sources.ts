@@ -166,6 +166,11 @@ export const CALC_SOURCES: Record<string, SourceEntry> = {
     authorities: [NTS],
     basis: '2026년 세율·공제 기준',
   },
+  '/tax': {
+    laws: ['소득세법', '부가가치세법', '상속세및증여세법', '지방세법'],
+    authorities: [NTS, MOIS],
+    basis: '2026년 기준',
+  },
   '/realestate': {
     laws: ['지방세법', '소득세법', '주택임대차보호법'],
     authorities: [MOIS, NTS, MOLIT],

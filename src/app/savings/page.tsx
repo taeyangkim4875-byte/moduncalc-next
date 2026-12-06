@@ -74,6 +74,41 @@ export default function Page() {
         </p>
       </SeoSection>
 
+      <SeoSection title="월 50만원씩 36개월, 금리별로 얼마 받을까">
+        <p>
+          같은 금액을 넣어도 금리 1%p가 만기 수령액을 얼마나 바꾸는지 정리했습니다.
+          이자소득세 15.4%를 뺀 금액입니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">연 금리</th>
+                <th className="text-right p-2 font-bold">세전 이자</th>
+                <th className="text-right p-2 font-bold">세후 이자</th>
+                <th className="text-right p-2 font-bold">만기 수령액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-bold">3.0%</td><td className="p-2 text-right">832,500원</td><td className="p-2 text-right">704,295원</td><td className="p-2 text-right">18,704,295원</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-bold">4.0%</td><td className="p-2 text-right">1,110,000원</td><td className="p-2 text-right">939,060원</td><td className="p-2 text-right">18,939,060원</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-bold">5.0%</td><td className="p-2 text-right">1,387,500원</td><td className="p-2 text-right">1,173,825원</td><td className="p-2 text-right">19,173,825원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          3%와 5%의 세후 이자 차이는 약 47만원입니다. 3년 동안 원금 1,800만원을 모으는 조건이라면
+          금리 1%p를 위해 다른 은행을 알아볼 값어치는 충분합니다.
+          다만 우대금리는 급여이체·카드실적 같은 조건을 채워야 붙으므로, 광고 금리를 그대로 쓰기 어려운 경우가 많습니다.
+        </p>
+        <p>
+          같은 1,800만원을 한 번에 맡기는 3년 예금(연 3% 단리)과 비교하면 차이가 더 분명합니다.
+          세전 이자가 162만원으로 적금 3%의 83만원보다 두 배 가까이 많습니다.
+          <strong> 목돈이 이미 있다면 예금이, 매달 모으는 중이라면 적금이</strong> 맞는 상품입니다.
+          두 경우를 같은 금리로 놓고 비교하려면 <SeoLink href="/savings/interest">적금·예금 이자 계산기</SeoLink>를 쓰세요.
+        </p>
+      </SeoSection>
+
       <HubGroups groups={GROUPS} />
 
       <SeoSection title="청년 정책금융 상품이 유리한 이유">

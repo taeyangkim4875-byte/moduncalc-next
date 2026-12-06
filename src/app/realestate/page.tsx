@@ -73,6 +73,23 @@ export default function Page() {
         </p>
       </SeoSection>
 
+      <SeoSection title="계약 전에 확인하는 순서">
+        <p>
+          집을 사기로 마음먹었을 때 비용을 따로따로 계산하면 마지막에 자금이 모자라는 일이 생깁니다.
+          실제로 확인하는 순서대로 묶으면 이렇습니다.
+        </p>
+        <SeoList>
+          <li><strong>1. 대출 한도</strong> — DSR·LTV 기준으로 얼마까지 빌릴 수 있는지 먼저 봅니다. 이 금액이 매매가에서 자기자본이 얼마인지를 정합니다. <SeoLink href="/loan/dsr">DSR 계산기</SeoLink>에서 확인하세요.</li>
+          <li><strong>2. 취득세와 부대비용</strong> — 매매가에 취득세·지방교육세·중개보수·등기비용을 더해 실제로 필요한 현금을 계산합니다. <SeoLink href="/realestate/acqtax">취득세 계산기</SeoLink>와 <SeoLink href="/realestate/commission">중개보수 계산기</SeoLink>를 같이 쓰세요.</li>
+          <li><strong>3. 잔금일 자금 계획</strong> — 취득세는 잔금일이나 등기접수일 중 빠른 날부터 60일 안에 신고·납부합니다. 기한을 넘기면 무신고가산세 20%가 붙습니다.</li>
+          <li><strong>4. 사는 목적 확인</strong> — 실거주라면 1주택 세율과 12억 이하 비과세 요건을, 임대라면 보유 기간 세금과 임대수익률을 함께 봅니다.</li>
+        </SeoList>
+        <p>
+          계약서에 특약을 쓸 때도 이 순서가 도움이 됩니다. 대출 거절 시 계약금 반환, 취득세 감면 요건을
+          못 채웠을 때의 처리 같은 조건을 미리 넣어 두면 나중에 다툼이 줄어듭니다.
+        </p>
+      </SeoSection>
+
       <HubGroups groups={GROUPS} />
 
       <SeoSection title="다주택자는 세율이 완전히 달라집니다">

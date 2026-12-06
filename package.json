@@ -13,6 +13,7 @@
     "indexnow": "node scripts/indexnow.mjs",
     "gsc:status": "node scripts/gsc-index-status.mjs",
     "audit:content": "node scripts/audit-content.mjs",
+    "audit:adsense": "node scripts/audit-adsense.mjs",
     "postbuild": "node scripts/indexnow.mjs --changed --auto"
   },
   "dependencies": {

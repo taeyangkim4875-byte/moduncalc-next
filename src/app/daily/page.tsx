@@ -3,7 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from '@/components/PageLayout';
 import { BreadcrumbJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import { HubGroups } from '@/components/CategoryHub';
-import { SeoSection, SeoFaq, SeoLink } from '@/components/SeoContent';
+import { SeoSection, SeoFaq, SeoList, SeoLink } from '@/components/SeoContent';
 
 export const metadata: Metadata = {
   title: '일상 계산기 모음 - 전기요금·글자수·D-day·퍼센트·연비',
@@ -90,6 +90,24 @@ export default function Page() {
           { q: '자동차세는 왜 연초에 내면 싼가요?', a: '1월에 1년치를 한 번에 선납하면 약 5%를 공제해 줍니다. 3월·6월·9월 선납도 각각 남은 기간에 비례해 공제됩니다. 배기량 기준으로 부과되며, 차령 3년차부터 매년 5%씩 최대 50%까지 경감됩니다.' },
         ]}
       />
+
+      <SeoSection title="상황별로 골라 쓰는 순서">
+        <p>
+          계산기가 많아도 실제로 찾는 순간은 몇 가지로 좁혀집니다. 지금 상황에 가까운 것부터 여시면 됩니다.
+        </p>
+        <SeoList>
+          <li><strong>여름 전기요금이 걱정될 때</strong> — <SeoLink href="/daily/aircon">에어컨 전기요금 계산기</SeoLink>에 기존 월 사용량을 같이 넣습니다. 200kWh를 쓰던 집이 100kWh를 더 쓰는 것과, 400kWh를 쓰던 집이 100kWh를 더 쓰는 것은 늘어나는 요금이 다릅니다.</li>
+          <li><strong>모임 회비를 나눌 때</strong> — <SeoLink href="/daily/dutch">더치페이 계산기</SeoLink>로 총액·인원·팁을 넣으면 1인당 금액과 나누어떨어지지 않는 나머지를 같이 보여줍니다.</li>
+          <li><strong>글자수에 맞춰 써야 할 때</strong> — 자소서는 공백 포함 글자수, 공기업은 EUC-KR 바이트 기준이 많습니다. <SeoLink href="/daily/charcount">글자수 세기</SeoLink>에서 두 기준을 동시에 확인하세요.</li>
+          <li><strong>차를 바꿀 때</strong> — <SeoLink href="/daily/fuel">연비 계산기</SeoLink>로 실제 연비를 확인하고, <SeoLink href="/daily/cartax">자동차세 계산기</SeoLink>로 배기량·차령에 따른 1년 세금을 같이 보세요.</li>
+        </SeoList>
+        <p>
+          결과가 예상과 다를 때는 숫자보다 <strong>기준</strong>을 먼저 확인하세요.
+          전기요금은 누진 단계와 기후환경·연료비조정 요금에서, 자동차세는 차령 경감에서,
+          글자수는 공백과 바이트 기준에서 차이가 생깁니다.
+          기준을 확인해도 이상하면 <SeoLink href="/contact">문의하기</SeoLink>로 계산기에 넣은 값을 알려주세요.
+        </p>
+      </SeoSection>
 
       <SeoSection title="다른 분야 계산기도 찾아보세요">
         <p>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import SleepCalc from "./SleepCalc";
 
 export const metadata: Metadata = {
@@ -31,7 +31,25 @@ export default function Page() {
 
       <SeoSection title="알람 시간 잘못 맞추면 더 피곤한 이유">
         <p>7시간 잤는데 개운하고, 8시간 잤는데 오히려 더 피곤한 적 있잖아요. 이게 수면 주기 때문입니다. 수면 주기 한 사이클이 약 90분인데, 딱 이 주기가 끝나는 타이밍에 일어나야 개운해요. 깊은 수면 한가운데서 알람이 울리면 8시간을 자도 피곤합니다.</p>
-        <p>잠드는 데 걸리는 시간도 중요해요. 보통 10~20분 정도 걸리는데, 이걸 계산 안 하면 수면 주기가 어긋납니다. 예를 들어 7시에 일어나야 하면 23시 14분이나 0시 44분에 눕는 게 좋아요. 사실 매일 같은 시간에 자고 일어나는 게 수면의 질에는 가장 효과적입니다.</p>
+        <p>잠드는 데 걸리는 시간도 중요해요. 보통 10~20분 정도 걸리는데, 이걸 계산 안 하면 수면 주기가 어긋납니다. 예를 들어 7시에 일어나야 하면 23시 15분이나 0시 45분에 눕는 게 좋아요. 사실 매일 같은 시간에 자고 일어나는 게 수면의 질에는 가장 효과적입니다.</p>
+      </SeoSection>
+
+      <SeoSection title="수면 시간은 이렇게 역산합니다">
+        <SeoFormula>
+          <div>취침 시각 = 기상 시각 − (90분 × 사이클) − 잠드는 시간</div>
+          <div>사이클 4회 = 6시간 · 5회 = 7시간 30분 · 6회 = 9시간</div>
+          <div>예: 7시 기상, 5사이클, 잠드는 시간 15분 → 23시 15분</div>
+        </SeoFormula>
+        <p>
+          성인 권장 수면이 7~9시간이니 5~6사이클이 맞습니다. 4사이클(6시간)은 최소한이고,
+          계속 4사이클로 자면 수면 부채가 쌓입니다. 반대로 6사이클을 넘겨 10시간 이상 자는 것도
+          낮잠이 길어지거나 밤에 잠들기 어려워지는 원인이 됩니다.
+        </p>
+        <p>
+          계산기에서는 잠드는 데 걸리는 시간을 10·15·20·30분 중에서 고를 수 있습니다.
+          누우면 바로 잠드는 편이면 10분, 뒤척이는 편이면 20~30분으로 두고 보세요.
+          알람을 5분 간격으로 여러 개 맞추는 습관은 오히려 얕은 잠을 끊어 피로를 남깁니다.
+        </p>
       </SeoSection>
 
       <SeoSection title="나이별 권장 수면 시간 — 나는 부족한 편일까">

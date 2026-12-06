@@ -55,6 +55,39 @@ export default function Page() {
         ]}
       />
 
+      <SeoSection title="시작일이 2026년 1월 1일이라면">
+        <p>
+          날짜로 바로 확인할 수 있게, 2026년 1월 1일을 시작일로 두고 주요 기념일을 계산해 봤습니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">기념일</th>
+                <th className="text-right p-2 font-bold">날짜</th>
+                <th className="text-right p-2 font-bold">요일</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-bold">22일</td><td className="p-2 text-right">2026년 1월 22일</td><td className="p-2 text-right">목</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-bold">50일</td><td className="p-2 text-right">2026년 2월 19일</td><td className="p-2 text-right">목</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-bold">100일</td><td className="p-2 text-right">2026년 4월 10일</td><td className="p-2 text-right">금</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-bold">200일</td><td className="p-2 text-right">2026년 7월 19일</td><td className="p-2 text-right">일</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-bold">365일</td><td className="p-2 text-right">2026년 12월 31일</td><td className="p-2 text-right">목</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-bold">1주년</td><td className="p-2 text-right">2027년 1월 1일</td><td className="p-2 text-right">금</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-bold">500일</td><td className="p-2 text-right">2027년 5월 15일</td><td className="p-2 text-right">토</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-bold">1,000일</td><td className="p-2 text-right">2028년 9월 26일</td><td className="p-2 text-right">화</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          표는 2월 29일이 없는 해를 기준으로 계산했습니다. 윤년이 사이에 끼면 그 뒤 기념일은 하루씩 밀립니다.
+          365일째와 1주년이 하루 차이 나는 것도 이 때문입니다. 365일은 일수를 채운 날이고,
+          1주년은 같은 월일이 돌아오는 날이라 두 날짜가 같아지지 않습니다.
+          선물이나 예약을 준비한다면 365일이 아니라 1주년 날짜를 기준으로 잡으세요.
+        </p>
+      </SeoSection>
+
       <SeoSection title="함께 쓰면 좋은 계산기">
         <p>
           두 날짜 사이의 정확한 일수를 구하려면 <SeoLink href="/daily/dday">D-day 계산기</SeoLink>가 편하고,
@@ -87,7 +120,7 @@ export default function Page() {
           <li><strong>50일</strong> — 약 1개월 반 뒤.</li>
           <li><strong>100일</strong> — 약 3개월 하고 일주일 뒤. 가장 크게 챙기는 날입니다.</li>
           <li><strong>200일</strong> — 약 6개월 반 뒤.</li>
-          <li><strong>365일(1주년)</strong> — 만 1년. 366일째가 1주년이 아니라는 점을 자주 헷갈립니다.</li>
+          <li><strong>365일</strong> — 시작일이 1월 1일이면 12월 31일입니다. 1주년은 그다음 날인 다음 해 1월 1일(366일째)이라 365일째와는 하루 차이가 납니다.</li>
           <li><strong>500일</strong> — 약 1년 4개월 반 뒤.</li>
           <li><strong>1,000일</strong> — 약 2년 8개월 20일 뒤. 윤년이 끼면 하루 차이가 납니다.</li>
         </SeoList>

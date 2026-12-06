@@ -67,6 +67,40 @@ export default function Page() {
         <p>수식 입력 예시: <code>sqrt(3^2 + 4^2)</code>를 입력하면 빗변 길이 5가 바로 나옵니다. <code>log(1000)</code>은 3, <code>ln(e^5)</code>는 5입니다. 금융 계산이 필요하면 <SeoLink href="/daily/compound">복리 계산기</SeoLink>가 더 편리해요.</p>
       </SeoSection>
 
+      <SeoSection title="입력 예시와 결과">
+        <p>
+          그대로 복사해 붙여넣어 확인할 수 있는 예시입니다. 결과는 소수점 10자리에서 반올림됩니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="bg-[var(--bg)]">
+                <th className="text-left p-2 font-bold">입력</th>
+                <th className="text-right p-2 font-bold">결과</th>
+                <th className="text-left p-2 font-bold">쓰는 곳</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-mono text-[12px]">sqrt(3^2 + 4^2)</td><td className="p-2 text-right">5</td><td className="p-2 text-[var(--sub)]">직각삼각형 빗변</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-mono text-[12px]">log(1000)</td><td className="p-2 text-right">3</td><td className="p-2 text-[var(--sub)]">상용로그</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-mono text-[12px]">ln(e^5)</td><td className="p-2 text-right">5</td><td className="p-2 text-[var(--sub)]">자연로그</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-mono text-[12px]">sin(30)</td><td className="p-2 text-right">0.5</td><td className="p-2 text-[var(--sub)]">도 기준</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-mono text-[12px]">2^10</td><td className="p-2 text-right">1024</td><td className="p-2 text-[var(--sub)]">거듭제곱</td></tr>
+              <tr className="border-t border-[var(--line)]"><td className="p-2 font-mono text-[12px]">(120000 * 0.15)</td><td className="p-2 text-right">18000</td><td className="p-2 text-[var(--sub)]">비율 계산</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>가장 많이 틀리는 부분은 각도 단위</strong>입니다. 이 계산기는 도(degree) 기준이라 sin(30)이 0.5로 나옵니다.
+          공학용 프로그램이나 엑셀의 라디안 값을 그대로 옮겨 적으면 sin(30)이 0.5가 아니라 -0.988로 나와 당황하기 쉽습니다.
+          라디안 30은 30도가 아니라 1,719도 가까이 되는 큰 각이기 때문입니다.
+        </p>
+        <p>
+          계산 기록은 화면 아래에 쌓이고, 브라우저를 닫으면 사라집니다.
+          거듭제곱 결과를 오래 보고 싶다면 <SeoLink href="/daily/compound">복리 계산기</SeoLink>처럼 결과를 표로 보여주는 계산기가 더 편합니다.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="자주 묻는 질문"
         items={[

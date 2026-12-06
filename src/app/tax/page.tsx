@@ -3,7 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from '@/components/PageLayout';
 import { BreadcrumbJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import { HubGroups, HubGuides } from '@/components/CategoryHub';
-import { SeoSection, SeoFaq, SeoList, SeoLink } from '@/components/SeoContent';
+import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from '@/components/SeoContent';
 
 export const metadata: Metadata = {
   title: '세금 계산기 모음 - 부가세·종합소득세·증여세·상속세·종부세',
@@ -79,6 +79,35 @@ export default function Page() {
         </SeoList>
       </SeoSection>
 
+      <SeoSection title="숫자로 따라가는 세금 계산 세 가지">
+        <p>
+          세율표만 보면 어디에 적용되는지 헷갈립니다. 자주 나오는 세 가지를 끝까지 계산해 봤습니다.
+        </p>
+        <SeoFormula>
+          <div>부가세 포함 110,000원 → 공급가액 100,000원 + 부가세 10,000원</div>
+          <div>과세표준 3,000만원 → 84만원 + 240만원 = 324만원, 누진공제 108만원을 빼면 216만원</div>
+          <div>성인 자녀 증여 6,000만원 → 공제 5,000만원 후 1,000만원 × 10% = 100만원, 신고세액공제 3%를 빼면 97만원</div>
+        </SeoFormula>
+        <p>
+          부가세는 포함가를 1.1로 나누면 공급가액이 됩니다. 110,000 ÷ 1.1 = 100,000입니다.
+          포함가에 0.1을 곱하는 것과 1.1로 나누는 것은 방향이 반대이니, 포함가에서 출발할 때는 꼭 나누셔야 합니다.
+        </p>
+        <p>
+          종합소득세는 구간별로 나눠 더한 뒤 누진공제를 빼는 방식입니다.
+          3,000만원을 전부 15%로 계산하면 450만원이 나오지만, 실제로는 1,400만원까지 6%,
+          나머지 1,600만원만 15%를 적용해 216만원입니다. 누진공제는 이 계산을 한 번에 끝내려고 미리 정해 둔 값입니다.
+        </p>
+        <p>
+          증여세는 10년 합산 공제가 먼저입니다. 성인 자녀가 6,000만원을 받으면 5,000만원이 공제되고
+          1,000만원에만 세금이 붙습니다. 여기서 3% 신고세액공제는 기한 안에 신고했을 때만 적용되니,
+          신고를 미루면 100만원을 그대로 내야 합니다.
+        </p>
+        <p>
+          계산기를 쓸 때는 <strong>과세표준</strong>이 소득이나 증여액 전체가 아니라는 점만 기억하세요.
+          소득공제와 비과세를 뺀 뒤의 금액이 과세표준이고, 위 예시도 그 금액에서 출발합니다.
+        </p>
+      </SeoSection>
+
       <SeoFaq
         title="세금 계산, 자주 헷갈리는 것들"
         items={[
@@ -90,6 +119,7 @@ export default function Page() {
       />
 
       <HubGuides guides={GUIDES} />
+      <SeoSource route="/tax" />
 
       <SeoSection title="세금 계산 결과는 어디까지 믿어도 될까요">
         <p>
