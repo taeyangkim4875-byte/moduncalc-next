@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import AffiliateCard from "@/components/AffiliateCard";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoLink, SeoSource } from "@/components/SeoContent";
 import RegistrationCalc from "./RegistrationCalc";
@@ -30,6 +31,8 @@ export default function Page() {
         { q: "취득세 감면 혜택이 있나요?", a: "생애 첫 주택 구입 시 취득세 감면(200만원 한도), 신혼부부 감면, 다자녀 감면 등이 있습니다. 지자체별 추가 감면도 확인하세요." },
       ]} />
       <RegistrationCalc />
+      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
+      <AffiliateCard route="/realestate/registration" />
       <ShareButtons title="등기비용 계산 결과" />
       <SeriesLinks route="/realestate/registration" />
 

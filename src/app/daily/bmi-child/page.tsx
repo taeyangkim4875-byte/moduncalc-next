@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import AffiliateCard from "@/components/AffiliateCard";
 import { SeoSource, SeoSection, SeoFaq, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import BmiChildCalc from "./BmiChildCalc";
@@ -30,6 +31,8 @@ export default function Page() {
         { q: "성장기에 다이어트를 해도 되나요?", a: "성장기에는 극단적인 식이제한보다 균형 잡힌 영양 섭취와 규칙적인 신체활동이 권장됩니다. 소아 비만이 걱정된다면 소아과 전문의와 상담하세요." },
       ]} />
       <BmiChildCalc />
+      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
+      <AffiliateCard route="/daily/bmi-child" />
       <NextSteps route="/daily/bmi-child" />
       <ShareButtons title="어린이 BMI 계산 결과" />
 

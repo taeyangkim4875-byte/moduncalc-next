@@ -1,4 +1,4 @@
-import { resolveAffiliateOffer, NAVER_DISCLOSURE } from '@/data/affiliateOffers';
+import { resolveAffiliateOffer, isNaverConnectUrl, NAVER_DISCLOSURE } from '@/data/affiliateOffers';
 
 /**
  * 계산 결과 아래에 붙는 상품 추천 카드 (서버 컴포넌트).
@@ -30,7 +30,9 @@ export default function AffiliateCard({ route }: { route: string }) {
   const offer = resolveAffiliateOffer(route);
   if (!offer) return null;
 
-  const isNaverConnect = offer.badge.includes('쇼핑 커넥트');
+  // 쇼핑 커넥트 여부는 badge 문구가 아니라 링크 주소로 판단한다 — 2차 카드는
+  // badge 가 상품 성격 라벨("건강 루틴 추천" 등)이라 '쇼핑 커넥트' 글자가 없다.
+  const isNaverConnect = isNaverConnectUrl(offer.url);
   const titleId = `affiliate-${route.replace(/\//g, '-')}`;
 
   return (

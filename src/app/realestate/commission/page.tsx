@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import AffiliateCard from "@/components/AffiliateCard";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import SeriesLinks from "@/components/SeriesLinks";
@@ -25,6 +26,8 @@ export default function Page() {
       <CalculatorJsonLd name="복비 계산기" description="부동산 매매·전세·월세 중개수수료를 자동 계산하세요." url="https://moduncalc.com/realestate/commission" />
       <FaqJsonLd items={[{q:"복비(중개수수료)를 깎을 수 있나요?",a:"요율 상한 내에서 협의 가능합니다. 법정 상한은 최대치이지, 반드시 그만큼 내야 하는 것은 아닙니다."},{q:"부가세는 별도인가요?",a:"일반과세 중개사는 부가세 10%가 별도이고, 간이과세자는 포함입니다."},{q:"요율 상한은 법적 기준인가요?",a:"네, 공인중개사법 시행규칙에서 정한 법정 상한입니다."}]} />
       <CommissionCalc />
+      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
+      <AffiliateCard route="/realestate/commission" />
       <SeriesLinks route="/realestate/commission" />
 
       <SeoSection title="2026년 부동산 중개보수 요율표">

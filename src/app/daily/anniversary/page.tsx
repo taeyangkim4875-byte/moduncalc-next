@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import AffiliateCard from "@/components/AffiliateCard";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink, SeoFormula } from "@/components/SeoContent";
 import AnniversaryCalc from "./AnniversaryCalc";
@@ -24,6 +25,8 @@ export default function Page() {
       <CalculatorJsonLd name="기념일 계산기" description="사귄 날짜를 입력하면 100일, 200일, 300일, 500일, 1000일 기념일을 자동 계산합니다." url="https://moduncalc.com/daily/anniversary" />
       <FaqJsonLd items={[{q:"기념일은 사귄 날을 1일로 세나요?",a:"네, 한국에서는 사귄 날을 1일로 세는 것이 일반적입니다. 예를 들어 1월 1일에 사귀면 4월 10일이 100일입니다."},{q:"1000일은 몇 년 몇 개월인가요?",a:"1000일은 약 2년 8~9개월입니다. 정확한 날짜는 시작일에 따라 달라지며, 이 계산기에서 자동으로 확인할 수 있습니다."}]} />
       <AnniversaryCalc />
+      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
+      <AffiliateCard route="/daily/anniversary" />
 
       <SeoSection title="기념일은 어떻게 세나요?">
         <p>

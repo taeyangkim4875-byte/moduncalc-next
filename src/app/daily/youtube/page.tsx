@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import AffiliateCard from "@/components/AffiliateCard";
 import QuickAnswer from "@/components/QuickAnswer";
 import NextSteps from "@/components/NextSteps";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
@@ -46,6 +47,8 @@ export default function Page() {
         { q: "쇼츠도 수익이 발생하나요?", a: "네, 2023년부터 쇼츠에도 광고 수익이 배분됩니다. 다만 일반 영상보다 CPM이 낮은 편입니다." },
       ]} />
       <YouTubeCalc />
+      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
+      <AffiliateCard route="/daily/youtube" />
       <NextSteps route="/daily/youtube" />
 
       <SeoSection title="유튜브 수익, 생각보다 적을 수 있어요">
