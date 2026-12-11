@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import NextStepCards from '@/components/NextStepCards';
+import OptionChips from '@/components/OptionChips';
 
 // 근로기준법 제60조 연차 계산
 // 1년 미만: 1개월 개근 시 1일 (최대 11일)
@@ -65,6 +66,13 @@ function calcAnnualLeave(startDate: string): { totalYears: number; totalMonths: 
   };
 }
 
+/** 오늘에서 n년 전 날짜 — '3년 다녔어요'를 한 번에 넣기 위한 값. */
+function yearsAgo(n: number) {
+  const d = new Date();
+  d.setFullYear(d.getFullYear() - n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 export default function AnnualCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [startDate, setStartDate] = useState('');
   const r = startDate ? calcAnnualLeave(startDate) : null;
@@ -77,6 +85,19 @@ export default function AnnualCalc({ afterResult }: { afterResult?: React.ReactN
           <label className="block text-sm font-bold mb-2">입사일</label>
           <input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] font-bold outline-none focus:border-[var(--primary)]" />
         </div>
+        <OptionChips<string>
+          className="mt-3.5"
+          label="근속 기간으로 빠르게"
+          columns={4}
+          value={startDate}
+          onChange={setStartDate}
+          options={[
+            { value: yearsAgo(1), label: '1년 전 입사' },
+            { value: yearsAgo(3), label: '3년 전' },
+            { value: yearsAgo(5), label: '5년 전' },
+            { value: yearsAgo(10), label: '10년 전' },
+          ]}
+        />
       </Card>
 
       {r && (

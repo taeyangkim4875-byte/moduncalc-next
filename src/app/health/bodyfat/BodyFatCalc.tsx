@@ -2,6 +2,9 @@
 import { useState, useEffect } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultRow from '@/components/ResultRow';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
 import { getParamsWithProfile, setParams } from '@/utils/params';
@@ -19,7 +22,7 @@ import NextStepCards from '@/components/NextStepCards';
 const MALE_CATS=[{max:5,label:'필수지방',color:'#3182F6'},{max:13,label:'운동선수',color:'#00C271'},{max:17,label:'보통',color:'#22C55E'},{max:24,label:'평균',color:'#F59E0B'},{max:Infinity,label:'비만',color:'#E5484D'}];
 const FEMALE_CATS=[{max:13,label:'필수지방',color:'#3182F6'},{max:20,label:'운동선수',color:'#00C271'},{max:24,label:'보통',color:'#22C55E'},{max:31,label:'평균',color:'#F59E0B'},{max:Infinity,label:'비만',color:'#E5484D'}];
 
-export default function BodyFatCalc(){
+export default function BodyFatCalc({ afterResult }: { afterResult?: React.ReactNode }){
   const [gender,setGender]=useState<'male'|'female'>('male');
   const [height,setHeight]=useState(175);
   const [waist,setWaist]=useState(85);
@@ -79,48 +82,84 @@ export default function BodyFatCalc(){
     <JourneyBreadcrumb currentHref="/health/bodyfat" />
     <ProfileBanner filledKeys={profileFilled} />
     <Card><SectionTitle num="1">신체 정보</SectionTitle>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">성별</label>
-        <div className="flex gap-2">
-          {(['male','female'] as const).map(g=><button key={g} onClick={()=>setGender(g)} className={`flex-1 py-2.5 px-2 border-[1.5px] rounded-xl text-sm font-bold cursor-pointer transition-all ${gender===g?'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]':'bg-white border-[var(--line)] text-[var(--sub)]'}`}>{g==='male'?'남성':'여성'}</button>)}
-        </div>
-      </div>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">키 <span className="text-xs text-[var(--sub)] font-medium ml-1">{height}cm</span></label>
-        <div className="flex items-center gap-2.5"><input type="number" value={height || ''} onChange={e=>setHeight(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">cm</span></div>
-        <input type="range" min={140} max={200} value={height} onChange={e=>setHeight(+e.target.value)} className="w-full mt-3.5"/>
-      </div>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">체중 <span className="text-xs text-[var(--sub)] font-medium ml-1">{weight}kg</span></label>
-        <div className="flex items-center gap-2.5"><input type="number" value={weight || ''} onChange={e=>setWeight(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">kg</span></div>
-        <input type="range" min={30} max={150} value={weight} onChange={e=>setWeight(+e.target.value)} className="w-full mt-3.5"/>
-      </div>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">허리둘레 (배꼽 높이) <span className="text-xs text-[var(--sub)] font-medium ml-1">{waist}cm</span></label>
-        <div className="flex items-center gap-2.5"><input type="number" value={waist || ''} onChange={e=>setWaist(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">cm</span></div>
-        <input type="range" min={50} max={150} value={waist} onChange={e=>setWaist(+e.target.value)} className="w-full mt-3.5"/>
-      </div>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">목둘레 <span className="text-xs text-[var(--sub)] font-medium ml-1">{neck}cm</span></label>
-        <div className="flex items-center gap-2.5"><input type="number" value={neck || ''} onChange={e=>setNeck(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">cm</span></div>
-        <input type="range" min={25} max={55} value={neck} onChange={e=>setNeck(+e.target.value)} className="w-full mt-3.5"/>
-      </div>
-      {gender==='female'&&<div className="mb-0">
-        <label className="block text-sm font-bold mb-2">엉덩이둘레 <span className="text-xs text-[var(--sub)] font-medium ml-1">{hip}cm</span></label>
-        <div className="flex items-center gap-2.5"><input type="number" value={hip || ''} onChange={e=>setHip(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">cm</span></div>
-        <input type="range" min={60} max={150} value={hip} onChange={e=>setHip(+e.target.value)} className="w-full mt-3.5"/>
-      </div>}
+      <OptionChips<'male'|'female'>
+        className="mb-4"
+        label="성별"
+        columns={2}
+        value={gender}
+        onChange={setGender}
+        options={[{ value: 'male', label: '남성' }, { value: 'female', label: '여성' }]}
+      />
+      <NumberField
+        className="mb-4"
+        label="키"
+        unit="cm"
+        value={height}
+        min={140}
+        max={200}
+        onChange={setHeight}
+        slider={{ min: 140, max: 200, step: 1, minLabel: '140cm', maxLabel: '200cm' }}
+      />
+      <NumberField
+        className="mb-4"
+        label="체중"
+        unit="kg"
+        value={weight}
+        decimals={1}
+        min={30}
+        max={150}
+        onChange={setWeight}
+        slider={{ min: 30, max: 150, step: 1, minLabel: '30kg', maxLabel: '150kg' }}
+      />
+      <NumberField
+        className="mb-4"
+        label="허리둘레"
+        hint="배꼽 높이"
+        unit="cm"
+        value={waist}
+        decimals={1}
+        min={50}
+        max={150}
+        presets={[{ label: '70', value: 70 }, { label: '80', value: 80 }, { label: '90', value: 90 }, { label: '100', value: 100 }]}
+        onChange={setWaist}
+      />
+      <NumberField
+        className={gender === 'female' ? 'mb-4' : 'mb-0'}
+        label="목둘레"
+        hint="목 중간"
+        unit="cm"
+        value={neck}
+        decimals={1}
+        min={25}
+        max={55}
+        onChange={setNeck}
+      />
+      {gender==='female'&&
+        <NumberField
+          className="mb-0"
+          label="엉덩이둘레"
+          hint="가장 넓은 곳"
+          unit="cm"
+          value={hip}
+          decimals={1}
+          min={60}
+          max={150}
+          onChange={setHip}
+          note="미국 해군(US Navy) 공식은 목·허리·엉덩이 둘레로 체지방률을 추정합니다."
+        />
+      }
     </Card>
     {result&&<div id="calc-result">
       <div className="text-lg font-extrabold mt-4 mb-3 px-1">체지방률 결과</div>
       <div className="bg-white rounded-[18px] shadow-[var(--shadow)] p-5 mb-3.5 border-[1.5px] border-[var(--primary)]">
         <div className="text-center py-2">
-          <div className="text-[44px] font-extrabold tracking-tight" style={{color:result.color}}>{result.bf}%</div>
+          <div className="text-[44px] font-extrabold tracking-tight tabular-nums" style={{color:result.color}}>{result.bf}<span className="text-xl font-bold">%</span></div>
           <div className="text-base font-extrabold mt-1" style={{color:result.color}}>{result.category}</div>
         </div>
         <div className="mt-4 border-t border-[var(--line)] pt-3.5 flex flex-col gap-2 text-[13.5px]">
-          <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">체지방량</span><span className="font-bold">{result.fatMass}kg</span></div>
-          <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">제지방량 (근육+뼈 등)</span><span className="font-bold">{result.leanMass}kg</span></div>
+          <ResultRow label="체지방량" value={`${result.fatMass}kg`} bold />
+          <ResultRow label="제지방량 (근육+뼈 등)" value={`${result.leanMass}kg`} bold />
+          <ResultRow label="입력" value={`${height}cm · ${weight}kg · 허리 ${waist}cm`} bold bg />
         </div>
       </div>
     </div>}
@@ -128,6 +167,8 @@ export default function BodyFatCalc(){
     <SavePrompt />
     {result && <ShareButtons title="체지방률 결과" />}
     {!result&&<Card className="text-center text-[var(--sub)] text-sm py-8">버튼을 누르면 체지방률을 계산해 드려요.</Card>}
+    {afterResult}
+
     <Card>
       <div className="text-[13px] font-extrabold mb-2">📊 체지방률 분류 ({gender==='male'?'남성':'여성'} 기준)</div>
       <table className="w-full border-collapse text-[13px]">

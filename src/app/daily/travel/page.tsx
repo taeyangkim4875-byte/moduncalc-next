@@ -5,6 +5,7 @@ import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/Json
 import { SeoSection, SeoFaq, SeoList } from "@/components/SeoContent";
 import TravelCalc from "./TravelCalc";
 import ShareButtons from '@/components/ShareButtons';
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: "여행 경비 계산기 - 국내·해외 여행 예산 짜기 (2026)",
@@ -48,7 +49,7 @@ export default function Page() {
           },
         ]}
       />
-      <TravelCalc />
+      <TravelCalc afterResult={<AffiliateCard route="/daily/travel" />} />
       <ShareButtons title="여행 경비 계산 결과" />
 
       <SeoSection title="여행 예산, 현실적으로 짜는 법">

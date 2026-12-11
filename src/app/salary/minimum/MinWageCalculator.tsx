@@ -3,6 +3,9 @@
 import { useState, useEffect } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultRow from '@/components/ResultRow';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
@@ -26,7 +29,7 @@ interface CalcResult {
   isBelowMin: boolean;
 }
 
-export default function MinWageCalculator() {
+export default function MinWageCalculator({ afterResult }: { afterResult?: React.ReactNode }) {
   const [state, setState] = useState({
     hourly: 10320,
     dailyHours: 8,
@@ -101,67 +104,42 @@ export default function MinWageCalculator() {
       <Card>
         <SectionTitle num="1">근무 조건</SectionTitle>
 
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">
-            시급 <span className="text-xs text-[var(--sub)] font-medium ml-1">{state.hourly.toLocaleString()}원</span>
-          </label>
-          <div className="flex items-center gap-2.5">
-            <input
-              type="number"
-              value={state.hourly}
-              onChange={e => update('hourly', +e.target.value)}
-              className="flex-1 w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold text-[var(--ink)] outline-none bg-white focus:border-[var(--primary)]"
-            />
-            <span className="text-sm font-bold text-[var(--sub)]">원</span>
-          </div>
-          <input
-            type="range"
-            min={5000}
-            max={30000}
-            step={10}
-            value={state.hourly}
-            onChange={e => update('hourly', +e.target.value)}
-            className="w-full mt-3.5"
-          />
-        </div>
+        <NumberField
+          className="mb-4"
+          label="시급"
+          hint="2026년 최저 10,320원"
+          unit="원"
+          value={state.hourly}
+          thousand
+          min={0}
+          max={100000}
+          presets={[
+            { label: '2026 최저', value: MIN_WAGE_2026 },
+            { label: '2027 최저', value: MIN_WAGE_2027 },
+            { label: '11,000', value: 11000 },
+            { label: '12,000', value: 12000 },
+          ]}
+          onChange={v => update('hourly', v)}
+          slider={{ min: 5000, max: 30000, step: 10, minLabel: '5,000원', maxLabel: '30,000원' }}
+        />
 
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">일 근무시간</label>
-          <div className="flex flex-wrap gap-2">
-            {[4, 5, 6, 7, 8].map(n => (
-              <button
-                key={n}
-                onClick={() => update('dailyHours', n)}
-                className={`flex-1 min-w-[54px] py-2.5 px-2 border-[1.5px] rounded-xl text-sm font-bold cursor-pointer transition-all ${
-                  state.dailyHours === n
-                    ? 'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]'
-                    : 'bg-white border-[var(--line)] text-[var(--sub)] hover:border-[#C9D0D6]'
-                }`}
-              >
-                {n}시간
-              </button>
-            ))}
-          </div>
-        </div>
+        <OptionChips<string>
+          className="mb-4"
+          label="일 근무시간"
+          columns={5}
+          value={String(state.dailyHours)}
+          onChange={v => update('dailyHours', Number(v))}
+          options={[4, 5, 6, 7, 8].map(n => ({ value: String(n), label: `${n}시간` }))}
+        />
 
-        <div className="mb-0">
-          <label className="block text-sm font-bold mb-2">주 근무일수</label>
-          <div className="flex flex-wrap gap-2">
-            {[1, 2, 3, 4, 5, 6].map(n => (
-              <button
-                key={n}
-                onClick={() => update('weekDays', n)}
-                className={`flex-1 min-w-[54px] py-2.5 px-2 border-[1.5px] rounded-xl text-sm font-bold cursor-pointer transition-all ${
-                  state.weekDays === n
-                    ? 'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]'
-                    : 'bg-white border-[var(--line)] text-[var(--sub)] hover:border-[#C9D0D6]'
-                }`}
-              >
-                {n}일
-              </button>
-            ))}
-          </div>
-        </div>
+        <OptionChips<string>
+          className="mb-0"
+          label="주 근무일수"
+          columns={6}
+          value={String(state.weekDays)}
+          onChange={v => update('weekDays', Number(v))}
+          options={[1, 2, 3, 4, 5, 6].map(n => ({ value: String(n), label: `${n}일` }))}
+        />
       </Card>
 
       {result ? (
@@ -185,14 +163,9 @@ export default function MinWageCalculator() {
             </div>
 
             <div className="mt-4 border-t border-[var(--line)] pt-3.5 flex flex-col gap-2.5">
-              <div className="flex justify-between items-center text-[13.5px]">
-                <span className="text-[var(--sub)] font-semibold">기본급</span>
-                <span className="font-bold">{won(result.basePay)}</span>
-              </div>
-              <div className="flex justify-between items-center text-[13.5px]">
-                <span className="text-[var(--sub)] font-semibold">주휴수당</span>
-                <span className="font-bold text-[var(--primary)]">{won(result.juhuyuPay)}</span>
-              </div>
+              <ResultRow label="기본급" value={won(result.basePay)} bold />
+              <ResultRow label="주휴수당" value={won(result.juhuyuPay)} color="var(--primary)" bold />
+              <ResultRow label="주휴 포함 실질 시급" value={`${Math.round(result.hourly * (result.weeklyHours + result.juhuyu_hours) / Math.max(result.weeklyHours, 1)).toLocaleString()}원`} bold bg />
             </div>
           </Card>
 
@@ -292,6 +265,8 @@ export default function MinWageCalculator() {
           세전 기준이며, 4대보험·세금 공제 전 금액입니다.
         </div>
       </footer>
+
+      {afterResult}
 
       <Card>
         <h2 className="text-base font-extrabold mb-3">왜 이 계산기를 만들었냐면</h2>

@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import OptionChips from '@/components/OptionChips';
 
 // 플랫폼별 글자수 제한
 const LIMITS = [
@@ -19,9 +20,20 @@ const LIMITS = [
   { name: '논문 Abstract', limit: 300, unit: '단어' },
 ];
 
-export default function CharCountCalc() {
+/** 목표 글자수 — 제한이 정해진 곳만 골랐다. 목표를 고르면 남은 글자수를 배지로 보여 준다. */
+const TARGETS = [
+  { value: '', label: '없음' },
+  { value: '500', label: '자소서 500자' },
+  { value: '700', label: '자소서 700자' },
+  { value: '1000', label: '자소서 1,000자' },
+  { value: '280', label: 'X 280자' },
+  { value: '100', label: '유튜브 제목' },
+];
+
+export default function CharCountCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [text, setText] = useState('');
   const [countMode, setCountMode] = useState<'include' | 'exclude'>('include');
+  const [target, setTarget] = useState('');
 
   const analysis = useMemo(() => {
     const charInclude = text.length;
@@ -70,6 +82,9 @@ export default function CharCountCalc() {
   }, [text]);
 
   const mainCount = countMode === 'include' ? analysis.charInclude : analysis.charExclude;
+  const targetNum = target ? Number(target) : 0;
+  const remain = targetNum - analysis.charInclude;
+  const targetPct = targetNum > 0 ? Math.min(100, (analysis.charInclude / targetNum) * 100) : 0;
 
   return (
     <>
@@ -107,6 +122,34 @@ export default function CharCountCalc() {
             </div>
           ))}
         </div>
+
+        {/* 목표 글자수 — 자소서·SNS 처럼 제한이 정해진 글은 남은 글자수를 바로 본다 */}
+        <div className="mt-3.5 border-t border-[var(--line)] pt-3">
+          <OptionChips<string>
+            label="목표 글자수"
+            value={target}
+            onChange={setTarget}
+            options={TARGETS}
+          />
+          {targetNum > 0 && (
+            <div className="mt-2.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className={`text-[12.5px] font-extrabold ${remain < 0 ? 'text-[#E5484D]' : 'text-[var(--primary-dark)]'}`}>
+                  {remain < 0 ? `${Math.abs(remain).toLocaleString()}자 초과` : `${remain.toLocaleString()}자 남음`}
+                </span>
+                <span className="text-[11px] font-semibold tabular-nums text-[var(--sub)]">
+                  {analysis.charInclude.toLocaleString()} / {targetNum.toLocaleString()}자
+                </span>
+              </div>
+              <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[var(--bg)]">
+                <div
+                  className={`h-full rounded-full transition-all ${remain < 0 ? 'bg-[#E5484D]' : 'bg-[var(--primary)]'}`}
+                  style={{ width: `${targetPct}%` }}
+                />
+              </div>
+            </div>
+          )}
+        </div>
       </Card>
 
       {/* 텍스트 입력 */}
@@ -119,8 +162,21 @@ export default function CharCountCalc() {
           className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] leading-relaxed outline-none focus:border-[var(--primary)] resize-y"
         />
         <div className="flex gap-2 mt-2">
-          <button onClick={() => { navigator.clipboard.writeText(text); }} className="px-4 py-2 bg-[var(--primary)] text-white text-xs font-bold rounded-xl border-0 cursor-pointer hover:bg-[var(--primary-dark)]">
+          <button onClick={() => { void navigator.clipboard.writeText(text); }} className="px-4 py-2 bg-[var(--primary)] text-white text-xs font-bold rounded-xl border-0 cursor-pointer hover:bg-[var(--primary-dark)]">
             복사
+          </button>
+          <button
+            onClick={async () => {
+              try {
+                const clip = await navigator.clipboard.readText();
+                if (clip) setText(clip);
+              } catch {
+                // 브라우저가 붙여넣기를 막으면 입력창에서 직접 붙여넣으면 된다.
+              }
+            }}
+            className="px-4 py-2 bg-white text-[var(--sub)] text-xs font-bold rounded-xl border border-[var(--line)] cursor-pointer hover:text-[var(--ink)]"
+          >
+            붙여넣기
           </button>
           <button onClick={() => setText('')} className="px-4 py-2 bg-[var(--bg)] text-[var(--sub)] text-xs font-bold rounded-xl border border-[var(--line)] cursor-pointer">
             초기화
@@ -130,6 +186,8 @@ export default function CharCountCalc() {
           </div>
         </div>
       </Card>
+
+      {afterResult}
 
       {/* 플랫폼별 글자수 체크 */}
       {analysis.charInclude > 0 && (
@@ -209,7 +267,7 @@ export default function CharCountCalc() {
         <SectionTitle num="📋">주요 서비스 글자수 제한</SectionTitle>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-[12.5px]">
-            <thead><tr className="border-b-2 border-[var(--line)]"><th className="py-2 text-left text-[var(--sub)] font-bold">서비스</th><th className="py-2 text-right text-[var(--sub)] font-bold">제한</th><th className="py-2 text-right text-[var(--sub)] font-bold">기준</th></tr></thead>
+            <thead><tr className="border-b-2 border-[var(--line)]"><th className="py-2 text-left text-[var(--sub)] font-bold">서비스</th><th className="py-2 text-right text-[var(--sub)] font-bold">제한</th><th className="hidden py-2 text-right text-[var(--sub)] font-bold sm:table-cell">기준</th></tr></thead>
             <tbody>
               {[
                 ['카카오톡 메시지', '10,000자', '공백 포함'],
@@ -232,7 +290,7 @@ export default function CharCountCalc() {
                 ['SMS 문자', '한글 70자', '1건 기준'],
                 ['MMS 문자', '한글 2,000자', '1건 기준'],
               ].map(([s, l, note]) => (
-                <tr key={s as string} className="border-b border-[var(--line)]"><td className="py-1.5 font-semibold">{s}</td><td className="py-1.5 text-right font-bold">{l}</td><td className="py-1.5 text-right text-[var(--sub)]">{note}</td></tr>
+                <tr key={s as string} className="border-b border-[var(--line)]"><td className="py-1.5 font-semibold">{s}</td><td className="py-1.5 text-right font-bold">{l}</td><td className="hidden py-1.5 text-right text-[var(--sub)] sm:table-cell">{note}</td></tr>
               ))}
             </tbody>
           </table>

@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
 import SliderInput from '@/components/SliderInput';
+import OptionChips from '@/components/OptionChips';
+import ResultRow from '@/components/ResultRow';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
 import { getParamsWithProfile, setParams } from '@/utils/params';
@@ -24,7 +26,7 @@ function getCategory(bmi: number) {
   return CATEGORIES.find(c => bmi < c.max) || CATEGORIES[CATEGORIES.length - 1];
 }
 
-export default function BmiReverse() {
+export default function BmiReverse({ afterResult }: { afterResult?: React.ReactNode }) {
   const [height, setHeight] = useState(170);
   const [targetBmi, setTargetBmi] = useState(22);
   const [result, setResult] = useState<{
@@ -74,18 +76,14 @@ export default function BmiReverse() {
       <SectionTitle num="1">신체 정보</SectionTitle>
       <SliderInput label="키" hint={`${height}cm`} value={height} onChange={setHeight} min={130} max={210} unit="cm" />
       <SliderInput label="목표 BMI" hint={targetBmi.toFixed(1)} value={targetBmi} onChange={setTargetBmi} min={15} max={40} step={0.1} className="mb-3" />
-      <div className="flex gap-2 mb-0">
-        {QUICK_TARGETS.map(t => (
-          <button key={t.label} onClick={() => setTargetBmi(t.bmi)}
-            className={`flex-1 py-2 border-[1.5px] rounded-xl text-xs font-bold cursor-pointer transition-all ${
-              targetBmi === t.bmi
-                ? 'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]'
-                : 'bg-white border-[var(--line)] text-[var(--sub)]'
-            }`}>
-            {t.label} ({t.bmi})
-          </button>
-        ))}
-      </div>
+      <OptionChips<string>
+        className="mb-0"
+        label="목표 BMI 빠른 선택"
+        columns={3}
+        value={String(targetBmi)}
+        onChange={v => setTargetBmi(Number(v))}
+        options={QUICK_TARGETS.map(t => ({ value: String(t.bmi), label: `${t.label} ${t.bmi}` }))}
+      />
     </Card>
 
     {result && (
@@ -102,14 +100,9 @@ export default function BmiReverse() {
             </div>
           </div>
           <div className="mt-4 border-t border-[var(--line)] pt-3.5 flex flex-col gap-2 text-[13.5px]">
-            <div className="flex justify-between">
-              <span className="text-[var(--sub)] font-semibold">정상 BMI 체중 범위</span>
-              <span className="font-bold">{result.normalMin}~{result.normalMax}kg</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-[var(--sub)] font-semibold">목표 BMI</span>
-              <span className="font-bold">{targetBmi.toFixed(1)}</span>
-            </div>
+            <ResultRow label="정상 BMI 체중 범위" value={`${result.normalMin}~${result.normalMax}kg`} bold />
+            <ResultRow label="목표 BMI" value={targetBmi.toFixed(1)} bold />
+            <ResultRow label="키" value={`${height}cm`} bold bg />
           </div>
         </div>
       </div>
@@ -118,6 +111,8 @@ export default function BmiReverse() {
     <SavePrompt />
     {result && <ShareButtons title="목표 BMI 체중 결과" />}
     {!result && <Card className="text-center text-[var(--sub)] text-sm py-8">버튼을 누르면 목표 체중을 계산해 드려요.</Card>}
+
+    {afterResult}
 
     <Card>
       <div className="text-[13px] font-extrabold mb-2">📊 BMI 분류 (WHO 아시아태평양)</div>

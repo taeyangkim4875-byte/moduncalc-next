@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
+import NumberField from '@/components/NumberField';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
@@ -12,7 +13,7 @@ import ShareButtons from '@/components/ShareButtons';
 // 사후지급금 폐지 (2026~), 매월 전액 지급
 // 최대 사용기간: 1년 6개월
 
-export default function ParentalCalc() {
+export default function ParentalCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [wage, setWage] = useState(300);
   const [months, setMonths] = useState(12);
   const [is66, setIs66] = useState(false);
@@ -46,19 +47,39 @@ export default function ParentalCalc() {
     <>
       <Card>
         <SectionTitle num="1">급여 정보</SectionTitle>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">통상임금 (월) <span className="text-xs text-[var(--sub)] font-medium ml-1">{wage.toLocaleString()}만원</span></label>
-          <div className="flex items-center gap-2.5">
-            <input type="number" value={wage || ''} onChange={e => setWage(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-            <span className="text-sm font-bold text-[var(--sub)]">만원</span>
-          </div>
-          <input type="range" min={100} max={700} step={10} value={wage} onChange={e => setWage(+e.target.value)} className="w-full mt-3.5" />
-        </div>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">육아휴직 기간 <span className="text-xs text-[var(--sub)] font-medium ml-1">{months}개월</span></label>
-          <input type="range" min={1} max={18} step={1} value={months} onChange={e => setMonths(+e.target.value)} className="w-full" />
-          <div className="text-xs text-[var(--sub)] mt-1">최대 18개월 (2026년~)</div>
-        </div>
+        <NumberField
+          className="mb-4"
+          label="통상임금 (월)"
+          hint="세전 · 휴직 전 기준"
+          unit="만원"
+          value={wage}
+          thousand
+          min={0}
+          max={2000}
+          presets={[
+            { label: '250만', value: 250 },
+            { label: '300만', value: 300 },
+            { label: '400만', value: 400 },
+            { label: '500만', value: 500 },
+          ]}
+          onChange={setWage}
+          slider={{ min: 100, max: 700, step: 10, minLabel: '100만', maxLabel: '700만' }}
+        />
+        <NumberField
+          className="mb-4"
+          label="육아휴직 기간"
+          unit="개월"
+          value={months}
+          min={1}
+          max={18}
+          presets={[
+            { label: '6개월', value: 6 },
+            { label: '12개월', value: 12 },
+            { label: '18개월', value: 18 },
+          ]}
+          onChange={setMonths}
+          note="최대 18개월 (2026년~). 부모가 나눠 쓰면 각자 최대 18개월입니다."
+        />
         <div className="mb-0">
           <div className={`flex items-center justify-between gap-3 p-3.5 border-[1.5px] rounded-xl transition-colors ${is66 ? 'border-[var(--primary)] bg-[var(--primary-weak)]' : 'border-[var(--line)]'}`}>
             <div>
@@ -115,6 +136,8 @@ export default function ParentalCalc() {
         </table>
         <div className="text-[11px] text-[var(--sub)] mt-2">2026년 기준 · 사후지급금 폐지, 매월 전액 지급 · 최대 18개월</div>
       </Card>
+
+      {afterResult}
 
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>

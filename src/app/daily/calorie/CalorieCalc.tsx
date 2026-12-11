@@ -3,8 +3,10 @@
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ShareButtons from '@/components/ShareButtons';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
 
-export default function CalorieCalc() {
+export default function CalorieCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [gender, setGender] = useState<'male' | 'female'>('male');
   const [age, setAge] = useState(30);
   const [height, setHeight] = useState(175);
@@ -36,46 +38,50 @@ export default function CalorieCalc() {
     <>
       <Card>
         <SectionTitle num="1">기본 정보</SectionTitle>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">성별</label>
-          <div className="flex gap-2">
-            <button onClick={() => setGender('male')} className={`flex-1 py-3 rounded-xl text-sm font-bold border-[1.5px] ${gender === 'male' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-white text-[var(--sub)] border-[var(--line)]'}`}>남성</button>
-            <button onClick={() => setGender('female')} className={`flex-1 py-3 rounded-xl text-sm font-bold border-[1.5px] ${gender === 'female' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-white text-[var(--sub)] border-[var(--line)]'}`}>여성</button>
-          </div>
-        </div>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">나이 <span className="text-xs text-[var(--sub)] font-medium ml-1">{age}세</span></label>
-          <input type="range" min={15} max={80} step={1} value={age} onChange={e => setAge(+e.target.value)} className="w-full" />
-        </div>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">키</label>
-          <div className="flex items-center gap-2.5">
-            <input type="number" value={height || ''} onChange={e => setHeight(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-            <span className="text-sm font-bold text-[var(--sub)]">cm</span>
-          </div>
-        </div>
-        <div className="mb-0">
-          <label className="block text-sm font-bold mb-2">체중</label>
-          <div className="flex items-center gap-2.5">
-            <input type="number" value={weight || ''} onChange={e => setWeight(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-            <span className="text-sm font-bold text-[var(--sub)]">kg</span>
-          </div>
-        </div>
-      </Card>
-
-      <Card>
-        <SectionTitle num="2">활동량</SectionTitle>
-        <div className="flex flex-col gap-2">
-          {activityOptions.map(opt => (
-            <button
-              key={opt.value}
-              onClick={() => setActivity(opt.value)}
-              className={`text-left py-3 px-3.5 rounded-xl text-sm font-bold border-[1.5px] ${activity === opt.value ? 'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]' : 'bg-white border-[var(--line)] text-[var(--sub)]'}`}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
+        <OptionChips<'male'|'female'>
+          className="mb-4"
+          label="성별"
+          columns={2}
+          value={gender}
+          onChange={setGender}
+          options={[{ value: 'male', label: '남성' }, { value: 'female', label: '여성' }]}
+        />
+        <NumberField
+          className="mb-4"
+          label="나이"
+          unit="세"
+          value={age}
+          min={15}
+          max={80}
+          presets={[{ label: '20대', value: 28 }, { label: '30대', value: 35 }, { label: '40대', value: 45 }, { label: '50대', value: 55 }]}
+          onChange={setAge}
+        />
+        <NumberField
+          className="mb-4"
+          label="키"
+          unit="cm"
+          value={height}
+          min={140}
+          max={210}
+          onChange={setHeight}
+        />
+        <NumberField
+          className="mb-4"
+          label="체중"
+          unit="kg"
+          value={weight}
+          decimals={1}
+          min={30}
+          max={200}
+          onChange={setWeight}
+        />
+        <OptionChips<string>
+          className="mb-0"
+          label="활동량"
+          value={String(activity)}
+          onChange={v => setActivity(Number(v))}
+          options={activityOptions.map(o => ({ value: String(o.value), label: o.label }))}
+        />
       </Card>
 
       <div className="text-lg font-extrabold mt-4 mb-3 px-1">🔥 칼로리 계산 결과</div>
@@ -120,6 +126,8 @@ export default function CalorieCalc() {
       </div>
 
       <ShareButtons title="칼로리 계산 결과" />
+
+      {afterResult}
 
       <Card>
         <SectionTitle num="📋">칼로리 높은 음식 vs 낮은 음식</SectionTitle>

@@ -3,6 +3,9 @@
 import { useState, useEffect } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultRow from '@/components/ResultRow';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
@@ -168,63 +171,117 @@ export default function DoyakCalculator() {
     <>
       <Card>
         <SectionTitle num="1">개인 · 가구 정보</SectionTitle>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">가구원 수</label>
-          <div className="flex flex-wrap gap-2">
-            {[1,2,3,4,5,6].map(n => (
-              <button key={n} onClick={() => update('size', n)} className={`flex-1 min-w-[54px] py-2.5 px-2 border-[1.5px] rounded-xl text-sm font-bold cursor-pointer transition-all ${state.size === n ? 'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]' : 'bg-white border-[var(--line)] text-[var(--sub)]'}`}>{n}인</button>
-            ))}
-          </div>
-        </div>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">본인 총급여 (연) <span className="text-xs text-[var(--sub)] font-medium ml-1">{state.salary.toLocaleString()}만원</span></label>
-          <div className="flex items-center gap-2.5">
-            <input type="number" value={state.salary} onChange={e => update('salary', +e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-            <span className="text-sm font-bold text-[var(--sub)]">만원</span>
-          </div>
-          <input type="range" min={0} max={8000} step={100} value={state.salary} onChange={e => update('salary', +e.target.value)} className="w-full mt-3.5" />
-        </div>
-        <div className="mb-0">
-          <label className="block text-sm font-bold mb-2">가구 월 소득 <span className="text-xs text-[var(--sub)] font-medium ml-1">중위소득 대비 {medianRatio().toFixed(0)}%</span></label>
-          <div className="flex items-center gap-2.5">
-            <input type="number" value={state.houseIncome} onChange={e => update('houseIncome', +e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-            <span className="text-sm font-bold text-[var(--sub)]">만원</span>
-          </div>
-        </div>
+        <OptionChips<string>
+          className="mb-4"
+          label="가구원 수"
+          columns={6}
+          value={String(state.size)}
+          onChange={v => update('size', Number(v))}
+          options={[1, 2, 3, 4, 5, 6].map(n => ({ value: String(n), label: `${n}인` }))}
+        />
+        <NumberField
+          className="mb-4"
+          label="본인 총급여 (연)"
+          hint="정부 기여금 구간을 정합니다"
+          unit="만원"
+          value={state.salary}
+          thousand
+          min={0}
+          max={8000}
+          presets={[
+            { label: '2,400만', value: 2400 },
+            { label: '3,000만', value: 3000 },
+            { label: '3,600만', value: 3600 },
+            { label: '4,800만', value: 4800 },
+          ]}
+          onChange={v => update('salary', v)}
+          slider={{ min: 0, max: 8000, step: 100, minLabel: '0', maxLabel: '8,000만' }}
+        />
+        <NumberField
+          className="mb-0"
+          label="가구 월 소득"
+          hint={`중위소득 대비 ${medianRatio().toFixed(0)}%`}
+          unit="만원"
+          value={state.houseIncome}
+          min={0}
+          max={2000}
+          presets={[
+            { label: '200만', value: 200 },
+            { label: '300만', value: 300 },
+            { label: '400만', value: 400 },
+            { label: '500만', value: 500 },
+          ]}
+          onChange={v => update('houseIncome', v)}
+        />
       </Card>
 
       <Card>
         <SectionTitle num="2">납입 · 금리 조건</SectionTitle>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">월 납입액 <span className="text-xs text-[var(--sub)] font-medium ml-1">{state.pay}만원</span></label>
-          <input type="range" min={0} max={70} step={1} value={state.pay} onChange={e => update('pay', +e.target.value)} className="w-full" />
-          <div className="text-xs text-[var(--sub)] mt-1">최대 70만원</div>
-        </div>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">기본금리 (1~3년차)</label>
-          <select value={state.baseRate} onChange={e => update('baseRate', +e.target.value)} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] font-bold outline-none appearance-none bg-white">
-            <option value={3.0}>3.0%</option><option value={3.5}>3.5%</option><option value={4.0}>4.0%</option><option value={4.5}>4.5%</option>
-          </select>
-        </div>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">4~5년차 변동금리</label>
-          <select value={state.varRate} onChange={e => update('varRate', +e.target.value)} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] font-bold outline-none appearance-none bg-white">
-            <option value={2.0}>2.0%</option><option value={2.5}>2.5%</option><option value={3.0}>3.0%</option><option value={3.5}>3.5%</option><option value={4.0}>4.0%</option>
-          </select>
-        </div>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">은행 우대금리 <span className="text-xs text-[var(--sub)] font-medium ml-1">최대 1.5%p</span></label>
-          <div className="flex items-center gap-2.5">
-            <input type="number" value={state.dohyakBonus} min={0} max={1.5} step={0.1} onChange={e => update('dohyakBonus', Math.min(1.5, Math.max(0, +e.target.value)))} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-            <span className="text-sm font-bold text-[var(--sub)]">%</span>
-          </div>
-        </div>
-        <div className="mb-0">
-          <label className="block text-sm font-bold mb-2">우대금리 적용 시작</label>
-          <select value={state.bonusStart} onChange={e => update('bonusStart', +e.target.value)} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] font-bold outline-none appearance-none bg-white">
-            <option value={1}>가입 시점부터 (일부 은행 만기 소급)</option><option value={13}>2년차부터 (일반적)</option><option value={25}>3년차부터</option><option value={37}>4년차부터</option><option value={49}>5년차부터</option>
-          </select>
-        </div>
+        <NumberField
+          className="mb-4"
+          label="월 납입액"
+          hint="최대 70만원"
+          unit="만원"
+          value={state.pay}
+          min={0}
+          max={70}
+          presets={[
+            { label: '30만', value: 30 },
+            { label: '50만', value: 50 },
+            { label: '70만', value: 70 },
+          ]}
+          onChange={v => update('pay', v)}
+          slider={{ min: 0, max: 70, step: 1, minLabel: '0', maxLabel: '70만' }}
+        />
+        <OptionChips<string>
+          className="mb-4"
+          label="기본금리 (1~3년차)"
+          columns={4}
+          value={String(state.baseRate)}
+          onChange={v => update('baseRate', Number(v))}
+          options={[3.0, 3.5, 4.0, 4.5].map(r => ({ value: String(r), label: `${r.toFixed(1)}%` }))}
+        />
+        <OptionChips<string>
+          className="mb-4"
+          label="4~5년차 변동금리"
+          columns={5}
+          value={String(state.varRate)}
+          onChange={v => update('varRate', Number(v))}
+          options={[2.0, 2.5, 3.0, 3.5, 4.0].map(r => ({ value: String(r), label: `${r.toFixed(1)}%` }))}
+        />
+        <NumberField
+          className="mb-4"
+          label="은행 우대금리"
+          hint="최대 1.5%p"
+          unit="%"
+          value={state.dohyakBonus}
+          decimals={1}
+          min={0}
+          max={1.5}
+          presets={[
+            { label: '없음', value: 0 },
+            { label: '1.0', value: 1 },
+            { label: '1.5', value: 1.5 },
+          ]}
+          onChange={v => update('dohyakBonus', v)}
+        />
+        <OptionChips<string>
+          className="mb-0"
+          label="우대금리 적용 시작"
+          columns={5}
+          value={String(state.bonusStart)}
+          onChange={v => update('bonusStart', Number(v))}
+          options={[
+            { value: '1', label: '가입부터' },
+            { value: '13', label: '2년차' },
+            { value: '25', label: '3년차' },
+            { value: '37', label: '4년차' },
+            { value: '49', label: '5년차' },
+          ]}
+        />
+        <p className="mt-2 mb-0 text-[11px] leading-snug text-[var(--sub)]">
+          은행마다 우대금리를 주는 조건과 시점이 다릅니다. 만기 소급 적용이면 &lsquo;가입부터&rsquo;를 고르세요.
+        </p>
       </Card>
 
       {/* 정부 기여금 구간 표 */}
@@ -252,9 +309,9 @@ export default function DoyakCalculator() {
             <div className="text-xs font-bold text-[var(--primary-dark)] bg-[var(--primary-weak)] rounded-[10px] p-2.5 mb-3.5 leading-relaxed">{result.segLabel}</div>
             <div className="text-[32px] font-extrabold tracking-tight">{won(result.total)}</div>
             <div className="mt-4 border-t border-[var(--line)] pt-3.5 flex flex-col gap-2.5 text-[13.5px]">
-              <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">납입 원금</span><span className="font-bold">{won(result.principal)}</span></div>
-              <div className="flex justify-between text-[var(--violet)]"><span className="font-semibold">정부 기여금</span><span className="font-bold">{won(result.contrib)}</span></div>
-              <div className="flex justify-between text-[var(--green)]"><span className="font-semibold">이자 (비과세)</span><span className="font-bold">{won(result.interest)}</span></div>
+              <ResultRow label="납입 원금" value={won(result.principal)} bold />
+              <ResultRow label="정부 기여금" value={won(result.contrib)} color="var(--violet)" bold />
+              <ResultRow label="이자 (비과세)" value={won(result.interest)} color="var(--green)" bold />
             </div>
           </div>
 

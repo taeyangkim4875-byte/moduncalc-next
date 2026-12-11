@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import BmrCalculator from "./BmrCalculator";
+import AffiliateCard from '@/components/AffiliateCard';
 export const metadata: Metadata = { title: "기초대사량 계산기 - 일일 권장 칼로리", description: "가만히 있어도 하루에 이만큼은 씁니다. 기초대사량과 활동량으로 하루 권장 칼로리를 계산하고, 근육 1kg이 대사량을 얼마나 올리는지 정리했습니다.", alternates: { canonical: "https://moduncalc.com/health/bmr" },
   openGraph: {
     ...KO_OPEN_GRAPH,
@@ -17,7 +18,7 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '건강', href: '/health' }, { name: '기초대사량', href: '/health/bmr' }]} />
       <CalculatorJsonLd name="기초대사량 계산기" description="성별, 나이, 키, 체중으로 기초대사량(BMR)과 일일 권장 칼로리를 계산하세요." url="https://moduncalc.com/health/bmr" />
       <FaqJsonLd items={[{q:"기초대사량을 높이려면 어떻게 해야 하나요?",a:"근력 운동으로 근육량을 늘리는 것이 가장 효과적입니다."},{q:"TDEE란 무엇인가요?",a:"Total Daily Energy Expenditure의 약자로, 기초대사량에 활동량을 곱한 하루 총 소모 칼로리입니다."},{q:"다이어트 시 얼마나 줄여야 하나요?",a:"TDEE에서 300~500kcal 정도 줄이는 것이 건강한 감량 속도입니다."}]} />
-      <BmrCalculator />
+      <BmrCalculator afterResult={<AffiliateCard route="/health/bmr" />} />
 
       <SeoSection title="다이어트할 때 이 숫자부터 알아야 하는 이유">
         <p>밥을 줄이면 살이 빠진다고 생각하잖아요. 근데 기초대사량보다 적게 먹으면 몸이 에너지 절약 모드로 바뀌어서 오히려 살이 안 빠집니다. 30대 여성 기준 기초대사량이 보통 1,200~1,400kcal인데, 이것보다 적게 먹는 극단적 다이어트는 요요가 올 확률이 높아요.</p>

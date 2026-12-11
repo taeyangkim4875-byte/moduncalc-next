@@ -6,6 +6,7 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import SmartCalc from "./SmartCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: "계산기 - 루트·삼각함수·퍼센트 바로 계산 (무료)",
@@ -46,7 +47,7 @@ export default function Page() {
         {q:"한국어로도 입력할 수 있나요?",a:"네, '루트 16', '코사인 45', '사인 30', '파이' 등 한국어로 입력하면 자동으로 수식으로 변환됩니다."},
         {q:"삼각함수는 도(degree) 기준인가요?",a:"네, 이 계산기는 도(degree) 기준입니다. cos(45)는 45도의 코사인 값을 계산합니다."},
       ]} />
-      <SmartCalc />
+      <SmartCalc afterResult={<AffiliateCard route="/calc" />} />
 
       <AdFitBanner slot="middle" />
 

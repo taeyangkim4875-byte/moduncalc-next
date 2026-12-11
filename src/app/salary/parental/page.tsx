@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import ParentalCalc from "./ParentalCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 export const metadata: Metadata = { title: "육아휴직 급여 계산기 - 6+6 부모육아휴직제 반영", description: "육아휴직 동안 월급이 얼마나 들어오는지, 2026년 상한 250만원과 6+6 부모육아휴직제(최대 450만원)를 반영해 기간별로 계산합니다.", alternates: { canonical: "https://moduncalc.com/salary/parental" },
   openGraph: {
     ...KO_OPEN_GRAPH,
@@ -12,7 +13,7 @@ export const metadata: Metadata = { title: "육아휴직 급여 계산기 - 6+6 
     url: "https://moduncalc.com/salary/parental",
   },};
 export default function Page() { return (<PageLayout eyebrow="2026 육아휴직 기준" title="육아휴직 급여 계산기" description="월 급여와 휴직 기간으로 예상 급여를 계산해 드려요.">
-      <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '연봉', href: '/salary' }, { name: '육아휴직', href: '/salary/parental' }]} /><CalculatorJsonLd name="육아휴직 급여 계산기" description="2026년 육아휴직 급여를 계산. 6+6 부모육아휴직제, 통상임금 기준." url="https://moduncalc.com/salary/parental" /><FaqJsonLd items={[{q:"6+6 부모육아휴직제란?",a:"부모 모두 육아휴직 사용 시 처음 6개월간 통상임금 100%(상한 월 450만원)를 지급하는 제도입니다."},{q:"사후지급금이 없어졌나요?",a:"2025년부터 사후지급금(25%) 제도가 폐지되어 매월 전액 수령합니다."},{q:"최대 몇 개월까지 가능한가요?",a:"기본은 자녀 1명당 부모 각각 1년(12개월)이며, 2025년 2월부터 부모가 각각 3개월 이상 사용한 경우 1년 6개월(18개월)까지 늘어납니다. 한부모와 중증 장애아동 부모는 조건 없이 1년 6개월을 쓸 수 있습니다."}]} /><ParentalCalc />
+      <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '연봉', href: '/salary' }, { name: '육아휴직', href: '/salary/parental' }]} /><CalculatorJsonLd name="육아휴직 급여 계산기" description="2026년 육아휴직 급여를 계산. 6+6 부모육아휴직제, 통상임금 기준." url="https://moduncalc.com/salary/parental" /><FaqJsonLd items={[{q:"6+6 부모육아휴직제란?",a:"부모 모두 육아휴직 사용 시 처음 6개월간 통상임금 100%(상한 월 450만원)를 지급하는 제도입니다."},{q:"사후지급금이 없어졌나요?",a:"2025년부터 사후지급금(25%) 제도가 폐지되어 매월 전액 수령합니다."},{q:"최대 몇 개월까지 가능한가요?",a:"기본은 자녀 1명당 부모 각각 1년(12개월)이며, 2025년 2월부터 부모가 각각 3개월 이상 사용한 경우 1년 6개월(18개월)까지 늘어납니다. 한부모와 중증 장애아동 부모는 조건 없이 1년 6개월을 쓸 수 있습니다."}]} /><ParentalCalc afterResult={<AffiliateCard route="/salary/parental" />} />
 
       <SeoSection title="육아휴직 급여, 생각보다 계산이 복잡하더라">
         <p>

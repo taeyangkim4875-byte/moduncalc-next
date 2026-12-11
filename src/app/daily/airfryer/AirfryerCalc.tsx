@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ResultPanel from '@/components/ResultPanel';
 import ShareButtons from '@/components/ShareButtons';
+import NumberField from '@/components/NumberField';
 
 const RECIPES=[
   {name:'치킨너겟',ovenTemp:200,ovenMin:15,afTemp:185,afMin:12},
@@ -17,29 +18,48 @@ const RECIPES=[
   {name:'치즈스틱',ovenTemp:200,ovenMin:10,afTemp:185,afMin:8},
 ];
 
-export default function AirfryerCalc(){
-  const [ovenTemp,setOvenTemp]=useState('180');
-  const [ovenMin,setOvenMin]=useState('30');
+export default function AirfryerCalc({ afterResult }: { afterResult?: React.ReactNode }){
+  const [ovenTemp,setOvenTemp]=useState(180);
+  const [ovenMin,setOvenMin]=useState(30);
 
-  const ot=+ovenTemp||0, om=+ovenMin||0;
+  const ot=ovenTemp||0, om=ovenMin||0;
   const afTemp=Math.max(0,ot-15);
   const afMin=Math.round(om*0.8);
   const hasInput=ot>0&&om>0;
 
   return(<>
     <Card><SectionTitle num="🔥">오븐 레시피 입력</SectionTitle>
-      <div className="flex gap-2">
-        <div className="flex-1">
-          <label className="block text-xs font-bold text-[var(--sub)] mb-1">오븐 온도 (°C)</label>
-          <input type="number" value={ovenTemp || ''} onChange={e=>setOvenTemp(e.target.value)} min={100} max={250} inputMode="numeric"
-            className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center"/>
-        </div>
-        <div className="flex-1">
-          <label className="block text-xs font-bold text-[var(--sub)] mb-1">오븐 시간 (분)</label>
-          <input type="number" value={ovenMin || ''} onChange={e=>setOvenMin(e.target.value)} min={5} max={120} inputMode="numeric"
-            className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center"/>
-        </div>
-      </div>
+      <NumberField
+        className="mb-4"
+        label="오븐 온도"
+        unit="°C"
+        value={ovenTemp}
+        min={100}
+        max={250}
+        presets={[
+          { label: '170', value: 170 },
+          { label: '180', value: 180 },
+          { label: '200', value: 200 },
+          { label: '220', value: 220 },
+        ]}
+        onChange={setOvenTemp}
+      />
+      <NumberField
+        className="mb-0"
+        label="오븐 시간"
+        unit="분"
+        value={ovenMin}
+        min={1}
+        max={180}
+        presets={[
+          { label: '10분', value: 10 },
+          { label: '15분', value: 15 },
+          { label: '20분', value: 20 },
+          { label: '30분', value: 30 },
+        ]}
+        onChange={setOvenMin}
+        note="레시피에 적힌 오븐 온도·시간을 그대로 넣으면 에어프라이어 기준으로 바꿔 드립니다."
+      />
     </Card>
 
     {hasInput&&<Card><SectionTitle num="✅">변환 결과</SectionTitle>
@@ -56,6 +76,23 @@ export default function AirfryerCalc(){
         </ul>
       </div>
     </Card>}
+
+    {afterResult}
+
+    <Card>
+      <SectionTitle num="🍟">자주 하는 요리는 눌러서 바로</SectionTitle>
+      <div className="grid grid-cols-2 gap-1.5">
+        {RECIPES.slice(0, 6).map(r => (
+          <button
+            key={r.name}
+            onClick={() => { setOvenTemp(r.ovenTemp); setOvenMin(r.ovenMin); }}
+            className="min-h-[42px] rounded-xl border-[1.5px] border-[var(--line)] bg-white px-2 text-[12px] font-bold text-[var(--sub)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary-dark)] cursor-pointer"
+          >
+            {r.name} <span className="font-semibold text-[10.5px]">({r.ovenMin}분)</span>
+          </button>
+        ))}
+      </div>
+    </Card>
 
     <Card><SectionTitle num="📋">인기 요리 변환표</SectionTitle>
       <div className="overflow-x-auto">

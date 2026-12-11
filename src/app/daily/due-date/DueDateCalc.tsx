@@ -1,8 +1,9 @@
 'use client';
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
-import ResultPanel from '@/components/ResultPanel';
 import ShareButtons from '@/components/ShareButtons';
+import OptionChips from '@/components/OptionChips';
+import ResultRow from '@/components/ResultRow';
 
 const CHECKUPS=[
   {week:8,name:'초기 초음파',desc:'임신 확인, 태아 심박 확인'},
@@ -16,7 +17,7 @@ const CHECKUPS=[
   {week:37,name:'출산 준비',desc:'매주 검진, 내진 시작'},
 ];
 
-export default function DueDateCalc(){
+export default function DueDateCalc({ afterResult }: { afterResult?: React.ReactNode }){
   const [method,setMethod]=useState<'lmp'|'ovulation'>('lmp');
   const [dateStr,setDateStr]=useState('');
 
@@ -33,6 +34,7 @@ export default function DueDateCalc(){
 
   const fmt=(dt:Date)=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
   const trimester=weeks<13?1:weeks<28?2:3;
+  const daysLeft=dueDate?Math.ceil((dueDate.getTime()-now.getTime())/864e5):0;
 
   const checkupDate=(weekNum:number)=>{
     if(!lmpDate)return'';
@@ -43,11 +45,16 @@ export default function DueDateCalc(){
   return(<>
     <Card><SectionTitle num="🤰">기준일 입력</SectionTitle>
       <div className="mb-4">
-        <label className="block text-xs font-bold text-[var(--sub)] mb-1">계산 방식</label>
-        <div className="flex gap-2">
-          <button onClick={()=>setMethod('lmp')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${method==='lmp'?'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]':'border-[var(--line)] text-[var(--sub)]'}`}>마지막 생리일 기준</button>
-          <button onClick={()=>setMethod('ovulation')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${method==='ovulation'?'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]':'border-[var(--line)] text-[var(--sub)]'}`}>배란일 기준</button>
-        </div>
+        <OptionChips<'lmp'|'ovulation'>
+          label="계산 방식"
+          columns={2}
+          value={method}
+          onChange={setMethod}
+          options={[
+            { value: 'lmp', label: '마지막 생리일 기준' },
+            { value: 'ovulation', label: '배란일 기준' },
+          ]}
+        />
       </div>
       <div>
         <label className="block text-xs font-bold text-[var(--sub)] mb-1">{method==='lmp'?'마지막 생리 시작일':'배란일'}</label>
@@ -58,8 +65,18 @@ export default function DueDateCalc(){
 
     {valid&&dueDate&&<>
       <Card><SectionTitle num="📅">계산 결과</SectionTitle>
-        <ResultPanel className="mt-3" value={fmt(dueDate)} sub="출산 예정일"/>
-        <ResultPanel className="mt-3" value={`${weeks}주 ${days}일`} sub="현재 임신 주수"/>
+        <div className="text-center">
+          <div className="text-[11px] font-bold tracking-wide text-[var(--sub)]">출산 예정일</div>
+          <div className="mt-1 text-[34px] font-extrabold leading-none tracking-tight text-[var(--primary-dark)] tabular-nums">{fmt(dueDate)}</div>
+          <div className="mt-2 text-[12.5px] font-semibold text-[var(--sub)]">
+            오늘 기준 {weeks}주 {days}일 · {daysLeft >= 0 ? `D-${daysLeft}` : `D+${Math.abs(daysLeft)}`}
+          </div>
+        </div>
+        <div className="mt-4 flex flex-col gap-2 text-[13.5px]">
+          <ResultRow label="현재 임신 주수" value={`${weeks}주 ${days}일`} bold />
+          <ResultRow label="분기" value={`${trimester}분기 (${trimester === 1 ? '1~12주' : trimester === 2 ? '13~27주' : '28~40주'})`} bold />
+          <ResultRow label="계산 기준" value={method === 'lmp' ? '마지막 생리일 + 280일' : '배란일 + 266일'} bold bg />
+        </div>
         <div className="mt-4">
           <div className="flex justify-between text-xs text-[var(--sub)] mb-1">
             <span>0주</span><span>임신 진행률 {progress.toFixed(1)}%</span><span>40주</span>
@@ -67,13 +84,9 @@ export default function DueDateCalc(){
           <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
             <div className="h-full bg-[var(--primary)] rounded-full transition-all" style={{width:`${progress}%`}}/>
           </div>
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          {[1,2,3].map(t=>(
-            <div key={t} className={`py-2.5 rounded-xl text-center text-xs font-bold border-[1.5px] ${trimester===t?'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]':'border-[var(--line)] text-[var(--sub)]'}`}>
-              {t}분기 ({t===1?'1~12주':t===2?'13~27주':'28~40주'})
-            </div>
-          ))}
+          <p className="mt-2 mb-0 text-[11px] leading-snug text-[var(--sub)]">
+            예정일 전후 2주가 정상 범위입니다. 병원 초음파에서 나온 예정일이 있으면 그쪽이 더 정확합니다.
+          </p>
         </div>
       </Card>
 
@@ -102,6 +115,8 @@ export default function DueDateCalc(){
         </div>
       </Card>
     </>}
+
+    {afterResult}
 
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>

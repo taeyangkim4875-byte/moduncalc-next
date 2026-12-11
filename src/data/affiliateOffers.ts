@@ -2,12 +2,16 @@
  * 페이지별 제휴(어필리에이트) 카드 데이터.
  *
  * 2026-12-12 현재 상태:
- *  - 노출 17곳 (전부 네이버 쇼핑 커넥트 링크)
+ *  - 노출 34곳 (전부 네이버 쇼핑 커넥트 링크)
  *    1차 6곳: /daily/alcohol, /daily/baby100, /daily/pyeong, /daily/lunar, /daily/fuel, /daily/water
  *    2차 11곳: /health/water, /daily/anniversary, /daily/gold, /daily/youtube, /health/sleep,
  *              /daily/bmi-child, /salary/live, /salary/annual,
  *              /realestate/convert, /realestate/commission, /realestate/registration
- *  - 비노출 1곳: /salary/severance — 아직 링크가 없어 url 이 "" 이고 카드가 그려지지 않는다
+ *    3차 17곳: /daily/charcount, /calc, /salary/severance, /tax/income, /tax/vat, /loan,
+ *              /daily/airfryer, /daily/travel, /daily/due-date, /salary/parental,
+ *              /health/bmi, /health/bmr, /health/bodyfat, /daily/calorie, /health/bmi/reverse,
+ *              /daily/electric, /daily/gas
+ *  - 비노출 0곳. 3차 전에는 /salary/severance 가 IRP 오퍼 자리였지만 링크가 없어 비어 있었다.
  *
  * AffiliateCard 는 url 이 비어 있으면 아무것도 그리지 않으므로, 링크가 없는 페이지에는
  * 빈 박스도, 가짜 링크도, 눌러도 갈 곳 없는 버튼도 나오지 않는다.
@@ -29,6 +33,15 @@
  *   bmi-child      뉴트키즈타민 어린이 멀티비타민 30포 · 32,000원(할인 표기 없음) · 별점 4.74 · 리뷰 15,795
  *   salary/live·annual      오쏘몰 이뮨 30일분 + 바이탈M 7일분 · 94,900원(26%) · 별점 4.91 · 리뷰 101,988
  *   realestate/*   에어르 슬릭 무선 청소기 + 자동먼지비움 · 246,000원(38%) · 별점 4.84 · 리뷰 5,768
+ * 별점·리뷰·가격은 판매자가 바꾸면 같이 바뀐다. 프로모션이 끝나면 이 파일의 값만 갱신한다.
+ *
+ *   3차 (2026-12-12 발급)
+ *   kreate    크리에이트 알루미늄 노트북 거치대 T3 · 32,800원(38%) · 별점 4.83 · 리뷰 26,035
+ *   에어프라이어 호일 · 9,900원(할인 표기 없음) · 별점 4.8 · 리뷰 1,364
+ *   비토 캐리어 · 129,900원(15%) · 별점 4.83 · 리뷰 3,375
+ *   슬립앤슬립 임산부 바디필로우 · 62,100원(37%) · 별점 4.76 · 리뷰 7,483
+ *   카스 체지방 체중계 · 34,900원(2%) · 별점 4.85 · 리뷰 1,576
+ *   한일의료기 탄소매트 · 69,000원(36%) · 별점 4.87 · 리뷰 24,745
  * 별점·리뷰·가격은 판매자가 바꾸면 같이 바뀐다. 프로모션이 끝나면 이 파일의 값만 갱신한다.
  *
  * 이미지 — shop-phinf.pstatic.net 은 리퍼러에 따라 막히고, 1000px 원본(최대 1.7MB)은
@@ -101,6 +114,60 @@ const CHANNEL_BADGE_PLAIN = '제휴';
 export function isNaverConnectUrl(url: string): boolean {
   return /^https:\/\/(naver\.me\/|shopping\.naver\.com\/)/.test(url);
 }
+
+/**
+ * 3차 카드가 공유하는 상품 정보 (pageRoute 는 붙는 쪽에서 정한다).
+ * 같은 상품을 여러 페이지에 쓸 때 한 곳만 고치면 되도록 객체로 둔다.
+ */
+type SharedOffer = Omit<AffiliateOffer, 'pageRoute'>;
+
+const CREATELAPTOP_STAND: SharedOffer = {
+  title: '크리에이트 알루미늄 노트북 맥북 거치대 T3',
+  description: '노트북 화면을 눈높이에 가깝게 올려 두는 접이식 알루미늄 거치대, 각도 조절 가능',
+  ctaLabel: DEFAULT_CTA,
+  url: 'https://naver.me/5imGratj',
+  badge: '책상 위 생산성',
+  disclosureText: AFFILIATE_DISCLOSURE,
+  imageUrl: '/images/affiliate/laptop-stand.jpg',
+  priceText: '32,800원 (38% 할인 · 별점 4.83, 리뷰 26,035)',
+  discountBadge: '38%',
+};
+
+const SLIPNSLIP_BODY_PILLOW: SharedOffer = {
+  title: '슬립앤슬립 리얼오가닉 임산부 S자형 바디필로우',
+  description: '옆으로 누울 때 배와 허리를 받쳐 주는 S자형 바디필로우, 오가닉 소재 커버',
+  ctaLabel: DEFAULT_CTA,
+  url: 'https://naver.me/xONplhmE',
+  badge: '임신·출산 준비',
+  disclosureText: AFFILIATE_DISCLOSURE,
+  imageUrl: '/images/affiliate/body-pillow.jpg',
+  priceText: '62,100원 (37% 할인 · 별점 4.76, 리뷰 7,483)',
+  discountBadge: '37%',
+};
+
+const CAS_BODY_SCALE: SharedOffer = {
+  title: '카스 CAS 스마트인 바디 체지방 체중계 BFA-S15',
+  description: '체중·체지방·체성분을 앱으로 기록하는 블루투스 스마트 체중계',
+  ctaLabel: DEFAULT_CTA,
+  url: 'https://naver.me/56XSufYo',
+  badge: '체성분 관리',
+  disclosureText: AFFILIATE_DISCLOSURE,
+  imageUrl: '/images/affiliate/body-scale.jpg',
+  priceText: '34,900원 (2% 할인 · 별점 4.85, 리뷰 1,576)',
+  discountBadge: '2%',
+};
+
+const HANIL_CARBON_MAT: SharedOffer = {
+  title: '한일의료기 탄소매트 1인용 전기매트',
+  description: '겨울철 난방을 보조하는 1인용 탄소매트, 전자파 차단 설계',
+  ctaLabel: DEFAULT_CTA,
+  url: 'https://naver.me/5K6KPwlU',
+  badge: '겨울 난방 추천',
+  disclosureText: AFFILIATE_DISCLOSURE,
+  imageUrl: '/images/affiliate/carbon-mat.jpg',
+  priceText: '69,000원 (36% 할인 · 별점 4.87, 리뷰 24,745)',
+  discountBadge: '36%',
+};
 
 /**
  * 대상 페이지의 오퍼. url 이 "" 인 항목은 카드가 렌더되지 않는다.
@@ -328,17 +395,127 @@ export const AFFILIATE_OFFERS: Record<string, AffiliateOffer> = {
     discountBadge: '38%',
   },
 
-  /* ── 링크 발급 전 — 카드 비노출 유지 ───────────────────────────── */
+  /* ── 링크 발급 완료 (쇼핑 커넥트) — 3차 6종 상품 / 17개 페이지 ──── */
+  /*
+   * 3차 카드의 badge 는 2차와 같이 상품 성격 라벨을 쓴다(쇼핑 커넥트 여부는
+   * 링크 주소로 판단하므로 고지 두 줄은 그대로 붙는다).
+   * 같은 상품을 여러 페이지에 쓰는 경우 링크·이미지·상품명이 같은 객체를 공유한다.
+   */
+  '/daily/charcount': {
+    pageRoute: '/daily/charcount',
+    ...CREATELAPTOP_STAND,
+  },
+
+  '/calc': {
+    pageRoute: '/calc',
+    ...CREATELAPTOP_STAND,
+  },
+
   '/salary/severance': {
     pageRoute: '/salary/severance',
-    title: '퇴직금, IRP로 옮기면 세액공제 900만 원',
-    description:
-      'IRP 계좌로 받으면 수령할 때까지 과세가 미뤄집니다. 세액공제 한도는 연금저축 600만 원과 IRP를 합쳐 900만 원이고, 공제율은 소득에 따라 다릅니다(2026년 12월 기준).',
-    ctaLabel: 'IRP 계좌 개설 조건 보기',
-    url: '',
-    badge: CHANNEL_BADGE_PLAIN,
-    disclosureText: AFFILIATE_DISCLOSURE,
+    ...CREATELAPTOP_STAND,
   },
+
+  '/tax/income': {
+    pageRoute: '/tax/income',
+    ...CREATELAPTOP_STAND,
+  },
+
+  '/tax/vat': {
+    pageRoute: '/tax/vat',
+    ...CREATELAPTOP_STAND,
+  },
+
+  '/loan': {
+    pageRoute: '/loan',
+    ...CREATELAPTOP_STAND,
+  },
+
+  '/daily/airfryer': {
+    pageRoute: '/daily/airfryer',
+    title: '이놀 무표백 에어프라이어 종이호일 150매',
+    description: '바스켓에 깔아 기름때와 세척 부담을 줄이는 무표백 종이호일, 150매 넉넉한 구성',
+    ctaLabel: DEFAULT_CTA,
+    url: 'https://naver.me/5NeEm9eS',
+    badge: '주방 살림 추천',
+    disclosureText: AFFILIATE_DISCLOSURE,
+    imageUrl: '/images/affiliate/airfryer-foil.jpg',
+    priceText: '9,900원 (별점 4.8, 리뷰 1,364)',
+  },
+
+  '/daily/travel': {
+    pageRoute: '/daily/travel',
+    title: '비토 여행용 캐리어 24인치·26인치 프리미엄 TSA',
+    description: 'TSA 잠금장치와 확장 기능을 갖춘 여행용 캐리어, 24·26인치 두 가지 크기',
+    ctaLabel: DEFAULT_CTA,
+    url: 'https://naver.me/5Hyec4ki',
+    badge: '여행 준비 추천',
+    disclosureText: AFFILIATE_DISCLOSURE,
+    imageUrl: '/images/affiliate/carrier.jpg',
+    priceText: '129,900원 (15% 할인 · 별점 4.83, 리뷰 3,375)',
+    discountBadge: '15%',
+  },
+
+  '/daily/due-date': {
+    pageRoute: '/daily/due-date',
+    ...SLIPNSLIP_BODY_PILLOW,
+  },
+
+  '/salary/parental': {
+    pageRoute: '/salary/parental',
+    ...SLIPNSLIP_BODY_PILLOW,
+  },
+
+  '/health/bmi': {
+    pageRoute: '/health/bmi',
+    ...CAS_BODY_SCALE,
+  },
+
+  '/health/bmr': {
+    pageRoute: '/health/bmr',
+    ...CAS_BODY_SCALE,
+  },
+
+  '/health/bodyfat': {
+    pageRoute: '/health/bodyfat',
+    ...CAS_BODY_SCALE,
+  },
+
+  '/daily/calorie': {
+    pageRoute: '/daily/calorie',
+    ...CAS_BODY_SCALE,
+  },
+
+  '/health/bmi/reverse': {
+    pageRoute: '/health/bmi/reverse',
+    ...CAS_BODY_SCALE,
+  },
+
+  '/daily/electric': {
+    pageRoute: '/daily/electric',
+    ...HANIL_CARBON_MAT,
+  },
+
+  '/daily/gas': {
+    pageRoute: '/daily/gas',
+    ...HANIL_CARBON_MAT,
+  },
+};
+
+/**
+ * 퇴직금 → IRP 계좌 개설 오퍼(CPA)는 링크가 아직 없다.
+ * 3차에서 /salary/severance 자리를 쇼핑 커넥트 상품에 내줬지만, 금융 제휴가
+ * 열리면 이 정의의 url 만 채워 따로 등록하면 된다. 지금은 렌더되지 않는다.
+ */
+export const PENDING_IRP_OFFER: AffiliateOffer = {
+  pageRoute: '/salary/severance',
+  title: '퇴직금, IRP로 옮기면 세액공제 900만 원',
+  description:
+    'IRP 계좌로 받으면 수령할 때까지 과세가 미뤄집니다. 세액공제 한도는 연금저축 600만 원과 IRP를 합쳐 900만 원이고, 공제율은 소득에 따라 다릅니다(2026년 12월 기준).',
+  ctaLabel: 'IRP 계좌 개설 조건 보기',
+  url: '',
+  badge: CHANNEL_BADGE_PLAIN,
+  disclosureText: AFFILIATE_DISCLOSURE,
 };
 
 /**

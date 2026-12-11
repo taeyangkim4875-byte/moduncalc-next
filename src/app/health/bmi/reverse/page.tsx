@@ -4,6 +4,7 @@ import PageLayout from '@/components/PageLayout';
 import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
 import BmiReverse from './BmiReverse';
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: '목표 BMI 달성 체중 계산기 - BMI 역방향 계산',
@@ -22,7 +23,7 @@ export default function Page() {
         { q: 'BMI 22가 왜 기준이 되나요?', a: 'BMI 22 부근에서 사망률과 만성질환 위험이 가장 낮다는 연구가 많아 표준체중 기준으로 널리 쓰입니다. 170cm라면 63.6kg입니다.' },
         { q: '목표 체중까지 얼마나 걸리나요?', a: '체지방 1kg을 빼려면 약 7,700kcal의 열량 적자가 필요합니다. 하루 500kcal씩 적자를 내면 주당 약 0.45kg, 5kg 감량에 약 11주가 걸립니다.' },
       ]} />
-      <BmiReverse />
+      <BmiReverse afterResult={<AffiliateCard route="/health/bmi/reverse" />} />
 
       <SeoSection title="키별 목표 체중표 (WHO 아시아태평양 기준)">
         <p>

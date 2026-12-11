@@ -2,6 +2,9 @@
 import { useState, useEffect } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultRow from '@/components/ResultRow';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
 import { getParamsWithProfile, setParams } from '@/utils/params';
@@ -11,7 +14,7 @@ import ProfileBanner from '@/components/ProfileBanner';
 import SavePrompt from '@/components/SavePrompt';
 import NextStepCards from '@/components/NextStepCards';
 
-export default function BmrCalculator(){
+export default function BmrCalculator({ afterResult }: { afterResult?: React.ReactNode }){
   const [gender,setGender]=useState<'male'|'female'>('male');
   const [age,setAge]=useState(30);
   const [height,setHeight]=useState(170);
@@ -56,37 +59,75 @@ export default function BmrCalculator(){
     <JourneyBreadcrumb currentHref="/health/bmr" />
     <ProfileBanner filledKeys={profileFilled} />
     <Card><SectionTitle num="1">신체 정보</SectionTitle>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">성별</label>
-        <div className="flex gap-2">
-          {(['male','female'] as const).map(g=><button key={g} onClick={()=>setGender(g)} className={`flex-1 py-2.5 px-2 border-[1.5px] rounded-xl text-sm font-bold cursor-pointer transition-all ${gender===g?'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]':'bg-white border-[var(--line)] text-[var(--sub)]'}`}>{g==='male'?'남성':'여성'}</button>)}
-        </div>
-      </div>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">나이</label>
-        <div className="flex items-center gap-2.5"><input type="number" value={age || ''} onChange={e=>setAge(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">세</span></div>
-      </div>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">키</label>
-        <div className="flex items-center gap-2.5"><input type="number" value={height || ''} onChange={e=>setHeight(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">cm</span></div>
-      </div>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">체중</label>
-        <div className="flex items-center gap-2.5"><input type="number" value={weight || ''} onChange={e=>setWeight(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">kg</span></div>
-      </div>
-      <div className="mb-0">
-        <label className="block text-sm font-bold mb-2">활동량</label>
-        <select value={activity} onChange={e=>setActivity(+e.target.value)} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] font-bold outline-none appearance-none bg-white">
-          <option value={1.2}>거의 없음 (좌식)</option><option value={1.375}>가벼운 운동 (주 1~3회)</option><option value={1.55}>보통 운동 (주 3~5회)</option><option value={1.725}>활발한 운동 (주 6~7회)</option><option value={1.9}>매우 활발 (운동선수급)</option>
-        </select>
-      </div>
+      <OptionChips<'male'|'female'>
+        className="mb-4"
+        label="성별"
+        columns={2}
+        value={gender}
+        onChange={setGender}
+        options={[{ value: 'male', label: '남성' }, { value: 'female', label: '여성' }]}
+      />
+      <NumberField
+        className="mb-4"
+        label="나이"
+        unit="세"
+        value={age}
+        min={10}
+        max={100}
+        presets={[{ label: '20대', value: 28 }, { label: '30대', value: 35 }, { label: '40대', value: 45 }, { label: '50대', value: 55 }]}
+        onChange={setAge}
+      />
+      <NumberField
+        className="mb-4"
+        label="키"
+        unit="cm"
+        value={height}
+        min={130}
+        max={210}
+        presets={[{ label: '160', value: 160 }, { label: '170', value: 170 }, { label: '180', value: 180 }]}
+        onChange={setHeight}
+      />
+      <NumberField
+        className="mb-4"
+        label="체중"
+        unit="kg"
+        value={weight}
+        decimals={1}
+        min={30}
+        max={150}
+        presets={[{ label: '50', value: 50 }, { label: '60', value: 60 }, { label: '70', value: 70 }, { label: '80', value: 80 }]}
+        onChange={setWeight}
+      />
+      <OptionChips<string>
+        className="mb-0"
+        label="활동량"
+        columns={2}
+        value={String(activity)}
+        onChange={v => setActivity(Number(v))}
+        options={[
+          { value: '1.2', label: '거의 없음 (좌식)' },
+          { value: '1.375', label: '가볍게 (주 1~3회)' },
+          { value: '1.55', label: '보통 (주 3~5회)' },
+          { value: '1.725', label: '활발 (주 6~7회)' },
+          { value: '1.9', label: '매우 활발 (선수급)' },
+        ]}
+      />
     </Card>
     {result&&<div id="calc-result">
       <div className="text-lg font-extrabold mt-4 mb-3 px-1">칼로리 결과</div>
-      <div className="grid grid-cols-3 gap-2.5">
-        <div className="bg-white rounded-[14px] shadow-[var(--shadow)] p-4 text-center"><div className="text-xs text-[var(--sub)] font-bold">기초대사량</div><div className="text-xl font-extrabold text-[var(--primary-dark)] mt-1">{result.bmr}</div><div className="text-[10px] text-[var(--sub)]">kcal</div></div>
-        <div className="bg-white rounded-[14px] shadow-[var(--shadow)] p-4 text-center"><div className="text-xs text-[var(--sub)] font-bold">일일 권장</div><div className="text-xl font-extrabold text-[var(--green)] mt-1">{result.tdee}</div><div className="text-[10px] text-[var(--sub)]">kcal</div></div>
-        <div className="bg-white rounded-[14px] shadow-[var(--shadow)] p-4 text-center"><div className="text-xs text-[var(--sub)] font-bold">다이어트</div><div className="text-xl font-extrabold text-[#E5484D] mt-1">{result.diet}</div><div className="text-[10px] text-[var(--sub)]">kcal (-500)</div></div>
+      <div className="bg-white rounded-[18px] shadow-[var(--shadow)] p-5 mb-3.5 border-[1.5px] border-[var(--primary)]">
+        <div className="text-center py-2">
+          <div className="text-sm font-bold text-[var(--sub)]">기초대사량 (BMR)</div>
+          <div className="text-[44px] font-extrabold tracking-tight text-[var(--primary-dark)] tabular-nums leading-none">
+            {result.bmr}<span className="ml-1 text-base font-bold text-[var(--sub)]">kcal</span>
+          </div>
+          <div className="mt-2 text-[12.5px] font-semibold text-[var(--sub)]">가만히 있어도 하루에 쓰는 열량</div>
+        </div>
+        <div className="mt-4 border-t border-[var(--line)] pt-3.5 flex flex-col gap-2.5 text-[13.5px]">
+          <ResultRow label="일일 소비 (TDEE)" value={`${result.tdee.toLocaleString()} kcal`} bold />
+          <ResultRow label="감량 목표 (-500)" value={`${result.diet.toLocaleString()} kcal`} bold />
+          <ResultRow label="활동계수" value={`×${activity}`} bold bg />
+        </div>
       </div>
     </div>}
     {result && <NextStepCards from="/health/bmr" outputs={{ height, weight }} />}
@@ -96,6 +137,8 @@ export default function BmrCalculator(){
     <footer className="mt-2 px-1.5 pt-4 text-[11.5px] text-[var(--sub)] leading-relaxed">
       <div className="mt-3.5 bg-[#FBFCFD] border border-[var(--line)] rounded-xl p-3.5 text-[11px] text-[#8B95A1]">Mifflin-St Jeor 공식 기준 추정치입니다.</div>
     </footer>
+    {afterResult}
+
     <Card>
       <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">다이어트 시작하려면 기초대사량부터 알아야 해요. 이것도 모르고 무작정 굶으면 오히려 살 쪄요.</p>

@@ -2,6 +2,9 @@
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultRow from '@/components/ResultRow';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
@@ -30,9 +33,6 @@ export default function GiftTaxCalc(){
   const [marriageBirth,setMarriageBirth]=useState(false);
   const [result,setResult]=useState<{taxBase:number;tax:number;reportDiscount:number;finalTax:number;deduction:number}|null>(null);
 
-  const seg=(opts:{label:string;value:string}[],current:string,set:(v:string)=>void)=>
-    <div className="flex flex-wrap gap-2">{opts.map(o=><button key={o.value} onClick={()=>set(o.value)} className={`flex-1 min-w-[60px] py-2.5 px-2 border-[1.5px] rounded-xl text-sm font-bold cursor-pointer transition-all ${current===o.value?'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]':'bg-white border-[var(--line)] text-[var(--sub)]'}`}>{o.label}</button>)}</div>;
-
   const calc=()=>{
     let deduction=DEDUCTION[relation];
     if(marriageBirth&&(relation==='adult'||relation==='minor'))deduction+=10000;
@@ -43,12 +43,38 @@ export default function GiftTaxCalc(){
 
   return(<>
     <Card><SectionTitle num="1">증여 정보</SectionTitle>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">증여재산가액 <span className="text-xs text-[var(--sub)] font-medium ml-1">{amount>=10000?`${Math.floor(amount/10000)}억${amount%10000?` ${(amount%10000).toLocaleString()}만`:''}`:amount.toLocaleString()+'만'}원</span></label>
-        <div className="flex items-center gap-2.5"><input type="number" value={amount || ''} min={0} onChange={e=>setAmount(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">만원</span></div>
-        <input type="range" min={0} max={200000} step={1000} value={amount} onChange={e=>setAmount(+e.target.value)} className="w-full mt-3.5"/>
-      </div>
-      <div className="mb-4"><label className="block text-sm font-bold mb-2">증여자와의 관계</label>{seg([{label:'배우자',value:'spouse'},{label:'성인 자녀',value:'adult'},{label:'미성년 자녀',value:'minor'},{label:'기타 친족',value:'other'}],relation,v=>setRelation(v as Relation))}</div>
+      <NumberField
+        className="mb-4"
+        label="증여재산가액"
+        hint={amount>=10000?`${Math.floor(amount/10000)}억${amount%10000?` ${(amount%10000).toLocaleString()}만`:''}원`:amount.toLocaleString()+'만원'}
+        unit="만원"
+        value={amount}
+        thousand
+        min={0}
+        max={200000}
+        presets={[
+          { label: '1,000만', value: 1000 },
+          { label: '5,000만', value: 5000 },
+          { label: '1억', value: 10000 },
+          { label: '5억', value: 50000 },
+        ]}
+        onChange={setAmount}
+        slider={{ min: 0, max: 200000, step: 1000, minLabel: '0', maxLabel: '20억' }}
+        note="10년 이내 같은 사람에게 받은 증여는 합산해서 과세합니다."
+      />
+      <OptionChips<Relation>
+        className="mb-0"
+        label="증여자와의 관계"
+        columns={2}
+        value={relation}
+        onChange={setRelation}
+        options={[
+          { value: 'spouse', label: '배우자' },
+          { value: 'adult', label: '성인 자녀 (직계존비속)' },
+          { value: 'minor', label: '미성년 자녀' },
+          { value: 'other', label: '기타 친족' },
+        ]}
+      />
       <div className="mb-0">
         <label className="flex items-center gap-2.5 cursor-pointer">
           <button onClick={()=>setMarriageBirth(!marriageBirth)} className={`relative w-[46px] h-[28px] rounded-full transition-colors flex-shrink-0 ${marriageBirth?'bg-[var(--primary)]':'bg-[#D1D6DB]'}`}>
@@ -72,11 +98,12 @@ export default function GiftTaxCalc(){
             <div className="text-[38px] font-extrabold text-[var(--primary-dark)] tracking-tight">{won(result.finalTax*10000)}</div>
           </div>
           <div className="mt-4 border-t border-[var(--line)] pt-3.5 flex flex-col gap-2.5 text-[13.5px]">
-            <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">증여재산가액</span><span className="font-bold">{won(amount*10000)}</span></div>
-            <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">증여공제</span><span className="font-bold">-{won(result.deduction*10000)}</span></div>
-            <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">과세표준</span><span className="font-bold">{won(result.taxBase*10000)}</span></div>
-            <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">산출세액</span><span className="font-bold">{won(result.tax*10000)}</span></div>
-            <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">신고세액공제 (3%)</span><span className="font-bold text-[var(--primary-dark)]">-{won(result.reportDiscount*10000)}</span></div>
+            <ResultRow label="증여재산가액" value={won(amount*10000)} bold />
+            <ResultRow label="증여공제" value={`-${won(result.deduction*10000)}`} bold />
+            <ResultRow label="과세표준" value={won(result.taxBase*10000)} bold />
+            <ResultRow label="산출세액" value={won(result.tax*10000)} bold />
+            <ResultRow label="신고세액공제 (3%)" value={`-${won(result.reportDiscount*10000)}`} color="var(--primary-dark)" bold />
+            <ResultRow label="최종 납부세액" value={won(result.finalTax*10000)} bold bg />
           </div>
         </div>
       </div>

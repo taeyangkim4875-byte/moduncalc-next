@@ -2,6 +2,9 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultRow from '@/components/ResultRow';
 
 const won = (n: number) => n.toLocaleString() + '원';
 
@@ -55,7 +58,7 @@ const BREAKDOWN_LABELS: Record<string, { label: string; color: string }> = {
   sightseeing:   { label: '관광', color: '#7C3AED' },
 };
 
-export default function TravelCalc() {
+export default function TravelCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [dest, setDest] = useState<Destination>('japan');
   const [days, setDays] = useState(3);
   const [people, setPeople] = useState(2);
@@ -80,69 +83,54 @@ export default function TravelCalc() {
     <>
       {/* 입력 */}
       <Card>
-        <SectionTitle num="1">목적지</SectionTitle>
-        <div className="grid grid-cols-3 gap-1.5 mb-4">
-          {(Object.keys(DEST_LABELS) as Destination[]).map(d => (
-            <button
-              key={d}
-              onClick={() => setDest(d)}
-              className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${
-                dest === d
-                  ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]'
-                  : 'border-[var(--line)] bg-white text-[var(--sub)]'
-              }`}
-            >
-              {DEST_LABELS[d]}
-            </button>
-          ))}
-        </div>
-
-        <SectionTitle num="2">여행 스타일</SectionTitle>
-        <div className="grid grid-cols-3 gap-1.5 mb-4">
-          {(Object.keys(STYLE_LABELS) as Style[]).map(s => (
-            <button
-              key={s}
-              onClick={() => setStyle(s)}
-              className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${
-                style === s
-                  ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]'
-                  : 'border-[var(--line)] bg-white text-[var(--sub)]'
-              }`}
-            >
-              {STYLE_LABELS[s]}
-            </button>
-          ))}
-        </div>
-
-        <SectionTitle num="3">여행 일수</SectionTitle>
-        <div className="flex items-center gap-3 mb-4">
-          <input
-            type="range"
-            min={1}
-            max={30}
-            value={days}
-            onChange={e => setDays(Number(e.target.value))}
-            className="flex-1 accent-[var(--primary)]"
-          />
-          <span className="text-sm font-extrabold text-[var(--primary-dark)] min-w-[48px] text-right">
-            {days}일
-          </span>
-        </div>
-
-        <SectionTitle num="4">인원</SectionTitle>
-        <div className="flex items-center gap-3">
-          <input
-            type="range"
-            min={1}
-            max={10}
-            value={people}
-            onChange={e => setPeople(Number(e.target.value))}
-            className="flex-1 accent-[var(--primary)]"
-          />
-          <span className="text-sm font-extrabold text-[var(--primary-dark)] min-w-[48px] text-right">
-            {people}명
-          </span>
-        </div>
+        <SectionTitle num="1">어디로, 어떻게</SectionTitle>
+        <OptionChips<Destination>
+          className="mb-4"
+          label="목적지"
+          columns={3}
+          value={dest}
+          onChange={setDest}
+          options={(Object.keys(DEST_LABELS) as Destination[]).map(d => ({ value: d, label: DEST_LABELS[d] }))}
+        />
+        <OptionChips<Style>
+          className="mb-4"
+          label="여행 스타일"
+          columns={3}
+          value={style}
+          onChange={setStyle}
+          options={(Object.keys(STYLE_LABELS) as Style[]).map(sKey => ({ value: sKey, label: STYLE_LABELS[sKey] }))}
+        />
+        <NumberField
+          className="mb-4"
+          label="여행 일수"
+          unit="일"
+          value={days}
+          min={1}
+          max={30}
+          presets={[
+            { label: '2박 3일', value: 3 },
+            { label: '4박 5일', value: 5 },
+            { label: '6박 7일', value: 7 },
+          ]}
+          onChange={setDays}
+          slider={{ min: 1, max: 30, step: 1, minLabel: '1일', maxLabel: '30일' }}
+        />
+        <NumberField
+          className="mb-0"
+          label="인원"
+          unit="명"
+          value={people}
+          min={1}
+          max={10}
+          presets={[
+            { label: '1명', value: 1 },
+            { label: '2명', value: 2 },
+            { label: '3명', value: 3 },
+            { label: '4명', value: 4 },
+          ]}
+          onChange={setPeople}
+          slider={{ min: 1, max: 10, step: 1, minLabel: '1명', maxLabel: '10명' }}
+        />
       </Card>
 
       {/* 총 예상 경비 */}
@@ -155,6 +143,12 @@ export default function TravelCalc() {
           <div className="text-sm text-[var(--sub)] mt-1">
             1인당 {won(perPerson)}
           </div>
+        </div>
+        <div className="mt-4 border-t border-[var(--line)] pt-3.5 flex flex-col gap-2 text-[13.5px]">
+          <ResultRow label={`${DEST_LABELS[dest]} · ${STYLE_LABELS[style]} · ${days}일`} value={`${people}명`} bold />
+          <ResultRow label="1인당 1일" value={won(Math.round(perPerson / Math.max(days, 1)))} bold />
+          <ResultRow label="왕복 항공 (1인)" value={flightPerPerson > 0 ? won(flightPerPerson) : '국내선·별도'} bold />
+          <ResultRow label="현지 1일 경비 (1인)" value={won(dailyCost)} bold bg />
         </div>
       </Card>
 
@@ -244,6 +238,8 @@ export default function TravelCalc() {
       </Card>
 
       {/* 여행 예산 절약 팁 */}
+      {afterResult}
+
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">여행 경비 대충 얼마 들지 미리 계산해보세요. 목적지, 여행 스타일, 일수에 따라 예상 비용이 달라져요.</p>

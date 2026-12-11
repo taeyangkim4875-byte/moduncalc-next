@@ -6,6 +6,7 @@ import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/Json
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import CharCountCalc from "./CharCountCalc";
 import ShareButtons from '@/components/ShareButtons';
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: "글자수 세기 - 공백 포함·제외 · 바이트 · 키워드 분석 · 플랫폼별 체크",
@@ -30,7 +31,7 @@ export default function Page() {
         {q:"키워드 밀도는 어떻게 활용하나요?",a:"블로그 SEO에서 핵심 키워드가 전체 텍스트의 1~3% 정도 나타나면 적정합니다. 자주 사용된 키워드 분석을 활용해 최적화하세요."},
         {q:"읽기 시간은 어떻게 계산하나요?",a:"한국어 평균 읽기 속도 분당 500자 기준으로 추정합니다. A4 1장은 약 500~600자 분량입니다."},
       ]} />
-      <CharCountCalc />
+      <CharCountCalc afterResult={<AffiliateCard route="/daily/charcount" />} />
       <ShareButtons title="글자수 세기 결과" />
       <AdFitBanner slot="middle" />
 

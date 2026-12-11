@@ -3,6 +3,9 @@ import { useState, useEffect } from 'react';
 import ChainBanner from '@/components/ChainBanner';
 import { getParams } from '@/utils/params';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultRow from '@/components/ResultRow';
 import { won } from '@/utils/format';
 
 type Season='normal'|'summer'|'winter';
@@ -38,7 +41,7 @@ function calcElectric(kwh:number,season:Season){
   return {baseCharge,energyCharge,vat,fund,total,breakdown};
 }
 
-export default function ElectricCalc(){
+export default function ElectricCalc({ afterResult }: { afterResult?: React.ReactNode }){
   const [kwh,setKwh]=useState(300);
   const [season,setSeason]=useState<Season>('normal');
 
@@ -51,33 +54,73 @@ export default function ElectricCalc(){
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const r=calcElectric(kwh,season);
-
-  const seg=(opts:{label:string;value:string}[],current:string,set:(v:string)=>void)=>
-    <div className="flex flex-wrap gap-2">{opts.map(o=><button key={o.value} onClick={()=>set(o.value)} className={`flex-1 min-w-[60px] py-2.5 px-2 border-[1.5px] rounded-xl text-sm font-bold cursor-pointer transition-all ${current===o.value?'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]':'bg-white border-[var(--line)] text-[var(--sub)]'}`}>{o.label}</button>)}</div>;
+  // 지금 사용량이 몇 구간에 걸쳐 있는지, 다음 구간까지 얼마나 남았는지 — 요금이 튀는 지점을 보여 준다.
+  const tierLimit = season==='summer'?300:200;
+  const nextLimit = r.breakdown.length>=2 ? (season==='summer'?450:400) : tierLimit;
+  const usedTier = Math.min(r.breakdown.length || 1, TIERS[season].length);
+  const toNext = kwh < nextLimit ? Math.max(0, nextLimit - kwh) : 0;
+  const perKwh = kwh>0 ? Math.round(r.total/kwh) : 0;
 
   return(<>
     <ChainBanner />
     <Card><SectionTitle num="1">사용량 입력</SectionTitle>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">월 사용량 <span className="text-xs text-[var(--sub)] font-medium ml-1">{kwh.toLocaleString()}kWh</span></label>
-        <div className="flex items-center gap-2.5"><input type="number" value={kwh || ''} min={0} max={1000} onChange={e=>setKwh(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">kWh</span></div>
-        <input type="range" min={0} max={1000} step={10} value={kwh} onChange={e=>setKwh(+e.target.value)} className="w-full mt-3.5"/>
-      </div>
-      <div className="mb-0"><label className="block text-sm font-bold mb-2">적용 시기</label>{seg([{label:'일반 (3~6,9~11월)',value:'normal'},{label:'하계 (7~8월)',value:'summer'},{label:'동계 (12~2월)',value:'winter'}],season,v=>setSeason(v as Season))}</div>
+      <NumberField
+        className="mb-4"
+        label="월 사용량"
+        hint="고지서의 사용량(kWh)"
+        unit="kWh"
+        value={kwh}
+        thousand
+        min={0}
+        max={2000}
+        presets={[
+          { label: '200', value: 200 },
+          { label: '300', value: 300 },
+          { label: '400', value: 400 },
+          { label: '500', value: 500 },
+        ]}
+        onChange={setKwh}
+        slider={{ min: 0, max: 1000, step: 10, minLabel: '0', maxLabel: '1,000kWh' }}
+      />
+      <OptionChips<Season>
+        className="mb-0"
+        label="적용 시기"
+        columns={3}
+        value={season}
+        onChange={setSeason}
+        options={[
+          { value: 'normal', label: '일반 (3~6, 9~11월)' },
+          { value: 'summer', label: '하계 (7~8월)' },
+          { value: 'winter', label: '동계 (12~2월)' },
+        ]}
+      />
     </Card>
 
     <div className="text-lg font-extrabold mt-4 mb-3 px-1">예상 전기요금</div>
     <div className="bg-white rounded-[18px] shadow-[var(--shadow)] p-5 mb-3.5 border-[1.5px] border-[var(--primary)]">
+      <div className="flex flex-wrap justify-center gap-1.5">
+        <span className="inline-flex rounded-lg bg-[var(--primary-weak)] px-2 py-1 text-[11px] font-extrabold text-[var(--primary-dark)]">{usedTier}구간 적용</span>
+        <span className="inline-flex rounded-lg bg-[var(--bg)] px-2 py-1 text-[11px] font-extrabold text-[var(--sub)]">kWh당 평균 {perKwh.toLocaleString()}원</span>
+      </div>
       <div className="text-center py-2">
         <div className="text-sm font-bold text-[var(--sub)]">총 전기요금</div>
-        <div className="text-[38px] font-extrabold text-[var(--primary-dark)] tracking-tight">{won(r.total)}</div>
+        <div className="text-[38px] font-extrabold text-[var(--primary-dark)] tracking-tight tabular-nums break-words">{won(r.total)}</div>
+        <div className="text-sm text-[var(--sub)]">{kwh.toLocaleString()}kWh · {season==='summer'?'하계':season==='winter'?'동계':'일반'} 기준</div>
       </div>
       <div className="mt-4 border-t border-[var(--line)] pt-3.5 flex flex-col gap-2.5 text-[13.5px]">
-        <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">기본요금</span><span className="font-bold">{won(r.baseCharge)}</span></div>
-        <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">전력량요금</span><span className="font-bold">{won(r.energyCharge)}</span></div>
-        <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">부가가치세 (10%)</span><span className="font-bold">{won(r.vat)}</span></div>
-        <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">전력산업기반기금 (3.7%)</span><span className="font-bold">{won(r.fund)}</span></div>
+        <ResultRow label="기본요금" value={won(r.baseCharge)} bold />
+        <ResultRow label="전력량요금" value={won(r.energyCharge)} bold />
+        <ResultRow label="부가가치세 (10%)" value={won(r.vat)} bold />
+        <ResultRow label="전력산업기반기금 (3.7%)" value={won(r.fund)} bold />
+        <ResultRow label="합계" value={won(r.total)} bold bg />
       </div>
+      <p className="mt-3 mb-0 rounded-xl bg-[var(--bg)] px-3 py-2 text-[11.5px] leading-snug text-[var(--sub)]">
+        {kwh === 0
+          ? '사용량을 넣으면 구간별 요금과 합계가 바로 나옵니다.'
+          : toNext > 0
+            ? `${nextLimit}kWh까지 ${toNext.toLocaleString()}kWh 남았습니다. 이 선을 넘기면 다음 구간 단가가 적용됩니다.`
+            : `${nextLimit}kWh를 넘겨 다음 구간 단가가 적용되고 있습니다.`}
+      </p>
     </div>
 
     <Card>
@@ -103,6 +146,8 @@ export default function ElectricCalc(){
         </tbody>
       </table>
     </Card>
+
+    {afterResult}
 
     <Card>
       <h2 className="text-base font-extrabold mb-3">전기세 폭탄, 누진제 때문입니다</h2>

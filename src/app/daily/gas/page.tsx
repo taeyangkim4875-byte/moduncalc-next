@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { SeoSource, SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import GasCalc from "./GasCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: "도시가스 요금 계산기 - 난방비·가스비 자동 계산 (2026)",
@@ -23,7 +24,7 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '가스요금', href: '/daily/gas' }]} />
       <CalculatorJsonLd name="도시가스 요금 계산기" description="월 도시가스 사용량으로 가스요금을 계산하세요. 난방용·취사용 구분, MJ 기준 요금 자동 계산." url="https://moduncalc.com/daily/gas" />
       <FaqJsonLd items={[{q:"열량환산계수란?",a:"가스 1㎥당 발생하는 열량(MJ)입니다. 지역·계절에 따라 42~44 MJ/㎥ 범위이며, 가스 고지서에서 확인할 수 있습니다."},{q:"난방용과 취사용 요금이 다른 이유는?",a:"용도별로 공급 원가와 기본료가 다르게 책정됩니다. 취사용이 소량 사용이지만 단가가 약간 높은 편입니다."}]} />
-      <GasCalc />
+      <GasCalc afterResult={<AffiliateCard route="/daily/gas" />} />
 
       <SeoSection title="도시가스 요금 계산 구조">
         <p>도시가스 요금은 <strong>사용량(㎥)이 아니라 열량(MJ) 기준</strong>으로 부과됩니다.</p>

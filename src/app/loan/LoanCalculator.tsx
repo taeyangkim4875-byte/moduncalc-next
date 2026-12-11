@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
 import SliderInput from '@/components/SliderInput';
+import OptionChips from '@/components/OptionChips';
 import ResultRow from '@/components/ResultRow';
 import ResultShare from '@/components/ResultShare';
 import RealityLine from '@/components/RealityLine';
@@ -22,7 +23,7 @@ import TrustBadge from '@/components/TrustBadge';
 import EmbedCode from '@/components/EmbedCode';
 import { trackCalcComplete, trackPrefillUsed } from '@/utils/analytics';
 
-export default function LoanCalculator(){
+export default function LoanCalculator({ afterResult }: { afterResult?: React.ReactNode }){
   const [amount,setAmount]=useState(30000);
   const [rate,setRate]=useState(3.5);
   const [term,setTerm]=useState(30);
@@ -117,16 +118,27 @@ export default function LoanCalculator(){
         ]}
       />
       <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">대출 기간</label>
-        <select value={term} onChange={e=>setTerm(+e.target.value)} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] font-bold outline-none appearance-none bg-white">
-          {[5,10,15,20,25,30,35].map(y=><option key={y} value={y}>{y}년</option>)}
-        </select>
+        <OptionChips<string>
+          label="대출 기간"
+          columns={4}
+          value={String(term)}
+          onChange={v=>setTerm(Number(v))}
+          options={[5,10,15,20,25,30].map(y=>({ value: String(y), label: `${y}년` }))}
+        />
       </div>
       <div className="mb-0">
-        <label className="block text-sm font-bold mb-2">거치기간</label>
-        <select value={grace} onChange={e=>setGrace(+e.target.value)} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] font-bold outline-none appearance-none bg-white">
-          <option value={0}>없음</option><option value={6}>6개월</option><option value={12}>1년</option><option value={24}>2년</option><option value={36}>3년</option>
-        </select>
+        <OptionChips<string>
+          label="거치기간"
+          columns={4}
+          value={String(grace)}
+          onChange={v=>setGrace(Number(v))}
+          options={[
+            { value: '0', label: '없음' },
+            { value: '6', label: '6개월' },
+            { value: '12', label: '1년' },
+            { value: '24', label: '2년' },
+          ]}
+        />
       </div>
     </Card>
     {result&&<div id="calc-result">
@@ -161,6 +173,7 @@ export default function LoanCalculator(){
       />
       {grace>0&&<div className="text-xs text-[var(--sub)] text-center">거치기간 {grace}개월 이자: {won(result.graceInt)}</div>}
     </div>}
+    {afterResult}
     {result && <LoanExtras amount={amount} rate={rate} term={term} grace={grace} />}
     {result && <NextStepCards from="/loan" outputs={{ amount }} />}
     <SavePrompt />

@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
+import NumberField from '@/components/NumberField';
 import { won } from '@/utils/format';
 import ResultShare from '@/components/ResultShare';
 import RealityLine from '@/components/RealityLine';
@@ -95,27 +96,56 @@ export default function SeveranceCalc({ afterResult }: { afterResult?: React.Rea
 
     <Card>
       <SectionTitle num="2">급여 정보</SectionTitle>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">최근 3개월 월평균 임금 <span className="text-xs text-[var(--sub)] font-medium ml-1">{wage.toLocaleString()}만원</span></label>
-        <div className="flex items-center gap-2.5">
-          <input type="number" value={wage || ''} min={0} onChange={e => setWage(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-          <span className="text-sm font-bold text-[var(--sub)]">만원/월</span>
-        </div>
-      </div>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">연간 상여금 <span className="text-xs text-[var(--sub)] font-medium ml-1">{bonus.toLocaleString()}만원</span></label>
-        <div className="flex items-center gap-2.5">
-          <input type="number" value={bonus || ''} min={0} onChange={e => setBonus(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-          <span className="text-sm font-bold text-[var(--sub)]">만원/년</span>
-        </div>
-      </div>
-      <div className="mb-0">
-        <label className="block text-sm font-bold mb-2">연차수당 <span className="text-xs text-[var(--sub)] font-medium ml-1">{annualLeave.toLocaleString()}만원</span></label>
-        <div className="flex items-center gap-2.5">
-          <input type="number" value={annualLeave || ''} min={0} onChange={e => setAnnualLeave(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-          <span className="text-sm font-bold text-[var(--sub)]">만원/년</span>
-        </div>
-      </div>
+      <NumberField
+        className="mb-4"
+        label="최근 3개월 월평균 임금"
+        hint="세전 기준"
+        unit="만원"
+        value={wage}
+        thousand
+        min={0}
+        max={100000}
+        presets={[
+          { label: '250만', value: 250 },
+          { label: '300만', value: 300 },
+          { label: '350만', value: 350 },
+          { label: '400만', value: 400 },
+        ]}
+        onChange={setWage}
+      />
+      <NumberField
+        className="mb-4"
+        label="연간 상여금"
+        hint="정기 상여만"
+        unit="만원"
+        value={bonus}
+        thousand
+        min={0}
+        max={100000}
+        presets={[
+          { label: '없음', value: 0 },
+          { label: '200만', value: 200 },
+          { label: '400만', value: 400 },
+        ]}
+        onChange={setBonus}
+        note="정기적·일률적으로 지급되는 상여금만 평균임금에 포함됩니다."
+      />
+      <NumberField
+        className="mb-0"
+        label="연차수당"
+        hint="연간 금액"
+        unit="만원"
+        value={annualLeave}
+        thousand
+        min={0}
+        max={100000}
+        presets={[
+          { label: '없음', value: 0 },
+          { label: '100만', value: 100 },
+          { label: '200만', value: 200 },
+        ]}
+        onChange={setAnnualLeave}
+      />
     </Card>
 
     {result && (
@@ -141,6 +171,7 @@ export default function SeveranceCalc({ afterResult }: { afterResult?: React.Rea
         </div>
       </div>
     )}
+    {afterResult}
     {result && (
       <SeveranceExtras
         startDate={startDate}
@@ -159,7 +190,6 @@ export default function SeveranceCalc({ afterResult }: { afterResult?: React.Rea
       <div className="mt-3.5 bg-[#FBFCFD] border border-[var(--line)] rounded-xl p-3.5 text-[11px] text-[#8B95A1]">참고용 추정 도구입니다. 정확한 금액은 회사 인사팀에 문의하세요.</div>
     </footer>
 
-    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">퇴직금 못 받을까봐 걱정되면 여기서 미리 계산해보세요. 1년 이상 일했으면 무조건 받을 수 있어요.</p>

@@ -1,6 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultRow from '@/components/ResultRow';
 import { won } from '@/utils/format';
 import ResultShare from '@/components/ResultShare';
 import RealityLine from '@/components/RealityLine';
@@ -76,33 +79,75 @@ export default function InterestCalc(){
     return () => clearTimeout(timer);
   }, [dirty, type, principal, rate, months, taxType, r.total]);
 
-  const seg=(opts:{label:string;value:string}[],current:string,set:(v:string)=>void)=>
-    <div className="flex flex-wrap gap-2">{opts.map(o=><button key={o.value} onClick={()=>set(o.value)} className={`flex-1 min-w-[60px] py-2.5 px-2 border-[1.5px] rounded-xl text-sm font-bold cursor-pointer transition-all ${current===o.value?'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]':'bg-white border-[var(--line)] text-[var(--sub)]'}`}>{o.label}</button>)}</div>;
-
 
   return(<>
     <Card><SectionTitle num="1">거래 정보</SectionTitle>
-      <div className="mb-4"><label className="block text-sm font-bold mb-2">거래유형</label>{seg([{label:'적금',value:'savings'},{label:'예금',value:'deposit'}],type,v=>pickType(v as Kind))}</div>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">{type==='savings'?'월 납입액':'원금'} <span className="text-xs text-[var(--sub)] font-medium ml-1">{principal.toLocaleString()}만원</span></label>
-        <div className="flex items-center gap-2.5"><input type="number" value={principal || ''} min={0} onChange={e=>{const v=+e.target.value||0; setDirty(true); setPrincipal(v); setUrlParam('principal', v);}} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">만원</span></div>
-        <input type="range" min={0} max={1000} step={10} value={principal} onChange={e=>{const v=+e.target.value; setDirty(true); setPrincipal(v); setUrlParam('principal', v);}} className="w-full mt-3.5"/>
-      </div>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">연 이자율 <span className="text-xs text-[var(--sub)] font-medium ml-1">{rate}%</span></label>
-        <div className="flex items-center gap-2.5"><input type="number" value={rate || ''} min={0} max={10} step={0.1} onChange={e=>{const v=+e.target.value||0; setDirty(true); setRate(v); setUrlParam('rate', v);}} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">%</span></div>
-        <input type="range" min={0} max={10} step={0.1} value={rate} onChange={e=>{const v=+e.target.value; setDirty(true); setRate(v); setUrlParam('rate', v);}} className="w-full mt-3.5"/>
-      </div>
-      <div className="mb-4">
-        <label className="block text-sm font-bold mb-2">가입 기간</label>
-        <select value={months} onChange={e=>{const v=+e.target.value; setDirty(true); setMonths(v); setUrlParam('months', v);}} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] font-bold outline-none appearance-none bg-white">
-          <option value={6}>6개월</option>
-          <option value={12}>12개월</option>
-          <option value={24}>24개월</option>
-          <option value={36}>36개월</option>
-        </select>
-      </div>
-      <div className="mb-0"><label className="block text-sm font-bold mb-2">이자과세</label>{seg([{label:'일반과세 15.4%',value:'normal'},{label:'비과세',value:'free'},{label:'세금우대 9.5%',value:'prefer'}],taxType,v=>pickTax(v as TaxType))}</div>
+      <OptionChips<Kind>
+        className="mb-4"
+        label="거래유형"
+        columns={2}
+        value={type}
+        onChange={pickType}
+        options={[{ label: '적금 (매달 납입)', value: 'savings' }, { label: '예금 (목돈 예치)', value: 'deposit' }]}
+      />
+      <NumberField
+        className="mb-4"
+        label={type==='savings'?'월 납입액':'원금'}
+        unit="만원"
+        value={principal}
+        thousand
+        min={0}
+        max={1000}
+        presets={[
+          { label: '10만', value: 10 },
+          { label: '30만', value: 30 },
+          { label: '50만', value: 50 },
+          { label: '100만', value: 100 },
+        ]}
+        onChange={v=>{ setDirty(true); setPrincipal(v); setUrlParam('principal', v); }}
+        slider={{ min: 0, max: 1000, step: 10, minLabel: '0', maxLabel: '1,000만' }}
+      />
+      <NumberField
+        className="mb-4"
+        label="연 이자율"
+        unit="%"
+        value={rate}
+        decimals={2}
+        min={0}
+        max={10}
+        presets={[
+          { label: '2.5%', value: 2.5 },
+          { label: '3%', value: 3 },
+          { label: '3.5%', value: 3.5 },
+          { label: '4%', value: 4 },
+        ]}
+        onChange={v=>{ setDirty(true); setRate(v); setUrlParam('rate', v); }}
+      />
+      <OptionChips<string>
+        className="mb-4"
+        label="가입 기간"
+        columns={4}
+        value={String(months)}
+        onChange={v=>{ const m=Number(v); setDirty(true); setMonths(m); setUrlParam('months', m); }}
+        options={[
+          { label: '6개월', value: '6' },
+          { label: '12개월', value: '12' },
+          { label: '24개월', value: '24' },
+          { label: '36개월', value: '36' },
+        ]}
+      />
+      <OptionChips<TaxType>
+        className="mb-0"
+        label="이자과세"
+        columns={3}
+        value={taxType}
+        onChange={pickTax}
+        options={[
+          { label: '일반 15.4%', value: 'normal' },
+          { label: '비과세', value: 'free' },
+          { label: '세금우대 9.5%', value: 'prefer' },
+        ]}
+      />
     </Card>
 
     <div className="text-lg font-extrabold mt-4 mb-3 px-1">만기 수령액</div>
@@ -112,10 +157,11 @@ export default function InterestCalc(){
         <div className="text-[38px] font-extrabold text-[var(--primary-dark)] tracking-tight">{won(r.total)}</div>
       </div>
       <div className="mt-4 border-t border-[var(--line)] pt-3.5 flex flex-col gap-2.5 text-[13.5px]">
-        <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">원금 합계</span><span className="font-bold">{won(r.totalPrincipal)}</span></div>
-        <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">세전 이자</span><span className="font-bold">{won(r.interest)}</span></div>
-        <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">이자 과세 ({taxType==='normal'?'15.4%':taxType==='prefer'?'9.5%':'0%'})</span><span className="font-bold text-[var(--red)]">-{won(r.tax)}</span></div>
-        <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">세후 이자</span><span className="font-bold text-[var(--primary-dark)]">{won(r.afterTaxInterest)}</span></div>
+        <ResultRow label={`원금 합계 (${type==='savings'?`${months}개월 납입`:'한 번 예치'})`} value={won(r.totalPrincipal)} bold />
+        <ResultRow label="세전 이자" value={won(r.interest)} bold />
+        <ResultRow label={`이자 과세 (${taxType==='normal'?'15.4%':taxType==='prefer'?'9.5%':'0%'})`} value={`-${won(r.tax)}`} color="var(--red)" bold />
+        <ResultRow label="세후 이자" value={won(r.afterTaxInterest)} color="var(--primary-dark)" bold />
+        <ResultRow label="월 평균 이자" value={won(Math.round(r.afterTaxInterest/Math.max(months,1)))} bold bg />
       </div>
       <RealityLine amount={r.afterTaxInterest} label="세후 이자" />
       <ResultShare

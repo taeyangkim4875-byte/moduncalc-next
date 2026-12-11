@@ -94,7 +94,7 @@ function formatResult(n: number): string {
   return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (parts[1] ? '.' + parts[1] : '');
 }
 
-export default function SmartCalc() {
+export default function SmartCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<{ expr: string; result: string }[]>([]);
 
@@ -210,6 +210,8 @@ export default function SmartCalc() {
           ))}
         </div>
       </section>
+
+      {afterResult}
 
       {/* 지원 기능 안내 */}
       <Card>

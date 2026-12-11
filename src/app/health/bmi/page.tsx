@@ -5,6 +5,7 @@ import { SeoSource, SeoSection, SeoFaq, SeoList, SeoLink } from '@/components/Se
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { ogImageUrl } from "@/utils/og";
 import BmiCalculator from "./BmiCalculator";
+import AffiliateCard from '@/components/AffiliateCard';
 
 type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -47,7 +48,7 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '건강', href: '/health' }, { name: 'BMI', href: '/health/bmi' }]} />
       <CalculatorJsonLd name="BMI 계산기" description="키와 체중으로 BMI를 계산하고 비만도를 확인하세요. WHO 아시아태평양 기준." url="https://moduncalc.com/health/bmi" />
       <FaqJsonLd items={[{q:"정상 BMI 범위는?",a:"아시아태평양 기준 18.5~22.9가 정상 범위입니다."},{q:"BMI가 과체중이면 어떻게 해야 하나요?",a:"식이조절과 규칙적인 운동을 병행하되, BMI는 체지방률을 반영하지 않으므로 근육량이 많은 경우 높게 나올 수 있습니다."}]} />
-      <BmiCalculator />
+      <BmiCalculator afterResult={<AffiliateCard route="/health/bmi" />} />
 
       <SeoSection title="건강검진표에 BMI 나오는데 왜 또 재야 하나요">
         <p>회사 건강검진 받으면 BMI가 나오긴 하는데, 1년에 한 번이잖아요. 다이어트 시작하거나 운동 루틴 바꿨을 때 중간중간 확인하려면 직접 재보는 게 빠릅니다. 근데 BMI만 보면 안 되는 게, 헬스 하는 사람은 근육 때문에 BMI가 과체중으로 나올 수 있어요.</p>
