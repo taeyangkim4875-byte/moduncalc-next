@@ -126,11 +126,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/health/bmi/reverse', priority: 0.6, lastmod: '2026-09-16' },
     { path: '/pension/nps/reverse', priority: 0.6, lastmod: '2026-09-16' },
     { path: '/realestate/acqtax/reverse', priority: 0.6, lastmod: '2026-10-19' },
-    // 영문(/en/*) 페이지는 meta robots 가 noindex 다. 사이트맵에 넣어 두면
-    // 구글이 noindex URL 로 세어 크롤 예산만 쓰고, 정작 색인 대상인 한국어
-    // 페이지 크롤이 밀린다. 2026-12-11 감사 기준 사이트맵 150개 중 27개가
-    // 이 몫이었다. 영문 페이지는 /en/guide 목록에서 내부 링크로 이어진다.
-
+    // 사이트맵은 한국어 색인 대상만 담습니다.
+    //
+    // /en 하위 36개는 기술적으로는 index 대상(/en/guide/* 와 정책 5개는
+    // robots index:true)이지만, 2026-12-11 감사에서 영문 페이지가 구글 3개월
+    // 149노출·0클릭(미국 25노출)으로 사실상 유입이 없었습니다. 사이트맵에서
+    // 빼면 크롤 우선순위가 한국어 페이지로 몰리고, 영문 페이지는 /en/guide
+    // 목록의 내부 링크로 계속 발견됩니다. 영문 유입을 키울 때 다시 넣으면 됩니다.
+    //
     { path: '/changelog', priority: 0.8, lastmod: '2026-12-04' },
     { path: '/about', priority: 0.5, lastmod: '2026-12-04' },
     { path: '/contact', priority: 0.5, lastmod: '2026-12-06' },
