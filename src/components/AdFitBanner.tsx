@@ -13,9 +13,9 @@ import { ENABLE_ADFIT, isAdFree } from '@/utils/ads';
  * 728x90 은 쓰지 않습니다. PageLayout 이 max-w-[560px] + px-4 라 실제 콘텐츠
  * 폭이 528px 이어서 넘칩니다.
  *
- * 2026-12-12 부터 utils/ads 의 ENABLE_ADFIT = true 로 다시 노출합니다
- * (애드센스 심사가 길어지는 동안의 최소 수익원). 단위 ID 와 배치는 2026-12-03
- * 이전 그대로입니다.
+ * 2026-12-12 사용자 요청으로 utils/ads 의 ENABLE_ADFIT = false — 슬롯 비노출.
+ * 이 파일은 그대로 두고 스위치만 내렸으므로, 다시 켜려면 ads.ts 한 줄만 바꾸면 됩니다.
+ * 단위 ID 와 배치는 2026-12-03 이전 그대로입니다.
  *
  * 구조 주의:
  * 애드핏 스크립트는 로드 시점에 document 의 .kakao_ad_area 를 훑어 채웁니다.
