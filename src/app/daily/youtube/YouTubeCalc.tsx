@@ -36,6 +36,9 @@ export default function YouTubeCalc() {
   return (
     <>
       <Card>
+        <div className="mb-4 rounded-xl bg-[var(--primary-weak)] px-3 py-2 text-[12.5px] font-bold text-[var(--primary-dark)]">
+          월 {(monthlyViews || 0).toLocaleString()}회 · CPM {(cpm || 0).toLocaleString()}원 · 광고 노출 {adRate}% → 월 {Math.round(monthlyRevenue).toLocaleString()}원
+        </div>
         <SectionTitle num="1">조회수 정보</SectionTitle>
         <div className="mb-4">
           <label className="block text-sm font-bold mb-2">
@@ -45,6 +48,21 @@ export default function YouTubeCalc() {
           <div className="flex items-center gap-2.5 mt-2">
             <input type="number" value={monthlyViews || ''} onChange={e => setMonthlyViews(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
             <span className="text-sm font-bold text-[var(--sub)]">회/월</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5 mt-2">
+            {[
+              { label: '1만 회', v: 10000 },
+              { label: '10만 회', v: 100000 },
+              { label: '100만 회', v: 1000000 },
+            ].map(p => (
+              <button
+                key={p.v}
+                onClick={() => setMonthlyViews(p.v)}
+                className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold border-[1.5px] transition-all ${monthlyViews === p.v ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'}`}
+              >
+                {p.label}
+              </button>
+            ))}
           </div>
         </div>
         <div className="mb-4">

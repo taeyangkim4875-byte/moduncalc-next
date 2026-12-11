@@ -1,21 +1,39 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
+import NextSteps from "@/components/NextSteps";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink, SeoFormula } from "@/components/SeoContent";
 import GoldCalc from "./GoldCalc";
 import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
-  title: "금 시세 계산기 - 금 1돈·1g 가격 환산 (2026)",
-  description: "금 1돈이 몇 g인지, 지금 시세로 얼마인지. 돈·g·온스로 무게를 넣으면 현재 금액으로 환산해 드립니다. 1돈은 3.75g입니다.",
+  title: "금 시세 계산기 - 1돈 3.75g, 지금 시세로 얼마",
+  description: "금 1돈은 3.75g입니다. 지금 시세를 넣으면 1돈·1냥·1온스 가격이 바로 나옵니다. 18K·24K 차이와 살 때·팔 때 금액이 다른 이유도 정리했습니다.",
   alternates: { canonical: "https://moduncalc.com/daily/gold" },
-  openGraph: { ...KO_OPEN_GRAPH, title: "금 시세 계산기 - 금 1돈·1g 가격 환산 (2026)", description: "금 1돈이 몇 g인지, 지금 시세로 얼마인지. 돈·g·온스로 무게를 넣으면 현재 금액으로 환산해 드립니다. 1돈은 3.75g입니다.", url: "https://moduncalc.com/daily/gold" },
+  openGraph: { ...KO_OPEN_GRAPH, title: "금 시세 계산기 - 1돈 3.75g, 지금 시세로 얼마", description: "금 1돈은 3.75g입니다. 지금 시세를 넣으면 1돈·1냥·1온스 가격이 바로 나옵니다. 18K·24K 차이와 살 때·팔 때 금액이 다른 이유도 정리했습니다.", url: "https://moduncalc.com/daily/gold" },
 };
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="투자" title="금 시세 계산기" description="금 무게와 시세를 입력하면 금액을 환산합니다.">
+    <PageLayout
+      eyebrow="투자"
+      title="금 시세 계산기"
+      description="1돈·1냥·1온스를 누르면 그 무게의 금액이 바로 나옵니다. 시세만 바꾸면 다시 계산됩니다."
+      quickAnswer={
+        <QuickAnswer
+          lead={<>시세 <strong>115,000원/g</strong> 기준으로 금 1돈(3.75g)은 <strong>431,250원</strong>입니다. 1냥(37.5g)은 4,312,500원입니다.</>}
+          rows={[
+            { label: '1돈 (3.75g)', value: '431,250원' },
+            { label: '5돈 (18.75g)', value: '2,156,250원' },
+            { label: '1냥 (37.5g)', value: '4,312,500원' },
+            { label: '1트로이온스 (31.1g)', value: '3,576,903원' },
+          ]}
+          note="기본값은 참고용 시세입니다. 오늘 시세는 금은방·한국금거래소 고시를 입력하고, 부가세 10%는 별도로 붙습니다."
+        />
+      }
+    >
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '금 시세', href: '/daily/gold' }]} />
       <CalculatorJsonLd name="금 시세 계산기" description="금 무게(돈, g, oz)를 입력하면 현재 시세 기준 금액을 환산합니다." url="https://moduncalc.com/daily/gold" />
       <FaqJsonLd items={[
@@ -24,6 +42,7 @@ export default function Page() {
         { q: "금 투자 방법에는 어떤 것이 있나요?", a: "골드바 구매, KRX 금시장, 금 ETF, 금 통장(골드뱅킹), 금 펀드 등이 있습니다. 실물 보유를 원하면 골드바, 세금 혜택을 원하면 KRX 금시장을 추천합니다." },
       ]} />
       <GoldCalc />
+      <NextSteps route="/daily/gold" />
       <ShareButtons title="금 시세 계산 결과" />
 
       <SeoSection title="금 무게 단위 정리">

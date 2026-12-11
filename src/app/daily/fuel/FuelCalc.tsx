@@ -15,7 +15,13 @@ export default function FuelCalc(){
       <ResultPanel className="mt-3" value={`${fmt(eff1)} km/L`} sub={`${fmt(dist)}km ÷ ${fmt(liter)}L`}/>
     </Card>
     <Card><SectionTitle num="💰">여행 유류비 계산</SectionTitle>
-      <div className="mb-4"><label className="block text-sm font-bold mb-2">주행 거리</label><div className="flex items-center gap-2.5"><input type="number" value={td || ''} onChange={e=>setTd(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">km</span></div></div>
+      <div className="mb-4"><label className="block text-sm font-bold mb-2">주행 거리</label><div className="flex items-center gap-2.5"><input type="number" value={td || ''} onChange={e=>setTd(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">km</span></div>
+        <div className="flex flex-wrap gap-1.5 mt-2">
+          {[{l:'서울→부산 400',v:400},{l:'왕복 800',v:800},{l:'서울→강릉 230',v:230},{l:'월 1,000',v:1000}].map(p=>(
+            <button key={p.v} onClick={()=>setTd(p.v)} className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold border-[1.5px] transition-all ${td===p.v?'border-[var(--primary)] bg-[var(--primary)] text-white':'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'}`}>{p.l}km</button>
+          ))}
+        </div>
+      </div>
       <div className="mb-4"><label className="block text-sm font-bold mb-2">차량 연비</label><div className="flex items-center gap-2.5"><input type="number" value={eff || ''} onChange={e=>setEff(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">km/L</span></div></div>
       <div className="mb-0"><label className="block text-sm font-bold mb-2">유가</label><div className="flex items-center gap-2.5"><input type="number" value={price || ''} onChange={e=>setPrice(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">원/L</span></div></div>
       <div className="grid grid-cols-2 gap-2.5 mt-3">

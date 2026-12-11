@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
+import NextSteps from "@/components/NextSteps";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula } from "@/components/SeoContent";
 import YouTubeCalc from "./YouTubeCalc";
 
 export const metadata: Metadata = {
-  title: "유튜브 수익 계산기 - 조회수별 예상 수익",
-  description: "조회수 10만 회면 유튜브 수익이 얼마일까요? CPM과 카테고리별 단가 차이, 구독자 수별 현실적인 월 수익까지 숫자로 보여드립니다.",
+  title: "유튜브 수익 계산기 - 월 10만 조회면 얼마?",
+  description: "월 조회수 10만 회면 CPM 3,000원 기준 약 15만원입니다. 조회수를 누르면 바로 나오고, 구독자 1천~100만 명별 현실적인 월 수익도 같이 보여드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/youtube" },
   openGraph: {
     ...KO_OPEN_GRAPH,
-    title: "유튜브 수익 계산기 - 조회수별 예상 수익",
-    description: "조회수 10만 회면 유튜브 수익이 얼마일까요? CPM과 카테고리별 단가 차이, 구독자 수별 현실적인 월 수익까지 숫자로 보여드립니다.",
+    title: "유튜브 수익 계산기 - 월 10만 조회면 얼마?",
+    description: "월 조회수 10만 회면 CPM 3,000원 기준 약 15만원입니다. 조회수를 누르면 바로 나오고, 구독자 1천~100만 명별 현실적인 월 수익도 같이 보여드립니다.",
     url: "https://moduncalc.com/daily/youtube",
   },
 };
@@ -22,7 +24,19 @@ export default function Page() {
     <PageLayout
       eyebrow="크리에이터 수익"
       title="유튜브 수익 계산기"
-      description="조회수와 CPM으로 유튜브 예상 광고 수익을 시뮬레이션하세요."
+      description="조회수 10만·100만 회를 누르면 월 수익이 바로 나옵니다. CPM과 광고 노출 비율로도 바꿔 볼 수 있어요."
+      quickAnswer={
+        <QuickAnswer
+          lead={<>CPM 3,000원, 광고 노출 50% 기준으로 <strong>월 10만 회면 15만원</strong>입니다. 100만 회면 150만원, 1만 회면 15,000원입니다.</>}
+          rows={[
+            { label: '월 1만 회', value: '15,000원' },
+            { label: '월 10만 회', value: '150,000원' },
+            { label: '월 100만 회', value: '1,500,000원' },
+            { label: '월 1,000만 회', value: '15,000,000원' },
+          ]}
+          note="CPM은 1000회 재생당 광고 수익입니다. 실제 단가는 영상 주제(금융·IT는 높고 예능·브이로그는 낮음)와 시청 국가에 따라 크게 달라집니다."
+        />
+      }
     >
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '유튜브 수익', href: '/daily/youtube' }]} />
       <CalculatorJsonLd name="유튜브 수익 계산기" description="유튜브 조회수와 CPM으로 예상 광고 수익을 계산하세요." url="https://moduncalc.com/daily/youtube" />
@@ -32,6 +46,7 @@ export default function Page() {
         { q: "쇼츠도 수익이 발생하나요?", a: "네, 2023년부터 쇼츠에도 광고 수익이 배분됩니다. 다만 일반 영상보다 CPM이 낮은 편입니다." },
       ]} />
       <YouTubeCalc />
+      <NextSteps route="/daily/youtube" />
 
       <SeoSection title="유튜브 수익, 생각보다 적을 수 있어요">
         <p>구독자 10만이면 월 얼마 벌까 궁금하잖아요. 근데 구독자 수보다 조회수가 훨씬 중요합니다. 구독자 10만인데 영상당 조회수가 3,000이면 수익이 거의 없어요. 반대로 구독자 1만인데 영상 하나가 100만 뷰 터지면 그 달은 꽤 벌어요.</p>

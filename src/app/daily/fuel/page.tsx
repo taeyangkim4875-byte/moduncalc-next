@@ -2,26 +2,44 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import AdFitBanner from "@/components/AdFitBanner";
+import QuickAnswer from "@/components/QuickAnswer";
+import NextSteps from "@/components/NextSteps";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import FuelCalc from "./FuelCalc";
 
 export const metadata: Metadata = {
-  title: "자동차 연비 계산기 - 실연비 측정 · 유류비 · 구간별 기름값 (2026)",
-  description: "내 차 실연비가 공인연비보다 얼마나 나쁜지, 서울→부산 한 번에 기름값이 얼마인지. 주행거리와 주유량만 넣으면 바로 측정됩니다.",
+  title: "연비 계산기 - 내 차 실연비·서울→부산 기름값 (2026 유가)",
+  description: "주행거리와 주유량만 넣으면 실연비가 나옵니다. 연비 12km/L·1,650원 기준 서울→부산 기름값은 약 55,000원. 월 유류비와 공인연비 차이까지 같이 보세요.",
   alternates: { canonical: "https://moduncalc.com/daily/fuel" },
   openGraph: {
     ...KO_OPEN_GRAPH,
-    title: "자동차 연비 계산기 - 실연비 측정 · 유류비 (2026)",
-    description: "내 차 실연비가 공인연비보다 얼마나 나쁜지, 서울→부산 한 번에 기름값이 얼마인지. 주행거리와 주유량만 넣으면 바로 측정됩니다.",
+    title: "연비 계산기 - 내 차 실연비·서울→부산 기름값 (2026 유가)",
+    description: "주행거리와 주유량만 넣으면 실연비가 나옵니다. 연비 12km/L·1,650원 기준 서울→부산 기름값은 약 55,000원. 월 유류비와 공인연비 차이까지 같이 보세요.",
     url: "https://moduncalc.com/daily/fuel",
   },
 };
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="자동차 · 2026 유가 기준" title="자동차 연비 계산기" description="주행거리와 주유량으로 내 차 실제 연비와 유류비를 계산하세요.">
+    <PageLayout
+      eyebrow="자동차 · 2026 유가 기준"
+      title="자동차 연비 계산기"
+      description="주행거리와 주유량으로 실연비를 재고, 서울→부산·왕복·월 주행 유류비를 한 번에 볼 수 있습니다."
+      quickAnswer={
+        <QuickAnswer
+          lead={<>연비 12km/L, 리터당 1,650원 기준으로 <strong>서울→부산 400km는 약 55,000원</strong>입니다. 왕복은 11만원, 월 1,000km는 137,500원입니다.</>}
+          rows={[
+            { label: '서울 → 부산 400km', value: '약 55,000원' },
+            { label: '왕복 800km', value: '약 110,000원' },
+            { label: '월 1,000km', value: '약 137,500원' },
+            { label: '100km당', value: '13,750원' },
+          ]}
+          note="고속도로 통행료는 별도입니다. 내 차 연비가 다르면 아래 계산기에 연비만 바꿔 넣으면 바로 다시 나옵니다."
+        />
+      }
+    >
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '연비', href: '/daily/fuel' }]} />
       <CalculatorJsonLd name="자동차 연비 계산기" description="자동차 연비(km/L) 측정, 주행 거리별 유류비 계산, 차종별 평균 연비 비교." url="https://moduncalc.com/daily/fuel" />
       <FaqJsonLd items={[
@@ -32,6 +50,7 @@ export default function Page() {
         {q:"차종별 평균 연비는 어느 정도인가요?",a:"경형 15~18km/L, 준중형 12~14km/L, 중형 세단 10~12km/L, 중형 SUV 9~11km/L 수준입니다. 같은 차종이라도 도심 위주면 공인연비의 70% 안팎까지 떨어집니다."},
       ]} />
       <FuelCalc />
+      <NextSteps route="/daily/fuel" />
       <AdFitBanner slot="middle" />
 
       <SeoSampleIO

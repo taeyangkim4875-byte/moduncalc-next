@@ -2,30 +2,49 @@ import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import AdFitBanner from "@/components/AdFitBanner";
+import QuickAnswer from "@/components/QuickAnswer";
+import NextSteps from "@/components/NextSteps";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import PyeongCalc from "./PyeongCalc";
 
 export const metadata: Metadata = {
-  title: "평수 계산기 - 평↔㎡(제곱미터) 변환 · 부동산 면적 환산",
-  description: "33평이 몇 제곱미터인지, 전용 84㎡가 몇 평인지. 평↔㎡ 변환과 함께 전용·공급·계약면적 차이와 전용률까지 짚어드립니다.",
+  title: "평수 계산기 - 33평은 몇 ㎡? 24·34평 바로 변환",
+  description: "33평이면 109㎡, 24평이면 79㎡입니다. 자주 찾는 평수를 누르면 바로 나오고, 같은 33평형이 왜 전용 25평인지 전용률까지 짚어 드립니다.",
   alternates: { canonical: "https://moduncalc.com/daily/pyeong" },
   openGraph: {
     ...KO_OPEN_GRAPH,
-    title: "평수 계산기 - 평↔㎡(제곱미터) 변환 · 부동산 면적 환산",
-    description: "33평이 몇 제곱미터인지, 전용 84㎡가 몇 평인지. 평↔㎡ 변환과 함께 전용·공급·계약면적 차이와 전용률까지 짚어드립니다.",
+    title: "평수 계산기 - 33평은 몇 ㎡? 24·34평 바로 변환",
+    description: "33평이면 109㎡, 24평이면 79㎡입니다. 자주 찾는 평수를 누르면 바로 나오고, 같은 33평형이 왜 전용 25평인지 전용률까지 짚어 드립니다.",
     url: "https://moduncalc.com/daily/pyeong",
   },
 };
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="부동산" title="평수 계산기" description="평수와 제곱미터(㎡)를 실시간으로 상호 변환합니다.">
+    <PageLayout
+      eyebrow="부동산"
+      title="평수 계산기"
+      description="24평·34평·44평, 59㎡·84㎡를 누르면 바로 변환됩니다. 전용면적과 공급면적 차이도 같이 보세요."
+      quickAnswer={
+        <QuickAnswer
+          lead={<><strong>33평은 109.1㎡</strong>, 84㎡는 25.4평입니다. 1평이 3.3058㎡라서 3.3으로 어림하면 큰 면적에서 1~2㎡씩 틀어집니다.</>}
+          rows={[
+            { label: '24평', value: '79.3㎡ · 전용 약 59㎡' },
+            { label: '34평', value: '112.4㎡ · 전용 약 84㎡' },
+            { label: '44평', value: '145.5㎡ · 전용 약 109㎡' },
+            { label: '84㎡', value: '25.4평' },
+          ]}
+          note="아파트 광고의 '34평형'은 공급면적 기준입니다. 전용면적은 보통 여기서 20~25% 작습니다."
+        />
+      }
+    >
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '평수 변환', href: '/daily/pyeong' }]} />
       <CalculatorJsonLd name="평수 계산기" description="평수와 제곱미터(㎡)를 상호 변환합니다. 1평 = 3.3058㎡. 전용면적, 공급면적, 계약면적 차이도 설명." url="https://moduncalc.com/daily/pyeong" />
       <FaqJsonLd items={[{q:"전용면적과 공급면적의 차이는?",a:"전용면적은 실제 거주 공간이고, 공급면적은 전용면적에 복도·계단 등 주거공용면적을 더한 것입니다. 전용면적은 공급면적의 약 70~80%입니다."},{q:"1평은 몇 제곱미터인가요?",a:"1평은 정확히 3.3058㎡입니다. 간편하게 3.3㎡로 계산하기도 합니다."},{q:"24평 아파트의 실제 크기는?",a:"24평형은 공급면적 79㎡, 전용면적 약 59㎡입니다. 방 2~3개, 화장실 1~2개 규모입니다."}]} />
       <PyeongCalc />
+      <NextSteps route="/daily/pyeong" />
       <AdFitBanner slot="middle" />
 
       <SeoSampleIO
@@ -50,6 +69,12 @@ export default function Page() {
       />
 
       <SeoSection title="평과 제곱미터, 왜 두 단위를 함께 쓸까">
+        <p>
+          <strong>33평형 아파트의 공급면적은 109㎡, 전용면적은 84㎡</strong>입니다.
+          같은 집을 부동산에서는 33평, 계약서에는 84㎡라고 부르는 이유가 여기 있습니다.
+          전용면적 84㎡를 평으로 바꾸면 25.4평이고, 여기에 계단·복도 같은 주거공용면적이
+          20~25% 붙어 33평이 됩니다.
+        </p>
         <p>
           평(坪)은 법정 계량 단위가 아닙니다. 2007년 7월부터 부동산 거래와 광고에는
           <strong> 제곱미터(㎡)</strong> 표기가 의무화됐고, 평 단위만 쓰면 과태료 대상이 됩니다.

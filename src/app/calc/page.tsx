@@ -1,29 +1,52 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
+import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import AdFitBanner from "@/components/AdFitBanner";
+import QuickAnswer from "@/components/QuickAnswer";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import SmartCalc from "./SmartCalc";
 
 export const metadata: Metadata = {
-  title: "스마트 계산기 - 공학용 계산기 · 수식 입력 · 삼각함수 (무료)",
-  description: "cos, sin, sqrt, log를 그대로 타이핑하면 답이 나옵니다. '루트 2'처럼 한국어로 써도 되고요. 폰에서 공학용 계산기 꺼내기 귀찮을 때 쓰는 페이지입니다.",
+  title: "계산기 - 루트·삼각함수·퍼센트 바로 계산 (무료)",
+  description: "루트 16을 치면 4, cos(45)는 0.7071, 2^10은 1,024가 바로 나옵니다. 한국어로 써도 되고 설치도 필요 없습니다. 할인·부가세·평수 같은 생활 계산은 아래에서 이어서.",
   alternates: { canonical: "https://moduncalc.com/calc" },
   openGraph: {
     ...KO_OPEN_GRAPH,
-    title: "스마트 계산기 - 무료 온라인 공학용 계산기",
-    description: "cos, sin, sqrt, log를 그대로 타이핑하면 답이 나옵니다. '루트 2'처럼 한국어로 써도 되고요. 폰에서 공학용 계산기 꺼내기 귀찮을 때 쓰는 페이지입니다.",
+    title: "계산기 - 루트·삼각함수·퍼센트 바로 계산 (무료)",
+    description: "루트 16을 치면 4, cos(45)는 0.7071, 2^10은 1,024가 바로 나옵니다. 한국어로 써도 되고 설치도 필요 없습니다. 할인·부가세·평수 같은 생활 계산은 아래에서 이어서.",
     url: "https://moduncalc.com/calc",
   },
 };
+
+/** 첫 화면 아래에 두는 생활 계산 바로가기 — '계산기'로 들어온 사람이 여기서 갈래를 고른다. */
+const LIFE_CALCS = [
+  { href: '/daily/percent', label: '퍼센트', desc: '몇 % 올랐나' },
+  { href: '/daily/discount', label: '할인', desc: '정가에서 얼마' },
+  { href: '/tax/vat', label: '부가세', desc: '공급가·역산' },
+  { href: '/daily/pyeong', label: '평수', desc: '평↔㎡' },
+  { href: '/salary', label: '연봉', desc: '실수령액' },
+];
 
 export default function Page() {
   return (
     <PageLayout
       eyebrow="공학 · 일반 계산"
       title="스마트 계산기"
-      description="수식을 입력하면 실시간으로 계산해 드려요. 한국어도 지원!"
+      description="수식을 치면 바로 계산됩니다. '루트 16'처럼 한국어로 써도 되고, 아래 생활 계산으로도 이어집니다."
+      quickAnswer={
+        <QuickAnswer
+          lead={<>입력줄에 그대로 치면 됩니다. <strong>루트 16은 4</strong>, cos(45)는 0.7071, 2^10은 1,024입니다.</>}
+          rows={[
+            { label: '루트 16 (sqrt(16))', value: '4' },
+            { label: 'cos(45)', value: '0.7071' },
+            { label: '2^10', value: '1,024' },
+            { label: 'log(1000)', value: '3' },
+          ]}
+          note="삼각함수는 도(degree) 기준입니다. 육십분법이 아닌 라디안이 필요하면 π/180을 곱해 넣으세요."
+        />
+      }
     >
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: 'calc', href: '/calc' }]} />
       <CalculatorJsonLd name="스마트 계산기" description="공학용 계산기. cos, sin, sqrt, log 등 수식을 텍스트로 입력하면 실시간 계산. 한국어 지원." url="https://moduncalc.com/calc" />
@@ -33,6 +56,23 @@ export default function Page() {
         {q:"삼각함수는 도(degree) 기준인가요?",a:"네, 이 계산기는 도(degree) 기준입니다. cos(45)는 45도의 코사인 값을 계산합니다."},
       ]} />
       <SmartCalc />
+
+      <section className="mb-3.5">
+        <div className="mb-2 px-1 text-[13px] font-extrabold text-[var(--ink)]">생활 계산 바로가기</div>
+        <div className="flex flex-wrap gap-1.5">
+          {LIFE_CALCS.map(c => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className="flex flex-col rounded-xl border-[1.5px] border-[var(--line)] bg-white px-3 py-2 no-underline transition-all hover:border-[var(--primary)]"
+            >
+              <span className="text-[12.5px] font-extrabold text-[var(--ink)]">{c.label}</span>
+              <span className="text-[10.5px] text-[var(--sub)]">{c.desc}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <AdFitBanner slot="middle" />
 
       <SeoSection title="폰에서 공학 계산기 쓰는 가장 빠른 방법">

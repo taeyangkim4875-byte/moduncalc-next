@@ -6,6 +6,21 @@ import ShareButtons from '@/components/ShareButtons';
 
 const PYEONG_TO_SQM = 3.3058;
 
+/**
+ * 원클릭 프리셋.
+ *
+ * '평수 계산' 검색은 대부분 24·34·44평(공급면적) 아니면 59·84㎡(전용면적) 다섯
+ * 숫자 중 하나로 끝난다. 숫자를 직접 입력하게 두면 네이버 자체 변환 위젯과
+ * 다를 게 없으니, 가장 많이 찾는 값은 한 번에 눌러 결과를 보게 한다.
+ */
+const PRESETS: { label: string; value: number; direction: 'toSqm' | 'toPyeong' }[] = [
+  { label: '24평', value: 24, direction: 'toSqm' },
+  { label: '34평', value: 34, direction: 'toSqm' },
+  { label: '44평', value: 44, direction: 'toSqm' },
+  { label: '59㎡', value: 59, direction: 'toPyeong' },
+  { label: '84㎡', value: 84, direction: 'toPyeong' },
+];
+
 export default function PyeongCalc() {
   const [direction, setDirection] = useState<'toSqm' | 'toPyeong'>('toSqm');
   const [value, setValue] = useState(33);
@@ -27,6 +42,23 @@ export default function PyeongCalc() {
     <>
       <Card>
         <SectionTitle num="1">변환 방향</SectionTitle>
+        <div className="mb-4">
+          <div className="text-xs font-bold text-[var(--sub)] mb-1.5">자주 찾는 면적 — 누르면 바로 변환</div>
+          <div className="flex flex-wrap gap-1.5">
+            {PRESETS.map(p => {
+              const active = direction === p.direction && value === p.value;
+              return (
+                <button
+                  key={p.label}
+                  onClick={() => { setDirection(p.direction); setValue(p.value); }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold border-[1.5px] transition-all ${active ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'}`}
+                >
+                  {p.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <div className="flex gap-2 mb-4">
           <button onClick={() => setDirection('toSqm')} className={`flex-1 py-3 rounded-xl text-sm font-bold border-[1.5px] ${direction === 'toSqm' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-white text-[var(--sub)] border-[var(--line)]'}`}>평 → ㎡</button>
           <button onClick={() => setDirection('toPyeong')} className={`flex-1 py-3 rounded-xl text-sm font-bold border-[1.5px] ${direction === 'toPyeong' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-white text-[var(--sub)] border-[var(--line)]'}`}>㎡ → 평</button>

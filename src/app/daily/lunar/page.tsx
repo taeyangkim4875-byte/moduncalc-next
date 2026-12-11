@@ -1,29 +1,47 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
-import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
+import QuickAnswer from "@/components/QuickAnswer";
+import NextSteps from "@/components/NextSteps";
+import { CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import LunarCalc from "./LunarCalc";
 
 export const metadata: Metadata = {
-  title: "음력 양력 변환기 - 음력 양력 날짜 변환 (2026)",
-  description: "설날과 추석이 양력으로 언제인지, 음력 생일이 올해 몇 월 며칠인지. 음력↔양력 변환과 윤달 이야기까지 한 번에 정리했습니다.",
+  title: "음력 양력 변환기 - 음력 생일·제사 2026·2027 양력 날짜",
+  description: "음력 8월 15일이 올해·내년 양력 며칠인지 바로 나옵니다. 음력 생일, 제사, 설날·추석 날짜를 표로 한 번에. 윤달과 음력 30일생 처리까지 정리했습니다.",
   alternates: { canonical: "https://moduncalc.com/daily/lunar" },
   openGraph: {
     ...KO_OPEN_GRAPH,
-    title: "음력 양력 변환기 - 음력 양력 날짜 변환 (2026)",
-    description: "설날과 추석이 양력으로 언제인지, 음력 생일이 올해 몇 월 며칠인지. 음력↔양력 변환과 윤달 이야기까지 한 번에 정리했습니다.",
+    title: "음력 양력 변환기 - 음력 생일·제사 2026·2027 양력 날짜",
+    description: "음력 8월 15일이 올해·내년 양력 며칠인지 바로 나옵니다. 음력 생일, 제사, 설날·추석 날짜를 표로 한 번에. 윤달과 음력 30일생 처리까지 정리했습니다.",
     url: "https://moduncalc.com/daily/lunar",
   },
 };
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="날짜 변환" title="음력 양력 변환기" description="설날, 추석 등 주요 음력 명절 날짜와 음력 생일의 양력 변환을 확인하세요.">
+    <PageLayout
+      eyebrow="날짜 변환"
+      title="음력 양력 변환기"
+      description="음력 날짜를 고르면 2026·2027년 양력 날짜와 D-day가 바로 나옵니다."
+      quickAnswer={
+        <QuickAnswer
+          lead={<><strong>2027년 설날은 2월 7일(일)</strong>, 추석은 9월 15일(수)입니다. 2026년은 설날 2월 17일, 추석 9월 25일이었습니다.</>}
+          rows={[
+            { label: '2026 설날 (음 1/1)', value: '2월 17일 (화)' },
+            { label: '2026 추석 (음 8/15)', value: '9월 25일 (금)' },
+            { label: '2027 설날 (음 1/1)', value: '2월 7일 (일)' },
+            { label: '2027 추석 (음 8/15)', value: '9월 15일 (수)' },
+          ]}
+          note="음력 날짜는 해마다 양력으로 열흘 남짓씩 달라집니다. 제사·생일은 해마다 이 표로 한 번 확인하세요."
+        />
+      }
+    >
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '음력 양력', href: '/daily/lunar' }]} />
-      <CalculatorJsonLd name="음력 양력 변환기" description="음력 날짜를 양력으로, 양력 날짜를 음력으로 변환하세요." url="https://moduncalc.com/daily/lunar" />
-      <FaqJsonLd items={[{q:"윤달이 있는 해에 음력 생일은 어떻게 되나요?",a:"원래 달(정달)의 날짜를 생일로 보며, 윤달의 같은 날은 윤달 생일이라고 합니다."},{q:"음력 30일생인데 29일까지만 있는 달이면?",a:"관례적으로 그 달의 마지막 날인 29일을 생일로 봅니다."}]} />
+      <CalculatorJsonLd name="음력 양력 변환기" description="음력 날짜를 양력으로 변환합니다. 2026년·2027년 명절 날짜와 음력 생일 양력 변환, 월별 음력 대조표." url="https://moduncalc.com/daily/lunar" />
       <LunarCalc />
+      <NextSteps route="/daily/lunar" />
 
       <SeoSection title="음력과 양력의 차이">
         <p>
@@ -41,24 +59,25 @@ export default function Page() {
         </p>
       </SeoSection>
 
-      <SeoSection title="2026년 주요 음력 명절 (양력 날짜)">
+      <SeoSection title="2026년·2027년 주요 음력 명절 (양력 날짜)">
         <SeoList>
-          <li><strong>설날</strong> — 음력 1월 1일 → <strong>2026년 2월 17일 (화)</strong>. 연휴는 2월 16일~18일</li>
-          <li><strong>정월 대보름</strong> — 음력 1월 15일 → 2026년 3월 3일 (화)</li>
-          <li><strong>삼짇날</strong> — 음력 3월 3일 → 2026년 4월 19일 (일)</li>
-          <li><strong>부처님 오신 날</strong> — 음력 4월 8일 → 2026년 5월 24일 (일). 공휴일</li>
-          <li><strong>단오</strong> — 음력 5월 5일 → 2026년 6월 19일 (금)</li>
-          <li><strong>칠석</strong> — 음력 7월 7일 → 2026년 8월 19일 (수)</li>
-          <li><strong>백중</strong> — 음력 7월 15일 → 2026년 8월 27일 (목)</li>
-          <li><strong>추석</strong> — 음력 8월 15일 → <strong>2026년 9월 25일 (금)</strong>. 연휴는 9월 24일~26일</li>
-          <li><strong>중양절</strong> — 음력 9월 9일 → 2026년 10월 19일 (월)</li>
-          <li><strong>동지</strong> — 절기 기준 → 2026년 12월 22일 (화)</li>
+          <li><strong>설날</strong> — 음력 1월 1일 → <strong>2026년 2월 17일 (화)</strong> · <strong>2027년 2월 7일 (일)</strong></li>
+          <li><strong>정월 대보름</strong> — 음력 1월 15일 → 2026년 3월 3일 (화) · 2027년 2월 21일 (일)</li>
+          <li><strong>삼짇날</strong> — 음력 3월 3일 → 2026년 4월 19일 (일) · 2027년 4월 9일 (금)</li>
+          <li><strong>부처님 오신 날</strong> — 음력 4월 8일 → 2026년 5월 24일 (일) · 2027년 5월 13일 (목)</li>
+          <li><strong>단오</strong> — 음력 5월 5일 → 2026년 6월 19일 (금) · 2027년 6월 9일 (수)</li>
+          <li><strong>칠석</strong> — 음력 7월 7일 → 2026년 8월 19일 (수) · 2027년 8월 8일 (일)</li>
+          <li><strong>백중</strong> — 음력 7월 15일 → 2026년 8월 27일 (목) · 2027년 8월 16일 (월)</li>
+          <li><strong>추석</strong> — 음력 8월 15일 → <strong>2026년 9월 25일 (금)</strong> · <strong>2027년 9월 15일 (수)</strong></li>
+          <li><strong>중양절</strong> — 음력 9월 9일 → 2026년 10월 19일 (월) · 2027년 10월 8일 (금)</li>
+          <li><strong>동지</strong> — 절기 기준(양력 고정) → 2026년 12월 22일 (화) · 2027년 12월 22일 (수)</li>
         </SeoList>
         <p>
-          2026년은 윤달이 없어 음력 12개월로 끝납니다. 2025년에 윤6월이 들어 있었기 때문에
-          설날이 2025년 1월 29일에서 2026년 2월 17일로 <strong>19일 늦어졌습니다</strong>.
-          반대로 추석은 2025년 10월 6일에서 2026년 9월 25일로 11일 앞당겨졌습니다.
-          음력 명절의 양력 날짜가 해마다 크게 흔들리는 이유가 이 윤달입니다.
+          2026년과 2027년은 둘 다 윤달이 없어 음력 12개월로 끝납니다. 2025년에 윤6월이 들어 있었기 때문에
+          설날이 2025년 1월 29일에서 2026년 2월 17일로 <strong>19일 늦어졌고</strong>,
+          2027년에는 2월 7일로 다시 열흘 앞당겨집니다.
+          추석도 2025년 10월 6일 → 2026년 9월 25일 → 2027년 9월 15일로 움직입니다.
+          음력 명절의 양력 날짜가 해마다 크게 흔들리는 이유가 바로 이 윤달입니다.
         </p>
       </SeoSection>
 
@@ -118,8 +137,8 @@ export default function Page() {
       <SeoFaq
         title="음력 양력 변환, 이런 점도 궁금하실 거예요"
         items={[
-          { q: '부모님 음력 생일을 양력으로 알려면?', a: '위 변환기에 부모님의 음력 생일을 입력하면 올해 양력 날짜가 나옵니다. 음력 생일은 매년 양력 날짜가 바뀌므로, 매년 초에 한 번 확인해 두면 좋습니다.' },
-          { q: '윤달에 태어난 사람은 생일이 언제인가요?', a: '관례적으로 정달(윤달이 아닌 원래 달)의 같은 날을 생일로 봅니다. 예를 들어 윤4월 15일생이면 매년 음력 4월 15일(정달)을 생일로 쇱니다.' },
+          { q: '부모님 음력 생일을 양력으로 알려면?', a: '위 변환기에 부모님의 음력 생일을 넣으면 그 해 양력 날짜가 나옵니다. 2026년·2027년 데이터가 들어 있고, 음력 생일은 매년 양력 날짜가 바뀌므로 해마다 한 번씩 확인해 두면 좋습니다.' },
+          { q: '윤달에 태어난 사람은 생일이 언제인가요?', a: '관례적으로 정달(윤달이 아닌 원래 달)의 같은 날을 생일로 봅니다. 예를 들어 윤4월 15일생이면 매년 음력 4월 15일(정달)을 생일로 셉니다.' },
           { q: '음력 30일생인데 어떤 달은 29일까지만 있어요', a: '음력은 큰달(30일)과 작은달(29일)이 번갈아 나옵니다. 30일생인데 해당 연도의 그 달이 29일까지만 있으면 29일을 생일로 봅니다.' },
           { q: '제사 날짜는 음력과 양력 중 어떤 것으로 지내나요?', a: '전통적으로 제사는 음력 날짜를 기준으로 지냅니다. 다만 최근에는 가족 편의상 양력으로 통일하는 경우도 늘고 있습니다. 가문마다 다르므로 어른께 확인하세요.' },
         ]}

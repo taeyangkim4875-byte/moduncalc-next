@@ -1,21 +1,39 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
+import NextSteps from "@/components/NextSteps";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import RandomPicker from "./RandomPicker";
 import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
-  title: "랜덤 번호 뽑기 - 숫자 추첨 · 로또 번호 생성기",
-  description: "점심 메뉴를 정할 때도, 로또 번호가 필요할 때도. 랜덤 숫자 뽑기와 로또 생성, 목록 섞기를 브라우저 암호화 난수로 처리합니다.",
+  title: "랜덤 번호 뽑기 - 로또 6/45·1~10 추첨 바로",
+  description: "버튼 한 번으로 로또 6/45 번호, 1~10 중 하나, 1~100 중 하나를 바로 뽑습니다. 이름·메뉴 목록 섞기까지. 브라우저 암호화 난수라 결과 조작이 없습니다.",
   alternates: { canonical: "https://moduncalc.com/daily/random" },
-  openGraph: { ...KO_OPEN_GRAPH, title: "랜덤 번호 뽑기 - 숫자 추첨 · 로또 번호 생성기", description: "점심 메뉴를 정할 때도, 로또 번호가 필요할 때도. 랜덤 숫자 뽑기와 로또 생성, 목록 섞기를 브라우저 암호화 난수로 처리합니다.", url: "https://moduncalc.com/daily/random" },
+  openGraph: { ...KO_OPEN_GRAPH, title: "랜덤 번호 뽑기 - 로또 6/45·1~10 추첨 바로", description: "버튼 한 번으로 로또 6/45 번호, 1~10 중 하나, 1~100 중 하나를 바로 뽑습니다. 이름·메뉴 목록 섞기까지. 브라우저 암호화 난수라 결과 조작이 없습니다.", url: "https://moduncalc.com/daily/random" },
 };
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="일상 도구" title="랜덤 번호 뽑기" description="숫자 추첨, 로또 번호 생성, 목록 섞기를 한번에.">
+    <PageLayout
+      eyebrow="일상 도구"
+      title="랜덤 번호 뽑기"
+      description="로또 6/45, 1~10 중 하나, 1~100 중 하나를 누르면 바로 뽑힙니다. 목록 섞기까지 한 화면에서."
+      quickAnswer={
+        <QuickAnswer
+          lead={<>숫자 범위를 정하지 않아도 됩니다. <strong>로또는 1~45 중 6개 + 보너스</strong>, 숫자 뽑기는 1~100 중 1개가 기본값입니다.</>}
+          rows={[
+            { label: '로또 6/45 1등 확률', value: '1 / 8,145,060' },
+            { label: '로또 1게임 조합 수', value: '8,145,060가지' },
+            { label: '숫자 뽑기 범위', value: '직접 설정 (중복 허용 선택)' },
+            { label: '목록 섞기', value: '이름·메뉴 등 한 줄에 하나씩' },
+          ]}
+          note="모든 추첨은 브라우저 안에서만 계산됩니다. 뽑은 결과는 서버로 전송되지 않습니다."
+        />
+      }
+    >
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '랜덤 뽑기', href: '/daily/random' }]} />
       <CalculatorJsonLd name="랜덤 번호 뽑기" description="랜덤 숫자 추첨, 로또 번호 생성, 순서 섞기." url="https://moduncalc.com/daily/random" />
       <FaqJsonLd items={[
@@ -23,6 +41,7 @@ export default function Page() {
         {q:"로또 당첨 확률은 얼마인가요?",a:"로또 6/45의 1등 당첨 확률은 1/8,145,060(약 814만분의 1)입니다."},
       ]} />
       <RandomPicker />
+      <NextSteps route="/daily/random" />
       <ShareButtons title="랜덤 뽑기 결과" />
 
       <SeoSection title="이 추첨기의 공정성">

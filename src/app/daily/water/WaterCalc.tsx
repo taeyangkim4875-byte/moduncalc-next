@@ -62,7 +62,27 @@ export default function WaterCalc() {
         <div className="mb-4">
           <label className="block text-sm font-bold mb-2">월 사용량 <span className="text-xs text-[var(--sub)] font-medium ml-1">{usage}㎥</span></label>
           <input type="range" min={1} max={100} step={1} value={usage} onChange={e => setUsage(+e.target.value)} className="w-full" />
-          <div className="flex justify-between text-[10px] text-[var(--sub)] mt-1"><span>1㎥</span><span>1인(10㎥)</span><span>4인(20㎥)</span><span>100㎥</span></div>
+          <div className="flex justify-between text-[10px] text-[var(--sub)] mt-1"><span>1㎥</span><span>1인(7㎥)</span><span>4인(20㎥)</span><span>100㎥</span></div>
+          <div className="mt-2.5">
+            <div className="text-[11px] font-bold text-[var(--sub)] mb-1.5">가구별 평균으로 바로 보기</div>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                { label: '1인 7㎥', v: 7 },
+                { label: '2인 12㎥', v: 12 },
+                { label: '3인 16㎥', v: 16 },
+                { label: '4인 20㎥', v: 20 },
+                { label: '5인 26㎥', v: 26 },
+              ].map(p => (
+                <button
+                  key={p.v}
+                  onClick={() => setUsage(p.v)}
+                  className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold border-[1.5px] transition-all ${usage === p.v ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'}`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
         <div className="mb-0">
           <label className="block text-sm font-bold mb-2">수도 구경</label>

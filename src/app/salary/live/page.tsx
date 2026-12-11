@@ -7,6 +7,7 @@ import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/S
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import LiveCounter from "./LiveCounter";
 import ShareButtons from '@/components/ShareButtons';
+import NextSteps from "@/components/NextSteps";
 export const metadata: Metadata = { title: "월급 카운터 - 지금 이 순간 벌고 있는 돈", description: "지금 이 순간에도 통장에 돈이 쌓이고 있습니다. 연봉을 넣으면 초당·분당 버는 돈을 실시간으로 보여드립니다. 회의 비용으로 바꿔 보는 재미도.", alternates: { canonical: "https://moduncalc.com/salary/live" },
   openGraph: {
     ...KO_OPEN_GRAPH,
@@ -22,6 +23,7 @@ export default function Page() {
       <FaqJsonLd items={[{q:"세전 기준인가요?",a:"네, 세전 연봉 기준입니다. 실수령 기준으로 보려면 연봉 실수령액 계산기를 먼저 이용하세요."},{q:"근무일수 252일은 어떻게 나온 건가요?",a:"연 365일에서 주말(104일)과 공휴일(약 15일)을 제외한 일반적인 근무일수입니다."}]} />
       <LiveCounter />
       <ShareButtons title="월급 카운터" />
+      <NextSteps route="/salary/live" />
       <AdFitBanner slot="middle" />
 
       <SeoSampleIO

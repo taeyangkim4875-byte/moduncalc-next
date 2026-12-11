@@ -27,7 +27,7 @@ const QUICK_REF = [
 ];
 
 export default function GoldCalc() {
-  const [weight, setWeight] = useState('');
+  const [weight, setWeight] = useState('1');
   const [unit, setUnit] = useState<Unit>('don');
   const [goldPrice, setGoldPrice] = useState('115000');
 
@@ -64,6 +64,26 @@ export default function GoldCalc() {
                   </button>
                 ))}
               </div>
+            </div>
+            <div className="flex flex-wrap gap-1.5 mt-2">
+              {[
+                { label: '1돈', w: '1', u: 'don' as Unit },
+                { label: '5돈', w: '5', u: 'don' as Unit },
+                { label: '1냥 (10돈)', w: '10', u: 'don' as Unit },
+                { label: '3.75g', w: '3.75', u: 'g' as Unit },
+                { label: '1온스', w: '1', u: 'oz' as Unit },
+              ].map(p => {
+                const active = weight === p.w && unit === p.u;
+                return (
+                  <button
+                    key={p.label}
+                    onClick={() => { setWeight(p.w); setUnit(p.u); }}
+                    className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold border-[1.5px] transition-all cursor-pointer ${active ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'}`}
+                  >
+                    {p.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
           <div>

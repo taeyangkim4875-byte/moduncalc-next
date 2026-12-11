@@ -76,6 +76,27 @@ export default function RandomPicker() {
     if (items.length > 0) setShuffled(shuffleArray(items));
   }, [listText]);
 
+  /**
+   * 바로 뽑기 — 첫 화면에서 버튼 한 번으로 결과가 나오게 한다.
+   * "로또 번호", "1~10 뽑기"처럼 범위까지 정해져 있는 검색이 많아서,
+   * 탭을 고르고 범위를 입력하고 다시 버튼을 누르는 세 단계를 한 번으로 줄였다.
+   */
+  const quickPick = useCallback((kind: 'lotto' | 'one10' | 'six45' | 'one100') => {
+    if (kind === 'lotto') {
+      setTab('lotto');
+      setLotto(generateLotto());
+      return;
+    }
+    setTab('number');
+    if (kind === 'one10') {
+      setMin(1); setMax(10); setCount(1); setNumbers(pickNumbers(1, 10, 1, false));
+    } else if (kind === 'six45') {
+      setMin(1); setMax(45); setCount(6); setNumbers(pickNumbers(1, 45, 6, false));
+    } else {
+      setMin(1); setMax(100); setCount(1); setNumbers(pickNumbers(1, 100, 1, false));
+    }
+  }, []);
+
   const tabs: { key: Tab; label: string }[] = [
     { key: 'number', label: '숫자 뽑기' },
     { key: 'lotto', label: '로또 번호' },
@@ -84,6 +105,27 @@ export default function RandomPicker() {
 
   return (
     <>
+      {/* 바로 뽑기 */}
+      <Card className="!py-4">
+        <div className="text-xs font-bold text-[var(--sub)] mb-2">바로 뽑기 — 누르면 바로 결과가 나옵니다</div>
+        <div className="grid grid-cols-2 gap-2">
+          {[
+            { key: 'lotto' as const, label: '로또 6/45 번호', emoji: '🎱' },
+            { key: 'six45' as const, label: '1~45 중 6개', emoji: '🔢' },
+            { key: 'one10' as const, label: '1~10 중 하나', emoji: '🎲' },
+            { key: 'one100' as const, label: '1~100 중 하나', emoji: '💯' },
+          ].map(p => (
+            <button
+              key={p.key}
+              onClick={() => quickPick(p.key)}
+              className="flex items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-[var(--line)] bg-white py-2.5 text-[12.5px] font-bold text-[var(--ink)] transition-all hover:border-[var(--primary)] hover:text-[var(--primary-dark)] cursor-pointer"
+            >
+              <span aria-hidden="true">{p.emoji}</span>{p.label}
+            </button>
+          ))}
+        </div>
+      </Card>
+
       {/* 탭 */}
       <Card className="!p-3">
         <div className="flex gap-1">

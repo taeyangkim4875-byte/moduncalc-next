@@ -160,6 +160,17 @@ export interface ChangeEntry {
 /** 최신순 */
 export const CHANGELOG: ChangeEntry[] = [
   {
+    appliedDate: '2026-12-11',
+    type: 'correction',
+    category: '기타',
+    title: '음력 2월·12월 초하루 변환 오차 정정, 2027년 데이터 추가',
+    before: '2026년 음력 2월 초하루를 3월 18일, 음력 1월을 29일까지로 계산(음력 2월생 생일이 하루 앞당겨짐). 2027년 변환은 지원하지 않음',
+    after: '음력 2월 초하루 3월 19일·음력 1월 30일까지로 수정. 2027년 음력·명절 데이터 추가(설날 2월 7일, 추석 9월 15일)',
+    basis: '한국천문연구원 음양력 자료(2026년 음력 1월 대·2월 소, 각 달 초하루)',
+    affected: ['/daily/lunar'],
+    note: '음력 생일·제사 날짜를 확인하는 페이지라 하루 오차도 그대로 생일 날짜 오차가 됩니다. 연도별 표로 바꾸면서 값이 겹치지 않게 테스트로 묶었습니다.',
+  },
+  {
     appliedDate: '2026-12-04',
     type: 'correction',
     category: '기타',
@@ -417,4 +428,4 @@ export const UPCOMING: UpcomingChange[] = [
   },
 ];
 
-export const CHANGELOG_UPDATED = '2026년 12월 4일';
+export const CHANGELOG_UPDATED = '2026년 12월 11일';

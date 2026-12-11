@@ -16,10 +16,17 @@ interface PageLayoutProps {
   eyebrow: string;
   title: string;
   description: string;
+  /**
+   * 첫 화면 즉답 블록(QuickAnswer).
+   *
+   * 검색 결과에서 노출만 크고 클릭이 적은 페이지는 결론이 화면 아래에 숨어
+   * 있는 경우가 많다. 상단 배너보다도 위, 제목 바로 아래에 답을 먼저 둔다.
+   */
+  quickAnswer?: React.ReactNode;
   children: React.ReactNode;
 }
 
-export default function PageLayout({ eyebrow, title, description, children }: PageLayoutProps) {
+export default function PageLayout({ eyebrow, title, description, quickAnswer, children }: PageLayoutProps) {
   return (
     <div className="max-w-[560px] mx-auto">
       {/* 모든 페이지 맨 위, 검색창보다 먼저 — 본문 폭(560px)에 맞춰 한 줄로 둔다 */}
@@ -31,6 +38,7 @@ export default function PageLayout({ eyebrow, title, description, children }: Pa
           <h1 className="mt-1.5 mb-2 text-2xl font-extrabold leading-tight tracking-tight">{title}</h1>
           <p className="m-0 text-sm text-[var(--sub)]">{description}</p>
         </header>
+        {quickAnswer}
         <AdFitBanner slot="top" />
         {children}
         <RelatedGuides />

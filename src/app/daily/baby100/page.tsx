@@ -1,29 +1,48 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
+import NextSteps from "@/components/NextSteps";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink, SeoFormula } from "@/components/SeoContent";
 import Baby100Calc from "./Baby100Calc";
 
 export const metadata: Metadata = {
-  title: "아기 100일 계산기 - 백일·돌·개월 수 자동 계산",
-  description: "아기 백일과 돌이 정확히 며칠인지, 태어난 지 몇 개월인지. 생년월일만 넣으면 100일·200일·돌 날짜를 한 번에 뽑아 드립니다.",
+  title: "아기 백일 계산기 - 생년월일로 백일·돌 날짜 바로",
+  description: "생년월일만 넣으면 백일이 며칠인지, 돌은 언제인지 바로 나옵니다. 1월 1일생의 백일이 4월 10일인 것처럼 태어난 날을 1일로 세는 기준입니다.",
   alternates: { canonical: "https://moduncalc.com/daily/baby100" },
   openGraph: {
     ...KO_OPEN_GRAPH,
-    title: "아기 100일 계산기 - 백일·돌·개월 수 자동 계산",
-    description: "아기 백일과 돌이 정확히 며칠인지, 태어난 지 몇 개월인지. 생년월일만 넣으면 100일·200일·돌 날짜를 한 번에 뽑아 드립니다.",
+    title: "아기 백일 계산기 - 생년월일로 백일·돌 날짜 바로",
+    description: "생년월일만 넣으면 백일이 며칠인지, 돌은 언제인지 바로 나옵니다. 1월 1일생의 백일이 4월 10일인 것처럼 태어난 날을 1일로 세는 기준입니다.",
     url: "https://moduncalc.com/daily/baby100",
   },
 };
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="생활" title="아기 100일 계산기" description="아기 생년월일을 입력하면 백일, 돌 등 주요 기념일을 자동 계산합니다.">
+    <PageLayout
+      eyebrow="생활"
+      title="아기 100일 계산기"
+      description="생년월일을 넣으면 백일·200일·돌 날짜가 요일까지 나옵니다. 아래 표로 대략적인 날짜도 바로 확인할 수 있어요."
+      quickAnswer={
+        <QuickAnswer
+          lead={<>태어난 날을 1일로 세서 100번째 날이 백일입니다. <strong>1월 1일생의 백일은 4월 10일</strong>, 1000일째는 2028년 9월 26일입니다.</>}
+          rows={[
+            { label: '2026년 1월 1일생', value: '백일 4월 10일 · 돌 12월 31일' },
+            { label: '2026년 4월 1일생', value: '백일 7월 9일 · 돌 2027년 3월 31일' },
+            { label: '2026년 7월 1일생', value: '백일 10월 8일 · 돌 2027년 6월 30일' },
+            { label: '2026년 9월 1일생', value: '백일 12월 9일 · 돌 2027년 8월 31일' },
+          ]}
+          note="돌은 365일째(태어난 날 포함) 기준입니다. 정확한 날짜는 아래 계산기에 생년월일을 넣으세요."
+        />
+      }
+    >
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '아기 100일', href: '/daily/baby100' }]} />
       <CalculatorJsonLd name="아기 100일 계산기" description="아기 생년월일을 입력하면 100일, 200일, 돌, 주요 기념일을 자동 계산합니다." url="https://moduncalc.com/daily/baby100" />
       <FaqJsonLd items={[{q:"백일은 어떻게 세나요?",a:"태어난 날을 1일로 세어 100번째 되는 날입니다. 예를 들어 1월 1일생이면 4월 10일이 백일입니다."},{q:"돌과 첫 번째 생일은 같은 건가요?",a:"보통 같은 날이지만, 엄밀히 돌은 태어난 지 365일째 되는 날이고 생일은 같은 월일입니다. 윤년 등에 의해 하루 차이가 날 수 있습니다."}]} />
       <Baby100Calc />
+      <NextSteps route="/daily/baby100" />
 
       <SeoSection title="아기 백일과 돌의 의미">
         <p>

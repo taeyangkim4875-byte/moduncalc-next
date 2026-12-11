@@ -1,30 +1,49 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
+import NextSteps from "@/components/NextSteps";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import { SeoSampleIO } from "@/components/SeoChart";
 import WaterCalc from "./WaterCalc";
 
 export const metadata: Metadata = {
-  title: "수도요금 계산기 - 2026 가정용 수도요금 자동 계산",
-  description: "월 사용량으로 상수도·하수도·물이용부담금이 각각 얼마인지. 서울 누진제 기준으로 계산하고, 요금이 갑자기 늘었을 때 볼 순서도 적었습니다.",
+  title: "수도요금 계산기 - 20㎥ 쓰면 얼마? 2026 가정용",
+  description: "월 20㎥면 서울 기준 약 30,360원입니다. 사용량만 넣으면 상수도·하수도·물이용부담금을 나눠서 보여드립니다. 1인·4인 가구 평균으로 바로 확인하세요.",
   alternates: { canonical: "https://moduncalc.com/daily/water" },
   openGraph: {
     ...KO_OPEN_GRAPH,
-    title: "수도요금 계산기 - 2026 가정용 수도요금 자동 계산",
-    description: "월 사용량으로 상수도·하수도·물이용부담금이 각각 얼마인지. 서울 누진제 기준으로 계산하고, 요금이 갑자기 늘었을 때 볼 순서도 적었습니다.",
+    title: "수도요금 계산기 - 20㎥ 쓰면 얼마? 2026 가정용",
+    description: "월 20㎥면 서울 기준 약 30,360원입니다. 사용량만 넣으면 상수도·하수도·물이용부담금을 나눠서 보여드립니다. 1인·4인 가구 평균으로 바로 확인하세요.",
     url: "https://moduncalc.com/daily/water",
   },
 };
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="생활" title="수도요금 계산기" description="월 사용량을 입력하면 상수도·하수도·물이용부담금을 자동 계산합니다.">
+    <PageLayout
+      eyebrow="생활"
+      title="수도요금 계산기"
+      description="사용량을 고르면 상수도·하수도·물이용부담금이 각각 얼마인지 바로 나옵니다. 1·2·4인 가구 평균 버튼으로도 볼 수 있어요."
+      quickAnswer={
+        <QuickAnswer
+          lead={<>서울 가정용 기준으로 <strong>4인 가구 평균인 20㎥를 쓰면 월 30,360원</strong>입니다. 1인 가구(7㎥)는 9,650원, 5인(26㎥)은 45,540원입니다.</>}
+          rows={[
+            { label: '1인 7㎥', value: '9,650원' },
+            { label: '2인 12㎥', value: '16,360원' },
+            { label: '3인 16㎥', value: '23,360원' },
+            { label: '4인 20㎥', value: '30,360원' },
+          ]}
+          note="상수도(기본로+사용료) + 하수도(동일 금액) + 물이용부담금(㎥당 170원)을 합친 금액입니다. 지자체 요금표에 따라 5~20% 차이가 납니다."
+        />
+      }
+    >
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '수도요금', href: '/daily/water' }]} />
       <CalculatorJsonLd name="수도요금 계산기" description="월 사용량으로 수도요금을 계산하세요. 상수도 + 하수도 + 물이용부담금 포함." url="https://moduncalc.com/daily/water" />
       <FaqJsonLd items={[{q:"수도요금은 지역마다 다른가요?",a:"네, 지방자치단체마다 상수도 및 하수도 요금 체계가 다릅니다. 이 계산기는 서울 기준이며, 지방은 5~20% 차이가 날 수 있습니다."},{q:"4인 가구 평균 수도 사용량은?",a:"4인 가구 기준 월 평균 약 18~22㎥ 정도 사용합니다. 1인당 약 5㎥ 수준입니다."}]} />
       <WaterCalc />
+      <NextSteps route="/daily/water" />
 
       <SeoSampleIO
         inputs={[
@@ -62,12 +81,13 @@ export default function Page() {
 
       <SeoSection title="가구별 평균 수도 사용량">
         <SeoList>
-          <li><strong>1인 가구</strong> — 월 5~7㎥ (수도요금 약 3,000~5,000원)</li>
-          <li><strong>2인 가구</strong> — 월 10~14㎥ (수도요금 약 6,000~10,000원)</li>
-          <li><strong>3인 가구</strong> — 월 14~18㎥ (수도요금 약 9,000~15,000원)</li>
-          <li><strong>4인 가구</strong> — 월 18~22㎥ (수도요금 약 12,000~20,000원)</li>
+          <li><strong>1인 가구</strong> — 월 5~7㎥</li>
+          <li><strong>2인 가구</strong> — 월 10~14㎥</li>
+          <li><strong>3인 가구</strong> — 월 14~18㎥</li>
+          <li><strong>4인 가구</strong> — 월 18~22㎥</li>
         </SeoList>
         <p>
+          위 사용량을 계산기에 넣으면 우리 집 고지서와 비슷한 금액이 나옵니다.
           평균보다 많이 나온다면 누수를 의심해 볼 수 있습니다.
           수도 계량기를 모든 수도꼭지를 잠근 상태에서 확인해,
           바늘이 돌아간다면 배관 누수일 가능성이 높습니다.
