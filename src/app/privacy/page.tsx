@@ -45,12 +45,14 @@ export default function Page() {
           <ul className="pl-5 my-2 list-disc">
             <li><b>Google Analytics</b> — 방문 통계 수집 및 서비스 개선 (수집 주체: Google LLC)</li>
             <li><b>Google AdSense</b> — 맞춤형 광고 제공을 위한 관심사 기반 쿠키 (수집 주체: Google LLC)</li>
+            <li><b>Kakao AdFit</b> — 광고 게재와 노출 수 측정을 위한 쿠키 (수집 주체: 주식회사 카카오)</li>
           </ul>
           <p className="mt-2">쿠키는 브라우저 설정에서 거부하거나 삭제할 수 있습니다. 쿠키를 거부해도 계산기 이용에는 영향이 없습니다.</p>
 
           <h2 className="text-[17px] font-extrabold text-[var(--ink)] mt-7 mb-2.5">4. 제3자 광고 서비스</h2>
           <p>서비스는 <b>Google AdSense</b>를 통해 광고를 게재할 수 있습니다. Google은 사용자의 웹사이트 방문 기록을 기반으로 맞춤형 광고를 표시할 수 있으며, 이에 대한 자세한 내용은 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] underline">Google 광고 정책</a>에서 확인하실 수 있습니다.</p>
           <p className="mt-2">사용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] underline">Google 광고 설정</a>에서 맞춤형 광고를 비활성화할 수 있습니다.</p>
+          <p className="mt-2">국내 방문자에게는 <b>카카오 애드핏(Kakao AdFit)</b> 광고가 함께 게재될 수 있습니다. 애드핏은 광고 게재와 노출·클릭 수 측정을 위해 쿠키를 사용하며, 자세한 내용은 <a href="https://adfit.kakao.com" target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] underline">카카오 애드핏</a> 안내에서 확인하실 수 있습니다.</p>
 
           <p className="mt-2">Google을 포함한 제3자 광고 사업자는 <b>쿠키를 사용하여 사용자가 이 사이트나 다른 사이트를 방문한 기록</b>을 바탕으로 광고를 게재합니다. Google이 광고 쿠키(DART 쿠키 등)를 사용하는 방식과 이를 거부하는 방법은 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] underline">Google의 파트너 사이트 정보 수집 안내</a>에서 확인할 수 있습니다.</p>
           <p className="mt-2">Google 외의 제3자 광고 사업자가 게재하는 광고에 대해서는 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] underline">aboutads.info</a> 또는 <a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] underline">Your Online Choices</a>에서 맞춤 광고를 일괄 거부할 수 있습니다.</p>
@@ -63,7 +65,7 @@ export default function Page() {
           <p>서비스는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다. 만 14세 미만 아동의 정보가 수집된 사실을 알게 된 경우 지체 없이 파기합니다. 아동에게 맞춤 광고가 게재되지 않도록 광고 설정을 유지합니다.</p>
 
           <h2 className="text-[17px] font-extrabold text-[var(--ink)] mt-7 mb-2.5">7. 개인정보의 보유 및 파기</h2>
-          <p>서비스는 개인정보를 직접 수집·보유하지 않습니다. Google Analytics 및 AdSense를 통해 수집되는 데이터는 Google의 데이터 보유 정책에 따릅니다.</p>
+          <p>서비스는 개인정보를 직접 수집·보유하지 않습니다. Google Analytics 및 AdSense를 통해 수집되는 데이터는 Google의 데이터 보유 정책에 따르고, 애드핏을 통해 수집되는 데이터는 카카오의 정책에 따릅니다.</p>
 
           <h2 className="text-[17px] font-extrabold text-[var(--ink)] mt-7 mb-2.5">8. 이용자의 권리</h2>
           <ul className="pl-5 my-2 list-disc">
