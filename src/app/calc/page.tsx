@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
-import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import AdFitBanner from "@/components/AdFitBanner";
 import QuickAnswer from "@/components/QuickAnswer";
@@ -21,14 +20,6 @@ export const metadata: Metadata = {
 };
 
 /** 첫 화면 아래에 두는 생활 계산 바로가기 — '계산기'로 들어온 사람이 여기서 갈래를 고른다. */
-const LIFE_CALCS = [
-  { href: '/daily/percent', label: '퍼센트', desc: '몇 % 올랐나' },
-  { href: '/daily/discount', label: '할인', desc: '정가에서 얼마' },
-  { href: '/tax/vat', label: '부가세', desc: '공급가·역산' },
-  { href: '/daily/pyeong', label: '평수', desc: '평↔㎡' },
-  { href: '/salary', label: '연봉', desc: '실수령액' },
-];
-
 export default function Page() {
   return (
     <PageLayout
@@ -56,22 +47,6 @@ export default function Page() {
         {q:"삼각함수는 도(degree) 기준인가요?",a:"네, 이 계산기는 도(degree) 기준입니다. cos(45)는 45도의 코사인 값을 계산합니다."},
       ]} />
       <SmartCalc />
-
-      <section className="mb-3.5">
-        <div className="mb-2 px-1 text-[13px] font-extrabold text-[var(--ink)]">생활 계산 바로가기</div>
-        <div className="flex flex-wrap gap-1.5">
-          {LIFE_CALCS.map(c => (
-            <Link
-              key={c.href}
-              href={c.href}
-              className="flex flex-col rounded-xl border-[1.5px] border-[var(--line)] bg-white px-3 py-2 no-underline transition-all hover:border-[var(--primary)]"
-            >
-              <span className="text-[12.5px] font-extrabold text-[var(--ink)]">{c.label}</span>
-              <span className="text-[10.5px] text-[var(--sub)]">{c.desc}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       <AdFitBanner slot="middle" />
 

@@ -1,8 +1,21 @@
 'use client';
 
 import { useState, useCallback } from 'react';
+import Link from 'next/link';
 import Card, { SectionTitle } from '@/components/Card';
 import ShareButtons from '@/components/ShareButtons';
+
+/**
+ * '계산기'로 들어온 사람은 공학용 수식이 아니라 그냥 쓸 수 있는 계산기를 찾는 경우가
+ * 많다(네이버 유입 11,389노출). 버튼 패드 바로 아래에서 생활 계산으로 갈래를 보여준다.
+ */
+const LIFE_CALCS = [
+  { href: '/daily/percent', label: '퍼센트', desc: '몇 % 올랐나' },
+  { href: '/daily/discount', label: '할인', desc: '정가에서 얼마' },
+  { href: '/tax/vat', label: '부가세', desc: '공급가·역산' },
+  { href: '/daily/pyeong', label: '평수', desc: '평↔㎡' },
+  { href: '/salary', label: '연봉', desc: '실수령액' },
+];
 
 // 한국어 → 수식 변환 맵
 const KO_MAP: [RegExp, string][] = [
@@ -180,6 +193,23 @@ export default function SmartCalc() {
           })}
         </div>
       </Card>
+
+      {/* 생활 계산 바로가기 */}
+      <section className="mb-3.5">
+        <div className="mb-2 px-1 text-[13px] font-extrabold text-[var(--ink)]">생활 계산 바로가기</div>
+        <div className="flex flex-wrap gap-1.5">
+          {LIFE_CALCS.map(c => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className="flex flex-col rounded-xl border-[1.5px] border-[var(--line)] bg-white px-3 py-2 no-underline transition-all hover:border-[var(--primary)]"
+            >
+              <span className="text-[12.5px] font-extrabold text-[var(--ink)]">{c.label}</span>
+              <span className="text-[10.5px] text-[var(--sub)]">{c.desc}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* 지원 기능 안내 */}
       <Card>
