@@ -34,6 +34,14 @@ input, select, textarea { min-width: 0; }
    position:sticky 의 기준을 만들지 않아 사이드바·서랍 동작을 건드리지 않는다. */
 html { overflow-x: clip; }
 
+/* 표 칸 사이의 숨통. 계산기 참조표 대부분이 셀에 좌우 여백을 주지 않아,
+   모바일에서 오른쪽 정렬 숫자와 옆 칸 글자가 "3.3㎡25평"처럼 붙어 읽혔다.
+   기존에 여백을 준 칸은 그대로 두고, 여백이 0 인 칸에만 최소값을 보장한다
+   (padding 이 이미 있으면 :where 규칙보다 우선하는 일반 선언이 이긴다). */
+table :where(th, td) {
+  padding-inline: 6px;
+}
+
 body {
   margin: 0;
   background: var(--bg);

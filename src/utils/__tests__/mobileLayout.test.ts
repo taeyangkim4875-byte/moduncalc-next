@@ -31,6 +31,10 @@ describe('전역 넘침 방지 규칙', () => {
     expect(css).toMatch(/@media \(hover: none\) and \(pointer: coarse\)/);
     expect(css).toMatch(/font-size:\s*16px/);
   });
+
+  it('표 칸에 좌우 최소 여백이 있다(숫자와 옆 칸 글자가 붙지 않게)', () => {
+    expect(css).toMatch(/table :where\(th, td\)\s*\{\s*padding-inline:\s*6px;?\s*\}/);
+  });
 });
 
 describe('검색창', () => {
@@ -61,9 +65,14 @@ describe('숫자 입력 공통 컴포넌트', () => {
     expect(field).toMatch(/className="min-w-0 flex-1 rounded-xl/);
   });
 
-  it('프리셋·지우기 버튼이 손가락 크기(40px/32px)를 지킨다', () => {
+  it('프리셋·지우기 버튼이 손가락 크기(40px/36px)를 지킨다', () => {
     expect(field).toContain('min-h-[40px]');
     expect(field).toMatch(/h-9 w-9/);
+  });
+
+  it('프리셋 활성 상태가 실제 클래스로 계산된다(템플릿 리터럴)', () => {
+    // className="...${...}" 처럼 따옴표로 열면 조건이 문자열로 굳어 활성 색이 사라진다.
+    expect(field).toMatch(/className=\{`flex min-h-\[40px\][\s\S]*?\$\{[\s\S]*?bg-\[var\(--primary\)\]/);
   });
 
   it('슬라이더는 24px 높이로 잡기 쉽게 둔다', () => {

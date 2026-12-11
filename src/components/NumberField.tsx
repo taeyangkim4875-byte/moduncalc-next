@@ -171,11 +171,11 @@ export default function NumberField({
                 type="button"
                 onClick={() => setValue(p.value)}
                 aria-pressed={active}
-                className="flex min-h-[40px] items-center rounded-xl border-[1.5px] px-2.5 text-[12px] font-bold transition-all cursor-pointer tabular-nums ${
+                className={`flex min-h-[40px] items-center rounded-xl border-[1.5px] px-2.5 text-[12px] font-bold transition-all cursor-pointer tabular-nums ${
                   active
                     ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
                     : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'
-                }"
+                }`}
               >
                 {p.label}
               </button>
