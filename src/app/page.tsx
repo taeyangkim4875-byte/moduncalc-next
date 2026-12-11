@@ -36,7 +36,7 @@ export default function Home() {
       {/* 인기 계산기 — 큼직하게 6개만 */}
       <div className="mb-5">
         <div className="text-xs font-bold text-[var(--primary)] mb-2 px-1">🔥 많이 쓰는 계산기</div>
-        <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 min-[340px]:grid-cols-2">
           {HOMEPAGE_HOT.map(hot => {
             const c = getCalc(hot.href);
             if (!c) return null;
@@ -60,7 +60,7 @@ export default function Home() {
       {/* 분야별 — 허브로 보내고 홈에서는 나열하지 않는다 */}
       <div className="mb-5">
         <div className="text-xs font-bold text-[var(--primary)] mb-2 px-1">📂 분야별로 찾기</div>
-        <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 min-[340px]:grid-cols-2">
           {SECTIONS.map(sec => (
             <Link
               key={sec.href}
