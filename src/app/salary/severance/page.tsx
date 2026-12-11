@@ -5,6 +5,7 @@ import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/Json
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import SeriesLinks from "@/components/SeriesLinks";
 import SeveranceCalc from "./SeveranceCalc";
+import AffiliateCard from "@/components/AffiliateCard";
 import NextSteps from "@/components/NextSteps";
 
 export const metadata: Metadata = {
@@ -27,6 +28,8 @@ export default function Page() {
       <FaqJsonLd items={[{q:"1년 미만 근무해도 퇴직금을 받을 수 있나요?",a:"아니요, 퇴직금은 1년 이상 근무한 경우에만 발생합니다."},{q:"퇴직금에 세금이 얼마나 부과되나요?",a:"퇴직소득세가 부과되며, 근속연수와 퇴직금 규모에 따라 세율이 달라집니다."},{q:"상여금이나 성과급도 퇴직금 계산에 포함되나요?",a:"정기적으로 지급되는 상여금은 포함, 일시적 성과급은 제외될 수 있습니다."}]} />
       <SeveranceCalc />
       <SeriesLinks route="/salary/severance" />
+      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
+      <AffiliateCard route="/salary/severance" />
       <NextSteps route="/salary/severance" />
 
       <SeoSection title="퇴직금 지급 요건과 법적 기준">
