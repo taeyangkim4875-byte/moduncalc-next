@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import AdFitBanner from "@/components/AdFitBanner";
 import QuickAnswer from "@/components/QuickAnswer";
 import NextSteps from "@/components/NextSteps";
+import AffiliateCard from "@/components/AffiliateCard";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
@@ -50,6 +51,8 @@ export default function Page() {
         {q:"차종별 평균 연비는 어느 정도인가요?",a:"경형 15~18km/L, 준중형 12~14km/L, 중형 세단 10~12km/L, 중형 SUV 9~11km/L 수준입니다. 같은 차종이라도 도심 위주면 공인연비의 70% 안팎까지 떨어집니다."},
       ]} />
       <FuelCalc />
+      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
+      <AffiliateCard route="/daily/fuel" />
       <NextSteps route="/daily/fuel" />
       <AdFitBanner slot="middle" />
 

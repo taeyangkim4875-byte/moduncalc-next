@@ -3,6 +3,7 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import QuickAnswer from "@/components/QuickAnswer";
 import NextSteps from "@/components/NextSteps";
+import AffiliateCard from "@/components/AffiliateCard";
 import { CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import LunarCalc from "./LunarCalc";
@@ -41,6 +42,8 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '음력 양력', href: '/daily/lunar' }]} />
       <CalculatorJsonLd name="음력 양력 변환기" description="음력 날짜를 양력으로 변환합니다. 2026년·2027년 명절 날짜와 음력 생일 양력 변환, 월별 음력 대조표." url="https://moduncalc.com/daily/lunar" />
       <LunarCalc />
+      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
+      <AffiliateCard route="/daily/lunar" />
       <NextSteps route="/daily/lunar" />
 
       <SeoSection title="음력과 양력의 차이">
