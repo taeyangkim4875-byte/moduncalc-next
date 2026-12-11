@@ -6,6 +6,8 @@ import CtaButton from '@/components/CtaButton';
 import SliderInput from '@/components/SliderInput';
 import ResultPanel from '@/components/ResultPanel';
 import ResultRow from '@/components/ResultRow';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
 import { won, fmtSalary } from '@/utils/format';
 import { netPay, type NetPayResult } from '@/utils/tax';
 import { scrollToResult } from '@/utils/scroll';
@@ -276,10 +278,15 @@ export default function SalaryCalculator() {
               sub={`연 ${won(result.pay.netYear)}`}
               size="lg"
             />
+            <RealityLine amount={result.pay.netMonth} label="월 실수령액" />
             <div className="mt-4 border-t border-[var(--line)] pt-3.5 flex flex-col gap-2.5">
               <ResultRow label="세전 월급" value={won((state.salary * 10000) / 12)} />
               <ResultRow label="공제 합계" value={`-${won(result.pay.deductMonth)}`} color="#E8344E" />
             </div>
+            <ResultShare
+              title="연봉 실수령액"
+              summary={`연봉 ${fmtSalary(state.salary)}원 · 부양가족 ${state.dependents}인 → 월 ${won(result.pay.netMonth)}`}
+            />
           </Card>
 
           {/* ── 공제 내역 ── */}

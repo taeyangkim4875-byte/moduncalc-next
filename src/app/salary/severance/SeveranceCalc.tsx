@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
 import { won } from '@/utils/format';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
 import { getParams, setParams, readNum, clampNum } from '@/utils/params';
@@ -131,6 +133,11 @@ export default function SeveranceCalc() {
             <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">재직기간</span><span className="font-bold">{result.days}일 ({result.years}년 {result.months}개월)</span></div>
             <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">1일 평균임금</span><span className="font-bold">{won(result.dailyAvg)}</span></div>
           </div>
+          <RealityLine amount={result.severance} label="퇴직금" />
+          <ResultShare
+            title="퇴직금"
+            summary={`월평균 ${wage.toLocaleString()}만원 · 재직 ${result.years}년 ${result.months}개월 → 퇴직금 ${won(result.severance)}`}
+          />
         </div>
       </div>
     )}

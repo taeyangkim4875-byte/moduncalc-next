@@ -57,3 +57,7 @@ export function trackCompareAdd(calculator: string, count: number) {
 export function trackCompareRemove(calculator: string) {
   send('compare_remove', { calculator });
 }
+
+export function trackRecentDrawer(action: 'open' | 'reopen', value: number) {
+  send('recent_drawer', { action, value });
+}

@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
 import { won } from '@/utils/format';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
 import { getParamsWithProfile, setParams, readNum, clampNum } from '@/utils/params';
@@ -118,6 +120,11 @@ export default function JoblessCalculator(){
             <div className="text-xs font-bold text-[var(--primary-dark)]">월 환산 시</div>
             <div className="text-[22px] font-extrabold text-[var(--primary-dark)]">약 {won(result.daily*30)}/월</div>
           </div>
+          <RealityLine amount={result.daily * 30} label="월 환산 수령액" />
+          <ResultShare
+            title="실업급여"
+            summary={`${age}세 · 월급 ${wage.toLocaleString()}만원 → 총 ${won(result.total)}`}
+          />
         </div>
       </div>
     )}

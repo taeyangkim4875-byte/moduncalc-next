@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import Sidebar from "@/components/Sidebar";
 import ScrollToTop from "@/components/ScrollToTop";
+import RecentDrawer from "@/components/RecentDrawer";
 import { WebsiteJsonLd, OrganizationJsonLd } from "@/components/JsonLd";
 import AdsenseScript from "@/components/AdsenseScript";
 import "./globals.css";
@@ -77,6 +78,7 @@ export default function RootLayout({
           {children}
         </main>
         <ScrollToTop />
+        <RecentDrawer />
         <Script id="sw-register" strategy="afterInteractive">
           {`if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js')}`}
         </Script>

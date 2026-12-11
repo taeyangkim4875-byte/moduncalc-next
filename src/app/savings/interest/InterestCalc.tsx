@@ -1,18 +1,47 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import { won } from '@/utils/format';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
+import { getParams, readNum, setUrlParam } from '@/utils/params';
+import { saveHistory } from '@/utils/calcHistory';
+
+type Kind = 'savings' | 'deposit';
+type TaxType = 'normal' | 'free' | 'prefer';
+
+function clamp(n: number, min: number, max: number) {
+  return Math.min(Math.max(n, min), max);
+}
 
 export default function InterestCalc(){
-  const [type,setType]=useState<'savings'|'deposit'>('savings');
+  const [type,setType]=useState<Kind>('savings');
   const [principal,setPrincipal]=useState(100);
   const [rate,setRate]=useState(3.5);
   const [months,setMonths]=useState(12);
-  const [taxType,setTaxType]=useState<'normal'|'free'|'prefer'>('normal');
+  const [taxType,setTaxType]=useState<TaxType>('normal');
+  // 사용자가 직접 건드리기 전에는 주소·기록을 남기지 않는다(처음 열었을 때의 기본값 저장 방지).
+  const [dirty, setDirty] = useState(false);
 
-  const taxRate=taxType==='normal'?0.154:taxType==='prefer'?0.095:0;
+  /* 주소로 들어온 값 복원 — 공유 링크를 열면 같은 조건으로 다시 계산된다. */
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const p = getParams();
+    if (!Object.keys(p).length) return;
+    if (p.type === 'savings' || p.type === 'deposit') setType(p.type);
+    if (p.taxType === 'normal' || p.taxType === 'free' || p.taxType === 'prefer') setTaxType(p.taxType);
+    const principalParam = readNum(p.principal);
+    if (principalParam !== undefined) setPrincipal(clamp(principalParam, 0, 1000));
+    const rateParam = readNum(p.rate);
+    if (rateParam !== undefined) setRate(clamp(rateParam, 0, 20));
+    const monthsParam = readNum(p.months);
+    if (monthsParam !== undefined) setMonths(clamp(monthsParam, 1, 60));
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
-  const calc=()=>{
+  const taxRate = taxType==='normal'?0.154:taxType==='prefer'?0.095:0;
+
+  const calc = () => {
     const p=(principal||0)*10000;
     let interest:number, totalPrincipal:number;
     if(type==='savings'){
@@ -30,33 +59,50 @@ export default function InterestCalc(){
 
   const r=calc();
 
+  /* 조건이 바뀔 때마다 주소를 맞춰 두면 결과 링크가 그대로 재현된다. */
+  function pickType(next: Kind) {
+    setDirty(true); setType(next); setUrlParam('type', next);
+  }
+  function pickTax(next: TaxType) {
+    setDirty(true); setTaxType(next); setUrlParam('taxType', next);
+  }
+
+  /* 90초 안의 같은 계산은 기록 한 건으로 합쳐진다(calcHistory). */
+  useEffect(() => {
+    if (!dirty) return;
+    const timer = setTimeout(() => {
+      saveHistory('/savings/interest', { type, principal, rate, months, taxType }, `만기 ${won(r.total)}`);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [dirty, type, principal, rate, months, taxType, r.total]);
+
   const seg=(opts:{label:string;value:string}[],current:string,set:(v:string)=>void)=>
     <div className="flex flex-wrap gap-2">{opts.map(o=><button key={o.value} onClick={()=>set(o.value)} className={`flex-1 min-w-[60px] py-2.5 px-2 border-[1.5px] rounded-xl text-sm font-bold cursor-pointer transition-all ${current===o.value?'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]':'bg-white border-[var(--line)] text-[var(--sub)]'}`}>{o.label}</button>)}</div>;
 
 
   return(<>
     <Card><SectionTitle num="1">거래 정보</SectionTitle>
-      <div className="mb-4"><label className="block text-sm font-bold mb-2">거래유형</label>{seg([{label:'적금',value:'savings'},{label:'예금',value:'deposit'}],type,v=>setType(v as 'savings'|'deposit'))}</div>
+      <div className="mb-4"><label className="block text-sm font-bold mb-2">거래유형</label>{seg([{label:'적금',value:'savings'},{label:'예금',value:'deposit'}],type,v=>pickType(v as Kind))}</div>
       <div className="mb-4">
         <label className="block text-sm font-bold mb-2">{type==='savings'?'월 납입액':'원금'} <span className="text-xs text-[var(--sub)] font-medium ml-1">{principal.toLocaleString()}만원</span></label>
-        <div className="flex items-center gap-2.5"><input type="number" value={principal || ''} min={0} onChange={e=>setPrincipal(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">만원</span></div>
-        <input type="range" min={0} max={1000} step={10} value={principal} onChange={e=>setPrincipal(+e.target.value)} className="w-full mt-3.5"/>
+        <div className="flex items-center gap-2.5"><input type="number" value={principal || ''} min={0} onChange={e=>{const v=+e.target.value||0; setDirty(true); setPrincipal(v); setUrlParam('principal', v);}} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">만원</span></div>
+        <input type="range" min={0} max={1000} step={10} value={principal} onChange={e=>{const v=+e.target.value; setDirty(true); setPrincipal(v); setUrlParam('principal', v);}} className="w-full mt-3.5"/>
       </div>
       <div className="mb-4">
         <label className="block text-sm font-bold mb-2">연 이자율 <span className="text-xs text-[var(--sub)] font-medium ml-1">{rate}%</span></label>
-        <div className="flex items-center gap-2.5"><input type="number" value={rate || ''} min={0} max={10} step={0.1} onChange={e=>setRate(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">%</span></div>
-        <input type="range" min={0} max={10} step={0.1} value={rate} onChange={e=>setRate(+e.target.value)} className="w-full mt-3.5"/>
+        <div className="flex items-center gap-2.5"><input type="number" value={rate || ''} min={0} max={10} step={0.1} onChange={e=>{const v=+e.target.value||0; setDirty(true); setRate(v); setUrlParam('rate', v);}} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">%</span></div>
+        <input type="range" min={0} max={10} step={0.1} value={rate} onChange={e=>{const v=+e.target.value; setDirty(true); setRate(v); setUrlParam('rate', v);}} className="w-full mt-3.5"/>
       </div>
       <div className="mb-4">
         <label className="block text-sm font-bold mb-2">가입 기간</label>
-        <select value={months} onChange={e=>setMonths(+e.target.value)} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] font-bold outline-none appearance-none bg-white">
+        <select value={months} onChange={e=>{const v=+e.target.value; setDirty(true); setMonths(v); setUrlParam('months', v);}} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] font-bold outline-none appearance-none bg-white">
           <option value={6}>6개월</option>
           <option value={12}>12개월</option>
           <option value={24}>24개월</option>
           <option value={36}>36개월</option>
         </select>
       </div>
-      <div className="mb-0"><label className="block text-sm font-bold mb-2">이자과세</label>{seg([{label:'일반과세 15.4%',value:'normal'},{label:'비과세',value:'free'},{label:'세금우대 9.5%',value:'prefer'}],taxType,v=>setTaxType(v as 'normal'|'free'|'prefer'))}</div>
+      <div className="mb-0"><label className="block text-sm font-bold mb-2">이자과세</label>{seg([{label:'일반과세 15.4%',value:'normal'},{label:'비과세',value:'free'},{label:'세금우대 9.5%',value:'prefer'}],taxType,v=>pickTax(v as TaxType))}</div>
     </Card>
 
     <div className="text-lg font-extrabold mt-4 mb-3 px-1">만기 수령액</div>
@@ -71,6 +117,11 @@ export default function InterestCalc(){
         <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">이자 과세 ({taxType==='normal'?'15.4%':taxType==='prefer'?'9.5%':'0%'})</span><span className="font-bold text-[var(--red)]">-{won(r.tax)}</span></div>
         <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">세후 이자</span><span className="font-bold text-[var(--primary-dark)]">{won(r.afterTaxInterest)}</span></div>
       </div>
+      <RealityLine amount={r.afterTaxInterest} label="세후 이자" />
+      <ResultShare
+        title="적금·예금 이자"
+        summary={`${type==='savings'?'적금': '예금'} ${principal.toLocaleString()}만원 · 연 ${rate}% · ${months}개월 → 만기 ${won(r.total)}`}
+      />
     </div>
 
     <Card>

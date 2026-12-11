@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Card from '@/components/Card';
-import { getHistory, clearHistory, exportHistory, importHistory, type HistoryEntry } from '@/utils/calcHistory';
+import { getHistory, clearHistory, exportHistory, importHistory, historyHref, type HistoryEntry } from '@/utils/calcHistory';
 import { getCalc } from '@/data/calculators';
 
 function formatDate(iso: string): string {
@@ -13,14 +13,6 @@ function formatDate(iso: string): string {
   const h = d.getHours();
   const m = String(d.getMinutes()).padStart(2, '0');
   return `${month}/${day} ${h}:${m}`;
-}
-
-function buildRestoreUrl(entry: HistoryEntry): string {
-  const params = new URLSearchParams();
-  for (const [k, v] of Object.entries(entry.inputs)) {
-    params.set(k, String(v));
-  }
-  return `${entry.calcId}?${params.toString()}`;
 }
 
 export default function HistoryClient() {
@@ -186,7 +178,7 @@ export default function HistoryClient() {
               </div>
 
               <Link
-                href={buildRestoreUrl(entry)}
+                href={historyHref(entry)}
                 className="text-[12.5px] font-bold text-[var(--primary)] no-underline hover:underline"
               >
                 이 결과로 복원하기 →

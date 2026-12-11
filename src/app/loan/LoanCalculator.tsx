@@ -4,6 +4,8 @@ import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
 import SliderInput from '@/components/SliderInput';
 import ResultRow from '@/components/ResultRow';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
@@ -123,6 +125,7 @@ export default function LoanCalculator(){
           <ResultRow label="총 이자" value={won(result.eq.totalInt)} color="#E5484D" />
           <ResultRow label="총 상환액" value={won(result.eq.total)} />
         </div>
+        <RealityLine amount={result.eq.monthly} label="월 상환액" />
       </div>
       <div className="bg-white rounded-[18px] shadow-[var(--shadow)] p-5 mb-3.5 border-[1.5px] border-transparent">
         <span className="inline-flex text-[11px] font-extrabold py-1 px-2.5 rounded-lg mb-2.5 bg-[var(--violet-weak)] text-[var(--violet)]">원금균등상환</span>
@@ -138,6 +141,10 @@ export default function LoanCalculator(){
         <div className="text-xs font-bold text-[var(--green)]">원금균등이 이자 절감</div>
         <div className="text-xl font-extrabold text-[var(--green)]">{won(result.saving)} 절약</div>
       </div>}
+      <ResultShare
+        title="대출 상환"
+        summary={`대출 ${amount.toLocaleString()}만원 · 연 ${rate}% · ${term}년 → 월 ${won(result.eq.monthly)}`}
+      />
       {grace>0&&<div className="text-xs text-[var(--sub)] text-center">거치기간 {grace}개월 이자: {won(result.graceInt)}</div>}
     </div>}
     {result && <LoanExtras amount={amount} rate={rate} term={term} grace={grace} />}

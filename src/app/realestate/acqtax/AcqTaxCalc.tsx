@@ -3,6 +3,8 @@ import { useState, useEffect, useRef } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
 import { won } from '@/utils/format';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
 import { getParamsWithProfile, setParams } from '@/utils/params';
@@ -109,6 +111,11 @@ export default function AcqTaxCalc(){
           <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">농어촌특별세{area<=85?' (면제)':''}</span><span className="font-bold">{won(result.nongTax)}</span></div>
           <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">지방교육세{houseCount>=2?' (0.4%)':' (취득세의 10%)'}</span><span className="font-bold">{won(result.eduTax)}</span></div>
         </div>
+        <RealityLine amount={result.total} label="취득세" />
+        <ResultShare
+          title="취득세"
+          summary={`취득가 ${price.toLocaleString()}만원 → 총 ${won(result.total)}`}
+        />
       </div>
     </div>}
     {result && <NextStepCards from="/realestate/acqtax" outputs={{ price }} />}
