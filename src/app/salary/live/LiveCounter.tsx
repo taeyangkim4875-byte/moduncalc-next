@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import NextStepCards from '@/components/NextStepCards';
+import NumberField from '@/components/NumberField';
 
 export default function LiveCounter() {
   const [salary, setSalary] = useState(4500);
@@ -71,12 +72,16 @@ export default function LiveCounter() {
           <Card>
             <SectionTitle num="💰">연봉 입력</SectionTitle>
             <div className="mb-4">
-              <label className="block text-sm font-bold mb-2">세전 연봉 <span className="text-xs text-[var(--sub)] font-medium ml-1">{salary.toLocaleString()}만원</span></label>
-              <div className="flex items-center gap-2.5">
-                <input type="number" value={salary || ''} onChange={e => setSalary(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-                <span className="text-sm font-bold text-[var(--sub)]">만원</span>
-              </div>
-              <input type="range" min={2000} max={15000} step={100} value={salary} onChange={e => setSalary(+e.target.value)} className="w-full mt-3.5" />
+              <NumberField
+                label="세전 연봉"
+                unit="만원"
+                thousand
+                value={salary}
+                onChange={v => setSalary(v)}
+                presets={[3000, 4000, 5000, 6000, 8000, 10000].map(v => ({ label: `${v.toLocaleString()}만`, value: v }))}
+                slider={{ min: 2000, max: 15000, step: 100, minLabel: '2,000만', maxLabel: '1억 5,000만' }}
+                note="연봉을 눌러 고르거나 직접 넣으면 초당·분당 금액이 바로 바뀝니다."
+              />
             </div>
 
             {/* 미리보기 */}

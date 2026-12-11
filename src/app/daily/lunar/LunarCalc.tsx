@@ -112,7 +112,7 @@ export default function LunarCalc() {
                 <button
                   key={p.label}
                   onClick={() => { setLunarMonth(p.month); setLunarDay(p.day); }}
-                  className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold border-[1.5px] transition-all ${active ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'}`}
+                  className={`min-h-[38px] rounded-xl border-[1.5px] px-2.5 text-[12px] font-bold transition-all ${active ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'}`}
                 >
                   {p.label}
                 </button>

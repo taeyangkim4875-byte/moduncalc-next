@@ -23,15 +23,15 @@ const COLOR: Record<string, string> = {
 
 const SIZE: Record<string, string> = {
   sm: 'text-xl',
-  md: 'text-[28px]',
-  lg: 'text-[38px]',
+  md: 'text-[26px] sm:text-[28px]',
+  lg: 'text-[32px] sm:text-[38px]',
 };
 
 export default function ResultPanel({ label, value, sub, variant = 'primary', size = 'md', className = '' }: ResultPanelProps) {
   return (
     <div className={`${BG[variant]} rounded-[14px] p-4 text-center ${className}`}>
       {label && <div className={`text-xs font-bold ${COLOR[variant]}`}>{label}</div>}
-      <div className={`${SIZE[size]} font-extrabold ${COLOR[variant]} tracking-tight`}>{value}</div>
+      <div className={`${SIZE[size]} font-extrabold ${COLOR[variant]} tracking-tight tabular-nums break-words leading-tight`}>{value}</div>
       {sub && <div className="text-xs text-[var(--sub)] mt-1">{sub}</div>}
     </div>
   );

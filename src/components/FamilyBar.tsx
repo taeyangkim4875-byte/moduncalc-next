@@ -10,7 +10,7 @@ import { usePathname } from 'next/navigation';
  * 막 끝냈을 때인데 그 링크는 본문 끝까지 내려야 보입니다. 그래서 모든 페이지
  * 맨 위, 검색창 위에 얇게 한 줄로 붙였습니다.
  *
- * 높이는 38px 로 고정하고 가로 스크롤(overflow-x-auto + whitespace-nowrap)로
+ * 높이는 40px 로 고정하고 가로 스크롤(overflow-x-auto + whitespace-nowrap)로
  * 두었습니다. 좁은 화면에서 항목이 줄바꿈되면 높이가 두 줄로 커지며 첫 화면
  * 본문을 밀어내기 때문입니다. 모바일에서는 왼쪽 위 햄버거 버튼(40px) 자리를
  * pl-14 로 비워 둡니다. 영문 페이지(/en)에는 한국어 자매 사이트가 맞지 않아
@@ -30,7 +30,7 @@ export default function FamilyBar() {
 
   return (
     <nav aria-label="모든 시리즈 사이트" className="border-b border-[var(--line)] bg-white">
-      <div className="flex h-[38px] items-stretch gap-0.5 overflow-x-auto whitespace-nowrap pl-14 pr-3 lg:pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex h-10 items-stretch gap-0.5 overflow-x-auto whitespace-nowrap pl-14 pr-3 lg:pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {SERIES.map(s => {
           const current = s.key === 'calc';
           return (

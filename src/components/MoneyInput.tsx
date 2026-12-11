@@ -1,11 +1,13 @@
 'use client';
 
+import NumberField, { type NumberPreset } from './NumberField';
+
 /**
- * 금액 입력 필드.
+ * 금액 입력 필드 (원 단위).
  *
- * - 천 단위 콤마를 보여주되 값은 정수로 다룬다
- * - 모바일에서 숫자 키패드가 뜨도록 inputMode="numeric"
- *   (type="number" 를 쓰면 콤마를 넣을 수 없어 type="text" + 필터링 방식)
+ * 천 단위 콤마를 보여주되 값은 정수로 다룬다. 실제 그리기·입력 처리는 NumberField 가
+ * 맡는다(모바일 키패드, 지우기, 폭 넘침 방지, 프리셋). 이 컴포넌트는 "원" 기본값과
+ * 기존 호출부의 시그니처만 유지한다.
  */
 
 interface MoneyInputProps {
@@ -16,6 +18,8 @@ interface MoneyInputProps {
   unit?: string;
   hint?: string;
   className?: string;
+  /** 만원·10만원 단위 빠른 입력 */
+  presets?: NumberPreset[];
 }
 
 export default function MoneyInput({
@@ -26,30 +30,19 @@ export default function MoneyInput({
   unit = '원',
   hint,
   className = 'mb-4',
+  presets,
 }: MoneyInputProps) {
-  const display = value > 0 ? value.toLocaleString('ko-KR') : '';
-
-  const handle = (raw: string) => {
-    const digits = raw.replace(/[^\d]/g, '');
-    onChange(digits === '' ? 0 : Number(digits));
-  };
-
   return (
-    <div className={className}>
-      {label && <label className="block text-sm font-bold mb-2">{label}</label>}
-      <div className="flex items-center gap-2">
-        <input
-          type="text"
-          inputMode="numeric"
-          pattern="[0-9,]*"
-          value={display}
-          placeholder={placeholder}
-          onChange={e => handle(e.target.value)}
-          className="flex-1 min-w-0 px-3.5 py-3 rounded-xl border border-[var(--line)] text-base font-bold text-[var(--ink)] text-right outline-none focus:border-[var(--primary)]"
-        />
-        <span className="text-sm font-bold text-[var(--sub)] flex-none">{unit}</span>
-      </div>
-      {hint && <p className="text-xs text-[var(--sub)] mt-1.5 m-0">{hint}</p>}
-    </div>
+    <NumberField
+      className={className}
+      label={label}
+      value={value}
+      onChange={onChange}
+      placeholder={placeholder}
+      unit={unit}
+      thousand
+      presets={presets}
+      note={hint}
+    />
   );
 }

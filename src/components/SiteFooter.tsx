@@ -132,9 +132,9 @@ export default function SiteFooter() {
   return (
     <footer className="mt-8 pt-6 border-t border-[var(--line)] text-center text-xs text-[var(--sub)]">
       <SeriesNav />
-      <nav className="flex flex-wrap justify-center gap-x-3 gap-y-1 mb-3">
+      <nav className="mb-3 flex flex-wrap justify-center gap-x-3 gap-y-0">
         {links.map(l => (
-          <Link key={l.href} href={l.href} className="text-[var(--sub)] no-underline hover:text-[var(--ink)]">
+          <Link key={l.href} href={l.href} className="inline-flex min-h-[36px] items-center px-1 text-[var(--sub)] no-underline hover:text-[var(--ink)]">
             {l.label}
           </Link>
         ))}

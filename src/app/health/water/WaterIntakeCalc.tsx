@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
 
 type Activity = 'sedentary' | 'normal' | 'active' | 'athlete';
 type Season = 'normal' | 'summer';
@@ -37,49 +39,35 @@ export default function WaterIntakeCalc() {
       {/* 입력 */}
       <Card>
         <SectionTitle num="1">정보 입력</SectionTitle>
-        <div className="flex flex-col gap-3">
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">체중 (kg)</label>
-            <input
-              type="number"
-              inputMode="decimal"
-              value={weight}
-              onChange={e => setWeight(e.target.value)}
-              placeholder="예: 70"
-              className="w-full py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums"
-            />
-          </div>
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">활동량</label>
-            <div className="grid grid-cols-4 gap-1.5">
-              {(['sedentary', 'normal', 'active', 'athlete'] as const).map(a => (
-                <button
-                  key={a}
-                  onClick={() => setActivity(a)}
-                  className={`py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${activity === a ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-                >
-                  {ACTIVITY_LABELS[a]}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">계절</label>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setSeason('normal')}
-                className={`flex-1 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${season === 'normal' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-              >
-                봄·가을·겨울
-              </button>
-              <button
-                onClick={() => setSeason('summer')}
-                className={`flex-1 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${season === 'summer' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-              >
-                여름 (+500ml)
-              </button>
-            </div>
-          </div>
+        <div className="flex flex-col gap-4">
+          <NumberField
+            label="체중"
+            unit="kg"
+            value={weightNum}
+            decimals={1}
+            onChange={v => setWeight(v ? String(v) : '')}
+            placeholder="예: 70"
+            presets={[50, 60, 70, 80].map(kg => ({ label: `${kg}kg`, value: kg }))}
+            slider={{ min: 30, max: 150, step: 1, minLabel: '30kg', maxLabel: '150kg' }}
+            note="체중을 넣으면 결과가 바로 바뀝니다."
+          />
+          <OptionChips<Activity>
+            label="활동량"
+            columns={4}
+            value={activity}
+            onChange={setActivity}
+            options={(['sedentary', 'normal', 'active', 'athlete'] as const).map(a => ({ value: a, label: ACTIVITY_LABELS[a] }))}
+          />
+          <OptionChips<Season>
+            label="계절"
+            columns={2}
+            value={season}
+            onChange={setSeason}
+            options={[
+              { value: 'normal', label: '봄·가을·겨울' },
+              { value: 'summer', label: '여름 +500ml' },
+            ]}
+          />
         </div>
       </Card>
 
@@ -87,8 +75,11 @@ export default function WaterIntakeCalc() {
       <Card className="!p-5">
         <div className="text-center mb-3">
           <div className="text-xs font-bold text-[var(--sub)] mb-1">하루 권장 물 섭취량</div>
-          <div className="text-[40px] font-extrabold text-[var(--primary-dark)] tracking-tight leading-none tabular-nums">
-            {totalML.toLocaleString()}ml
+          <div className="flex flex-wrap items-baseline justify-center gap-x-1">
+            <span className="text-[40px] font-extrabold leading-none tracking-tight text-[var(--primary-dark)] tabular-nums">
+              {totalML.toLocaleString()}
+            </span>
+            <span className="text-base font-bold text-[var(--sub)]">ml</span>
           </div>
           <div className="text-xs text-[var(--sub)] mt-2">
             {weightNum > 0 && `체중 ${weightNum}kg × 30ml × ${ACTIVITY_MULTIPLIER[activity]}배${season === 'summer' ? ' + 여름 500ml' : ''}`}

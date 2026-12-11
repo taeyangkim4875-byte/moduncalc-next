@@ -2,7 +2,20 @@
 
 import { useRef, useCallback } from 'react';
 import { trackSliderInteract } from '@/utils/analytics';
+import NumberField, { type NumberPreset } from './NumberField';
 
+/**
+ * 슬라이더 + 숫자 입력.
+ *
+ * 예전 구현은 input type="number" 에 flex-1 과 w-full 을 함께 주어 flex 안에 두었다.
+ * flex-1 과 w-full 이 서로 다른 기준(flex-basis 0% vs width 100%)으로 폭을 주장하고
+ * min-width:auto 까지 겹쳐, 좁은 화면에서 단위(만원·%)가 카드 밖으로 밀려났다.
+ * (2026-12-12 모바일 점검에서 82개 페이지가 이 패턴으로 넘쳤다.)
+ *
+ * 지금은 표시·입력·프리셋·초기화를 NumberField 가 맡는다 — 숫자는 inputMode 로
+ * 키패드가 뜨고, 지우기 버튼과 빠른 값이 붙고, 폭은 min-w-0 로 남는 만큼만 쓴다.
+ * 이 컴포넌트는 슬라이더 인터랙션 추적(trackId)과 라벨 규칙만 유지한다.
+ */
 interface SliderInputProps {
   label: string;
   value: number;
@@ -16,17 +29,22 @@ interface SliderInputProps {
   maxLabel?: string;
   className?: string;
   trackId?: string;
+  /** 자주 쓰는 값 (대출 3천·1억 등) */
+  presets?: NumberPreset[];
+  decimals?: number;
+  thousand?: boolean;
 }
 
 export default function SliderInput({
   label, value, onChange, min, max, step = 1,
   unit, hint, minLabel, maxLabel, className = 'mb-4', trackId,
+  presets, decimals = step % 1 !== 0 ? 1 : 0, thousand = false,
 }: SliderInputProps) {
   const moveCount = useRef(0);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(null);
 
-  const handleSliderChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    onChange(+e.target.value);
+  const handleChange = useCallback((v: number) => {
+    onChange(v);
     if (!trackId) return;
     moveCount.current++;
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -37,38 +55,17 @@ export default function SliderInput({
   }, [onChange, trackId]);
 
   return (
-    <div className={className}>
-      <label className="block text-sm font-bold mb-2">
-        {label}
-        {hint && <span className="text-xs text-[var(--sub)] font-medium ml-1">{hint}</span>}
-      </label>
-      <div className="flex items-center gap-2.5">
-        <input
-          type="number"
-          value={value || ''}
-          onChange={e => onChange(+e.target.value)}
-          min={min}
-          max={max}
-          step={step}
-          className="flex-1 w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold text-[var(--ink)] outline-none bg-white focus:border-[var(--primary)]"
-        />
-        {unit && <span className="text-sm font-bold text-[var(--sub)]">{unit}</span>}
-      </div>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={handleSliderChange}
-        className="w-full mt-3.5"
-      />
-      {(minLabel || maxLabel) && (
-        <div className="flex justify-between text-[10px] text-[var(--sub)] mt-1">
-          <span>{minLabel}</span>
-          <span>{maxLabel}</span>
-        </div>
-      )}
-    </div>
+    <NumberField
+      className={className}
+      label={label}
+      hint={hint}
+      value={value}
+      onChange={handleChange}
+      unit={unit}
+      decimals={decimals}
+      thousand={thousand}
+      presets={presets}
+      slider={{ min, max, step, minLabel, maxLabel }}
+    />
   );
 }

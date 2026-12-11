@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
 
 type Unit = 'don' | 'g' | 'oz';
 
@@ -43,29 +45,18 @@ export default function GoldCalc() {
         <SectionTitle num="1">금 무게·시세 입력</SectionTitle>
         <div className="flex flex-col gap-3">
           <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">금 무게</label>
-            <div className="flex gap-2">
-              <input
-                type="number"
-                inputMode="decimal"
-                value={weight}
-                onChange={e => setWeight(e.target.value)}
-                placeholder="무게 입력"
-                className="flex-1 py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums"
-              />
-              <div className="flex gap-1">
-                {(['don', 'g', 'oz'] as const).map(u => (
-                  <button
-                    key={u}
-                    onClick={() => setUnit(u)}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${unit === u ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-                  >
-                    {UNIT_LABELS[u]}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-1.5 mt-2">
+            <NumberField
+              label="금 무게"
+              unit={UNIT_LABELS[unit]}
+              value={weightNum}
+              decimals={3}
+              onChange={v => setWeight(v ? String(v) : '')}
+              placeholder="무게 입력"
+            />
+            {/* 무게+단위를 한 번에 바꾸는 프리셋. 1돈·1냥·1온스는 단위가 달라서
+                숫자만 바꾸면 뜻이 틀어진다. */}
+            <div className="mb-1 mt-2 text-xs font-bold text-[var(--sub)]">빠른 무게</div>
+            <div className="flex flex-wrap gap-1.5">
               {[
                 { label: '1돈', w: '1', u: 'don' as Unit },
                 { label: '5돈', w: '5', u: 'don' as Unit },
@@ -77,27 +68,46 @@ export default function GoldCalc() {
                 return (
                   <button
                     key={p.label}
+                    type="button"
                     onClick={() => { setWeight(p.w); setUnit(p.u); }}
-                    className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold border-[1.5px] transition-all cursor-pointer ${active ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'}`}
+                    aria-pressed={active}
+                    className={`min-h-[40px] rounded-xl border-[1.5px] px-3 text-[12px] font-bold transition-all cursor-pointer ${
+                      active
+                        ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
+                        : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'
+                    }`}
                   >
                     {p.label}
                   </button>
                 );
               })}
             </div>
-          </div>
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">금 시세 (원/g)</label>
-            <input
-              type="number"
-              inputMode="numeric"
-              value={goldPrice}
-              onChange={e => setGoldPrice(e.target.value)}
-              placeholder="115000"
-              className="w-full py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums"
+            <OptionChips<Unit>
+              className="mt-2"
+              label="단위"
+              columns={3}
+              value={unit}
+              onChange={setUnit}
+              options={(['don', 'g', 'oz'] as const).map(u => ({ value: u, label: UNIT_LABELS[u] }))}
             />
-            <div className="text-[10px] text-[var(--sub)] mt-1">현재 시세를 입력하세요. 기본값은 참고용입니다.</div>
+            <p className="m-0 mt-1.5 text-[11px] leading-snug text-[var(--sub)]">
+              단위를 바꾸면 입력한 숫자의 뜻이 바뀝니다(1돈 = 3.75g = 0.12oz).
+            </p>
           </div>
+          <NumberField
+            label="금 시세"
+            unit="원/g"
+            thousand
+            value={pricePerG}
+            onChange={v => setGoldPrice(v ? String(v) : '')}
+            placeholder="115000"
+            presets={[
+              { label: '10만', value: 100000 },
+              { label: '11.5만', value: 115000 },
+              { label: '13만', value: 130000 },
+            ]}
+            note="현재 시세를 넣으세요. 위 숫자는 참고용 기본값입니다."
+          />
         </div>
       </Card>
 

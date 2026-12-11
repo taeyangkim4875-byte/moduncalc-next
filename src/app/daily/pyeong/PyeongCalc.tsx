@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ShareButtons from '@/components/ShareButtons';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
 
 const PYEONG_TO_SQM = 3.3058;
 
@@ -42,42 +44,47 @@ export default function PyeongCalc() {
     <>
       <Card>
         <SectionTitle num="1">변환 방향</SectionTitle>
-        <div className="mb-4">
-          <div className="text-xs font-bold text-[var(--sub)] mb-1.5">자주 찾는 면적 — 누르면 바로 변환</div>
-          <div className="flex flex-wrap gap-1.5">
-            {PRESETS.map(p => {
-              const active = direction === p.direction && value === p.value;
-              return (
-                <button
-                  key={p.label}
-                  onClick={() => { setDirection(p.direction); setValue(p.value); }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold border-[1.5px] transition-all ${active ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'}`}
-                >
-                  {p.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        <div className="flex gap-2 mb-4">
-          <button onClick={() => setDirection('toSqm')} className={`flex-1 py-3 rounded-xl text-sm font-bold border-[1.5px] ${direction === 'toSqm' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-white text-[var(--sub)] border-[var(--line)]'}`}>평 → ㎡</button>
-          <button onClick={() => setDirection('toPyeong')} className={`flex-1 py-3 rounded-xl text-sm font-bold border-[1.5px] ${direction === 'toPyeong' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-white text-[var(--sub)] border-[var(--line)]'}`}>㎡ → 평</button>
-        </div>
-        <div className="mb-0">
-          <label className="block text-sm font-bold mb-2">{direction === 'toSqm' ? '평수' : '제곱미터(㎡)'}</label>
-          <div className="flex items-center gap-2.5">
-            <input type="number" value={value || ''} onChange={e => setValue(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-            <span className="text-sm font-bold text-[var(--sub)]">{direction === 'toSqm' ? '평' : '㎡'}</span>
-          </div>
-        </div>
+        <OptionChips<'toSqm' | 'toPyeong'>
+          className="mb-4"
+          columns={2}
+          value={direction}
+          onChange={setDirection}
+          options={[
+            { value: 'toSqm', label: '평 → ㎡' },
+            { value: 'toPyeong', label: '㎡ → 평' },
+          ]}
+        />
+        <NumberField
+          className="mb-0"
+          label={direction === 'toSqm' ? '평수' : '제곱미터(㎡)'}
+          unit={direction === 'toSqm' ? '평' : '㎡'}
+          value={value}
+          decimals={1}
+          presets={
+            direction === 'toSqm'
+              ? PRESETS.filter(p => p.direction === 'toSqm').map(p => ({ label: p.label, value: p.value }))
+              : PRESETS.filter(p => p.direction === 'toPyeong').map(p => ({ label: p.label, value: p.value }))
+          }
+          onChange={setValue}
+          note={
+            direction === 'toSqm'
+              ? '1평 = 3.3058㎡ 로 계산합니다. 3.3 으로 어림하면 큰 면적에서 1~2㎡ 틀어집니다.'
+              : '1㎡ = 0.3025평 입니다. 전용면적 기준으로 보면 광고의 평형보다 작게 나옵니다.'
+          }
+        />
       </Card>
 
-      <div className="bg-white rounded-[18px] shadow-[var(--shadow)] p-5 mb-3.5 border-[1.5px] border-[var(--primary)]">
-        <div className="text-center py-2">
-          <div className="text-sm font-bold text-[var(--sub)]">변환 결과</div>
-          <div className="text-[44px] font-extrabold text-[var(--primary-dark)] tracking-tight">{fmt(result)}</div>
-          <div className="text-sm text-[var(--sub)]">{direction === 'toSqm' ? '㎡ (제곱미터)' : '평'}</div>
-          <div className="text-xs text-[var(--sub)] mt-2">
+      <div className="mb-3.5 rounded-[18px] border-[1.5px] border-[var(--primary)] bg-white p-5 shadow-[var(--shadow)]">
+        <div className="text-center">
+          <div className="text-[11px] font-bold tracking-wide text-[var(--sub)]">변환 결과</div>
+          {/* 숫자와 단위를 한 줄에 두되 단위를 작게 — 375px 에서도 크기 숫자가 잘리지 않는다 */}
+          <div className="mt-1 flex flex-wrap items-baseline justify-center gap-x-1.5">
+            <span className="text-[42px] font-extrabold leading-none tracking-tight text-[var(--primary-dark)] tabular-nums">
+              {fmt(result)}
+            </span>
+            <span className="text-base font-bold text-[var(--sub)]">{direction === 'toSqm' ? '㎡' : '평'}</span>
+          </div>
+          <div className="mt-2 text-[12.5px] font-semibold text-[var(--sub)]">
             {direction === 'toSqm'
               ? `${fmt(value || 0)}평 = ${fmt(result)}㎡`
               : `${fmt(value || 0)}㎡ = ${fmt(result)}평`}

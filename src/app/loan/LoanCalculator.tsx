@@ -90,7 +90,15 @@ export default function LoanCalculator(){
         max={100000}
         step={500}
         unit="만원"
+        thousand
         trackId="loan.amount"
+        presets={[
+          { label: '3,000만', value: 3000 },
+          { label: '5,000만', value: 5000 },
+          { label: '1억', value: 10000 },
+          { label: '2억', value: 20000 },
+          { label: '3억', value: 30000 },
+        ]}
       />
       <SliderInput
         label="연 이자율"
@@ -101,6 +109,12 @@ export default function LoanCalculator(){
         step={0.1}
         unit="%"
         trackId="loan.rate"
+        presets={[
+          { label: '3%', value: 3 },
+          { label: '4%', value: 4 },
+          { label: '5%', value: 5 },
+          { label: '6%', value: 6 },
+        ]}
       />
       <div className="mb-4">
         <label className="block text-sm font-bold mb-2">대출 기간</label>

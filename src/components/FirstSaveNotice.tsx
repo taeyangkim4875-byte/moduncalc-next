@@ -16,10 +16,21 @@ export default function FirstSaveNotice() {
     }
   }, []);
 
+  // 계산기 페이지에는 화면 아래 고정 CTA("계산하기")가 있다. 안내를 6초 뒤에
+  // 스스로 내리고, 그 사이에도 CTA 를 가리지 않도록 CTA 높이만큼 위에 띄운다.
+  useEffect(() => {
+    if (!show) return;
+    const t = setTimeout(() => setShow(false), 6000);
+    return () => clearTimeout(t);
+  }, [show]);
+
   if (!show) return null;
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[300] max-w-[420px] w-[calc(100%-32px)] bg-[#1B2A3D] text-white rounded-2xl px-4 py-3.5 shadow-xl flex items-center gap-3 animate-[slideUp_0.3s_ease-out]">
+    <div
+      role="status"
+      className="fixed bottom-[calc(92px+env(safe-area-inset-bottom))] left-1/2 z-[300] flex w-[calc(100%-32px)] max-w-[420px] -translate-x-1/2 items-center gap-3 rounded-2xl bg-[#1B2A3D] px-4 py-3.5 text-white shadow-xl animate-[slideUp_0.3s_ease-out]"
+    >
       <span className="text-lg flex-none">🔒</span>
       <div className="flex-1 min-w-0">
         <div className="text-[13px] font-bold">{isEn ? 'Your entries are saved automatically' : '입력값이 자동 저장됩니다'}</div>

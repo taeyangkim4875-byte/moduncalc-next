@@ -41,12 +41,14 @@ export default function ProfilePanel() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] font-bold bg-white border-[1.5px] border-[var(--line)] text-[var(--ink)] cursor-pointer hover:border-[var(--primary)] transition-colors"
+        aria-label={count > 0 ? `내 정보 (저장 ${count}개)` : '내 정보'}
+        className="flex min-h-[48px] flex-none items-center gap-1.5 rounded-xl border-[1.5px] border-[var(--line)] bg-white px-2.5 text-[13px] font-bold text-[var(--ink)] transition-colors hover:border-[var(--primary)] cursor-pointer sm:px-3"
       >
-        <span>👤</span>
-        <span>내 정보</span>
+        <span aria-hidden="true">👤</span>
+        {/* 320px 에서 검색창이 최소 150px 는 남도록 좁은 화면에서는 글자를 숨긴다 */}
+        <span className="hidden min-[360px]:inline">내 정보</span>
         {count > 0 && (
-          <span className="bg-[var(--primary)] text-white text-[10px] font-extrabold rounded-full w-[18px] h-[18px] flex items-center justify-center">
+          <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[var(--primary)] text-[10px] font-extrabold text-white">
             {count}
           </span>
         )}

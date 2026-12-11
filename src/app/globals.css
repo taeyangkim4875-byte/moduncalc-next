@@ -22,6 +22,18 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+/* 폼 요소는 flex 아이템이 되면 min-width:auto 로 "자기 최소 폭"을 주장한다.
+   input 의 기본 size(20자)가 그 최소 폭이라, '입력 + 단위' 한 줄이 좁은 화면에서
+   카드 밖으로 삐져나가고 페이지 전체에 가로 스크롤이 생겼다(2026-12-12 모바일 점검).
+   계산기 100여 곳의 클래스를 일일이 고치는 대신 여기서 0 으로 낮춘다 — flex-1 이
+   실제로 남는 폭만큼만 차지하게 된다. */
+input, select, textarea { min-width: 0; }
+
+/* 넘침의 마지막 안전망. 개별 요소를 고쳐도 남는 1px 수준의 삐져나옴이
+   생기면 모바일에서 페이지가 옆으로 흔들린다. clip 은 hidden 과 달리
+   position:sticky 의 기준을 만들지 않아 사이드바·서랍 동작을 건드리지 않는다. */
+html { overflow-x: clip; }
+
 body {
   margin: 0;
   background: var(--bg);

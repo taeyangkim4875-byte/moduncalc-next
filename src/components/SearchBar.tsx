@@ -64,27 +64,32 @@ export default function SearchBar() {
 
   return (
     <div className="relative mb-4">
-      <div className="flex gap-2">
-      <div className="relative flex-1">
-        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--sub)] text-base pointer-events-none">🔍</span>
-        <input
-          ref={inputRef}
-          type="text"
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-          onFocus={() => setFocused(true)}
-          onKeyDown={handleKeyDown}
-          placeholder={isEn ? "Search calculators (e.g. salary, tax, pension)" : "계산기 검색 (예: 연봉, BMI, 대출)"}
-          className="w-full py-3 pl-10 pr-4 border-[1.5px] border-[var(--line)] rounded-2xl text-sm font-semibold text-[var(--ink)] outline-none bg-white focus:border-[var(--primary)] transition-colors placeholder:text-[var(--sub)] placeholder:font-medium"
-        />
-        {query && (
-          <button
-            onClick={() => { setQuery(''); inputRef.current?.focus(); }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--sub)] text-sm cursor-pointer bg-transparent border-0 hover:text-[var(--ink)]"
-          >✕</button>
-        )}
-      </div>
-      <ProfilePanel />
+      <div className="flex items-center gap-2">
+        {/* min-w-0 이 없으면 flex 아이템의 min-width:auto 때문에 검색 입력창이
+            제 최소 폭(20자)을 주장해 오른쪽 '내 정보' 버튼과 함께 화면을 넘겼다. */}
+        <div className="relative min-w-0 flex-1">
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-base text-[var(--sub)]">🔍</span>
+          <input
+            ref={inputRef}
+            type="text"
+            enterKeyHint="search"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            onFocus={() => setFocused(true)}
+            onKeyDown={handleKeyDown}
+            placeholder={isEn ? "Search calculators" : "계산기 검색 (연봉, BMI…)"}
+            aria-label={isEn ? 'Search calculators' : '계산기 검색'}
+            className="w-full min-w-0 rounded-2xl border-[1.5px] border-[var(--line)] bg-white py-3 pl-10 pr-9 text-sm font-semibold text-[var(--ink)] outline-none transition-colors placeholder:font-medium placeholder:text-[var(--sub)] focus:border-[var(--primary)]"
+          />
+          {query && (
+            <button
+              onClick={() => { setQuery(''); inputRef.current?.focus(); }}
+              aria-label="검색어 지우기"
+              className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 cursor-pointer place-items-center rounded-lg border-0 bg-transparent text-sm text-[var(--sub)] hover:text-[var(--ink)]"
+            >✕</button>
+          )}
+        </div>
+        <ProfilePanel />
       </div>
 
       {showResults && (

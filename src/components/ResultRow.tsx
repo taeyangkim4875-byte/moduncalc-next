@@ -15,7 +15,7 @@ export default function ResultRow({ label, value, bold, color, separator, bg }: 
   return (
     <div className={base}>
       <span className={bold ? 'font-bold' : 'text-[var(--sub)] font-semibold'}>{label}</span>
-      <span className={`${bold ? 'font-extrabold' : 'font-bold'}`} style={color ? { color } : undefined}>{value}</span>
+      <span className={`${bold ? 'font-extrabold' : 'font-bold'} tabular-nums text-right`} style={color ? { color } : undefined}>{value}</span>
     </div>
   );
 }

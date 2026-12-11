@@ -12,6 +12,8 @@ import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import ProfileBanner from '@/components/ProfileBanner';
 import SavePrompt from '@/components/SavePrompt';
 import NextStepCards from '@/components/NextStepCards';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
 
 export default function ConvertCalc(){
   const [dir,setDir]=useState<'j2m'|'m2j'>('j2m');
@@ -69,19 +71,66 @@ export default function ConvertCalc(){
     <JourneyBreadcrumb currentHref="/realestate/convert" />
     <ProfileBanner filledKeys={profileFilled} />
     <Card><SectionTitle num="1">전환 정보</SectionTitle>
-      <div className="mb-4"><label className="block text-sm font-bold mb-2">전환 방향</label>
-        <div className="flex gap-2">
-          {([['j2m','전세 → 월세'],['m2j','월세 → 전세']] as const).map(([v,l])=><button key={v} onClick={()=>setDir(v)} className={`flex-1 py-2.5 border-[1.5px] rounded-xl text-sm font-bold cursor-pointer ${dir===v?'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary-dark)]':'bg-white border-[var(--line)] text-[var(--sub)]'}`}>{l}</button>)}
-        </div>
-      </div>
+      <OptionChips<'j2m' | 'm2j'>
+        className="mb-4"
+        label="전환 방향"
+        columns={2}
+        value={dir}
+        onChange={setDir}
+        options={[
+          { value: 'j2m', label: '전세 → 월세' },
+          { value: 'm2j', label: '월세 → 전세' },
+        ]}
+      />
       {dir==='j2m'?<>
-        <div className="mb-4"><label className="block text-sm font-bold mb-2">전세보증금</label><div className="flex items-center gap-2.5"><input type="number" value={jeonse || ''} onChange={e=>setJeonse(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">만원</span></div></div>
-        <div className="mb-4"><label className="block text-sm font-bold mb-2">월세 보증금</label><div className="flex items-center gap-2.5"><input type="number" value={deposit || ''} onChange={e=>setDeposit(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">만원</span></div></div>
+        <NumberField
+          className="mb-4"
+          label="전세보증금"
+          unit="만원"
+          thousand
+          value={jeonse}
+          onChange={setJeonse}
+          presets={[{label:'1억',value:10000},{label:'2억',value:20000},{label:'3억',value:30000},{label:'5억',value:50000}]}
+        />
+        <NumberField
+          className="mb-4"
+          label="월세 보증금"
+          unit="만원"
+          thousand
+          value={deposit}
+          onChange={setDeposit}
+          presets={[{label:'500만',value:500},{label:'1,000만',value:1000},{label:'2,000만',value:2000},{label:'5,000만',value:5000}]}
+        />
       </>:<>
-        <div className="mb-4"><label className="block text-sm font-bold mb-2">보증금</label><div className="flex items-center gap-2.5"><input type="number" value={deposit || ''} onChange={e=>setDeposit(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">만원</span></div></div>
-        <div className="mb-4"><label className="block text-sm font-bold mb-2">월세</label><div className="flex items-center gap-2.5"><input type="number" value={rent || ''} onChange={e=>setRent(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">만원</span></div></div>
+        <NumberField
+          className="mb-4"
+          label="보증금"
+          unit="만원"
+          thousand
+          value={deposit}
+          onChange={setDeposit}
+          presets={[{label:'500만',value:500},{label:'1,000만',value:1000},{label:'2,000만',value:2000},{label:'5,000만',value:5000}]}
+        />
+        <NumberField
+          className="mb-4"
+          label="월세"
+          unit="만원"
+          thousand
+          value={rent}
+          onChange={setRent}
+          presets={[{label:'50만',value:50},{label:'70만',value:70},{label:'100만',value:100},{label:'150만',value:150}]}
+        />
       </>}
-      <div className="mb-0"><label className="block text-sm font-bold mb-2">전환율</label><div className="flex items-center gap-2.5"><input type="number" value={rate || ''} step={0.1} onChange={e=>setRate(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">%</span></div></div>
+      <NumberField
+        className="mb-0"
+        label="전환율"
+        unit="%"
+        decimals={1}
+        value={rate}
+        onChange={setRate}
+        presets={[{label:'2.5%',value:2.5},{label:'3%',value:3},{label:'3.5%',value:3.5},{label:'4%',value:4},{label:'5%',value:5}]}
+        note="법정 상한은 한국은행 기준금리 + 2%p입니다. 보증금을 늘리면 월세가 그만큼 줄어듭니다."
+      />
     </Card>
     {result&&<div id="calc-result" className="bg-white rounded-[18px] shadow-[var(--shadow)] p-5 mb-3.5 border-[1.5px] border-[var(--primary)]">
       <div className="text-center py-2">
