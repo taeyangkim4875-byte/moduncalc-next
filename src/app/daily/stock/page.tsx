@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { SeoSource, SeoSection, SeoFormula, SeoFaq, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import StockCalc from "./StockCalc";
+import NextSteps from "@/components/NextSteps";
 import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function Page() {
       <CalculatorJsonLd name="주식 수익률 계산기" description="주식 매수가와 현재가로 수익률을 계산하고 물타기 시뮬레이션까지." url="https://moduncalc.com/daily/stock" />
       <FaqJsonLd items={[{q:"물타기는 언제 하는 게 좋나요?",a:"기업 펀더멘털이 건전한데 일시적 하락일 때 유효합니다. 하락 추세에서 무작정 물타기는 손실을 키울 수 있습니다."},{q:"손익분기 단가란?",a:"투자 원금을 회수하기 위해 주가가 올라야 하는 최소 가격입니다."},{q:"세금과 수수료는 반영되나요?",a:"이 계산기는 세전 수익률 기준입니다. 실제로는 매도 시 증권거래세가 붙습니다. 2026년 기준 코스피 0.20%(증권거래세 0.05%+농어촌특별세 0.15%), 코스닥 0.20%이며, 대주주는 양도소득세도 부과됩니다."}]} />
       <StockCalc />
+      <NextSteps route="/daily/stock" />
       <ShareButtons title="주식 수익률 계산 결과" />
 
       <SeoSection title="물타기, 할까 말까 고민될 때">

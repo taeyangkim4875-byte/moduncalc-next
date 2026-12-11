@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 /**
  * '모든 시리즈' 상단 1줄 패밀리 바.
  *
- * 계산기·체크·지원금·서식 네 사이트를 한 줄로 오갑니다. 사이트끼리 오가는
+ * 계산기·체크·지원금·서식·ETF 다섯 사이트를 한 줄로 오갑니다. 사이트끼리 오가는
  * 링크는 이미 푸터에 있지만, 정작 다른 사이트로 넘어가고 싶은 순간은 계산을
  * 막 끝냈을 때인데 그 링크는 본문 끝까지 내려야 보입니다. 그래서 모든 페이지
  * 맨 위, 검색창 위에 얇게 한 줄로 붙였습니다.
@@ -21,6 +21,7 @@ const SERIES = [
   { key: 'check', emoji: '✅', name: '모든 체크', href: 'https://check.moduncalc.com' },
   { key: 'youth', emoji: '💰', name: '모든 지원금', href: 'https://youth.moduncalc.com' },
   { key: 'form', emoji: '📝', name: '모든 서식', href: 'https://form.moduncalc.com' },
+  { key: 'etf', emoji: '📈', name: '모든 ETF', href: 'https://etf.moduncalc.com' },
 ] as const;
 
 export default function FamilyBar() {

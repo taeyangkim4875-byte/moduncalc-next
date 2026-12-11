@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { SeoSource, SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import CryptoCalc from "./CryptoCalc";
+import NextSteps from "@/components/NextSteps";
 import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function Page() {
         { q: "수익률은 어떻게 계산하나요?", a: "수익률 = (현재가 - 매수가) / 매수가 × 100입니다. 수수료를 반영한 실수익은 매수·매도 수수료를 차감한 후 계산됩니다." },
       ]} />
       <CryptoCalc />
+      <NextSteps route="/daily/crypto" />
       <ShareButtons title="가상자산 수익 계산 결과" />
 
       <SeoSection title="가상자산 수익 계산, 수수료까지 빼야 진짜 수익입니다">

@@ -12,7 +12,7 @@
  * 2026-12-11 라이브에서 200 을 확인한 주소만 넣었다.
  */
 
-export type NextStepSite = '모든 체크' | '모든 지원금' | '모든 서식';
+export type NextStepSite = '모든 체크' | '모든 지원금' | '모든 서식' | '모든 ETF';
 
 export type NextStepLink = {
   href: string;
@@ -30,8 +30,60 @@ export type NextStepGroup = {
 
 const CHECK_URL = 'https://check.moduncalc.com';
 const FORM_URL = 'https://form.moduncalc.com';
+const ETF_URL = 'https://etf.moduncalc.com';
 
 export const NEXT_STEPS: Record<string, NextStepGroup> = {
+  '/daily/crypto': {
+    title: '코인 수익, 여기서 이어서',
+    links: [
+      {
+        href: `${ETF_URL}`,
+        label: '비트코인 2배 ETF 주말 예상가',
+        desc: '주말에 비트코인이 움직이면 BITX·BITU 월요일 시초가가 얼마에서 열릴지 계산해 둡니다',
+        icon: '📈',
+        site: '모든 ETF',
+      },
+      {
+        href: '/daily/stock',
+        label: '주식 수익률·물타기 계산',
+        desc: '코인 대신 주식으로 샀다면 평단과 수익률이 어떻게 되는지',
+        icon: '💹',
+      },
+      {
+        href: '/daily/compound',
+        label: '복리로 굴리면 얼마',
+        desc: '수익을 다시 넣고 몇 년 두면 불어나는 금액',
+        icon: '🔁',
+      },
+    ],
+  },
+
+  '/daily/stock': {
+    title: '주식 수익, 여기서 이어서',
+    links: [
+      {
+        href: `${ETF_URL}/calc`,
+        label: '레버리지 ETF 평단·물타기 계산',
+        desc: 'SOXL·TQQQ처럼 2~3배 ETF는 같은 하락에도 평단이 다르게 움직입니다',
+        icon: '📈',
+        site: '모든 ETF',
+      },
+      {
+        href: `${ETF_URL}/guide/weekend-gap-calculation`,
+        label: '주말 시초가 갭이 생기는 이유',
+        desc: '국내 휴장 중 해외 종가와 기초자산 움직임으로 월요일 시초가를 가늠하는 법',
+        icon: '🌙',
+        site: '모든 ETF',
+      },
+      {
+        href: '/daily/crypto',
+        label: '비트코인 수익률 계산',
+        desc: '매수가와 현재가만 넣으면 수수료 뺀 실수익이 나옵니다',
+        icon: '🪙',
+      },
+    ],
+  },
+
   '/daily/lunar': {
     title: '음력 날짜, 여기서 이어서',
     links: [
