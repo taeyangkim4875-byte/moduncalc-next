@@ -61,7 +61,7 @@ function SeriesNav() {
   return (
     <nav aria-label="모든 시리즈" className="mb-4 text-left no-print">
       <p className="m-0 mb-2 text-[11px] font-bold tracking-wide text-[var(--sub)]">모든 시리즈</p>
-      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 md:grid-cols-3">
         {SERIES.map(s => {
           const current = s.key === 'calc';
           const inner = (
