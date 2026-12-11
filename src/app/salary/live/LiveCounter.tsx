@@ -5,7 +5,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import NextStepCards from '@/components/NextStepCards';
 import NumberField from '@/components/NumberField';
 
-export default function LiveCounter() {
+export default function LiveCounter({ afterResult }: { afterResult?: React.ReactNode }) {
   const [salary, setSalary] = useState(4500);
   const [started, setStarted] = useState(false);
   const [elapsed, setElapsed] = useState(0); // seconds since start
@@ -173,6 +173,7 @@ export default function LiveCounter() {
         </>
       )}
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">초당 얼마 벌고 있는지 실시간으로 보여드려요. 화장실 갔다 오는 5분 동안에도 돈은 벌리고 있거든요.</p>

@@ -30,9 +30,7 @@ export default function Page() {
         { q: "셀프등기와 법무사 등기의 차이는 무엇인가요?", a: "셀프등기는 법무사비(50~80만원)를 절약할 수 있지만, 서류 준비와 등기소 방문을 직접 해야 합니다. 실수 시 보정 절차가 필요하므로 첫 등기는 법무사를 추천합니다." },
         { q: "취득세 감면 혜택이 있나요?", a: "생애 첫 주택 구입 시 취득세 감면(200만원 한도), 신혼부부 감면, 다자녀 감면 등이 있습니다. 지자체별 추가 감면도 확인하세요." },
       ]} />
-      <RegistrationCalc />
-      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
-      <AffiliateCard route="/realestate/registration" />
+      <RegistrationCalc afterResult={<AffiliateCard route="/realestate/registration" />} />
       <ShareButtons title="등기비용 계산 결과" />
       <SeriesLinks route="/realestate/registration" />
 

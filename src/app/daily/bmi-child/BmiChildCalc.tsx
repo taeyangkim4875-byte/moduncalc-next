@@ -59,7 +59,7 @@ function getPercentileCategory(bmi: number, gender: Gender, age: number): { labe
   return { label: '비만 (95% 이상)', color: '#E5484D', description: '또래 대비 비만입니다. 소아과 전문의 상담을 권장합니다.' };
 }
 
-export default function BmiChildCalc() {
+export default function BmiChildCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [gender, setGender] = useState<Gender>('male');
   const [age, setAge] = useState('');
   const [height, setHeight] = useState('');
@@ -208,6 +208,7 @@ export default function BmiChildCalc() {
         </Card>
       )}
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">어린이 BMI는 성인 기준이랑 달라요. 나이별 백분위로 봐야 합니다. 질병관리청 소아 성장도표 기준으로 판정해드려요.</p>

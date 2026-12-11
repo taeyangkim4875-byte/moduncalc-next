@@ -13,7 +13,7 @@ const PRESETS=[
   {name:'직접입력',ml:0,abv:0},
 ];
 
-export default function AlcoholCalc(){
+export default function AlcoholCalc({ afterResult }: { afterResult?: React.ReactNode }){
   const [gender,setGender]=useState<'male'|'female'>('male');
   const [weight,setWeight]=useState('70');
   const [preset,setPreset]=useState(0);
@@ -100,6 +100,7 @@ export default function AlcoholCalc(){
       </div>
     </Card>}
 
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">술 마시고 언제 운전할 수 있는지 궁금할 때 쓰세요. 소주 한 병이면 6시간은 기다려야 해요.</p>

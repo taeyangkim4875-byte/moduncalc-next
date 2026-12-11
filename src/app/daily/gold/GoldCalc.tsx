@@ -28,7 +28,7 @@ const QUICK_REF = [
   { label: '100g', g: 100 },
 ];
 
-export default function GoldCalc() {
+export default function GoldCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [weight, setWeight] = useState('1');
   const [unit, setUnit] = useState<Unit>('don');
   const [goldPrice, setGoldPrice] = useState('115000');
@@ -152,6 +152,7 @@ export default function GoldCalc() {
       </Card>
 
       {/* 가이드 */}
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">금 1돈이 얼마인지 바로 환산할 수 있어요. 1돈 = 3.75g이에요. 돈, g, oz 단위를 자유롭게 변환해드려요.</p>

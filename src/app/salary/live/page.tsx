@@ -22,9 +22,7 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '연봉', href: '/salary' }, { name: '월급 카운터', href: '/salary/live' }]} />
       <CalculatorJsonLd name="월급 카운터" description="연봉을 입력하면 초 단위로 돈이 올라갑니다." url="https://moduncalc.com/salary/live" />
       <FaqJsonLd items={[{q:"세전 기준인가요?",a:"네, 세전 연봉 기준입니다. 실수령 기준으로 보려면 연봉 실수령액 계산기를 먼저 이용하세요."},{q:"근무일수 252일은 어떻게 나온 건가요?",a:"연 365일에서 주말(104일)과 공휴일(약 15일)을 제외한 일반적인 근무일수입니다."}]} />
-      <LiveCounter />
-      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
-      <AffiliateCard route="/salary/live" />
+      <LiveCounter afterResult={<AffiliateCard route="/salary/live" />} />
       <ShareButtons title="월급 카운터" />
       <NextSteps route="/salary/live" />
       <AdFitBanner slot="middle" />

@@ -36,7 +36,7 @@ function getNongTax(priceMan: number, area: number): number {
   return Math.round(priceMan * 10000 * 0.002);
 }
 
-export default function RegistrationCalc() {
+export default function RegistrationCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [price, setPrice] = useState('');
   const [area, setArea] = useState('');
   const [houseCount, setHouseCount] = useState<HouseCount>('1');
@@ -167,6 +167,7 @@ export default function RegistrationCalc() {
       </Card>
 
       {/* 가이드 */}
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">등기비용이 생각보다 많이 나와요. 취득세에 법무사비까지 한번에 계산해드려요.</p>

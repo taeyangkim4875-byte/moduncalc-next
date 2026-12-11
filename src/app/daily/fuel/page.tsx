@@ -50,9 +50,7 @@ export default function Page() {
         {q:"서울에서 부산까지 유류비는 얼마인가요?",a:"서울-부산 약 400km 기준, 연비 12km/L 차량에 리터당 1,650원이면 약 55,000원입니다. 고속도로 통행료(약 25,000원)는 별도입니다."},
         {q:"차종별 평균 연비는 어느 정도인가요?",a:"경형 15~18km/L, 준중형 12~14km/L, 중형 세단 10~12km/L, 중형 SUV 9~11km/L 수준입니다. 같은 차종이라도 도심 위주면 공인연비의 70% 안팎까지 떨어집니다."},
       ]} />
-      <FuelCalc />
-      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
-      <AffiliateCard route="/daily/fuel" />
+      <FuelCalc afterResult={<AffiliateCard route="/daily/fuel" />} />
       <NextSteps route="/daily/fuel" />
       <AdFitBanner slot="middle" />
 

@@ -122,23 +122,32 @@ describe('제휴 카드는 계산 결과 바로 뒤에 온다', () => {
       return statSync(full).isDirectory() ? walk(full) : full.endsWith('.tsx') ? [full] : [];
     });
 
-  const appPages = walk(path.join(root, 'src/app')).filter(
-    f => !f.includes('__tests__') && readFileSync(f, 'utf8').includes('<AffiliateCard'),
-  );
+  const appFiles = walk(path.join(root, 'src/app'));
+  const pagesWithCard = appFiles.filter(f => readFileSync(f, 'utf8').includes('<AffiliateCard'));
 
-  it('제휴 카드가 붙은 페이지가 10개 이상이다', () => {
-    expect(appPages.length).toBeGreaterThanOrEqual(10);
+  it('제휴 카드가 붙은 페이지가 15개 이상이다', () => {
+    expect(pagesWithCard.length).toBeGreaterThanOrEqual(15);
   });
 
-  it('모든 페이지에서 제휴 카드가 FAQ·본문보다 앞에 있다', () => {
-    for (const file of appPages) {
+  it('모든 페이지가 카드를 계산기 컴포넌트의 afterResult 슬롯으로 넘긴다', () => {
+    for (const file of pagesWithCard) {
       const src = readFileSync(file, 'utf8');
-      const affiliate = src.indexOf('<AffiliateCard');
-      expect(affiliate, path.relative(root, file)).toBeGreaterThan(-1);
-      const faq = src.indexOf('<SeoFaq');
-      if (faq > -1) {
-        expect(affiliate, `${path.relative(root, file)}: 제휴 카드가 FAQ 뒤에 있음`).toBeLessThan(faq);
-      }
+      // 계산기 컴포넌트가 자체 FAQ·면책 카드를 들고 있어서, 페이지 끝에 두면
+      // 카드가 FAQ 아래로 밀린다. 슬롯으로 넘겨 결과 카드 바로 뒤에 그린다.
+      expect(src, path.relative(root, file)).toMatch(/afterResult=\{<AffiliateCard route="[^"]+" \/>\}/);
+    }
+  });
+
+  it('슬롯은 계산기 안에서 FAQ·면책 카드보다 앞에 그려진다', () => {
+    for (const file of appFiles) {
+      const src = readFileSync(file, 'utf8');
+      if (!src.includes('{afterResult}')) continue;
+      const slot = src.indexOf('{afterResult}');
+      const faq = src.indexOf('이 계산기는요');
+      const faq2 = src.indexOf('자주 묻는 질문');
+      const limit = [faq, faq2].filter(i => i > -1).sort((a, b) => a - b)[0];
+      if (limit === undefined) continue;
+      expect(slot, path.relative(root, file)).toBeLessThan(limit);
     }
   });
 });

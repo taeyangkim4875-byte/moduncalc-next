@@ -28,7 +28,7 @@ function addYears(d: Date, n: number) {
   return r;
 }
 
-export default function AnniversaryCalc() {
+export default function AnniversaryCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [startStr, setStartStr] = useState('');
 
   const result = useMemo(() => {
@@ -139,6 +139,7 @@ export default function AnniversaryCalc() {
 
       {!result && <Card className="text-center text-[var(--sub)] text-sm py-8">시작 날짜를 입력하면 기념일을 자동 계산합니다.</Card>}
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">100일, 200일, 1000일 기념일 언제인지 자동으로 알려드려요. 사귄 날을 1일로 세는 한국식 기준이에요.</p>

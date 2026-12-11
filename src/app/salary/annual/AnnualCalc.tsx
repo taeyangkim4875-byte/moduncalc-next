@@ -65,7 +65,7 @@ function calcAnnualLeave(startDate: string): { totalYears: number; totalMonths: 
   };
 }
 
-export default function AnnualCalc() {
+export default function AnnualCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [startDate, setStartDate] = useState('');
   const r = startDate ? calcAnnualLeave(startDate) : null;
 
@@ -125,6 +125,7 @@ export default function AnnualCalc() {
         <div className="text-[11px] text-[var(--sub)] mt-2">근로기준법 제60조 · 3년 이후 매 2년마다 1일 가산 · 최대 25일</div>
       </Card>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">내 연차 며칠인지 헷갈릴 때 쓰세요. 입사일만 넣으면 됩니다.</p>

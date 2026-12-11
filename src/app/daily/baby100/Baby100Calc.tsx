@@ -22,7 +22,7 @@ function addDays(d: Date, n: number) {
   return r;
 }
 
-export default function Baby100Calc() {
+export default function Baby100Calc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [birthStr, setBirthStr] = useState('');
 
   const result = useMemo(() => {
@@ -115,6 +115,7 @@ export default function Baby100Calc() {
 
       {!result && <Card className="text-center text-[var(--sub)] text-sm py-8">아기 생년월일을 입력하면 기념일을 자동 계산합니다.</Card>}
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">아기 백일, 돌 날짜가 헷갈릴 때 생년월일만 넣으면 됩니다. 태어난 날을 1일로 세서 계산해요.</p>

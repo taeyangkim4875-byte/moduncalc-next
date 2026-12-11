@@ -30,7 +30,7 @@ function calcWaterUsageFee(usage: number) {
   return fee;
 }
 
-export default function WaterCalc() {
+export default function WaterCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [usage, setUsage] = useState(20);
   const [pipe, setPipe] = useState('15');
 
@@ -131,6 +131,7 @@ export default function WaterCalc() {
       </div>
       <ShareButtons title="수도요금 계산 결과" />
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">수도요금 누진제라 사용량에 따라 단가가 달라져요. 사용량 넣으면 예상 요금이 바로 나와요.</p>

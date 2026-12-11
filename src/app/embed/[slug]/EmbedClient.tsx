@@ -1,8 +1,11 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import type { ComponentType, ReactNode } from 'react';
 
-const CALC_MAP: Record<string, ReturnType<typeof dynamic>> = {
+// 계산기 컴포넌트는 page 안에서 제휴 카드 슬롯(afterResult)을 받는다. 임베드에서는
+// 넘기지 않으므로 optional prop 타입으로 맞춘다.
+const CALC_MAP: Record<string, ComponentType<{ afterResult?: ReactNode }>> = {
   loan: dynamic(() => import('@/app/loan/LoanCalculator')),
   salary: dynamic(() => import('@/app/salary/SalaryCalculator')),
   bmi: dynamic(() => import('@/app/health/bmi/BmiCalculator')),

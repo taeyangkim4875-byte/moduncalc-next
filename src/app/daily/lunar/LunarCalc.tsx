@@ -26,7 +26,7 @@ const PRESETS = [
   { label: '추석 (8/15)', month: 8, day: 15 },
 ];
 
-export default function LunarCalc() {
+export default function LunarCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [year, setYear] = useState(LUNAR_YEARS[0].year);
   const [lunarMonth, setLunarMonth] = useState(8);
   const [lunarDay, setLunarDay] = useState(15);
@@ -172,6 +172,7 @@ export default function LunarCalc() {
 
       <ShareButtons title="음력 양력 변환 결과" />
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">설날·추석 날짜 확인부터 음력 생일 양력 변환까지 한 화면에서 됩니다. 2026년과 2027년 음력 데이터가 들어 있어요. 명절 날짜는 한국천문연구원 음양력 기준입니다.</p>

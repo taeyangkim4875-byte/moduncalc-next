@@ -42,9 +42,7 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '아기 100일', href: '/daily/baby100' }]} />
       <CalculatorJsonLd name="아기 100일 계산기" description="아기 생년월일을 입력하면 100일, 200일, 돌, 주요 기념일을 자동 계산합니다." url="https://moduncalc.com/daily/baby100" />
       <FaqJsonLd items={[{q:"백일은 어떻게 세나요?",a:"태어난 날을 1일로 세어 100번째 되는 날입니다. 예를 들어 1월 1일생이면 4월 10일이 백일입니다."},{q:"돌과 첫 번째 생일은 같은 건가요?",a:"보통 같은 날이지만, 엄밀히 돌은 태어난 지 365일째 되는 날이고 생일은 같은 월일입니다. 윤년 등에 의해 하루 차이가 날 수 있습니다."}]} />
-      <Baby100Calc />
-      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
-      <AffiliateCard route="/daily/baby100" />
+      <Baby100Calc afterResult={<AffiliateCard route="/daily/baby100" />} />
       <NextSteps route="/daily/baby100" />
 
       <SeoSection title="아기 백일과 돌의 의미">

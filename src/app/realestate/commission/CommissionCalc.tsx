@@ -42,7 +42,7 @@ function getRate(amount: number, table: RateRow[]) {
   return { rate: row.rate, fee: Math.round(fee) };
 }
 
-export default function CommissionCalc() {
+export default function CommissionCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [dealType, setDealType] = useState<DealType>('매매');
   const [price, setPrice] = useState(50000);
   const [monthly, setMonthly] = useState(50);
@@ -174,6 +174,7 @@ export default function CommissionCalc() {
       <div className="mt-3.5 bg-[#FBFCFD] border border-[var(--line)] rounded-xl p-3.5 text-[11px] text-[#8B95A1]">참고용 추정 도구입니다. 실제 수수료는 중개사와 협의하세요.</div>
     </footer>
 
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">복비가 얼마인지 미리 알아두면 부동산에서 바가지 안 써요. 법정 상한요율 기준으로 계산해드려요.</p>

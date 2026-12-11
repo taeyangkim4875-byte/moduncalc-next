@@ -42,9 +42,7 @@ export default function Page() {
         { q: "금 거래 시 세금이 있나요?", a: "금 거래 시 부가가치세 10%가 부과됩니다. 다만 KRX 금시장을 통해 거래하면 부가세가 면제되고 양도소득세도 비과세입니다." },
         { q: "금 투자 방법에는 어떤 것이 있나요?", a: "골드바 구매, KRX 금시장, 금 ETF, 금 통장(골드뱅킹), 금 펀드 등이 있습니다. 실물 보유를 원하면 골드바, 세금 혜택을 원하면 KRX 금시장을 추천합니다." },
       ]} />
-      <GoldCalc />
-      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
-      <AffiliateCard route="/daily/gold" />
+      <GoldCalc afterResult={<AffiliateCard route="/daily/gold" />} />
       <NextSteps route="/daily/gold" />
       <ShareButtons title="금 시세 계산 결과" />
 

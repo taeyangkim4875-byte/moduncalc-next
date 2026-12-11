@@ -23,7 +23,7 @@ const PRESETS: { label: string; value: number; direction: 'toSqm' | 'toPyeong' }
   { label: '84㎡', value: 84, direction: 'toPyeong' },
 ];
 
-export default function PyeongCalc() {
+export default function PyeongCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [direction, setDirection] = useState<'toSqm' | 'toPyeong'>('toSqm');
   const [value, setValue] = useState(33);
 
@@ -140,6 +140,7 @@ export default function PyeongCalc() {
         </div>
       </Card>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">33평이 몇 제곱미터인지 바로 변환돼요. 부동산 볼 때 필수. 1평 = 3.3058㎡ 기준이에요.</p>

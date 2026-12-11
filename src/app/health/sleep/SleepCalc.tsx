@@ -32,7 +32,7 @@ function getRecommendation(cycles: number): { label: string; color: string } {
   return { label: '충분', color: '#059669' };
 }
 
-export default function SleepCalc() {
+export default function SleepCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [mode, setMode] = useState<Mode>('sleep');
   const [inputH, setInputH] = useState(23);
   const [inputM, setInputM] = useState(0);
@@ -171,6 +171,7 @@ export default function SleepCalc() {
         <div className="text-[10px] text-[var(--sub)] mt-2">출처: 미국수면재단(National Sleep Foundation)</div>
       </Card>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">알람 맞춰도 피곤한 건 수면 주기 때문이에요. 90분 단위로 맞추면 확실히 달라요.</p>

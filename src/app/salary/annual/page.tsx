@@ -27,9 +27,7 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '연봉', href: '/salary' }, { name: '연차', href: '/salary/annual' }]} />
       <CalculatorJsonLd name="연차 계산기" description="입사일만 입력하면 현재 발생 연차 일수를 자동 계산. 근로기준법 기준." url="https://moduncalc.com/salary/annual" />
       <FaqJsonLd items={[{q:"1년 미만인데 연차가 있나요?",a:"네, 1개월 개근 시 1일의 유급휴가(월차)가 발생합니다. 최대 11일."},{q:"연차는 언제 소멸하나요?",a:"발생일로부터 1년 이내에 사용하지 않으면 소멸됩니다."},{q:"연차수당은 어떻게 계산하나요?",a:"미사용 연차 × 1일 통상임금으로 계산됩니다."}]} />
-      <AnnualCalc />
-      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
-      <AffiliateCard route="/salary/annual" />
+      <AnnualCalc afterResult={<AffiliateCard route="/salary/annual" />} />
       <ShareButtons title="연차 계산 결과" />
       <SeriesLinks route="/salary/annual" />
       <AdFitBanner slot="middle" />

@@ -22,7 +22,7 @@ const ACTIVITY_MULTIPLIER: Record<Activity, number> = {
   athlete: 1.6,
 };
 
-export default function WaterIntakeCalc() {
+export default function WaterIntakeCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [weight, setWeight] = useState('');
   const [activity, setActivity] = useState<Activity>('normal');
   const [season, setSeason] = useState<Season>('normal');
@@ -125,6 +125,7 @@ export default function WaterIntakeCalc() {
         </div>
       </Card>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">하루에 물 얼마나 마셔야 하는지 체중 기준으로 알려드려요.</p>

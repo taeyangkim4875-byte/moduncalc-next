@@ -4,7 +4,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import ResultPanel from '@/components/ResultPanel';
 import NextStepCards from '@/components/NextStepCards';
 const fmt=(n:number)=>parseFloat(n.toFixed(1)).toLocaleString('ko-KR',{maximumFractionDigits:1});
-export default function FuelCalc(){
+export default function FuelCalc({ afterResult }: { afterResult?: React.ReactNode }){
   const [dist,setDist]=useState(500);const [liter,setLiter]=useState(45);
   const [td,setTd]=useState(300);const [eff,setEff]=useState(12);const [price,setPrice]=useState(1650);
   const eff1=liter?dist/liter:0;const liters2=eff?td/eff:0;const cost=liters2*price;
@@ -30,6 +30,7 @@ export default function FuelCalc(){
       </div>
     </Card>
 
+    {afterResult}
     <NextStepCards from="/daily/fuel" outputs={{ eff, price }} />
 
     <Card>

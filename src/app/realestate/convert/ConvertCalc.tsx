@@ -15,7 +15,7 @@ import NextStepCards from '@/components/NextStepCards';
 import NumberField from '@/components/NumberField';
 import OptionChips from '@/components/OptionChips';
 
-export default function ConvertCalc(){
+export default function ConvertCalc({ afterResult }: { afterResult?: React.ReactNode }){
   const [dir,setDir]=useState<'j2m'|'m2j'>('j2m');
   const [jeonse,setJeonse]=useState(30000);
   const [deposit,setDeposit]=useState(5000);
@@ -146,6 +146,7 @@ export default function ConvertCalc(){
     <SavePrompt />
     {result && <ShareButtons title="전월세 전환 결과" />}
     {!result&&<Card className="text-center text-[var(--sub)] text-sm py-8">버튼을 누르면 전환 결과를 알려드려요.</Card>}
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">전세 3억이면 월세로 얼마인지 바로 변환돼요. 전환율 기준으로 계산하며, 반대 변환도 가능해요.</p>

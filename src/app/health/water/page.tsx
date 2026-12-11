@@ -30,9 +30,7 @@ export default function Page() {
         { q: "커피나 차도 수분 섭취에 포함되나요?", a: "네, 커피와 차도 수분 섭취에 포함됩니다. 다만 카페인에 약한 이뇨 작용이 있으므로, 카페인 음료 외에 순수 물도 충분히 마시는 것이 좋습니다." },
         { q: "물을 너무 많이 마시면 해로운가요?", a: "극단적으로 과다 섭취하면 저나트륨혈증(물중독)이 발생할 수 있습니다. 일반적으로 하루 3~4리터 이내라면 건강한 성인에게 문제가 되지 않습니다." },
       ]} />
-      <WaterIntakeCalc />
-      {/* 제휴 카드 — url 이 빈 문자열이면 아무것도 그리지 않는다(data/affiliateOffers) */}
-      <AffiliateCard route="/health/water" />
+      <WaterIntakeCalc afterResult={<AffiliateCard route="/health/water" />} />
       <ShareButtons title="물 섭취량 계산 결과" />
 
       <SeoSampleIO

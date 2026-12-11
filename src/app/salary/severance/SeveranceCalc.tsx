@@ -20,7 +20,7 @@ function toDateStr(d: Date) {
   return d.toISOString().slice(0, 10);
 }
 
-export default function SeveranceCalc() {
+export default function SeveranceCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const today = new Date();
   const twoYearsAgo = new Date(today);
   twoYearsAgo.setFullYear(today.getFullYear() - 2);
@@ -159,6 +159,7 @@ export default function SeveranceCalc() {
       <div className="mt-3.5 bg-[#FBFCFD] border border-[var(--line)] rounded-xl p-3.5 text-[11px] text-[#8B95A1]">참고용 추정 도구입니다. 정확한 금액은 회사 인사팀에 문의하세요.</div>
     </footer>
 
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">퇴직금 못 받을까봐 걱정되면 여기서 미리 계산해보세요. 1년 이상 일했으면 무조건 받을 수 있어요.</p>

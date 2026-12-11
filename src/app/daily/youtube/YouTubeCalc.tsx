@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ShareButtons from '@/components/ShareButtons';
 
-export default function YouTubeCalc() {
+export default function YouTubeCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [monthlyViews, setMonthlyViews] = useState(10000);
   const [cpm, setCpm] = useState(3000);
   const [adRate, setAdRate] = useState(50);
@@ -147,6 +147,7 @@ export default function YouTubeCalc() {
       </Card>
 
       {/* 가이드 */}
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">유튜브 수익이 궁금하면 조회수랑 CPM 넣어보세요. 한국 평균 CPM은 약 2,000~5,000원 수준이에요.</p>
