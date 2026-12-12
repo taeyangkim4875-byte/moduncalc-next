@@ -223,7 +223,7 @@ export default function HomeDashboard() {
   const tabs = [
     { key: 'salary' as TabKey, label: '연봉', value: `${fmtSalary(c.salary)}원` },
     { key: 'age' as TabKey, label: '나이·가족', value: `${c.age}세·${c.dependents}인` },
-    { key: 'loan' as TabKey, label: '대출', value: `${shortMoney(c.loanAmount)}·${c.loanRate}%` },
+    { key: 'loan' as TabKey, label: '대출', value: shortMoney(c.loanAmount) },
     { key: 'jeonse' as TabKey, label: '전세', value: shortMoney(c.jeonse) },
     { key: 'health' as TabKey, label: '건강', value: `${Math.round(c.height)}·${Math.round(c.weight)}` },
   ];
@@ -330,7 +330,7 @@ export default function HomeDashboard() {
             onChange={v => update({ salary: v })}
             min={0}
             max={30000}
-            presets={[3000, 4000, 5000, 6000, 8000].map(v => ({ label: v.toLocaleString('ko-KR'), value: v }))}
+            presets={[3000, 4000, 5000, 6000].map(v => ({ label: v.toLocaleString('ko-KR'), value: v }))}
             slider={{ min: 2000, max: 15000, step: 100, minLabel: '2,000만', maxLabel: '1.5억' }}
             note="비과세 식대 월 20만원을 반영했어요. 부양가족은 '나이' 탭에서 바꿉니다."
           />
@@ -449,9 +449,9 @@ export default function HomeDashboard() {
       </div>
 
       {/* 4개 카드 */}
-      <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {/* 1. 월 실수령액 */}
-        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3.5">
+        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3">
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1 text-[12px] font-bold text-[var(--sub)]">
               <span aria-hidden>💰</span>
@@ -490,7 +490,7 @@ export default function HomeDashboard() {
         </div>
 
         {/* 2. 대출 DSR */}
-        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3.5">
+        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3">
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1 text-[12px] font-bold text-[var(--sub)]">
               <span aria-hidden>🏦</span>
@@ -529,7 +529,7 @@ export default function HomeDashboard() {
         </div>
 
         {/* 3. 청년·주거 혜택 */}
-        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3.5">
+        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3">
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1 text-[12px] font-bold text-[var(--sub)]">
               <span aria-hidden>🎁</span>
@@ -573,7 +573,7 @@ export default function HomeDashboard() {
         </div>
 
         {/* 4. 건강 지표 */}
-        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3.5">
+        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3">
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1 text-[12px] font-bold text-[var(--sub)]">
               <span aria-hidden>💪</span>
