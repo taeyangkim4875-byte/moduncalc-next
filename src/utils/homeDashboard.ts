@@ -204,10 +204,12 @@ export function youthBenefits(age: number, salaryMan: number): BenefitItem[] {
   const a = Number.isFinite(age) ? age : 0;
   const s = Number.isFinite(salaryMan) ? Math.max(0, salaryMan) : 0;
   const ageOk = a >= YOUTH_AGE_MIN && a <= YOUTH_AGE_MAX;
-  const ageReason = a < YOUTH_AGE_MIN ? `만 ${YOUTH_AGE_MIN}세 미만` : `만 ${YOUTH_AGE_MAX}세 초과`;
+  // '미만이라' / '초과라' — 조사까지 맞춰야 문장이 어색하지 않다.
+  const ageReason =
+    a < YOUTH_AGE_MIN ? `만 ${YOUTH_AGE_MIN}세 미만이라` : `만 ${YOUTH_AGE_MAX}세 초과라`;
 
   const youthDetail = (max: number): string => {
-    if (!ageOk) return `${ageReason}이라 대상이 아니에요`;
+    if (!ageOk) return `${ageReason} 대상이 아니에요`;
     if (s > max) return `총급여 ${max.toLocaleString('ko-KR')}만원 초과`;
     return `만 19~34세 · 총급여 ${max.toLocaleString('ko-KR')}만원 이하 충족`;
   };

@@ -30,7 +30,7 @@ export default function HomeQuickExplorer() {
       <div className="mb-2 flex items-center justify-between gap-2 px-1">
         <div className="text-xs font-bold text-[var(--primary)]">🔎 목적별로 찾기</div>
         <div className="text-[10.5px] font-bold text-[var(--sub)]">
-          {active.label} {list.length}개
+          {tab === 'all' ? '계산기 이름을 몰라도' : `${list.length}개`}
         </div>
       </div>
 
@@ -78,7 +78,7 @@ export default function HomeQuickExplorer() {
           onClick={() => setExpanded(v => !v)}
           className="mt-2 min-h-[40px] w-full cursor-pointer rounded-xl border-[1.5px] border-[var(--line)] bg-white text-[12px] font-bold text-[var(--sub)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary-dark)]"
         >
-          {expanded ? '접기' : `전체 ${list.length}종 모두 보기`}
+          {expanded ? '접기' : '전체 목록 모두 보기'}
         </button>
       )}
     </section>
