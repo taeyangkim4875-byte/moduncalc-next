@@ -183,13 +183,14 @@ export function loanSummary(
 /* ── 청년·주거 혜택 ─────────────────────────────────────────
    요건은 사이트가 이미 쓰는 값과 맞춘다.
    청년도약계좌 만 19~34세·총급여 7,500만원 이하, 청년미래적금 만 19~34세·총급여 5,000만원 이하
-   (guide/doyak-vs-mirae), 월세 세액공제 총급여 7,000만원 이하 (guide/year-end-tax). */
+   (guide/doyak-vs-mirae), 월세 세액공제 총급여 8,000만원 이하 (guide/year-end-tax,
+   조세특례제한법 제95조의2 — 종합소득금액 7,000만원 초과자는 제외). */
 
 export const YOUTH_AGE_MIN = 19;
 export const YOUTH_AGE_MAX = 34;
 export const DOYAK_SALARY_MAX = 7500;
 export const MIRAE_SALARY_MAX = 5000;
-export const RENT_CREDIT_SALARY_MAX = 7000;
+export const RENT_CREDIT_SALARY_MAX = 8000;
 export const RENT_CREDIT_17_MAX = 5500;
 
 export interface BenefitItem {

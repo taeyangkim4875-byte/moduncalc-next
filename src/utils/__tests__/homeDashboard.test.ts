@@ -15,6 +15,8 @@ import {
   summaryLine,
   DOYAK_SALARY_MAX,
   MIRAE_SALARY_MAX,
+  RENT_CREDIT_SALARY_MAX,
+  RENT_CREDIT_17_MAX,
 } from '../homeDashboard';
 
 /**
@@ -145,6 +147,22 @@ describe('청년·주거 혜택 판정', () => {
     expect(youthBenefits(25, DOYAK_SALARY_MAX).find(b => b.key === 'doyak')?.eligible).toBe(true);
     expect(youthBenefits(25, MIRAE_SALARY_MAX).find(b => b.key === 'mirae')?.eligible).toBe(true);
     expect(youthBenefits(25, MIRAE_SALARY_MAX + 1).find(b => b.key === 'mirae')?.eligible).toBe(false);
+  });
+
+  it('월세 세액공제는 총급여 8,000만원까지 — 넘으면 조건 밖', () => {
+    // 조세특례제한법 제95조의2(2026년 시행분): 총급여 8,000만원 이하
+    expect(RENT_CREDIT_SALARY_MAX).toBe(8000);
+    expect(youthBenefits(40, RENT_CREDIT_SALARY_MAX).find(b => b.key === 'rent')?.eligible).toBe(true);
+    const over = youthBenefits(40, RENT_CREDIT_SALARY_MAX + 1).find(b => b.key === 'rent');
+    expect(over?.eligible).toBe(false);
+    expect(over?.detail).toContain('8,000만원 초과');
+  });
+
+  it('월세 세액공제율은 총급여 5,500만원까지 17%, 그 위는 15%', () => {
+    const rateAt = (salary: number) =>
+      youthBenefits(40, salary).find(b => b.key === 'rent')?.detail ?? '';
+    expect(rateAt(RENT_CREDIT_17_MAX)).toContain('17%');
+    expect(rateAt(RENT_CREDIT_17_MAX + 1)).toContain('15%');
   });
 
   it('전세 배수는 보증금 ÷ 연봉', () => {

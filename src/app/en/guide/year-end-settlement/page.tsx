@@ -36,7 +36,7 @@ const faqItems = [
   },
   {
     q: "Can foreigners claim housing rent deduction (월세 세액공제)?",
-    a: "Yes, foreigners using progressive tax rates can claim the housing rent deduction (월세 세액공제) if they meet the requirements: total annual salary of 70 million KRW or less, not a homeowner, and paying rent on a property with a proper lease contract (임대차계약서) registered in your name. The deduction is 17% of annual rent paid (up to 10 million KRW per year) for earners under 55 million KRW, or 15% for earners between 55-70 million KRW. You will need your lease contract and proof of rent payments (bank transfer records).",
+    a: "Yes, foreigners using progressive tax rates can claim the housing rent deduction (월세 세액공제) if they meet the requirements: total annual salary of 80 million KRW or less (and other combined income of 70 million KRW or less), not a homeowner, and paying rent on a property with a proper lease contract (임대차계약서) registered in your name. The deduction is 17% of annual rent paid (up to 10 million KRW per year, and other combined income of 45 million KRW or less) for earners under 55 million KRW, or 15% for earners between 55-80 million KRW. You will need your lease contract and proof of rent payments (bank transfer records).",
   },
   {
     q: "What is the Simplified Tax Service (간소화서비스) and can foreigners use it?",
@@ -145,7 +145,7 @@ export default function YearEndSettlementPage() {
           <li><b>Dependent exemption (부양가족 공제):</b> 1,500,000 KRW per qualifying dependent (children, parents) living with you in Korea.</li>
           <li><b>National Pension contributions (국민연금 납입액):</b> Your National Pension contributions — 4.75% of salary in 2026 — are fully deductible from your income.</li>
           <li><b>Health Insurance premiums (건강보험료):</b> Both your health insurance and long-term care insurance premiums are deductible.</li>
-          <li><b>Housing rent deduction (월세 세액공제):</b> If you pay rent and earn 70 million KRW or less annually, you can claim 15-17% of your annual rent as a tax credit (up to 10 million KRW in rent). Our{" "}
+          <li><b>Housing rent deduction (월세 세액공제):</b> If you pay rent and earn 80 million KRW or less annually, you can claim 15-17% of your annual rent as a tax credit (on up to 10 million KRW in rent, so up to 1.5-1.7 million KRW back). Our{" "}
             <Link href="/en/rent" className="text-[var(--primary)] font-bold hover:underline">Jeonse vs Wolse Calculator</Link> is useful here, since only wolse rent payments qualify for the credit.</li>
           <li><b>Retirement pension contributions (연금저축):</b> Voluntary contributions to qualified retirement pension plans are deductible up to certain limits.</li>
         </ul>

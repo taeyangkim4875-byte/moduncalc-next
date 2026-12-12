@@ -160,6 +160,18 @@ export interface ChangeEntry {
 /** 최신순 */
 export const CHANGELOG: ChangeEntry[] = [
   {
+    appliedDate: '2026-12-12',
+    type: 'law',
+    effectiveDate: '2026-01-01',
+    category: '세금',
+    title: '월세 세액공제 소득 기준 8,000만원으로 확대 반영',
+    before: '총급여 7,000만원 이하(종합소득 6,000만원 이하)만 공제 대상, 공제율 17%(5,500만원 이하)·15%(7,000만원 이하)',
+    after: '총급여 8,000만원 이하(종합소득 7,000만원 초과자 제외)까지 대상, 공제율 17%(총급여 5,500만원 이하·종합소득 4,500만원 이하)·15%(5,500만~8,000만원), 월세액 연 1,000만원 한도',
+    basis: '조세특례제한법 제95조의2(2025.12.23 개정, 2026년 귀속분부터 시행)',
+    affected: ['/guide/year-end-tax', '/'],
+    note: '총급여 6,000만~8,000만원 구간이 새로 대상이 되고, 5,500만~8,000만원은 15%, 5,500만원 이하는 17%입니다. 홈 대시보드의 월세 세액공제 배지도 같은 기준으로 판정하도록 맞췄습니다.',
+  },
+  {
     appliedDate: '2026-12-11',
     type: 'correction',
     category: '기타',
@@ -428,4 +440,4 @@ export const UPCOMING: UpcomingChange[] = [
   },
 ];
 
-export const CHANGELOG_UPDATED = '2026년 12월 11일';
+export const CHANGELOG_UPDATED = '2026년 12월 12일';
