@@ -496,7 +496,7 @@ export default function HomeDashboard() {
               <span aria-hidden>🏦</span>
               <span className="truncate">대출 DSR</span>
             </span>
-            <Link href={`/loan/dsr?income=${c.salary}&amount=${c.loanAmount}&rate=${c.loanRate}&term=${HOME_LOAN_TERM}`} className="flex-none text-[11px] font-extrabold text-[var(--primary)] no-underline">
+            <Link href={`/loan/dsr?income=${c.salary}&existing=0&amount=${c.loanAmount}&rate=${c.loanRate}&term=${HOME_LOAN_TERM}`} className="flex-none text-[11px] font-extrabold text-[var(--primary)] no-underline">
               계산기 →
             </Link>
           </div>
@@ -523,7 +523,7 @@ export default function HomeDashboard() {
               : `한도보다 ${shortMoney(Math.round(Math.abs(loan.headroom) / 10000))} 초과`}
           </div>
           <div className="mt-1.5 flex gap-2 text-[10.5px] font-bold">
-            <Link href={`/loan/dsr?income=${c.salary}&amount=${c.loanAmount}&rate=${c.loanRate}&term=${HOME_LOAN_TERM}`} className="text-[var(--primary)] no-underline">DSR 상세</Link>
+            <Link href={`/loan/dsr?income=${c.salary}&existing=0&amount=${c.loanAmount}&rate=${c.loanRate}&term=${HOME_LOAN_TERM}`} className="text-[var(--primary)] no-underline">DSR 상세</Link>
             <Link href={`/loan?amount=${c.loanAmount}&rate=${c.loanRate}&term=${HOME_LOAN_TERM}`} className="text-[var(--primary)] no-underline">이자 계산</Link>
           </div>
         </div>
