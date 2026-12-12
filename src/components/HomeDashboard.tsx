@@ -449,7 +449,7 @@ export default function HomeDashboard() {
       </div>
 
       {/* 4개 카드 */}
-      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <div className="mt-3 grid grid-cols-1 items-start gap-2 sm:grid-cols-2">
         {/* 1. 월 실수령액 */}
         <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3">
           <div className="mb-1 flex items-center justify-between gap-2">
