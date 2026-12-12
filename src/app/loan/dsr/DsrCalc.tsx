@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ShareButtons from '@/components/ShareButtons';
 import { won } from '@/utils/format';
+import { readNum, clampNum } from '@/utils/params';
 
 export default function DsrCalc() {
   const [income, setIncome] = useState(5000);
@@ -12,6 +13,28 @@ export default function DsrCalc() {
   const [rate, setRate] = useState(4.0);
   const [term, setTerm] = useState(30);
   const [method, setMethod] = useState<'equal' | 'principal'>('equal');
+
+  /* 홈 대시보드처럼 다른 화면에서 넘어올 때는 주소에 조건이 실려 온다.
+     주소로 들어온 값만 반영하고(프로필은 건드리지 않는다), 없으면 기본값 그대로 둔다.
+     브라우저 전용 값이라 렌더 중에 읽을 수 없어 effect 에서 채운다. */
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    if ([...sp.keys()].length === 0) return;
+    const incomeP = readNum(sp.get('income'));
+    const existingP = readNum(sp.get('existing'));
+    const amountP = readNum(sp.get('amount'));
+    const rateP = readNum(sp.get('rate'));
+    const termP = readNum(sp.get('term'));
+    if (incomeP !== undefined) setIncome(clampNum(incomeP, 0, 100000));
+    if (existingP !== undefined) setExistingPayment(clampNum(existingP, 0, 100000));
+    if (amountP !== undefined) setLoanAmount(clampNum(amountP, 0, 200000));
+    if (rateP !== undefined) setRate(clampNum(rateP, 0, 30));
+    if (termP !== undefined) setTerm(clampNum(termP, 1, 50));
+    const methodP = sp.get('method');
+    if (methodP === 'equal' || methodP === 'principal') setMethod(methodP);
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const result = useMemo(() => {
     const annualIncome = (income || 0) * 10000;

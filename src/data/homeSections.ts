@@ -42,3 +42,27 @@ export const RECENTLY_ADDED: readonly RecentItem[] = [
   { href: '/realestate/move-out', icon: '📦', label: '이사 정산 계산기', desc: '보증금·장기수선충당금 정산' },
   { href: '/salary/holiday-pay', icon: '📅', label: '주휴수당 계산기', desc: '받을 수 있는지 조건부터 확인' },
 ];
+
+/**
+ * 홈 '목적별로 찾기' 탭.
+ *
+ * 계산기 데이터의 category 값을 묶어서 목적 단위로 다시 나눈 것이다.
+ * 검색창에 무엇을 칠지 모르는 사람이 "지금 내가 하려는 일"로 좁힐 수 있게 한다.
+ * 카테고리를 새로 만들면 여기 묶음에도 넣어야 홈에서 사라지지 않는다.
+ */
+export type ExplorerKey = 'all' | 'salary' | 'loan' | 'savings' | 'health';
+
+export interface ExplorerTab {
+  key: ExplorerKey;
+  label: string;
+  /** 이 탭에 묶이는 계산기 category 값 (all 은 비워 둔다) */
+  categories: string[];
+}
+
+export const EXPLORER_TABS: readonly ExplorerTab[] = [
+  { key: 'all', label: '전체', categories: [] },
+  { key: 'salary', label: '급여·세금', categories: ['연봉', '세금', '연금/보험', '연금'] },
+  { key: 'loan', label: '대출·부동산', categories: ['대출', '부동산', '자동차'] },
+  { key: 'savings', label: '저축·투자', categories: ['적금', '투자', '부업'] },
+  { key: 'health', label: '건강·일상', categories: ['건강', '일상', '생활', '기타'] },
+];

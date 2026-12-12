@@ -3,6 +3,8 @@ import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import Card from "@/components/Card";
+import HomeDashboard from "@/components/HomeDashboard";
+import HomeQuickExplorer from "@/components/HomeQuickExplorer";
 import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import { FaqJsonLd } from "@/components/JsonLd";
 import { getCalc, HOMEPAGE_HOT } from "@/data/calculators";
@@ -33,6 +35,12 @@ export default function Home() {
         { q: '모바일에서도 사용할 수 있나요?', a: '네. 모든 계산기가 모바일에 최적화되어 있습니다. 홈 화면에 추가하면 앱처럼 바로 열 수 있어요.' },
         { q: '새로운 계산기를 요청할 수 있나요?', a: '물론이요. 문의 페이지에서 원하는 계산기를 알려주시면 검토 후 추가합니다.' },
       ]} />
+      {/* 내 조건 대시보드 — 들어오자마자 자기 숫자를 만져 보게 한다 */}
+      <HomeDashboard />
+
+      {/* 목적별 탭 — 계산기 이름을 모르는 사람도 85종에서 바로 좁힌다 */}
+      <HomeQuickExplorer />
+
       {/* 인기 계산기 — 큼직하게 6개만 */}
       <div className="mb-5">
         <div className="text-xs font-bold text-[var(--primary)] mb-2 px-1">🔥 많이 쓰는 계산기</div>
