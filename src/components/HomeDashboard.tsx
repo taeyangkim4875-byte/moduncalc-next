@@ -449,9 +449,9 @@ export default function HomeDashboard() {
       </div>
 
       {/* 4개 카드 */}
-      <div className="mt-3 grid grid-cols-1 items-start gap-2 sm:grid-cols-2">
+      <div className="mt-3 columns-1 gap-2 sm:columns-2">
         {/* 1. 월 실수령액 */}
-        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3">
+        <div className="mb-2 min-w-0 break-inside-avoid rounded-2xl border border-[var(--line)] p-3">
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1 text-[12px] font-bold text-[var(--sub)]">
               <span aria-hidden>💰</span>
@@ -490,7 +490,7 @@ export default function HomeDashboard() {
         </div>
 
         {/* 2. 대출 DSR */}
-        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3">
+        <div className="mb-2 min-w-0 break-inside-avoid rounded-2xl border border-[var(--line)] p-3">
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1 text-[12px] font-bold text-[var(--sub)]">
               <span aria-hidden>🏦</span>
@@ -529,7 +529,7 @@ export default function HomeDashboard() {
         </div>
 
         {/* 3. 청년·주거 혜택 */}
-        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3">
+        <div className="mb-2 min-w-0 break-inside-avoid rounded-2xl border border-[var(--line)] p-3">
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1 text-[12px] font-bold text-[var(--sub)]">
               <span aria-hidden>🎁</span>
@@ -573,7 +573,7 @@ export default function HomeDashboard() {
         </div>
 
         {/* 4. 건강 지표 */}
-        <div className="min-w-0 rounded-2xl border border-[var(--line)] p-3">
+        <div className="mb-2 min-w-0 break-inside-avoid rounded-2xl border border-[var(--line)] p-3">
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1 text-[12px] font-bold text-[var(--sub)]">
               <span aria-hidden>💪</span>
