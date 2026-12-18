@@ -1,6 +1,10 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { useEnHistoryOnly } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
 
 type Tab = 'number' | 'lottery' | 'shuffle';
@@ -89,40 +93,47 @@ export default function RandomPickerEn() {
   };
 
   const inputClass = "w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center";
-  const tabClass = (t: Tab) => `flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${tab === t ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`;
+
+  useEffect(() => { generateNumbers(); }, [generateNumbers]);
+
+  const randomOutput = tab === 'number' && results.length > 0
+    ? `Numbers: ${results.join(', ')}`
+    : tab === 'lottery' && lotteryResults.length > 0
+      ? `Lottery: ${lotteryResults.join(', ')}`
+      : tab === 'shuffle' && shuffled.length > 0
+        ? `Shuffled: ${shuffled.slice(0, 5).join(', ')}`
+        : '';
+  useEnHistoryOnly('/en/random', { tab, min, max, count, lotteryType }, randomOutput);
+  const summary = randomOutput;
 
   return (
     <>
       <Card>
-        <div className="flex gap-2 mb-4">
-          <button onClick={() => setTab('number')} className={tabClass('number')}>Numbers</button>
-          <button onClick={() => setTab('lottery')} className={tabClass('lottery')}>Lottery</button>
-          <button onClick={() => setTab('shuffle')} className={tabClass('shuffle')}>Shuffler</button>
-        </div>
+        <OptionChips<Tab>
+          columns={3}
+          value={tab}
+          onChange={setTab}
+          options={[
+            { value: 'number', label: 'Numbers' },
+            { value: 'lottery', label: 'Lottery' },
+            { value: 'shuffle', label: 'Shuffler' },
+          ]}
+        />
       </Card>
 
       {tab === 'number' && (
         <>
           <Card>
             <SectionTitle num="1">Number Range</SectionTitle>
-            <div className="grid grid-cols-3 gap-2 mb-3">
-              <div>
-                <label className="block text-xs font-bold text-[var(--sub)] mb-1">Min</label>
-                <input type="number" value={min || ''} onChange={e => setMin(+e.target.value)} className={inputClass} />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-[var(--sub)] mb-1">Max</label>
-                <input type="number" value={max || ''} onChange={e => setMax(+e.target.value)} className={inputClass} />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-[var(--sub)] mb-1">Count</label>
-                <input type="number" value={count || ''} onChange={e => setCount(+e.target.value)} className={inputClass} />
-              </div>
+            <div className="mb-3 grid grid-cols-1 gap-3 min-[380px]:grid-cols-3">
+              <NumberField label="Min" value={min} onChange={setMin} min={-1e6} max={1e6} presets={[{ label: '1', value: 1 }, { label: '10', value: 10 }]} />
+              <NumberField label="Max" value={max} onChange={setMax} min={-1e6} max={1e6} presets={[{ label: '45', value: 45 }, { label: '100', value: 100 }]} />
+              <NumberField label="Count" value={count} onChange={setCount} unit="×" min={1} max={100} presets={[{ label: '1', value: 1 }, { label: '3', value: 3 }, { label: '6', value: 6 }]} />
             </div>
             <button onClick={() => setNoDuplicates(!noDuplicates)} className={`w-full py-2.5 mb-3 rounded-xl text-xs font-bold border-[1.5px] transition-colors ${noDuplicates ? 'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`}>
               {noDuplicates ? '✓ No Duplicates' : 'Allow Duplicates'}
             </button>
-            <button onClick={generateNumbers} className="w-full py-3 rounded-xl text-base font-bold bg-[var(--primary)] text-white hover:opacity-90 transition-opacity">
+            <button type="button" onClick={generateNumbers} className="min-h-[48px] w-full cursor-pointer rounded-xl border-0 bg-[var(--primary)] text-base font-bold text-white transition-opacity hover:opacity-90">
               Generate
             </button>
           </Card>
@@ -132,11 +143,12 @@ export default function RandomPickerEn() {
               <SectionTitle num="2">Results</SectionTitle>
               <div className="flex flex-wrap gap-2 justify-center">
                 {results.map((n, i) => (
-                  <div key={i} className="w-12 h-12 rounded-full bg-[var(--primary)] text-white flex items-center justify-center text-lg font-extrabold">
+                  <div key={i} className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--primary)] text-lg font-extrabold text-white">
                     {n}
                   </div>
                 ))}
               </div>
+              <ResultShare title="Random Number Generator" summary={summary} />
             </Card>
           )}
         </>

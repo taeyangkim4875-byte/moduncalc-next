@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import ResultShare from '@/components/ResultShare';
+import { useEnHistoryOnly } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
 
 type Purpose = '' | 'work' | 'study' | 'marriage' | 'investment' | 'family';
@@ -184,6 +186,9 @@ export default function VisaCheckCalc() {
 
   const result = isComplete ? getRecommendedVisa(purpose, jobType, koreanLevel, duration) : null;
 
+  useEnHistoryOnly('/en/visa-check', { purpose, jobType, koreanLevel, duration }, result ? `Visa: ${result.code} ${result.name}` : '');
+  const summary = result ? `Recommended visa: ${result.code} — ${result.name} (${result.duration})` : '';
+
   function handlePurpose(val: Purpose) {
     setPurpose(val);
     setJobType('');
@@ -342,7 +347,8 @@ export default function VisaCheckCalc() {
             <div className="text-sm text-[#4E5968]">{result.whereToApply}</div>
           </div>
 
-          <button onClick={reset} className="w-full mt-4 py-2.5 rounded-xl border-[1.5px] border-[var(--line)] text-sm font-bold text-[var(--sub)] hover:border-[var(--primary)]">
+          <ResultShare title="Korea Visa Checker" summary={summary} />
+          <button onClick={reset} className="mt-4 min-h-[44px] w-full cursor-pointer rounded-xl border-[1.5px] border-[var(--line)] text-sm font-bold text-[var(--sub)] hover:border-[var(--primary)]">
             Start Over
           </button>
         </Card>

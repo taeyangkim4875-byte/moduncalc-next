@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import CalorieCalcEn from "./CalorieCalcEn";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Health" title="Calorie Calculator" description="Calculate your daily calorie needs and plan your diet.">
+    <PageLayout eyebrow="Health" title="Calorie Calculator" description="Calculate your daily calorie needs and plan your diet."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>A <strong>30-year-old man, 175 cm, 70 kg</strong> with moderate activity needs about <strong>2,556 kcal a day</strong> to maintain weight (BMR ~1,649 kcal).</>}
+          rows={[
+            { label: "BMR", value: "~1,649 kcal/day" },
+            { label: "Maintenance (×1.55)", value: "~2,556 kcal/day" },
+            { label: "Mild loss", value: "~2,306 kcal/day" },
+            { label: "Weight loss", value: "~2,056 kcal/day" },
+          ]}
+          note="Mifflin-St Jeor equation; a 500 kcal daily deficit is about 0.5 kg of fat loss per week."
+        />
+      }
+    >
       <CalculatorJsonLd name="Calorie Calculator" description="Calculate daily calorie needs (TDEE) based on the Mifflin-St Jeor equation. Get targets for weight loss, maintenance, and gain." url="https://moduncalc.com/en/calorie" />
+      <EnCalcNote route="/en/calorie" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "What is TDEE?", a: "TDEE stands for Total Daily Energy Expenditure. It is the total number of calories your body burns in a day, including your Basal Metabolic Rate (BMR), physical activity, and the thermic effect of food. TDEE is calculated by multiplying your BMR by an activity factor." },

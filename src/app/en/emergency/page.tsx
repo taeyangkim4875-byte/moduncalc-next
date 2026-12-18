@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import EmergencyGuide from "./EmergencyGuide";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Living in Korea" title="Korea Emergency Contacts" description="Essential emergency numbers, hospital info, embassy contacts, and useful Korean phrases for urgent situations.">
+    <PageLayout eyebrow="Living in Korea" title="Korea Emergency Contacts" description="Essential emergency numbers, hospital info, embassy contacts, and useful Korean phrases for urgent situations."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>In an emergency in Korea call <strong>112</strong> for police, <strong>119</strong> for fire and ambulance (free dispatch), or <strong>1345</strong> for immigration. For English emergency help, call <strong>1588-0112</strong>.</>}
+          rows={[
+            { label: "Police", value: "112" },
+            { label: "Fire / ambulance", value: "119" },
+            { label: "Immigration (HiKorea)", value: "1345" },
+            { label: "English emergency line", value: "1588-0112" },
+          ]}
+          note="Keep your ARC and NHI card with you; ERs triage by severity."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Emergency Contacts for Foreigners" description="Interactive reference of Korean emergency numbers, embassy contacts, hospital information, and emergency Korean phrases for foreigners." url="https://moduncalc.com/en/emergency" />
+      <EnCalcNote route="/en/emergency" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "What is the emergency number in Korea?", a: "The main emergency numbers in Korea are 112 for police (경찰) and 119 for fire and ambulance (소방/구급). Both services have English-speaking operators available. For non-emergency immigration questions, call 1345 (외국인종합안내센터). For medical consultation, call 1339." },

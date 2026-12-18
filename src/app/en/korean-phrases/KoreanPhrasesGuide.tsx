@@ -1,6 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
 
 type Tab = 'greetings' | 'restaurant' | 'shopping' | 'transport' | 'emergency' | 'numbers';
@@ -120,26 +123,24 @@ const PHRASES: Record<Tab, { title: string; icon: string; phrases: Phrase[] }> =
 export default function KoreanPhrasesGuide() {
   const [tab, setTab] = useState<Tab>('greetings');
 
-  const tabClass = (active: boolean) =>
-    `px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-      active
-        ? 'bg-[var(--primary)] text-white'
-        : 'bg-[var(--bg)] text-[#4E5968] hover:bg-[var(--primary-weak)]'
-    }`;
+  useEnParams(p => {
+    const t = getEnStr(p, 'tab'); if (t && t in PHRASES) setTab(t as Tab);
+  });
 
   const current = PHRASES[tab];
+  const summary = `Korean phrases: ${current.title} — ${current.phrases.length} phrases (e.g. "${current.phrases[0]?.korean ?? ''}")`;
+  useEnCalcSync('/en/korean-phrases', { tab }, `Korean phrases: ${current.title}`);
 
   return (
     <>
-      {/* Category Tabs */}
       <Card>
-        <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
-          {(Object.keys(PHRASES) as Tab[]).map(key => (
-            <button key={key} className={tabClass(tab === key)} onClick={() => setTab(key)}>
-              {PHRASES[key].title}
-            </button>
-          ))}
-        </div>
+        <OptionChips<Tab>
+          columns={3}
+          value={tab}
+          onChange={setTab}
+          options={(Object.keys(PHRASES) as Tab[]).map(key => ({ value: key, label: PHRASES[key].title }))}
+        />
+        <ResultShare title="Korean Phrases Guide" summary={summary} />
       </Card>
 
       {/* Phrases Table */}

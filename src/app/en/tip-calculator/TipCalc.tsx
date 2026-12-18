@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const tippingByCountry = [
   { country: 'South Korea', flag: '🇰🇷', tip: '0%', note: 'Not expected' },
@@ -21,6 +25,12 @@ export default function TipCalc() {
   const [tipPercent, setTipPercent] = useState(0);
   const [people, setPeople] = useState(1);
 
+  useEnParams(p => {
+    const a = getEnParam(p, 'bill', 0, 1e9); if (a !== undefined) setBill(a);
+    const b = getEnParam(p, 'tipPercent', 0, 100); if (b !== undefined) setTipPercent(b);
+    const c = getEnParam(p, 'people', 1, 100); if (c !== undefined) setPeople(c);
+  });
+
   const billVal = bill || 0;
   const peopleVal = people || 1;
   const tipAmount = Math.round(billVal * (tipPercent / 100));
@@ -28,6 +38,9 @@ export default function TipCalc() {
   const perPerson = Math.round(total / peopleVal);
 
   const tipOptions = [0, 5, 10, 15, 20];
+
+  useEnCalcSync('/en/tip-calculator', { bill, tipPercent, people }, `Tip ${tipAmount.toLocaleString()} · total ${total.toLocaleString()} KRW`);
+  const summary = `Bill ${billVal.toLocaleString()} + ${tipPercent}% tip · ${peopleVal} ${peopleVal === 1 ? 'person' : 'people'} → ${perPerson.toLocaleString()} KRW each`;
 
   return (
     <>
@@ -41,40 +54,34 @@ export default function TipCalc() {
       <Card>
         <SectionTitle num="1">Tip Calculator</SectionTitle>
         <p className="text-xs text-[var(--sub)] mb-3">While tipping is not needed in Korea, use this calculator when traveling to countries where tipping is expected.</p>
-        <div className="mb-4">
-          <label className="block text-xs font-bold text-[var(--sub)] mb-1">Bill Amount (KRW)</label>
-          <input
-            type="number"
-            value={bill}
-            onChange={e => setBill(+e.target.value)}
-            className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center"
-          />
-        </div>
-        <div className="mb-4">
-          <label className="block text-xs font-bold text-[var(--sub)] mb-1">Tip Percentage</label>
-          <div className="grid grid-cols-5 gap-2">
-            {tipOptions.map(p => (
-              <button
-                key={p}
-                onClick={() => setTipPercent(p)}
-                className={`py-3 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${tipPercent === p ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}
-              >
-                {p}%
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="mb-2">
-          <label className="block text-xs font-bold text-[var(--sub)] mb-1">Number of People</label>
-          <input
-            type="number"
-            min={1}
-            max={50}
-            value={people}
-            onChange={e => setPeople(+e.target.value)}
-            className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center"
-          />
-        </div>
+        <NumberField
+          className="mb-4"
+          label="Bill Amount (KRW)"
+          value={bill}
+          onChange={setBill}
+          unit="₩"
+          thousand
+          min={0}
+          max={1e9}
+          presets={[{ label: '₩30,000', value: 30000 }, { label: '₩50,000', value: 50000 }, { label: '₩100,000', value: 100000 }]}
+        />
+        <OptionChips<number>
+          className="mb-4"
+          label="Tip Percentage"
+          columns={5}
+          value={tipPercent}
+          onChange={setTipPercent}
+          options={tipOptions.map(p => ({ value: p, label: `${p}%` }))}
+        />
+        <NumberField
+          label="Number of People"
+          value={people}
+          onChange={setPeople}
+          unit="people"
+          min={1}
+          max={50}
+          presets={[{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '4', value: 4 }]}
+        />
       </Card>
 
       <Card className="!p-6">
@@ -91,10 +98,11 @@ export default function TipCalc() {
           </div>
           <div className="bg-[var(--bg)] rounded-xl p-4 text-center">
             <div className="text-[10px] text-[var(--sub)] font-bold uppercase">Per Person</div>
-            <div className="text-[24px] font-extrabold text-[var(--primary-dark)]">{perPerson.toLocaleString()}</div>
+            <div className="text-[20px] font-extrabold text-[var(--primary-dark)] sm:text-[24px]">{perPerson.toLocaleString()}</div>
             <div className="text-xs text-[var(--sub)]">KRW</div>
           </div>
         </div>
+        <ResultShare title="Tip Calculator" summary={summary} />
       </Card>
 
       <Card>

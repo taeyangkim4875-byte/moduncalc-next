@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 type Unit = 'don' | 'g' | 'oz';
 
@@ -31,53 +35,61 @@ export default function GoldCalcEn() {
   const [unit, setUnit] = useState<Unit>('g');
   const [goldPrice, setGoldPrice] = useState('115000');
 
+  useEnParams(p => {
+    const w = getEnParam(p, 'weight', 0, 1e7); if (w !== undefined) setWeight(String(w));
+    const u = getEnStr(p, 'unit'); if (u === 'don' || u === 'g' || u === 'oz') setUnit(u);
+    const g = getEnParam(p, 'goldPrice', 0, 1e9); if (g !== undefined) setGoldPrice(String(g));
+  });
+
   const weightNum = +weight || 0;
   const pricePerG = +goldPrice || 0;
   const weightInG = weightNum * UNIT_TO_G[unit];
   const totalPrice = Math.round(weightInG * pricePerG);
+
+  useEnCalcSync('/en/gold', { weight: weightNum, unit, goldPrice: pricePerG }, weightNum > 0 ? `Gold ${totalPrice.toLocaleString()} KRW (${weightInG.toFixed(2)}g)` : '');
+  const summary = `${weightNum} ${UNIT_LABELS[unit]} × ${pricePerG.toLocaleString()} KRW/g → ${totalPrice.toLocaleString()} KRW`;
+
+  const weightPresets = unit === 'g'
+    ? [{ label: '3.75g', value: 3.75 }, { label: '18.75g', value: 18.75 }, { label: '37.5g', value: 37.5 }, { label: '100g', value: 100 }]
+    : unit === 'don'
+      ? [{ label: '1돈', value: 1 }, { label: '5돈', value: 5 }, { label: '10돈', value: 10 }]
+      : [{ label: '1 oz', value: 1 }, { label: '5 oz', value: 5 }];
 
   return (
     <>
       {/* Input */}
       <Card>
         <SectionTitle num="1">Weight &amp; Price</SectionTitle>
-        <div className="flex flex-col gap-3">
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">Gold Weight</label>
-            <div className="flex gap-2">
-              <input
-                type="number"
-                inputMode="decimal"
-                value={weight}
-                onChange={e => setWeight(e.target.value)}
-                placeholder="Enter weight"
-                className="flex-1 py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums"
-              />
-              <div className="flex gap-1">
-                {(['don', 'g', 'oz'] as const).map(u => (
-                  <button
-                    key={u}
-                    onClick={() => setUnit(u)}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${unit === u ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-                  >
-                    {UNIT_LABELS[u]}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">Gold Price (KRW/g)</label>
-            <input
-              type="number"
-              inputMode="numeric"
-              value={goldPrice}
-              onChange={e => setGoldPrice(e.target.value)}
-              placeholder="115000"
-              className="w-full py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums"
-            />
-            <div className="text-[10px] text-[var(--sub)] mt-1">Enter the current market price. Default is for reference only.</div>
-          </div>
+        <div className="flex flex-col gap-4">
+          <OptionChips<Unit>
+            label="Unit"
+            columns={3}
+            value={unit}
+            onChange={setUnit}
+            options={[{ value: 'g', label: 'Grams' }, { value: 'don', label: 'Don (돈)' }, { value: 'oz', label: 'Troy oz' }]}
+          />
+          <NumberField
+            label="Gold Weight"
+            value={weightNum}
+            onChange={v => setWeight(String(v))}
+            unit={unit === 'g' ? 'g' : unit === 'don' ? 'don' : 'oz'}
+            decimals={2}
+            min={0}
+            max={1e7}
+            placeholder="Enter weight"
+            presets={weightPresets}
+          />
+          <NumberField
+            label="Gold Price (KRW/g)"
+            value={pricePerG}
+            onChange={v => setGoldPrice(String(v))}
+            unit="₩/g"
+            thousand
+            min={0}
+            max={1e9}
+            presets={[{ label: '100,000', value: 100000 }, { label: '115,000', value: 115000 }, { label: '130,000', value: 130000 }]}
+            note="Enter the current market price. Default is for reference only."
+          />
         </div>
       </Card>
 
@@ -106,6 +118,7 @@ export default function GoldCalcEn() {
             <div className="text-[9px] text-[var(--sub)] font-bold">Troy oz</div>
           </div>
         </div>
+        <ResultShare title="Korean Gold Price Calculator" summary={summary} />
       </Card>
 
       {/* Quick Reference */}

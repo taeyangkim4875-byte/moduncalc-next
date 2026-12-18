@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import WaterIntakeEn from "./WaterIntakeEn";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Health" title="Daily Water Intake Calculator" description="Calculate your recommended daily water intake based on weight and activity level.">
+    <PageLayout eyebrow="Health" title="Daily Water Intake Calculator" description="Calculate your recommended daily water intake based on weight and activity level."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>At <strong>70 kg</strong> with moderate activity, aim for about <strong>2,520 ml of water a day</strong> (about 11 cups of 250 ml). Add 500 ml in summer.</>}
+          rows={[
+            { label: "70 kg · moderate", value: "2,520 ml (≈11 cups)" },
+            { label: "Sedentary", value: "2,100 ml" },
+            { label: "Active", value: "2,940 ml" },
+            { label: "Summer", value: "+500 ml" },
+          ]}
+          note="Includes water from drinks and food; kidney or heart conditions may need medical limits."
+        />
+      }
+    >
       <CalculatorJsonLd name="Daily Water Intake Calculator" description="Calculate your recommended daily water intake based on weight and activity level." url="https://moduncalc.com/en/water-intake" />
+      <EnCalcNote route="/en/water-intake" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "How much water should I drink per day?", a: "A general guideline is 30ml per kg of body weight. For example, a 70kg person should drink about 2,100ml (roughly 8-9 cups). Activity level and climate also affect your needs." },

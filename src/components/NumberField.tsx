@@ -1,7 +1,9 @@
 'use client';
 
 import { useId, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { sanitizeNumberInput, parseNumberInput, formatNumberValue } from '@/utils/numberInput';
+import { isEnPath } from '@/utils/locale';
 
 /**
  * 숫자 입력 필드 (금액·비율·무게 공용).
@@ -66,7 +68,7 @@ export default function NumberField({
   unit,
   placeholder = '0',
   presets,
-  presetsLabel = '빠른 입력',
+  presetsLabel,
   min,
   max,
   decimals = 0,
@@ -78,6 +80,8 @@ export default function NumberField({
   ariaLabel,
 }: NumberFieldProps) {
   const id = useId();
+  const isEn = isEnPath(usePathname());
+  const quickLabel = presetsLabel ?? (isEn ? 'Quick fill' : '빠른 입력');
   const [text, setText] = useState('');
 
   const clamp = (n: number) => {
@@ -95,7 +99,7 @@ export default function NumberField({
   const display =
     text !== '' && parsed === value
       ? thousand
-        ? parsed.toLocaleString('ko-KR')
+        ? parsed.toLocaleString(isEn ? 'en-US' : 'ko-KR')
         : text
       : toText(value);
 
@@ -147,7 +151,7 @@ export default function NumberField({
           {clearable && value !== 0 && (
             <button
               type="button"
-              aria-label="입력 지우기"
+              aria-label={isEn ? 'Clear input' : '입력 지우기'}
               onClick={() => setValue(0)}
               className="mr-1 grid h-9 w-9 flex-none place-items-center rounded-lg border-0 bg-transparent text-[13px] text-[var(--sub)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)] cursor-pointer"
             >
@@ -162,7 +166,7 @@ export default function NumberField({
 
       {presets && presets.length > 0 && (
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <span className="sr-only">{presetsLabel}</span>
+          <span className="sr-only">{quickLabel}</span>
           {presets.map(p => {
             const active = activePreset(p);
             return (
@@ -192,7 +196,7 @@ export default function NumberField({
             max={slider.max}
             step={slider.step}
             value={value}
-            aria-label={ariaLabel ?? (typeof label === 'string' ? `${label} 슬라이더` : undefined)}
+            aria-label={ariaLabel ?? (typeof label === 'string' ? (isEn ? `${label} slider` : `${label} 슬라이더`) : undefined)}
             onChange={e => setValue(+e.target.value)}
             className="h-6 w-full cursor-pointer"
           />

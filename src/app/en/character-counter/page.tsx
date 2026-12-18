@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import CharCountEn from "./CharCountEn";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Tools" title="Character Counter" description="Count characters, words, sentences, and bytes in real-time.">
+    <PageLayout eyebrow="Tools" title="Character Counter" description="Count characters, words, sentences, and bytes in real-time."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>Paste or type text to see <strong>characters, words, bytes, reading time and platform limits</strong> update instantly — Twitter/X counts 280, Instagram captions 2,200, YouTube titles 100.</>}
+          rows={[
+            { label: "Twitter/X", value: "280 characters" },
+            { label: "Instagram caption", value: "2,200" },
+            { label: "YouTube title", value: "100" },
+            { label: "Korean text", value: "3 bytes per character" },
+          ]}
+          note="Nothing is uploaded — counting happens in your browser."
+        />
+      }
+    >
       <CalculatorJsonLd name="Character Counter" description="Count characters, words, sentences, and bytes. Check platform limits for social media." url="https://moduncalc.com/en/character-counter" />
+      <EnCalcNote route="/en/character-counter" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "How are bytes calculated?", a: "Bytes are calculated using UTF-8 encoding. English letters use 1 byte each, while Korean characters (한글) use 3 bytes each. This matters for systems with byte-based limits." },

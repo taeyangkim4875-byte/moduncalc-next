@@ -2,88 +2,133 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
 import { netPay } from '@/utils/tax';
-
 import { MAN_SUFFIX_EN, won, wonFromMan } from '@/utils/krwEn';
+import { getEnParam, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
+
+const SALARY_PRESETS = [
+  { label: '₩40M', value: 4000 },
+  { label: '₩50M', value: 5000 },
+  { label: '₩60M', value: 6000 },
+  { label: '₩80M', value: 8000 },
+  { label: '₩100M', value: 10000 },
+];
 
 export default function SalaryCalcEn() {
   const [salary, setSalary] = useState(5000);
   const [dependents, setDependents] = useState(1);
   const [nontax, setNontax] = useState(false);
-  const [result, setResult] = useState<ReturnType<typeof netPay> | null>(null);
 
-  const calculate = () => setResult(netPay(salary || 0, dependents, nontax));
+  useEnParams(p => {
+    const s = getEnParam(p, 'salary', 0, 100000);
+    if (s !== undefined) setSalary(s);
+    const d = getEnParam(p, 'dependents', 1, 10);
+    if (d !== undefined) setDependents(Math.round(d));
+    const n = getEnBool(p, 'nontax');
+    if (n !== undefined) setNontax(n);
+  });
+
+  const result = netPay(salary || 0, dependents, nontax);
+  const summary = `Salary ${wonFromMan(salary)}/yr · ${dependents} ${dependents === 1 ? 'person' : 'people'} → ${won(result.netMonth)}/mo`;
+
+  useEnCalcSync('/en/salary', { salary, dependents, nontax }, `Monthly net ${won(result.netMonth)}`);
 
   return (
     <>
       <Card>
         <SectionTitle num="1">Your Info</SectionTitle>
-        <div className="mb-3">
-          <label className="block text-sm font-bold mb-2">
-            Annual Gross Salary <span className="text-xs text-[var(--sub)] font-medium ml-1">{wonFromMan(salary)} / year</span>
-          </label>
-          <div className="flex items-center gap-2.5">
-            <input type="number" value={salary || ''} onChange={e => setSalary(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-            <span className="text-sm font-bold text-[var(--sub)]">{MAN_SUFFIX_EN}</span>
-          </div>
-          <input type="range" min={2000} max={30000} step={100} value={salary} onChange={e => setSalary(+e.target.value)} className="w-full mt-3.5" />
-        </div>
-        <div className="mb-3">
-          <label className="block text-sm font-bold mb-2">Dependents</label>
-          <select value={dependents} onChange={e => setDependents(+e.target.value)} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] bg-white">
-            {[1,2,3,4,5,6,7].map(n => <option key={n} value={n}>{n} {n === 1 ? '(yourself)' : 'persons'}</option>)}
-          </select>
-        </div>
-        <label className="flex items-center gap-2 text-sm font-semibold mb-4">
-          <input type="checkbox" checked={nontax} onChange={e => setNontax(e.target.checked)} className="w-4 h-4 accent-[var(--primary)]" />
-          Non-taxable meal allowance (₩200,000/mo)
-        </label>
-        <button onClick={calculate} className="w-full py-4 border-0 rounded-xl bg-[var(--primary)] text-white text-lg font-extrabold cursor-pointer shadow-[var(--shadow-h)] transition-all hover:bg-[var(--primary-dark)] active:scale-[.985]">
-          Calculate Net Pay
+        <NumberField
+          className="mb-4"
+          label="Annual Gross Salary"
+          hint={wonFromMan(salary)}
+          value={salary}
+          onChange={setSalary}
+          unit={MAN_SUFFIX_EN}
+          min={0}
+          max={100000}
+          thousand
+          presets={SALARY_PRESETS}
+          slider={{ min: 2000, max: 30000, step: 100, minLabel: '₩20M', maxLabel: '₩300M' }}
+        />
+
+        <OptionChips<number>
+          className="mb-4"
+          label="Dependents (including yourself)"
+          value={dependents}
+          onChange={setDependents}
+          options={[1, 2, 3, 4, 5, 6].map(n => ({ value: n, label: `${n} ${n === 1 ? 'person' : 'people'}` }))}
+        />
+
+        <button
+          type="button"
+          role="switch"
+          aria-checked={nontax}
+          onClick={() => setNontax(v => !v)}
+          className={`flex w-full items-center justify-between gap-3 rounded-xl border-[1.5px] p-3.5 text-left transition-colors cursor-pointer ${
+            nontax ? 'border-[var(--primary)] bg-[var(--primary-weak)]' : 'border-[var(--line)] bg-white'
+          }`}
+        >
+          <span>
+            <span className="block text-sm font-bold text-[var(--ink)]">Non-taxable meal allowance</span>
+            <span className="mt-0.5 block text-xs font-medium text-[var(--sub)]">Up to ₩200,000 / month excluded from tax & insurance</span>
+          </span>
+          <span
+            aria-hidden="true"
+            className={`relative h-7 w-12 flex-none rounded-full transition-colors ${nontax ? 'bg-[var(--primary)]' : 'bg-[#D1D6DB]'}`}
+          >
+            <span
+              className={`absolute left-[3px] top-[3px] h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-transform ${
+                nontax ? 'translate-x-5' : ''
+              }`}
+            />
+          </span>
         </button>
       </Card>
 
-      {result && (
-        <>
-          <Card className="!p-6">
-            <div className="text-center">
-              <div className="text-xs font-bold text-[var(--sub)] mb-1">Monthly Net Pay</div>
-              <div className="text-[42px] font-extrabold text-[var(--primary-dark)] tracking-tight">{won(result.netMonth)}</div>
-              <div className="text-sm text-[var(--sub)] mt-1">Annual: {won(result.netYear)}</div>
-            </div>
-          </Card>
-          <Card>
-            <SectionTitle num="2">Monthly Deductions</SectionTitle>
-            <div className="flex flex-col gap-2.5 text-[13.5px]">
-              {[
-                ['National Pension', result.np / 12],
-                ['Health + Long-term Care', result.hi / 12],
-                ['Employment Insurance', result.ei / 12],
-                ['Income Tax', result.incomeTax / 12],
-                ['Local Tax', result.localTax / 12],
-              ].map(([label, amount]) => (
-                <div key={label as string} className="flex justify-between items-center">
-                  <span className="text-[var(--sub)] font-semibold">{label as string}</span>
-                  <span className="font-bold">{won(amount as number)}</span>
-                </div>
-              ))}
-              <div className="flex justify-between items-center border-t border-[var(--line)] pt-2.5">
-                <span className="font-bold">Total Deductions</span>
-                <span className="font-extrabold text-[var(--primary-dark)]">{won(result.deductMonth)}</span>
-              </div>
-            </div>
-          </Card>
-        </>
-      )}
-
-      <Card>
-        <h2 className="text-base font-extrabold mb-3">📖 Understanding Korean Salary Deductions</h2>
-        <p className="text-sm text-[#4E5968] leading-relaxed mb-3">In Korea, your employer deducts social insurance premiums and income tax from your monthly paycheck before you receive it. The four social insurance programs (4대보험) are: National Pension, Health Insurance, Long-term Care Insurance, and Employment Insurance.</p>
-        <p className="text-sm text-[#4E5968] leading-relaxed">Income tax follows an 8-bracket progressive system (6%–45%), with an additional 10% local income tax. Various deductions and credits can significantly reduce your tax burden, especially for those with dependents.</p>
+      <Card className="!p-6">
+        <div className="text-center">
+          <div className="mb-1 text-xs font-bold text-[var(--sub)]">Monthly Net Pay</div>
+          <div className="text-[38px] font-extrabold tracking-tight text-[var(--primary-dark)] tabular-nums">{won(result.netMonth)}</div>
+          <div className="mt-1 text-sm text-[var(--sub)]">Annual: {won(result.netYear)}</div>
+        </div>
+        <RealityLine amount={result.netMonth} label="Monthly net pay" labelEn="Monthly net pay" />
+        <ResultShare title="Korea Salary Calculator" summary={summary} />
       </Card>
 
-      <footer className="mt-2 px-1.5 pt-4 text-[11.5px] text-[var(--sub)] leading-relaxed">
-        <div className="bg-[#FBFCFD] border border-[var(--line)] rounded-xl p-3.5 text-[11px] text-[#8B95A1]">
+      <Card>
+        <SectionTitle num="2">Monthly Deductions</SectionTitle>
+        <div className="flex flex-col gap-2.5 text-[13.5px]">
+          {[
+            ['National Pension', result.np / 12],
+            ['Health + Long-term Care', result.hi / 12],
+            ['Employment Insurance', result.ei / 12],
+            ['Income Tax', result.incomeTax / 12],
+            ['Local Tax', result.localTax / 12],
+          ].map(([label, amount]) => (
+            <div key={label as string} className="flex items-center justify-between gap-3">
+              <span className="font-semibold text-[var(--sub)]">{label as string}</span>
+              <span className="font-bold tabular-nums">{won(amount as number)}</span>
+            </div>
+          ))}
+          <div className="flex items-center justify-between border-t border-[var(--line)] pt-2.5">
+            <span className="font-bold">Total Deductions</span>
+            <span className="font-extrabold text-[var(--primary-dark)] tabular-nums">{won(result.deductMonth)}</span>
+          </div>
+        </div>
+      </Card>
+
+      <Card>
+        <h2 className="mb-3 text-base font-extrabold">📖 Understanding Korean Salary Deductions</h2>
+        <p className="mb-3 text-sm leading-relaxed text-[#4E5968]">In Korea, your employer deducts social insurance premiums and income tax from your monthly paycheck before you receive it. The four social insurance programs (4대보험) are: National Pension, Health Insurance, Long-term Care Insurance, and Employment Insurance.</p>
+        <p className="text-sm leading-relaxed text-[#4E5968]">Income tax follows an 8-bracket progressive system (6%–45%), with an additional 10% local income tax. Various deductions and credits can significantly reduce your tax burden, especially for those with dependents.</p>
+      </Card>
+
+      <footer className="mt-2 px-1.5 pt-4 text-[11.5px] leading-relaxed text-[var(--sub)]">
+        <div className="rounded-xl border border-[var(--line)] bg-[#FBFCFD] p-3.5 text-[11px] text-[#8B95A1]">
           Based on 2026 rates: NP 4.75%, HI 3.595%, LTC 13.14% of HI, EI 0.9%. Estimates only.
         </div>
       </footer>

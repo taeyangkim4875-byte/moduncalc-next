@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import SubwayCalc from "./SubwayCalc";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Travel" title="Seoul Subway Fare Calculator" description="Calculate Seoul metro fares, travel time, and station info.">
+    <PageLayout eyebrow="Travel" title="Seoul Subway Fare Calculator" description="Calculate Seoul metro fares, travel time, and station info."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>A <strong>10 km</strong> Seoul subway trip costs <strong>₩1,250</strong> with T-money, covering the first 10 km. Beyond 10 km, ₩100 is added for every 5 km (every 8 km after 50 km).</>}
+          rows={[
+            { label: "Base fare (T-money)", value: "₩1,250" },
+            { label: "Single-use ticket", value: "₩1,350 (+₩500 deposit)" },
+            { label: "10–50 km", value: "+₩100 per 5 km" },
+            { label: "Transfers", value: "free within 30 min" },
+          ]}
+          note="Buy T-money at any convenience store (₩2,500 card); it also works on buses."
+        />
+      }
+    >
       <CalculatorJsonLd name="Seoul Subway Fare Calculator" description="Calculate Seoul subway fares, travel time, and transfer info for tourists." url="https://moduncalc.com/en/subway" />
+      <EnCalcNote route="/en/subway" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "How much does the Seoul subway cost?", a: "The base fare is 1,250 KRW (about $1 USD) with a T-money card, or 1,350 KRW with a single-use ticket. This covers the first 10 km, with small surcharges for longer distances." },

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import DateConverter from "./DateConverter";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Living in Korea" title="Korean Date Converter" description="Convert dates between Korean and international formats.">
+    <PageLayout eyebrow="Living in Korea" title="Korean Date Converter" description="Convert dates between Korean and international formats."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>Pick any date to see it in <strong>Korean format (2026년 12월 18일 금요일), ISO and US styles</strong>, the day of the week, and the zodiac year (띠).</>}
+          rows={[
+            { label: "Korean format", value: "2026년 12월 18일 금요일" },
+            { label: "ISO format", value: "2026-12-18" },
+            { label: "US format", value: "December 18, 2026" },
+            { label: "Next 2026 holiday", value: "Christmas, Dec 25" },
+          ]}
+          note="Korea uses the Gregorian calendar officially; lunar holidays like Seollal and Chuseok shift each year."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korean Date Format Converter" description="Convert between Korean and international date formats with holiday calendar." url="https://moduncalc.com/en/date-converter" />
+      <EnCalcNote route="/en/date-converter" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "How do Koreans write dates?", a: "Korea uses the format YYYY년 MM월 DD일 (Year-Month-Day), e.g., 2026년 7월 14일. This is the same order as ISO 8601 (YYYY-MM-DD). Days of the week are: 월(Mon), 화(Tue), 수(Wed), 목(Thu), 금(Fri), 토(Sat), 일(Sun)." },

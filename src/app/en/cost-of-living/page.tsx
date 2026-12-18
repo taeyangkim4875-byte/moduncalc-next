@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
 import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
@@ -13,7 +14,21 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Living in Korea" title="Cost of Living Calculator" description="Estimate your monthly expenses in Korea by city and lifestyle.">
+    <PageLayout eyebrow="Living in Korea" title="Cost of Living Calculator" description="Estimate your monthly expenses in Korea by city and lifestyle."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>A <strong>moderate</strong> lifestyle in <strong>central Seoul</strong> costs roughly <strong>₩2,045,000 a month</strong> — rent is the largest line at about ₩900,000.</>}
+          rows={[
+            { label: "Seoul central · moderate", value: "~₩2.05M/mo" },
+            { label: "Seoul outer · moderate", value: "~₩1.64M/mo" },
+            { label: "Busan/Incheon · moderate", value: "~₩1.42M/mo" },
+            { label: "Other cities · moderate", value: "~₩1.23M/mo" },
+          ]}
+          note="Rough monthly budget including rent, utilities, food, transport, phone and entertainment."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Cost of Living Calculator" description="Estimate monthly living costs in Korean cities for foreigners." url="https://moduncalc.com/en/cost-of-living" />
       <EnCalcNote route="/en/cost-of-living" />
 

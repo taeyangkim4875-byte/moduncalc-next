@@ -38,7 +38,7 @@ export default function PageMeta() {
       {isEn ? (
         <p className="text-xs text-[var(--sub)] leading-relaxed m-0">
           Written and reviewed by{' '}
-          <Link href="/about" className="font-bold text-[var(--ink)] no-underline hover:underline">
+          <Link href="/en/about" className="font-bold text-[var(--ink)] no-underline hover:underline">
             Taeyang Kim
           </Link>
           {' · '}
@@ -46,7 +46,7 @@ export default function PageMeta() {
           Service, National Pension Service, National Health Insurance Service, Ministry of Employment and
           Labor, and Minimum Wage Commission. Results are non-binding estimates for reference only and may
           differ from the actual amount depending on your circumstances. Found a mistake? Tell us through{' '}
-          <Link href="/contact" className="font-bold text-[var(--ink)] no-underline hover:underline">
+          <Link href="/en/contact" className="font-bold text-[var(--ink)] no-underline hover:underline">
             Contact
           </Link>
           .

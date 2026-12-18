@@ -2,6 +2,9 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const DRINK_PRESETS = [
   { label: 'Soju shot', ml: 50, abv: 17 },
@@ -21,6 +24,15 @@ export default function AlcoholCalcEn() {
   const [abv, setAbv] = useState(DRINK_PRESETS[0].abv);
   const [elapsed, setElapsed] = useState(0);
 
+  useEnParams(p => {
+    const g = getEnStr(p, 'gender'); if (g === 'male' || g === 'female') setGender(g);
+    const w = getEnParam(p, 'weight', 0, 500); if (w !== undefined) setWeight(w);
+    const d = getEnParam(p, 'drinks', 0, 100); if (d !== undefined) setDrinks(d);
+    const m = getEnParam(p, 'ml', 0, 10000); if (m !== undefined) setMl(m);
+    const a = getEnParam(p, 'abv', 0, 100); if (a !== undefined) setAbv(a);
+    const e = getEnParam(p, 'elapsed', 0, 100); if (e !== undefined) setElapsed(e);
+  });
+
   const handlePreset = (idx: number) => {
     setPreset(idx);
     if (idx < DRINK_PRESETS.length - 1) {
@@ -39,22 +51,22 @@ export default function AlcoholCalcEn() {
 
   const penaltyLevel = currentBac >= 0.08 ? 'revocation' : currentBac >= 0.03 ? 'suspension' : 'safe';
 
+  useEnCalcSync('/en/alcohol', { gender, weight, drinks, ml, abv, elapsed }, `BAC ${currentBac.toFixed(3)}% · ${hoursToZero.toFixed(1)}h to zero`);
+  const summary = `${drinks} × ${ml}ml @ ${abv}% · ${weight}kg ${gender} · ${elapsed}h → BAC ${currentBac.toFixed(3)}%`;
+
   return (
     <>
       <Card>
         <SectionTitle num="1">Your Info</SectionTitle>
-        <div className="grid grid-cols-2 gap-3 mb-4">
+        <div className="mb-4 grid grid-cols-1 gap-4 min-[380px]:grid-cols-2">
           <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Gender</label>
+            <label className="mb-2 block text-sm font-bold text-[var(--ink)]">Gender</label>
             <div className="flex gap-2">
-              <button onClick={() => setGender('male')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${gender === 'male' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-white text-[var(--sub)] border-[var(--line)]'}`}>Male</button>
-              <button onClick={() => setGender('female')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${gender === 'female' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-white text-[var(--sub)] border-[var(--line)]'}`}>Female</button>
+              <button type="button" onClick={() => setGender('male')} className={`min-h-[44px] flex-1 cursor-pointer rounded-xl border-[1.5px] text-sm font-bold transition-colors ${gender === 'male' ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>Male</button>
+              <button type="button" onClick={() => setGender('female')} className={`min-h-[44px] flex-1 cursor-pointer rounded-xl border-[1.5px] text-sm font-bold transition-colors ${gender === 'female' ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>Female</button>
             </div>
           </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Weight (kg)</label>
-            <input type="number" value={weight || ''} onChange={e => setWeight(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
+          <NumberField label="Weight" value={weight} onChange={setWeight} unit="kg" min={0} max={500} presets={[{ label: '55', value: 55 }, { label: '70', value: 70 }, { label: '85', value: 85 }]} />
         </div>
       </Card>
 
@@ -68,24 +80,21 @@ export default function AlcoholCalcEn() {
             ))}
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-2 mb-3">
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Qty</label>
-            <input type="number" min={1} value={drinks || ''} onChange={e => setDrinks(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">ml each</label>
-            <input type="number" value={ml || ''} onChange={e => setMl(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">ABV %</label>
-            <input type="number" step={0.1} value={abv || ''} onChange={e => setAbv(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
+        <div className="mb-4 grid grid-cols-2 gap-3 min-[420px]:grid-cols-3">
+          <NumberField label="Qty" value={drinks} onChange={v => { setDrinks(v); setPreset(DRINK_PRESETS.length - 1); }} unit="×" min={0} max={100} presets={[{ label: '1', value: 1 }, { label: '2', value: 2 }, { label: '3', value: 3 }]} />
+          <NumberField label="ml each" value={ml} onChange={v => { setMl(v); setPreset(DRINK_PRESETS.length - 1); }} unit="ml" min={0} max={10000} decimals={0} />
+          <NumberField label="ABV" value={abv} onChange={v => { setAbv(v); setPreset(DRINK_PRESETS.length - 1); }} unit="%" min={0} max={100} decimals={1} />
         </div>
-        <div>
-          <label className="block text-xs font-bold text-[var(--sub)] mb-1">Hours since first drink</label>
-          <input type="number" step={0.5} min={0} value={elapsed || ''} onChange={e => setElapsed(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-        </div>
+        <NumberField
+          label="Hours since first drink"
+          value={elapsed}
+          onChange={setElapsed}
+          unit="h"
+          min={0}
+          max={100}
+          decimals={1}
+          presets={[{ label: '1h', value: 1 }, { label: '2h', value: 2 }, { label: '4h', value: 4 }]}
+        />
       </Card>
 
       <Card className="!p-6">
@@ -104,8 +113,10 @@ export default function AlcoholCalcEn() {
           </div>
         </div>
 
-        <div className="rounded-xl border-[1.5px] border-[var(--line)] p-3">
-          <div className="text-xs font-bold text-[var(--sub)] mb-2">Korean DUI Penalties</div>
+        <ResultShare title="Blood Alcohol (BAC) Calculator" summary={summary} />
+
+        <div className="mt-4 rounded-xl border-[1.5px] border-[var(--line)] p-3">
+          <div className="mb-2 text-xs font-bold text-[var(--sub)]">Korean DUI Penalties</div>
           <div className="flex flex-col gap-1.5 text-xs">
             <div className={`flex justify-between ${currentBac >= 0.03 ? 'font-bold text-yellow-700' : 'text-[#4E5968]'}`}>
               <span>0.03% ~ 0.08%</span>

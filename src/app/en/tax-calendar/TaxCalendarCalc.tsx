@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import ResultShare from '@/components/ResultShare';
+import { useEnCalcSync } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
 
 interface Deadline {
@@ -152,6 +154,9 @@ export default function TaxCalendarCalc() {
   const nextDeadline = useMemo(() => getNextDeadline(), []);
   const nextDDay = useMemo(() => getDDay(nextDeadline.month, nextDeadline.day), [nextDeadline]);
 
+  const summary = `Next tax deadline: ${nextDeadline.title} — ${MONTH_NAMES[nextDeadline.month]} ${nextDeadline.day}${nextDeadline.endDay ? `–${nextDeadline.endDay}` : ''}, 2026 (D-${nextDDay})`;
+  useEnCalcSync('/en/tax-calendar', { month: nextDeadline.month }, `Next tax deadline ${nextDeadline.title} D-${nextDDay}`);
+
   function toggleMonth(month: number) {
     setExpandedMonth(expandedMonth === month ? null : month);
   }
@@ -165,10 +170,11 @@ export default function TaxCalendarCalc() {
           <div className="text-3xl font-extrabold text-[var(--primary-dark)]">D-{nextDDay}</div>
           <div className="text-sm font-bold text-[#333] mt-1">{nextDeadline.title}</div>
           <div className="text-xs text-[var(--sub)] mt-0.5">{nextDeadline.korean}</div>
-          <div className="text-xs text-[var(--sub)] mt-1">
+          <div className="mt-1 text-xs text-[var(--sub)]">
             {MONTH_NAMES[nextDeadline.month]} {nextDeadline.day && `${nextDeadline.day}`}{nextDeadline.endDay ? `–${nextDeadline.endDay}` : ''}, 2026
           </div>
         </div>
+        <ResultShare title="Korea Tax Calendar 2026" summary={summary} />
       </Card>
 
       {/* Monthly Timeline */}

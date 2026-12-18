@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import F2PointsCalc from "./F2PointsCalc";
@@ -44,12 +46,27 @@ export default function Page() {
       eyebrow="Living in Korea"
       title="F-2-7 Visa Points Calculator"
       description="Score yourself against Korea's points-based residence visa. 80 points to qualify."
+    
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>The F-2-7 residence visa requires <strong>80 points or more</strong>. Income is the heaviest category at up to <strong>60 points</strong>; age, education, Korean language and bonuses fill the rest.</>}
+          rows={[
+            { label: "Pass mark", value: "80 points" },
+            { label: "Income", value: "up to 60 (₩30M → 30 · ₩50M → 45 · ₩100M+ → 60)" },
+            { label: "Korean language", value: "up to 20 (TOPIK / KIIP)" },
+            { label: "Stay period", value: "1 yr (80–109) to 5 yrs (130+)" },
+          ]}
+          note="Income uses your previous year's certificate of income amount (소득금액증명원). Bonuses and deductions change more often — confirm before filing."
+        />
+      }
     >
       <CalculatorJsonLd
         name="F-2-7 Visa Points Calculator"
         description="Interactive calculator for South Korea's F-2-7 points-based residence visa. Scores age, education, Korean proficiency, income, bonuses and deductions against the 80-point pass mark."
         url="https://moduncalc.com/en/f2-visa-points"
       />
+      <EnCalcNote route="/en/f2-visa-points" />
       <FaqJsonLd items={FAQ} />
 
       <F2PointsCalc />

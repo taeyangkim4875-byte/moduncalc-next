@@ -2,6 +2,9 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 type Category = 'clinic' | 'hospital' | 'dental' | 'emergency' | 'pharmacy';
 
@@ -84,7 +87,15 @@ function fmtRange(range: [number, number]) {
 
 export default function HospitalCostCalc() {
   const [category, setCategory] = useState<Category>('clinic');
+
+  useEnParams(p => {
+    const c = getEnStr(p, 'category'); if (c && c in costData) setCategory(c as Category);
+  });
+
   const data = costData[category];
+  const firstItem = data.items[0];
+  const summary = firstItem ? `${data.label}: ${firstItem.service} — ${firstItem.withNHI ? fmtRange(firstItem.withNHI) + ' with NHI' : ''}` : data.label;
+  useEnCalcSync('/en/hospital', { category }, `Hospital costs: ${data.label}`);
 
   const tabs: { key: Category; label: string; icon: string }[] = [
     { key: 'clinic', label: 'Clinic', icon: '🏥' },
@@ -99,22 +110,12 @@ export default function HospitalCostCalc() {
       {/* Category Tabs */}
       <Card>
         <SectionTitle num="📋">Select Category</SectionTitle>
-        <div className="grid grid-cols-5 gap-1.5">
-          {tabs.map(tab => (
-            <button
-              key={tab.key}
-              onClick={() => setCategory(tab.key)}
-              className={`py-2.5 px-1 rounded-xl text-center cursor-pointer transition-all border-[1.5px] ${
-                category === tab.key
-                  ? 'border-[var(--primary)] bg-[var(--primary-weak)]'
-                  : 'border-[var(--line)]'
-              }`}
-            >
-              <div className="text-lg">{tab.icon}</div>
-              <div className="text-[10px] font-bold mt-0.5">{tab.label}</div>
-            </button>
-          ))}
-        </div>
+        <OptionChips<Category>
+          columns={3}
+          value={category}
+          onChange={setCategory}
+          options={tabs.map(tab => ({ value: tab.key, label: `${tab.icon} ${tab.label}` }))}
+        />
       </Card>
 
       {/* Cost Table */}
@@ -144,11 +145,12 @@ export default function HospitalCostCalc() {
                 </div>
               </div>
               {item.note && (
-                <div className="text-[11px] text-[var(--primary)] font-semibold mt-2">{item.note}</div>
+                <div className="mt-2 text-[11px] font-semibold text-[var(--primary)]">{item.note}</div>
               )}
             </div>
           ))}
         </div>
+        <ResultShare title="Korea Hospital Cost Guide" summary={summary} />
       </Card>
 
       {/* NHI Info */}

@@ -2,7 +2,11 @@
 
 import { useState, useMemo } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
 import Link from 'next/link';
+import { getEnParam, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 import { progressiveTax, earnedIncomeDeduction, earnedTaxCredit, NP_RATE, NP_CAP, HI_RATE, LTC_RATE, EI_RATE } from '@/utils/tax';
 
 const won = (n: number) => '₩' + Math.round(n).toLocaleString();
@@ -22,6 +26,12 @@ export default function IncomeTaxCalcEn() {
   const [grossMan, setGrossMan] = useState('5000');
   const [dependents, setDependents] = useState(1);
   const [mealAllowance, setMealAllowance] = useState(true);
+
+  useEnParams(p => {
+    const g = getEnParam(p, 'grossMan', 0, 100000); if (g !== undefined) setGrossMan(String(g));
+    const d = getEnParam(p, 'dependents', 1, 10); if (d !== undefined) setDependents(Math.round(d));
+    const m = getEnBool(p, 'mealAllowance'); if (m !== undefined) setMealAllowance(m);
+  });
 
   const result = useMemo(() => {
     const gm = Number(grossMan) || 0;
@@ -73,48 +83,60 @@ export default function IncomeTaxCalcEn() {
     };
   }, [grossMan, dependents, mealAllowance]);
 
+  const grossManNum = Number(grossMan) || 0;
+  const totalTax = result ? result.incomeTax + result.localTax : 0;
+  const summary = result ? `Salary ${won(result.gross)}/yr · ${dependents} ${dependents === 1 ? 'person' : 'people'} → tax ${won(totalTax)}/yr (${result.effectiveRate.toFixed(1)}%)` : '';
+  useEnCalcSync('/en/income-tax', { grossMan: grossManNum, dependents, mealAllowance }, result ? `Income tax ${won(totalTax)}/yr` : '');
+
   return (
     <>
       <Card>
         <SectionTitle num="1">Annual Gross Salary</SectionTitle>
-        <div className="flex items-center gap-2 mb-4">
-          <input
-            type="number"
-            inputMode="numeric"
-            value={grossMan}
-            onChange={e => setGrossMan(e.target.value)}
-            className="flex-1 h-11 px-3 rounded-xl border-[1.5px] border-[var(--line)] text-sm font-bold text-right focus:outline-none focus:border-[var(--primary)]"
-          />
-          <span className="text-sm font-bold text-[var(--sub)] whitespace-nowrap">만원 (₩10K)</span>
-        </div>
-        <p className="text-xs text-[#8B95A1] mb-4">
-          {result ? `= ${won(result.gross)} / year = ${won(result.gross / 12)} / month` : 'Enter your annual gross salary in 만원 (10,000 KRW units)'}
-        </p>
+        <NumberField
+          className="mb-4"
+          label="Annual Gross Salary"
+          hint={`₩10K units · ${result ? `${won(result.gross)}/yr` : ''}`}
+          value={grossManNum}
+          onChange={v => setGrossMan(String(v))}
+          unit="만원 (₩10K)"
+          thousand
+          min={0}
+          max={100000}
+          presets={[
+            { label: '₩40M', value: 4000 },
+            { label: '₩50M', value: 5000 },
+            { label: '₩60M', value: 6000 },
+            { label: '₩80M', value: 8000 },
+            { label: '₩100M', value: 10000 },
+          ]}
+        />
 
-        <SectionTitle num="2">Dependents (부양가족)</SectionTitle>
-        <div className="grid grid-cols-4 gap-1.5 mb-4">
-          {[1, 2, 3, 4].map(d => (
-            <button key={d} onClick={() => setDependents(d)} className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${dependents === d ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-              {d === 1 ? 'Just me' : `${d} people`}
-            </button>
-          ))}
-        </div>
+        <OptionChips<number>
+          className="mb-4"
+          label="Dependents (부양가족)"
+          columns={4}
+          value={dependents}
+          onChange={setDependents}
+          options={[1, 2, 3, 4].map(d => ({ value: d, label: d === 1 ? 'Just me' : `${d} people` }))}
+        />
 
-        <SectionTitle num="3">Non-taxable Meal Allowance</SectionTitle>
-        <div className="grid grid-cols-2 gap-1.5">
-          {[true, false].map(v => (
-            <button key={String(v)} onClick={() => setMealAllowance(v)} className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${mealAllowance === v ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-              {v ? 'Yes (₩200K/mo)' : 'No'}
-            </button>
-          ))}
-        </div>
-        <p className="text-xs text-[#8B95A1] mt-2">Most Korean companies provide ₩200,000/month non-taxable meal allowance (식대).</p>
+        <OptionChips<string>
+          label="Non-taxable Meal Allowance"
+          columns={2}
+          value={mealAllowance ? 'yes' : 'no'}
+          onChange={v => setMealAllowance(v === 'yes')}
+          options={[
+            { value: 'yes', label: 'Yes (₩200K/mo)' },
+            { value: 'no', label: 'No' },
+          ]}
+        />
+        <p className="mt-2 text-xs text-[#8B95A1]">Most Korean companies provide ₩200,000/month non-taxable meal allowance (식대).</p>
       </Card>
 
       {result && (
         <>
           <Card>
-            <h2 className="text-base font-extrabold mb-3">Tax Bracket Breakdown</h2>
+            <h2 className="mb-3 text-base font-extrabold">Tax Bracket Breakdown</h2>
             <div className="space-y-1.5 mb-4">
               {result.bracketBreakdown.map((b, i) => (
                 <div key={i} className="flex items-center justify-between p-2.5 bg-[var(--bg)] rounded-lg">
@@ -150,6 +172,7 @@ export default function IncomeTaxCalcEn() {
                 <span className="font-bold">{result.effectiveRate.toFixed(1)}%</span>
               </div>
             </div>
+            <ResultShare title="Korea Income Tax Calculator" summary={summary} />
           </Card>
 
           <Card>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
 import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
@@ -13,7 +14,21 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Living in Korea" title="Korea Income Tax Calculator" description="Calculate your Korean income tax — see progressive brackets, deductions, effective rate, and compare with the 19% flat tax option for foreigners.">
+    <PageLayout eyebrow="Living in Korea" title="Korea Income Tax Calculator" description="Calculate your Korean income tax — see progressive brackets, deductions, effective rate, and compare with the 19% flat tax option for foreigners."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>On a <strong>₩50M salary</strong> with one dependent and a tax-free meal allowance, progressive tax is about <strong>₩3.07M a year</strong> (6.1% effective) versus <strong>₩10.45M</strong> under the 19% flat option.</>}
+          rows={[
+            { label: "Progressive tax", value: "~₩3.07M / yr" },
+            { label: "Flat 19% + local", value: "₩10.45M / yr" },
+            { label: "Brackets", value: "6% to 45% + 10% local" },
+            { label: "Year-end settlement", value: "January–February" },
+          ]}
+          note="Employed workers settle tax through their employer; freelancers file comprehensive income tax in May."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Income Tax Calculator for Foreigners" description="Calculate Korean income tax with progressive brackets, social insurance deductions, and 19% flat tax comparison for foreign workers." url="https://moduncalc.com/en/income-tax" />
       <EnCalcNote route="/en/income-tax" />
 

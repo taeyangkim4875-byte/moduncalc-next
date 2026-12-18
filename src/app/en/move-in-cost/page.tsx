@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
 import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
@@ -13,7 +14,21 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Living in Korea" title="Korea Move-in Cost Calculator" description="Calculate your total move-in costs for a Korean apartment, including deposit, agent fee, and setup expenses.">
+    <PageLayout eyebrow="Living in Korea" title="Korea Move-in Cost Calculator" description="Calculate your total move-in costs for a Korean apartment, including deposit, agent fee, and setup expenses."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>Moving into a <strong>wolse</strong> home at <strong>₩10M deposit + ₩500,000/month</strong> costs about <strong>₩11,370,000</strong> up front, including the agent fee and setup extras.</>}
+          rows={[
+            { label: "Deposit + first month", value: "₩10,500,000" },
+            { label: "Agent fee (0.4%)", value: "₩240,000" },
+            { label: "Setup extras", value: "₩630,000" },
+            { label: "Total first month", value: "~₩11,370,000" },
+          ]}
+          note="Agent commission follows the statutory ceiling; check the property register (등기부등본) before signing."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Move-in Cost Calculator" description="Calculate total move-in costs for Korean apartments including deposit, agent commission, utility setup, and first month expenses." url="https://moduncalc.com/en/move-in-cost" />
       <EnCalcNote route="/en/move-in-cost" />
 

@@ -2,6 +2,16 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import ResultShare from '@/components/ResultShare';
+import { useEnHistoryOnly } from '@/utils/enCalc';
+
+const STAPLE_BASKET: Record<string, number> = {
+  'Rice (10kg)': 1,
+  'Eggs (30-pack)': 1,
+  'Milk (1L)': 2,
+  'Kimchi': 1,
+  'Chicken Breast': 1,
+};
 
 type Category = 'fruits' | 'vegetables' | 'meat' | 'dairy' | 'drinks' | 'snacks';
 
@@ -104,6 +114,9 @@ export default function GroceryCalcEn() {
   const monthlyLow = weeklyLow * 4;
   const monthlyHigh = weeklyHigh * 4;
 
+  useEnHistoryOnly('/en/grocery', { items: cartItems.length }, cartItems.length > 0 ? `Weekly groceries ${weeklyLow.toLocaleString()}–${weeklyHigh.toLocaleString()} won` : '');
+  const summary = `${cartItems.length} items · weekly ${weeklyLow.toLocaleString()}–${weeklyHigh.toLocaleString()} won · monthly ${monthlyLow.toLocaleString()}–${monthlyHigh.toLocaleString()} won`;
+
   return (
     <>
       <Card>
@@ -150,7 +163,25 @@ export default function GroceryCalcEn() {
 
       <Card>
         <SectionTitle num="2">Weekly Budget Calculator</SectionTitle>
-        <p className="text-xs text-[var(--sub)] mb-3">Tap items above to add them to your weekly shopping list, then adjust quantities.</p>
+        <p className="mb-3 text-xs text-[var(--sub)]">Tap items above to add them to your weekly shopping list, then adjust quantities.</p>
+        <div className="mb-3 flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setCart({ ...STAPLE_BASKET })}
+            className="min-h-[40px] cursor-pointer rounded-xl border-[1.5px] border-[var(--primary)] bg-white px-2.5 text-[12px] font-bold text-[var(--primary)]"
+          >
+            Try a weekly staples basket
+          </button>
+          {cartItems.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setCart({})}
+              className="min-h-[40px] cursor-pointer rounded-xl border-[1.5px] border-[var(--line)] bg-white px-2.5 text-[12px] font-bold text-[var(--sub)]"
+            >
+              Clear list
+            </button>
+          )}
+        </div>
         {cartItems.length === 0 ? (
           <div className="text-center py-6 text-sm text-[var(--sub)]">Tap items from any category to build your weekly list.</div>
         ) : (
@@ -174,6 +205,7 @@ export default function GroceryCalcEn() {
               <div className="flex justify-between text-sm mb-1"><span className="text-[var(--sub)]">Weekly estimate</span><span className="font-bold">{weeklyLow.toLocaleString()} - {weeklyHigh.toLocaleString()} won</span></div>
               <div className="flex justify-between text-sm"><span className="text-[var(--sub)]">Monthly estimate (x4)</span><span className="font-extrabold text-[var(--primary-dark)]">{monthlyLow.toLocaleString()} - {monthlyHigh.toLocaleString()} won</span></div>
             </div>
+            <ResultShare title="Korea Grocery Price Calculator" summary={summary} />
           </>
         )}
       </Card>

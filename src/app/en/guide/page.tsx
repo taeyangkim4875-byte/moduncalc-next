@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
 import Link from 'next/link';
-import PageLayout from '@/components/PageLayout';
+import PageLayout from '@/app/en/EnPageLayout';
 import Card from '@/components/Card';
 import { BreadcrumbJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import { SeoSection, SeoList, SeoLink, SeoFaq } from '@/components/SeoContent';

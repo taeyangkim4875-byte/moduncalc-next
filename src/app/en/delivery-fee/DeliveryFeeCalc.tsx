@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 type PackageSize = 'small' | 'medium' | 'large' | 'xlarge';
 type Destination = 'domestic' | 'international';
@@ -68,8 +72,18 @@ export default function DeliveryFeeCalc() {
   const [weight, setWeight] = useState(2);
   const [destination, setDestination] = useState<Destination>('domestic');
 
+  useEnParams(p => {
+    const s = getEnStr(p, 'size'); if (s && s in domesticPricing) setSize(s as PackageSize);
+    const w = getEnParam(p, 'weight', 1, 30); if (w !== undefined) setWeight(w);
+    const d = getEnStr(p, 'destination'); if (d === 'domestic' || d === 'international') setDestination(d);
+  });
+
   const pricing = domesticPricing[size];
   const cheapest = pricing.carriers.reduce((prev, curr) => (curr.price[0] < prev.price[0] ? curr : prev));
+
+  const primaryOutput = destination === 'domestic' ? `${pricing.label} ${weight}kg · cheapest ${cheapest.name} ${fmt(cheapest.price[0])}` : `International ${weight}kg`;
+  useEnCalcSync('/en/delivery-fee', { size, weight, destination }, primaryOutput);
+  const summary = destination === 'domestic' ? `${pricing.label} (${weight}kg) → ${cheapest.name} ${fmt(cheapest.price[0])}~${fmt(cheapest.price[1])}` : `International shipping · ${weight}kg`;
 
   const sizeOptions: { key: PackageSize; label: string; desc: string }[] = [
     { key: 'small', label: 'Small', desc: '60cm / 2kg' },
@@ -98,30 +112,27 @@ export default function DeliveryFeeCalc() {
           ))}
         </div>
 
-        <SectionTitle num="2">Weight (kg)</SectionTitle>
-        <div className="flex items-center gap-3 mb-4">
-          <input
-            type="range"
-            min={1}
-            max={30}
-            value={weight}
-            onChange={e => setWeight(+e.target.value)}
-            className="flex-1 accent-[var(--primary)]"
-          />
-          <div className="w-16 text-center py-2 px-2 border-[1.5px] border-[var(--line)] rounded-xl text-sm font-bold">{weight}kg</div>
-        </div>
-
-        <SectionTitle num="3">Destination</SectionTitle>
-        <div className="grid grid-cols-2 gap-2">
-          <button className={btnClass(destination === 'domestic')} onClick={() => setDestination('domestic')}>
-            <div className="text-sm font-bold">Domestic</div>
-            <div className="text-[10px] text-[var(--sub)]">Within Korea</div>
-          </button>
-          <button className={btnClass(destination === 'international')} onClick={() => setDestination('international')}>
-            <div className="text-sm font-bold">International</div>
-            <div className="text-[10px] text-[var(--sub)]">Overseas</div>
-          </button>
-        </div>
+        <NumberField
+          className="mb-4"
+          label="Weight"
+          value={weight}
+          onChange={setWeight}
+          unit="kg"
+          min={1}
+          max={30}
+          presets={[{ label: '1kg', value: 1 }, { label: '2kg', value: 2 }, { label: '5kg', value: 5 }, { label: '10kg', value: 10 }]}
+          slider={{ min: 1, max: 30, step: 1, minLabel: '1kg', maxLabel: '30kg' }}
+        />
+        <OptionChips<Destination>
+          label="Destination"
+          columns={2}
+          value={destination}
+          onChange={setDestination}
+          options={[
+            { value: 'domestic', label: 'Domestic (Korea)' },
+            { value: 'international', label: 'International' },
+          ]}
+        />
       </Card>
 
       {destination === 'domestic' ? (
@@ -156,6 +167,7 @@ export default function DeliveryFeeCalc() {
               Your package ({weight}kg) exceeds the {pricing.weightLimit} limit for {pricing.label.toLowerCase()} size. Consider selecting a larger size or expect surcharges.
             </div>
           )}
+          <ResultShare title="Korea Delivery Cost Calculator" summary={summary} />
         </Card>
       ) : (
         <Card>

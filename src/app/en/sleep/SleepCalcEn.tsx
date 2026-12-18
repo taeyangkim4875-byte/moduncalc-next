@@ -2,6 +2,10 @@
 
 import { useState, useMemo } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 type Mode = 'sleep' | 'wake';
 
@@ -37,6 +41,13 @@ export default function SleepCalcEn() {
   const [inputM, setInputM] = useState(0);
   const [fallAsleepMin, setFallAsleepMin] = useState(15);
 
+  useEnParams(p => {
+    const m = getEnStr(p, 'mode'); if (m === 'sleep' || m === 'wake') setMode(m);
+    const h = getEnParam(p, 'hour', 0, 23); if (h !== undefined) setInputH(Math.round(h));
+    const mi = getEnParam(p, 'minute', 0, 59); if (mi !== undefined) setInputM(Math.round(mi));
+    const f = getEnParam(p, 'fallAsleep', 0, 120); if (f !== undefined) setFallAsleepMin(f);
+  });
+
   const results = useMemo(() => {
     const inputMin = (inputH || 0) * 60 + (inputM || 0);
     const fallAsleep = fallAsleepMin || 0;
@@ -55,53 +66,42 @@ export default function SleepCalcEn() {
     }
   }, [mode, inputH, inputM, fallAsleepMin]);
 
+  useEnCalcSync('/en/sleep', { mode, hour: inputH, minute: inputM, fallAsleep: fallAsleepMin }, results[0] ? `${mode === 'sleep' ? 'Wake up' : 'Bedtime'} ${results[0].time}` : '');
+  const summary = mode === 'sleep'
+    ? `Bedtime ${formatTime((inputH || 0) * 60 + (inputM || 0))} → wake ${results[0]?.time ?? ''} (5 cycles)`
+    : `Wake up ${formatTime((inputH || 0) * 60 + (inputM || 0))} → bed ${results[0]?.time ?? ''}`;
+
   return (
     <>
-      {/* Mode Selection */}
       <Card className="!p-3">
-        <div className="flex gap-1">
-          <button
-            onClick={() => { setMode('sleep'); setInputH(23); setInputM(0); }}
-            className={`flex-1 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${mode === 'sleep' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-          >
-            I want to sleep at...
-          </button>
-          <button
-            onClick={() => { setMode('wake'); setInputH(7); setInputM(0); }}
-            className={`flex-1 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${mode === 'wake' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-          >
-            I need to wake up at...
-          </button>
-        </div>
+        <OptionChips<Mode>
+          columns={2}
+          value={mode}
+          onChange={m => { setMode(m); setInputH(m === 'sleep' ? 23 : 7); setInputM(0); }}
+          options={[
+            { value: 'sleep', label: 'I want to sleep at...' },
+            { value: 'wake', label: 'I need to wake up at...' },
+          ]}
+        />
       </Card>
 
-      {/* Input */}
       <Card>
         <SectionTitle num="1">{mode === 'sleep' ? 'Bedtime' : 'Wake-up Time'}</SectionTitle>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">{mode === 'sleep' ? 'What time are you going to bed?' : 'What time do you need to wake up?'}</label>
-            <div className="flex gap-2 items-center">
-              <input type="number" min={0} max={23} value={inputH || ''} onChange={(e) => setInputH(+e.target.value)} className="flex-1 py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums text-center" />
-              <span className="text-sm font-bold text-[var(--sub)]">:</span>
-              <input type="number" min={0} max={59} value={inputM || ''} onChange={(e) => setInputM(+e.target.value)} className="flex-1 py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums text-center" />
-              <span className="text-xs font-bold text-[var(--sub)]">(24h)</span>
+            <div className="mb-2 text-sm font-bold text-[var(--ink)]">{mode === 'sleep' ? 'What time are you going to bed?' : 'What time do you need to wake up?'}</div>
+            <div className="grid grid-cols-2 gap-3">
+              <NumberField label="Hour (24h)" value={inputH} onChange={setInputH} unit="h" min={0} max={23} presets={mode === 'sleep' ? [{ label: '22', value: 22 }, { label: '23', value: 23 }, { label: '00', value: 0 }] : [{ label: '06', value: 6 }, { label: '07', value: 7 }, { label: '08', value: 8 }]} />
+              <NumberField label="Minute" value={inputM} onChange={setInputM} unit="min" min={0} max={59} presets={[{ label: '00', value: 0 }, { label: '30', value: 30 }]} />
             </div>
           </div>
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">Time to fall asleep</label>
-            <div className="flex gap-2">
-              {[10, 15, 20, 30].map((m) => (
-                <button
-                  key={m}
-                  onClick={() => setFallAsleepMin(m)}
-                  className={`flex-1 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${fallAsleepMin === m ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-                >
-                  {m} min
-                </button>
-              ))}
-            </div>
-          </div>
+          <OptionChips<number>
+            label="Time to fall asleep"
+            columns={4}
+            value={fallAsleepMin}
+            onChange={setFallAsleepMin}
+            options={[10, 15, 20, 30].map(m => ({ value: m, label: `${m} min` }))}
+          />
         </div>
       </Card>
 
@@ -127,9 +127,10 @@ export default function SleepCalcEn() {
             </div>
           ))}
         </div>
-        <div className="text-[10px] text-[var(--sub)] text-center mt-3">
+        <div className="mt-3 text-center text-[10px] text-[var(--sub)]">
           Based on 90-min cycles &middot; Includes {fallAsleepMin} min to fall asleep &middot; Adults need 7-9 hours (5 cycles)
         </div>
+        <ResultShare title="Sleep Calculator" summary={summary} />
       </Card>
 
       {/* Sleep Duration by Age */}

@@ -1,6 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
 
 interface MonthData {
@@ -37,33 +40,43 @@ export default function WeatherGuide() {
   const [season, setSeason] = useState<Season>('all');
   const [unit, setUnit] = useState<'C' | 'F'>('C');
 
+  useEnParams(p => {
+    const s = getEnStr(p, 'season'); if (s === 'all' || s === 'Spring' || s === 'Summer' || s === 'Autumn' || s === 'Winter') setSeason(s);
+    const u = getEnStr(p, 'unit'); if (u === 'C' || u === 'F') setUnit(u);
+  });
+
   const toF = (c: number) => Math.round(c * 9 / 5 + 32);
   const temp = (c: number) => unit === 'C' ? `${c}°C` : `${toF(c)}°F`;
 
   const filtered = season === 'all' ? MONTHS : MONTHS.filter(m => m.season === season);
 
   const currentMonth = new Date().getMonth();
+  const thisMonth = MONTHS[currentMonth];
+  const summary = `${thisMonth ? `${thisMonth.month}: ${temp(thisMonth.lowC)} to ${temp(thisMonth.highC)} · ${thisMonth.season}` : `Korea weather: ${season}`} · showing ${filtered.length} months (${unit === 'C' ? '°C' : '°F'})`;
+  useEnCalcSync('/en/weather', { season, unit }, `Korea weather: ${thisMonth?.month ?? season} ${thisMonth ? `${temp(thisMonth.lowC)}–${temp(thisMonth.highC)}` : ''}`);
 
   return (
     <>
       <Card>
-        <SectionTitle num="1">Season Filter</SectionTitle>
-        <div className="grid grid-cols-5 gap-1.5 mb-4">
-          {(['all', 'Spring', 'Summer', 'Autumn', 'Winter'] as Season[]).map(s => (
-            <button key={s} onClick={() => setSeason(s)} className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${season === s ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-              {s === 'all' ? 'All' : s}
-            </button>
-          ))}
-        </div>
-
-        <SectionTitle num="2">Temperature Unit</SectionTitle>
-        <div className="grid grid-cols-2 gap-1.5">
-          {(['C', 'F'] as const).map(u => (
-            <button key={u} onClick={() => setUnit(u)} className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${unit === u ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-              {u === 'C' ? 'Celsius (°C)' : 'Fahrenheit (°F)'}
-            </button>
-          ))}
-        </div>
+        <OptionChips<Season>
+          className="mb-4"
+          label="Season Filter"
+          columns={5}
+          value={season}
+          onChange={setSeason}
+          options={(['all', 'Spring', 'Summer', 'Autumn', 'Winter'] as Season[]).map(s => ({ value: s, label: s === 'all' ? 'All' : s }))}
+        />
+        <OptionChips<'C' | 'F'>
+          label="Temperature Unit"
+          columns={2}
+          value={unit}
+          onChange={setUnit}
+          options={[
+            { value: 'C', label: 'Celsius (°C)' },
+            { value: 'F', label: 'Fahrenheit (°F)' },
+          ]}
+        />
+        <ResultShare title="Korea Weather Guide" summary={summary} />
       </Card>
 
       <Card>

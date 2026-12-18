@@ -2,6 +2,11 @@
 
 import { useState, useMemo } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
+import { getEnParam, getEnStr, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 type RentType = 'wolse' | 'jeonse';
 
@@ -34,6 +39,17 @@ export default function MoveInCostCalc() {
   const [furniture, setFurniture] = useState(false);
   const [movingService, setMovingService] = useState(true);
 
+  useEnParams(p => {
+    const t = getEnStr(p, 'rentType'); if (t === 'wolse' || t === 'jeonse') setRentType(t);
+    const m = getEnParam(p, 'monthlyRent', 0, 1e9); if (m !== undefined) setMonthlyRent(m);
+    const d = getEnParam(p, 'deposit', 0, 1e12); if (d !== undefined) setDeposit(d);
+    const u = getEnBool(p, 'utilitySetup'); if (u !== undefined) setUtilitySetup(u);
+    const i = getEnBool(p, 'internet'); if (i !== undefined) setInternet(i);
+    const l = getEnBool(p, 'lockChange'); if (l !== undefined) setLockChange(l);
+    const f = getEnBool(p, 'furniture'); if (f !== undefined) setFurniture(f);
+    const v = getEnBool(p, 'movingService'); if (v !== undefined) setMovingService(v);
+  });
+
   function handleRentType(type: RentType) {
     setRentType(type);
     if (type === 'jeonse') {
@@ -60,54 +76,68 @@ export default function MoveInCostCalc() {
     return { agent, extras, totalExtras, totalMoveIn, firstMonthTotal };
   }, [deposit, monthlyRent, rentType, utilitySetup, internet, lockChange, furniture, movingService]);
 
-  const btnClass = (active: boolean) =>
-    `flex-1 py-2.5 rounded-xl border-[1.5px] font-semibold text-sm transition-all cursor-pointer ${
-      active
-        ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]'
-        : 'border-[var(--line)] hover:border-[var(--primary)] text-[#4E5968]'
-    }`;
-
   const toggleClass = (active: boolean) =>
-    `flex items-center justify-between w-full px-4 py-3 rounded-xl border-[1.5px] text-sm font-semibold cursor-pointer transition-all ${
+    `flex items-center justify-between gap-2 w-full px-4 py-3 rounded-xl border-[1.5px] text-sm font-semibold cursor-pointer transition-all ${
       active
         ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]'
         : 'border-[var(--line)] text-[#4E5968]'
     }`;
+
+  const summary = `${rentType === 'wolse' ? 'Wolse' : 'Jeonse'} · deposit ₩${fmt(deposit)}${rentType === 'wolse' ? ` + ₩${fmt(monthlyRent)}/mo` : ''} → total ₩${fmt(result.firstMonthTotal)}`;
+  useEnCalcSync('/en/move-in-cost', { rentType, monthlyRent, deposit, utilitySetup, internet, lockChange, furniture, movingService }, `Move-in total ₩${fmt(result.firstMonthTotal)}`);
 
   return (
     <>
       {/* Rent Type */}
       <Card>
         <SectionTitle num="1">Rent Type (계약 유형)</SectionTitle>
-        <div className="flex gap-2">
-          <button className={btnClass(rentType === 'wolse')} onClick={() => handleRentType('wolse')}>Wolse (월세)</button>
-          <button className={btnClass(rentType === 'jeonse')} onClick={() => handleRentType('jeonse')}>Jeonse (전세)</button>
-        </div>
+        <OptionChips<RentType>
+          columns={2}
+          value={rentType}
+          onChange={handleRentType}
+          options={[
+            { value: 'wolse', label: 'Wolse (월세)' },
+            { value: 'jeonse', label: 'Jeonse (전세)' },
+          ]}
+        />
       </Card>
 
-      {/* Deposit & Rent */}
       <Card>
         <SectionTitle num="2">Deposit & Rent (보증금 / 월세)</SectionTitle>
-        <label className="block text-xs font-bold text-[var(--sub)] mb-1">Deposit (보증금)</label>
-        <input
-          type="number"
+        <NumberField
+          className="mb-4"
+          label="Deposit (보증금)"
           value={deposit}
-          onChange={e => setDeposit(Math.max(0, Number(e.target.value)))}
-          className="w-full py-3 px-4 border-[1.5px] border-[var(--line)] rounded-xl text-sm font-semibold outline-none focus:border-[var(--primary)] mb-1"
+          onChange={setDeposit}
+          unit="₩"
+          thousand
+          min={0}
+          max={1e12}
+          presets={[
+            { label: '₩5M', value: 5_000_000 },
+            { label: '₩10M', value: 10_000_000 },
+            { label: '₩20M', value: 20_000_000 },
+            { label: '₩50M', value: 50_000_000 },
+            { label: '₩100M', value: 100_000_000 },
+          ]}
         />
-        <div className="text-xs text-[var(--sub)] mb-3">₩{fmt(deposit)}</div>
 
         {rentType === 'wolse' && (
-          <>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Monthly Rent (월세)</label>
-            <input
-              type="number"
-              value={monthlyRent}
-              onChange={e => setMonthlyRent(Math.max(0, Number(e.target.value)))}
-              className="w-full py-3 px-4 border-[1.5px] border-[var(--line)] rounded-xl text-sm font-semibold outline-none focus:border-[var(--primary)] mb-1"
-            />
-            <div className="text-xs text-[var(--sub)]">₩{fmt(monthlyRent)}</div>
-          </>
+          <NumberField
+            label="Monthly Rent (월세)"
+            value={monthlyRent}
+            onChange={setMonthlyRent}
+            unit="₩/mo"
+            thousand
+            min={0}
+            max={1e9}
+            presets={[
+              { label: '₩300K', value: 300_000 },
+              { label: '₩500K', value: 500_000 },
+              { label: '₩800K', value: 800_000 },
+              { label: '₩1M', value: 1_000_000 },
+            ]}
+          />
         )}
       </Card>
 
@@ -188,12 +218,14 @@ export default function MoveInCostCalc() {
                 <span className="font-bold">₩{fmt(result.extras.movingService)}</span>
               </div>
             )}
-            <div className="border-t border-[var(--line)] pt-2 flex justify-between font-bold">
+            <div className="flex justify-between gap-3 border-t border-[var(--line)] pt-2 font-bold">
               <span>Total</span>
               <span className="text-[var(--primary-dark)]">₩{fmt(result.firstMonthTotal)}</span>
             </div>
           </div>
         </div>
+        <RealityLine amount={result.firstMonthTotal} label="Move-in cost" labelEn="Move-in cost" />
+        <ResultShare title="Korea Move-in Cost Calculator" summary={summary} />
       </Card>
 
       {/* Guide */}

@@ -1,6 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
 
 type Category = 'numbers' | 'medical' | 'police' | 'lost-arc' | 'disaster' | 'embassies' | 'phrases';
@@ -42,26 +45,28 @@ const EMBASSIES = [
 export default function EmergencyGuide() {
   const [category, setCategory] = useState<Category>('numbers');
 
-  const tabClass = (active: boolean) =>
-    `px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-      active
-        ? 'bg-[var(--primary)] text-white'
-        : 'bg-[var(--bg)] text-[#4E5968] hover:bg-[var(--primary-weak)]'
-    }`;
+  useEnParams(p => {
+    const c = getEnStr(p, 'category');
+    if (c === 'numbers' || c === 'medical' || c === 'police' || c === 'lost-arc' || c === 'disaster' || c === 'embassies' || c === 'phrases') setCategory(c);
+  });
+
+  const CATEGORY_LABELS: Record<Category, string> = {
+    numbers: 'Emergency #', medical: 'Medical', police: 'Police', 'lost-arc': 'Lost ARC',
+    disaster: 'Disaster', embassies: 'Embassies', phrases: 'Phrases',
+  };
+  const summary = `Korea emergency numbers: 112 (police) · 119 (fire/ambulance) · 1345 (immigration) · 1588-0112 (English emergency) — viewing: ${CATEGORY_LABELS[category]}`;
+  useEnCalcSync('/en/emergency', { category }, `Emergency guide: ${CATEGORY_LABELS[category]}`);
 
   return (
     <>
-      {/* Category Tabs */}
       <Card>
-        <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
-          <button className={tabClass(category === 'numbers')} onClick={() => setCategory('numbers')}>Emergency #</button>
-          <button className={tabClass(category === 'medical')} onClick={() => setCategory('medical')}>Medical</button>
-          <button className={tabClass(category === 'police')} onClick={() => setCategory('police')}>Police</button>
-          <button className={tabClass(category === 'lost-arc')} onClick={() => setCategory('lost-arc')}>Lost ARC</button>
-          <button className={tabClass(category === 'disaster')} onClick={() => setCategory('disaster')}>Disaster</button>
-          <button className={tabClass(category === 'embassies')} onClick={() => setCategory('embassies')}>Embassies</button>
-          <button className={tabClass(category === 'phrases')} onClick={() => setCategory('phrases')}>Phrases</button>
-        </div>
+        <OptionChips<Category>
+          columns={3}
+          value={category}
+          onChange={setCategory}
+          options={(Object.keys(CATEGORY_LABELS) as Category[]).map(c => ({ value: c, label: CATEGORY_LABELS[c] }))}
+        />
+        <ResultShare title="Korea Emergency Numbers" summary={summary} />
       </Card>
 
       {/* Emergency Numbers */}

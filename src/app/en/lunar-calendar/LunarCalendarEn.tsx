@@ -2,6 +2,8 @@
 
 import { useState, useMemo } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import ResultShare from '@/components/ResultShare';
+import { useEnCalcSync } from '@/utils/enCalc';
 
 interface Holiday {
   name: string;
@@ -56,6 +58,12 @@ export default function LunarCalendarEn() {
     return holidays2026.find(h => new Date(h.solarDate + 'T00:00:00') >= today) || null;
   }, [today]);
 
+  const picked = selectedHoliday !== null ? holidays2026[selectedHoliday] : null;
+  const summary = picked
+    ? `${picked.name} (${picked.korean}) · ${picked.solarDate} · ${picked.daysOff} day${picked.daysOff > 1 ? 's' : ''} off`
+    : nextHoliday ? `Next holiday: ${nextHoliday.name} on ${nextHoliday.solarDate}` : '2026 Korean holidays';
+  useEnCalcSync('/en/lunar-calendar', { holiday: picked?.name ?? nextHoliday?.name ?? '' }, summary);
+
   return (
     <>
       {nextHoliday && (
@@ -66,6 +74,7 @@ export default function LunarCalendarEn() {
             <div className="text-[36px] font-extrabold text-[var(--primary)]">{getDday(nextHoliday.solarDate)}</div>
             <div className="text-sm text-[var(--sub)]">{new Date(nextHoliday.solarDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', weekday: 'long' })}</div>
           </div>
+          <ResultShare title="Korean Lunar Calendar 2026" summary={summary} />
         </Card>
       )}
 

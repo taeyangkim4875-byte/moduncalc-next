@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
+import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const won = (n: number) => '₩' + Math.round(n).toLocaleString();
 
@@ -50,8 +54,16 @@ export default function CostOfLivingCalc() {
   const [city, setCity] = useState<City>('seoul-central');
   const [lifestyle, setLifestyle] = useState<Lifestyle>('moderate');
 
+  useEnParams(p => {
+    const c = getEnStr(p, 'city'); if (c && c in CITY_LABELS) setCity(c as City);
+    const l = getEnStr(p, 'lifestyle'); if (l && l in LIFESTYLE_LABELS) setLifestyle(l as Lifestyle);
+  });
+
   const costs = COSTS[city][lifestyle];
   const total = costs.rent + costs.utilities + costs.food + costs.transport + costs.phone + costs.entertainment;
+
+  const summary = `${CITY_LABELS[city]} · ${LIFESTYLE_LABELS[lifestyle]} → ${won(total)}/month (~$${Math.round(total / 1380).toLocaleString()} USD)`;
+  useEnCalcSync('/en/cost-of-living', { city, lifestyle }, `Living cost ${won(total)}/month`);
 
   const items = [
     { label: 'Rent (studio/1BR wolse)', amount: costs.rent, color: '#3182F6' },
@@ -65,23 +77,21 @@ export default function CostOfLivingCalc() {
   return (
     <>
       <Card>
-        <SectionTitle num="1">City</SectionTitle>
-        <div className="grid grid-cols-2 gap-1.5 mb-4">
-          {(Object.keys(CITY_LABELS) as City[]).map(c => (
-            <button key={c} onClick={() => setCity(c)} className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${city === c ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-              {CITY_LABELS[c]}
-            </button>
-          ))}
-        </div>
-
-        <SectionTitle num="2">Lifestyle</SectionTitle>
-        <div className="grid grid-cols-3 gap-1.5">
-          {(Object.keys(LIFESTYLE_LABELS) as Lifestyle[]).map(l => (
-            <button key={l} onClick={() => setLifestyle(l)} className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${lifestyle === l ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-              {LIFESTYLE_LABELS[l]}
-            </button>
-          ))}
-        </div>
+        <OptionChips<City>
+          className="mb-4"
+          label="City"
+          columns={2}
+          value={city}
+          onChange={setCity}
+          options={(Object.keys(CITY_LABELS) as City[]).map(c => ({ value: c, label: CITY_LABELS[c] }))}
+        />
+        <OptionChips<Lifestyle>
+          label="Lifestyle"
+          columns={3}
+          value={lifestyle}
+          onChange={setLifestyle}
+          options={(Object.keys(LIFESTYLE_LABELS) as Lifestyle[]).map(l => ({ value: l, label: LIFESTYLE_LABELS[l] }))}
+        />
       </Card>
 
       <Card className="!p-6">
@@ -90,6 +100,8 @@ export default function CostOfLivingCalc() {
           <div className="text-[42px] font-extrabold text-[var(--primary-dark)] tracking-tight">{won(total)}</div>
           <div className="text-sm text-[var(--sub)] mt-1">~${Math.round(total / 1380).toLocaleString()} USD</div>
         </div>
+        <RealityLine amount={total} label="Monthly budget" labelEn="Monthly budget" />
+        <ResultShare title="Korea Cost of Living Calculator" summary={summary} />
       </Card>
 
       <Card>

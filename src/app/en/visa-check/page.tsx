@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import VisaCheckCalc from "./VisaCheckCalc";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Living in Korea" title="Korea Visa Checker" description="Answer a few questions to find the right Korean visa for you.">
+    <PageLayout eyebrow="Living in Korea" title="Korea Visa Checker" description="Answer a few questions to find the right Korean visa for you."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>Answer a few questions about your purpose, job, Korean level and stay length to find the likely Korean visa: <strong>E-2</strong> teaching, <strong>E-7</strong> professional, <strong>F-2</strong> residence, <strong>F-5</strong> permanent residency and more.</>}
+          rows={[
+            { label: "English teacher", value: "E-2" },
+            { label: "Professional / IT", value: "E-7" },
+            { label: "Long-term skilled resident", value: "F-2 (points)" },
+            { label: "Permanent residency", value: "F-5 (5+ years)" },
+          ]}
+          note="A guide only — the immigration office decides your final status."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Visa Checker" description="Interactive quiz to find the right Korean visa type based on your purpose, qualifications, and duration of stay." url="https://moduncalc.com/en/visa-check" />
+      <EnCalcNote route="/en/visa-check" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "What visa do I need to work in Korea?", a: "It depends on your job type. English teachers typically need an E-2 visa, IT/engineering professionals need an E-7 visa, and other skilled workers may qualify for E-7 or F-2 (points-based). As of 2026, E-7 visa holders must meet a minimum salary threshold set by the Ministry of Justice." },

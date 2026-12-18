@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
+import { getEnParam, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 function formatWon(n: number): string {
   if (n >= 100000000) return (n / 100000000).toFixed(1) + ' eok';
@@ -14,6 +18,13 @@ export default function CompoundCalcEn() {
   const [monthly, setMonthly] = useState(500000);
   const [rate, setRate] = useState(7);
   const [years, setYears] = useState(10);
+
+  useEnParams(p => {
+    const a = getEnParam(p, 'principal', 0, 1e12); if (a !== undefined) setPrincipal(a);
+    const b = getEnParam(p, 'monthly', 0, 1e9); if (b !== undefined) setMonthly(b);
+    const c = getEnParam(p, 'rate', 0, 100); if (c !== undefined) setRate(c);
+    const d = getEnParam(p, 'years', 0, 100); if (d !== undefined) setYears(d);
+  });
 
   const monthlyRate = (rate || 0) / 100 / 12;
   const totalMonths = (years || 0) * 12;
@@ -31,6 +42,9 @@ export default function CompoundCalcEn() {
 
   const profit = finalAmount - totalInvested;
   const ruleOf72 = (rate || 0) > 0 ? (72 / (rate || 1)).toFixed(1) : '-';
+
+  useEnCalcSync('/en/compound', { principal, monthly, rate, years }, `Final amount ${Math.round(finalAmount).toLocaleString()} KRW`);
+  const summary = `${Math.round(principal).toLocaleString()} + ${Math.round(monthly).toLocaleString()}/mo at ${rate}% for ${years} yrs → ${Math.round(finalAmount).toLocaleString()} KRW`;
 
   // Yearly table
   const yearlyData: { year: number; invested: number; balance: number }[] = [];
@@ -50,25 +64,13 @@ export default function CompoundCalcEn() {
     <>
       <Card>
         <SectionTitle num="1">Investment Details</SectionTitle>
-        <div className="grid grid-cols-2 gap-3 mb-3">
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Initial Amount (won)</label>
-            <input type="number" value={principal || ''} onChange={e => setPrincipal(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Monthly (won)</label>
-            <input type="number" value={monthly || ''} onChange={e => setMonthly(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
+        <div className="mb-4 grid grid-cols-1 gap-4 min-[380px]:grid-cols-2">
+          <NumberField label="Initial Amount" value={principal} onChange={setPrincipal} unit="₩" min={0} max={1e12} thousand presets={[{ label: '₩10M', value: 10_000_000 }, { label: '₩50M', value: 50_000_000 }, { label: '₩100M', value: 100_000_000 }]} />
+          <NumberField label="Monthly Contribution" value={monthly} onChange={setMonthly} unit="₩/mo" min={0} max={1e9} thousand presets={[{ label: '₩300K', value: 300_000 }, { label: '₩500K', value: 500_000 }, { label: '₩1M', value: 1_000_000 }]} />
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Annual Rate (%)</label>
-            <input type="number" step={0.1} value={rate || ''} onChange={e => setRate(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Years</label>
-            <input type="number" min={1} max={50} value={years || ''} onChange={e => setYears(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
+        <div className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2">
+          <NumberField label="Annual Rate" value={rate} onChange={setRate} unit="%" min={0} max={100} decimals={1} presets={[{ label: '3%', value: 3 }, { label: '5%', value: 5 }, { label: '7%', value: 7 }, { label: '10%', value: 10 }]} />
+          <NumberField label="Years" value={years} onChange={setYears} unit="yrs" min={0} max={100} presets={[{ label: '5y', value: 5 }, { label: '10y', value: 10 }, { label: '20y', value: 20 }]} />
         </div>
       </Card>
 
@@ -95,6 +97,8 @@ export default function CompoundCalcEn() {
           <div className="text-base font-extrabold text-[var(--primary-dark)]">Your money doubles in ~{ruleOf72} years</div>
           <div className="text-xs text-[var(--sub)]">at {rate || 0}% annual return</div>
         </div>
+        <RealityLine amount={profit} label="Interest earned" labelEn="Interest earned" />
+        <ResultShare title="Compound Interest Calculator" summary={summary} />
       </Card>
 
       {yearlyData.length > 0 && (

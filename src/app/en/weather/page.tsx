@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import WeatherGuide from "./WeatherGuide";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Living in Korea" title="Korea Weather & Seasons Guide" description="Monthly temperatures, rainfall, what to wear, and seasonal highlights — everything you need to plan for Korea's weather.">
+    <PageLayout eyebrow="Living in Korea" title="Korea Weather & Seasons Guide" description="Monthly temperatures, rainfall, what to wear, and seasonal highlights — everything you need to plan for Korea's weather."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>In <strong>December</strong>, Seoul averages a <strong>high of 2°C and low of −6°C</strong> — a heavy padded coat, thermals, gloves and a scarf are essential. Summer (July–August) is 29–30°C and very humid.</>}
+          rows={[
+            { label: "December", value: "2°C / −6°C" },
+            { label: "January", value: "−1°C / −9°C" },
+            { label: "April", value: "cherry blossom, 16°C / 6°C" },
+            { label: "July–August", value: "monsoon, 29–30°C / 22–23°C" },
+          ]}
+          note="Typical monthly averages for Seoul; Busan and Jeju are milder."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Weather & Seasons Guide" description="Interactive monthly weather reference for Korea with temperatures, rainfall, packing guide, and seasonal tips for foreigners." url="https://moduncalc.com/en/weather" />
+      <EnCalcNote route="/en/weather" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "What is the best time to visit Korea?", a: "The best times to visit Korea are spring (April-May) and autumn (September-November). April brings cherry blossoms (벚꽃) with pleasant temperatures of 10-20°C. October offers stunning autumn foliage (단풍) with comfortable 8-19°C weather. Avoid July-August unless you enjoy extreme heat and humidity (30-38°C), and late June through July is monsoon season (장마) with heavy rainfall. Winter (December-February) is very cold (-10 to 2°C) but great for skiing and holiday illuminations." },

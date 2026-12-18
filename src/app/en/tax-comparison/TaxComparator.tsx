@@ -2,63 +2,82 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
-import { compareTax, type ComparisonResult } from '@/utils/foreignerTax';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
+import { compareTax } from '@/utils/foreignerTax';
 import { MAN_SUFFIX_EN, eokFromMan, won, wonFromMan as wonMan } from '@/utils/krwEn';
+import { getEnParam, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
+
+const SALARY_PRESETS = [
+  { label: '₩40M', value: 4000 },
+  { label: '₩50M', value: 5000 },
+  { label: '₩60M', value: 6000 },
+  { label: '₩80M', value: 8000 },
+  { label: '₩100M', value: 10000 },
+  { label: '₩150M', value: 15000 },
+  { label: '₩200M', value: 20000 },
+];
 
 export default function TaxComparator() {
   const [salary, setSalary] = useState(5000);
   const [dependents, setDependents] = useState(1);
   const [nontax, setNontax] = useState(false);
-  const [result, setResult] = useState<ComparisonResult | null>(null);
 
-  const calculate = () => setResult(compareTax(salary || 0, dependents, nontax));
+  useEnParams(p => {
+    const s = getEnParam(p, 'salary', 0, 100000); if (s !== undefined) setSalary(s);
+    const d = getEnParam(p, 'dependents', 1, 10); if (d !== undefined) setDependents(Math.round(d));
+    const n = getEnBool(p, 'nontax'); if (n !== undefined) setNontax(n);
+  });
+
+  const result = compareTax(salary || 0, dependents, nontax);
+  const best = result.recommendation === 'flat' ? result.flat : result.progressive;
+  const summary = `Salary ${wonMan(salary)}/yr · ${dependents} ${dependents === 1 ? 'person' : 'people'} → ${result.recommendation === 'flat' ? 'Flat 19%' : 'Progressive'} saves ${won(Math.abs(result.savings))}/yr · take-home ${won(best.netMonthly)}/mo`;
+  useEnCalcSync('/en/tax-comparison', { salary, dependents, nontax }, `${result.recommendation === 'flat' ? 'Flat' : 'Progressive'} tax, net ${won(best.netMonthly)}/mo`);
 
   return (
     <>
       <Card>
         <SectionTitle num="1">Your Salary</SectionTitle>
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">
-            Annual Gross Salary
-            <span className="text-xs text-[var(--sub)] font-medium ml-1">
-              {wonMan(salary)} ({eokFromMan(salary)})
-            </span>
-          </label>
-          <div className="flex items-center gap-2.5">
-            <input
-              type="number"
-              value={salary}
-              onChange={e => setSalary(+e.target.value)}
-              className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"
-            />
-            <span className="text-sm font-bold text-[var(--sub)]">{MAN_SUFFIX_EN}</span>
-          </div>
-          <input type="range" min={2000} max={50000} step={100} value={salary} onChange={e => setSalary(+e.target.value)} className="w-full mt-3.5" />
-        </div>
+        <NumberField
+          className="mb-4"
+          label="Annual Gross Salary"
+          hint={`${wonMan(salary)} (${eokFromMan(salary)})`}
+          value={salary}
+          onChange={setSalary}
+          unit={MAN_SUFFIX_EN}
+          min={0}
+          max={100000}
+          thousand
+          presets={SALARY_PRESETS}
+          slider={{ min: 2000, max: 50000, step: 100, minLabel: '₩20M', maxLabel: '₩500M' }}
+        />
 
-        <div className="mb-4">
-          <label className="block text-sm font-bold mb-2">Dependents (including yourself)</label>
-          <select
-            value={dependents}
-            onChange={e => setDependents(+e.target.value)}
-            className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] bg-white"
-          >
-            {[1, 2, 3, 4, 5, 6, 7].map(n => (
-              <option key={n} value={n}>{n} {n === 1 ? '(yourself only)' : 'persons'}</option>
-            ))}
-          </select>
-        </div>
-
-        <label className="flex items-center gap-2 text-sm font-semibold mb-4">
-          <input type="checkbox" checked={nontax} onChange={e => setNontax(e.target.checked)} className="w-4 h-4 accent-[var(--primary)]" />
-          Non-taxable meal allowance (₩200,000/month)
-        </label>
+        <OptionChips<number>
+          className="mb-4"
+          label="Dependents (including yourself)"
+          value={dependents}
+          onChange={setDependents}
+          options={[1, 2, 3, 4, 5, 6, 7].map(n => ({ value: n, label: n === 1 ? '1 (you)' : `${n}` }))}
+        />
 
         <button
-          onClick={calculate}
-          className="w-full py-4 border-0 rounded-xl bg-[var(--primary)] text-white text-lg font-extrabold cursor-pointer shadow-[var(--shadow-h)] transition-all hover:bg-[var(--primary-dark)] active:scale-[.985]"
+          type="button"
+          role="switch"
+          aria-checked={nontax}
+          onClick={() => setNontax(v => !v)}
+          className={`flex w-full items-center justify-between gap-3 rounded-xl border-[1.5px] p-3.5 text-left transition-colors cursor-pointer ${
+            nontax ? 'border-[var(--primary)] bg-[var(--primary-weak)]' : 'border-[var(--line)] bg-white'
+          }`}
         >
-          Compare Tax Options
+          <span>
+            <span className="block text-sm font-bold text-[var(--ink)]">Non-taxable meal allowance</span>
+            <span className="mt-0.5 block text-xs font-medium text-[var(--sub)]">Up to ₩200,000 / month</span>
+          </span>
+          <span aria-hidden="true" className={`relative h-7 w-12 flex-none rounded-full transition-colors ${nontax ? 'bg-[var(--primary)]' : 'bg-[#D1D6DB]'}`}>
+            <span className={`absolute left-[3px] top-[3px] h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-transform ${nontax ? 'translate-x-5' : ''}`} />
+          </span>
         </button>
       </Card>
 
@@ -78,6 +97,8 @@ export default function TaxComparator() {
                 Break-even salary: {wonMan(result.breakEvenSalary)} ({eokFromMan(result.breakEvenSalary)})
               </div>
             </div>
+            <RealityLine amount={best.netMonthly} label="Monthly take-home" labelEn="Monthly take-home" />
+            <ResultShare title="Flat vs Progressive Tax Calculator" summary={summary} />
           </Card>
 
           {/* Side-by-side comparison */}
@@ -196,19 +217,6 @@ export default function TaxComparator() {
         </>
       )}
 
-      {!result && (
-        <Card>
-          <h2 className="text-base font-extrabold mb-3">📖 About This Calculator</h2>
-          <p className="text-sm text-[#4E5968] leading-relaxed mb-3">
-            Foreign workers in Korea can choose between a <b>flat 19% income tax rate</b> or the standard <b>progressive rates (6%–45%)</b>.
-            This calculator compares both options side by side so you can see exactly which one saves you more money.
-          </p>
-          <p className="text-sm text-[#4E5968] leading-relaxed">
-            Enter your annual gross salary above and click &quot;Compare Tax Options&quot; to get a detailed breakdown
-            including social insurance, income tax, local tax, and net take-home pay under both methods.
-          </p>
-        </Card>
-      )}
     </>
   );
 }

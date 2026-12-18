@@ -2,6 +2,9 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 type Usage = 'light' | 'moderate' | 'heavy';
 type Priority = 'price' | 'speed' | 'coverage';
@@ -47,6 +50,12 @@ export default function PhoneCostCalc() {
   const [priority, setPriority] = useState<Priority>('price');
   const [contract, setContract] = useState<Contract>('none');
 
+  useEnParams(p => {
+    const u = getEnStr(p, 'usage'); if (u === 'light' || u === 'moderate' || u === 'heavy') setUsage(u);
+    const pr = getEnStr(p, 'priority'); if (pr === 'price' || pr === 'speed' || pr === 'coverage') setPriority(pr);
+    const c = getEnStr(p, 'contract'); if (c === '1year' || c === '2year' || c === 'none') setContract(c);
+  });
+
   // Filter and sort plans
   const filtered = allPlans.filter(p => {
     if (usage === 'light') return p.data === '3GB' || (p.data === '10GB' && p.type === 'mvno');
@@ -70,6 +79,9 @@ export default function PhoneCostCalc() {
   const recommended = sorted[0];
 
   const contractDiscount = contract === '2year' ? 0.25 : contract === '1year' ? 0.15 : 0;
+  const bestMonthly = recommended ? Math.round(recommended.price * (1 - contractDiscount)) : 0;
+  const summary = recommended ? `${recommended.carrier} ${recommended.planName} → ${fmt(bestMonthly)}/month (${recommended.data})` : '';
+  useEnCalcSync('/en/phone-cost', { usage, priority, contract }, recommended ? `Phone plan: ${recommended.carrier} ${fmt(bestMonthly)}/mo` : '');
 
   const btnClass = (active: boolean) =>
     `flex-1 py-3 px-2 rounded-xl border-[1.5px] text-center cursor-pointer transition-all ${
@@ -81,53 +93,41 @@ export default function PhoneCostCalc() {
   return (
     <>
       <Card>
-        <SectionTitle num="1">How much data do you use?</SectionTitle>
-        <div className="grid grid-cols-3 gap-2 mb-4">
-          <button className={btnClass(usage === 'light')} onClick={() => setUsage('light')}>
-            <div className="text-sm font-bold">Light</div>
-            <div className="text-[10px] text-[var(--sub)]">~3GB</div>
-          </button>
-          <button className={btnClass(usage === 'moderate')} onClick={() => setUsage('moderate')}>
-            <div className="text-sm font-bold">Moderate</div>
-            <div className="text-[10px] text-[var(--sub)]">~10GB</div>
-          </button>
-          <button className={btnClass(usage === 'heavy')} onClick={() => setUsage('heavy')}>
-            <div className="text-sm font-bold">Heavy</div>
-            <div className="text-[10px] text-[var(--sub)]">Unlimited</div>
-          </button>
-        </div>
-
-        <SectionTitle num="2">What matters most?</SectionTitle>
-        <div className="grid grid-cols-3 gap-2 mb-4">
-          <button className={btnClass(priority === 'price')} onClick={() => setPriority('price')}>
-            <div className="text-sm font-bold">Price</div>
-            <div className="text-[10px] text-[var(--sub)]">Cheapest</div>
-          </button>
-          <button className={btnClass(priority === 'speed')} onClick={() => setPriority('speed')}>
-            <div className="text-sm font-bold">Speed</div>
-            <div className="text-[10px] text-[var(--sub)]">5G first</div>
-          </button>
-          <button className={btnClass(priority === 'coverage')} onClick={() => setPriority('coverage')}>
-            <div className="text-sm font-bold">Coverage</div>
-            <div className="text-[10px] text-[var(--sub)]">Reliability</div>
-          </button>
-        </div>
-
-        <SectionTitle num="3">Contract length?</SectionTitle>
-        <div className="grid grid-cols-3 gap-2">
-          <button className={btnClass(contract === '1year')} onClick={() => setContract('1year')}>
-            <div className="text-sm font-bold">1 Year</div>
-            <div className="text-[10px] text-[var(--sub)]">~15% off</div>
-          </button>
-          <button className={btnClass(contract === '2year')} onClick={() => setContract('2year')}>
-            <div className="text-sm font-bold">2 Years</div>
-            <div className="text-[10px] text-[var(--sub)]">~25% off</div>
-          </button>
-          <button className={btnClass(contract === 'none')} onClick={() => setContract('none')}>
-            <div className="text-sm font-bold">No Contract</div>
-            <div className="text-[10px] text-[var(--sub)]">MVNO only</div>
-          </button>
-        </div>
+        <OptionChips<Usage>
+          className="mb-4"
+          label="How much data do you use?"
+          columns={3}
+          value={usage}
+          onChange={setUsage}
+          options={[
+            { value: 'light', label: 'Light · ~3GB' },
+            { value: 'moderate', label: 'Moderate · ~10GB' },
+            { value: 'heavy', label: 'Heavy · Unlimited' },
+          ]}
+        />
+        <OptionChips<Priority>
+          className="mb-4"
+          label="What matters most?"
+          columns={3}
+          value={priority}
+          onChange={setPriority}
+          options={[
+            { value: 'price', label: 'Price' },
+            { value: 'speed', label: 'Speed (5G)' },
+            { value: 'coverage', label: 'Coverage' },
+          ]}
+        />
+        <OptionChips<Contract>
+          label="Contract length?"
+          columns={3}
+          value={contract}
+          onChange={setContract}
+          options={[
+            { value: '1year', label: '1 Year · ~15% off' },
+            { value: '2year', label: '2 Years · ~25% off' },
+            { value: 'none', label: 'No Contract' },
+          ]}
+        />
       </Card>
 
       {/* Recommended */}
@@ -161,8 +161,9 @@ export default function PhoneCostCalc() {
             </div>
           </div>
           {recommended.note && (
-            <div className="text-xs text-[var(--primary)] font-semibold mt-2">{recommended.note}</div>
+            <div className="mt-2 text-xs font-semibold text-[var(--primary)]">{recommended.note}</div>
           )}
+          <ResultShare title="Korea Phone Plan Finder" summary={summary} />
         </Card>
       )}
 

@@ -2,16 +2,29 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 type InputMode = 'quantity' | 'investment';
 
 export default function CryptoCalcEn() {
   const [inputMode, setInputMode] = useState<InputMode>('investment');
-  const [buyPrice, setBuyPrice] = useState('');
-  const [currentPrice, setCurrentPrice] = useState('');
-  const [quantity, setQuantity] = useState('');
-  const [investment, setInvestment] = useState('');
+  const [buyPrice, setBuyPrice] = useState('50000000');
+  const [currentPrice, setCurrentPrice] = useState('55000000');
+  const [quantity, setQuantity] = useState('0.02');
+  const [investment, setInvestment] = useState('1000000');
   const [feeRate, setFeeRate] = useState('0.05');
+
+  useEnParams(p => {
+    const m = getEnStr(p, 'inputMode'); if (m === 'quantity' || m === 'investment') setInputMode(m);
+    const a = getEnParam(p, 'buyPrice', 0, 1e12); if (a !== undefined) setBuyPrice(String(a));
+    const b = getEnParam(p, 'currentPrice', 0, 1e12); if (b !== undefined) setCurrentPrice(String(b));
+    const c = getEnParam(p, 'quantity', 0, 1e9); if (c !== undefined) setQuantity(String(c));
+    const d = getEnParam(p, 'investment', 0, 1e12); if (d !== undefined) setInvestment(String(d));
+    const e = getEnParam(p, 'feeRate', 0, 10); if (e !== undefined) setFeeRate(String(e));
+  });
 
   const buy = +buyPrice || 0;
   const current = +currentPrice || 0;
@@ -33,99 +46,34 @@ export default function CryptoCalcEn() {
 
   const isProfit = netPL >= 0;
 
+  useEnCalcSync('/en/crypto', { inputMode, buyPrice: buy, currentPrice: current, quantity, investment, feeRate: fee }, buy > 0 && current > 0 ? `Net P&L ${Math.round(netPL).toLocaleString()} KRW (${netReturnRate.toFixed(2)}%)` : '');
+  const summary = `Buy ${buy.toLocaleString()} → now ${current.toLocaleString()} · ${qty.toFixed(4)} units → net ${Math.round(netPL).toLocaleString()} KRW (${netReturnRate.toFixed(2)}%)`;
+
   return (
     <>
-      {/* Input Mode */}
       <Card className="!p-3">
-        <div className="flex gap-1">
-          <button
-            onClick={() => setInputMode('investment')}
-            className={`flex-1 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${inputMode === 'investment' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-          >
-            By Investment
-          </button>
-          <button
-            onClick={() => setInputMode('quantity')}
-            className={`flex-1 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${inputMode === 'quantity' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-          >
-            By Quantity
-          </button>
-        </div>
+        <OptionChips<InputMode>
+          columns={2}
+          value={inputMode}
+          onChange={setInputMode}
+          options={[
+            { value: 'investment', label: 'By Investment' },
+            { value: 'quantity', label: 'By Quantity' },
+          ]}
+        />
       </Card>
 
-      {/* Input */}
       <Card>
         <SectionTitle num="1">Trade Details</SectionTitle>
-        <div className="flex flex-col gap-3">
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">Buy Price (per unit)</label>
-            <input
-              type="number"
-              inputMode="numeric"
-              value={buyPrice}
-              onChange={e => setBuyPrice(e.target.value)}
-              placeholder="e.g. 50000000"
-              className="w-full py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums"
-            />
-          </div>
+        <div className="flex flex-col gap-4">
+          <NumberField label="Buy Price (per unit)" value={buy} onChange={v => setBuyPrice(String(v))} unit="₩" thousand min={0} max={1e12} placeholder="e.g. 50000000" presets={[{ label: '₩1M', value: 1_000_000 }, { label: '₩50M', value: 50_000_000 }, { label: '₩100M', value: 100_000_000 }]} />
           {inputMode === 'quantity' ? (
-            <div>
-              <label className="text-xs font-bold text-[var(--sub)] block mb-1">Quantity</label>
-              <input
-                type="number"
-                inputMode="decimal"
-                value={quantity}
-                onChange={e => setQuantity(e.target.value)}
-                placeholder="e.g. 0.5"
-                className="w-full py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums"
-              />
-            </div>
+            <NumberField label="Quantity" value={+quantity || 0} onChange={v => setQuantity(String(v))} unit="units" decimals={4} min={0} max={1e9} placeholder="e.g. 0.5" presets={[{ label: '0.01', value: 0.01 }, { label: '0.05', value: 0.05 }, { label: '0.1', value: 0.1 }]} />
           ) : (
-            <div>
-              <label className="text-xs font-bold text-[var(--sub)] block mb-1">Total Investment</label>
-              <input
-                type="number"
-                inputMode="numeric"
-                value={investment}
-                onChange={e => setInvestment(e.target.value)}
-                placeholder="e.g. 1000000"
-                className="w-full py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums"
-              />
-            </div>
+            <NumberField label="Total Investment" value={+investment || 0} onChange={v => setInvestment(String(v))} unit="₩" thousand min={0} max={1e12} placeholder="e.g. 1000000" presets={[{ label: '₩500K', value: 500_000 }, { label: '₩1M', value: 1_000_000 }, { label: '₩5M', value: 5_000_000 }, { label: '₩10M', value: 10_000_000 }]} />
           )}
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">Current Price (per unit)</label>
-            <input
-              type="number"
-              inputMode="numeric"
-              value={currentPrice}
-              onChange={e => setCurrentPrice(e.target.value)}
-              placeholder="e.g. 55000000"
-              className="w-full py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums"
-            />
-          </div>
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">Fee Rate (%)</label>
-            <div className="flex gap-2">
-              {['0.01', '0.04', '0.05', '0.1'].map(f => (
-                <button
-                  key={f}
-                  onClick={() => setFeeRate(f)}
-                  className={`flex-1 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${feeRate === f ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-                >
-                  {f}%
-                </button>
-              ))}
-            </div>
-            <input
-              type="number"
-              inputMode="decimal"
-              value={feeRate}
-              onChange={e => setFeeRate(e.target.value)}
-              className="w-full mt-2 py-2 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-sm font-bold outline-none focus:border-[var(--primary)] tabular-nums"
-              placeholder="Custom rate"
-            />
-          </div>
+          <NumberField label="Current Price (per unit)" value={current} onChange={v => setCurrentPrice(String(v))} unit="₩" thousand min={0} max={1e12} placeholder="e.g. 55000000" presets={[{ label: '₩50M', value: 50_000_000 }, { label: '₩60M', value: 60_000_000 }, { label: '₩100M', value: 100_000_000 }]} />
+          <NumberField label="Fee Rate" value={fee} onChange={v => setFeeRate(String(v))} unit="%" decimals={3} min={0} max={10} presets={[{ label: '0.01%', value: 0.01 }, { label: '0.04%', value: 0.04 }, { label: '0.05%', value: 0.05 }, { label: '0.1%', value: 0.1 }]} />
         </div>
       </Card>
 
@@ -149,12 +97,13 @@ export default function CryptoCalcEn() {
             { label: 'Gross P&L', value: `${grossPL >= 0 ? '+' : ''}${Math.round(grossPL).toLocaleString()}` },
             { label: 'Total Fees', value: `-${Math.round(totalFee).toLocaleString()}` },
           ].map(item => (
-            <div key={item.label} className="flex justify-between items-center bg-[var(--bg)] rounded-xl px-3 py-2.5">
+            <div key={item.label} className="flex items-center justify-between gap-3 rounded-xl bg-[var(--bg)] px-3 py-2.5">
               <span className="text-[13px] font-semibold">{item.label}</span>
               <span className="text-[13px] font-bold tabular-nums">{item.value}</span>
             </div>
           ))}
         </div>
+        <ResultShare title="Crypto Profit Calculator" summary={summary} />
       </Card>
 
       {/* Korean Exchange Fees */}

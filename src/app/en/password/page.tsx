@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import PasswordGenEn from "./PasswordGenEn";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Tools" title="Password Generator" description="Generate secure random passwords instantly.">
+    <PageLayout eyebrow="Tools" title="Password Generator" description="Generate secure random passwords instantly."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>Generates a <strong>16-character</strong> random password with upper/lowercase letters, numbers and symbols — about <strong>104 bits of entropy</strong> (Very Strong), created entirely in your browser.</>}
+          rows={[
+            { label: "Length", value: "16 characters (up to 64)" },
+            { label: "Character pool", value: "89 symbols" },
+            { label: "Entropy", value: "~104 bits" },
+            { label: "Generated", value: "locally with crypto.getRandomValues" },
+          ]}
+          note="Nothing is sent to a server. Use a unique password for every account."
+        />
+      }
+    >
       <CalculatorJsonLd name="Password Generator" description="Generate secure random passwords with customizable length and character types." url="https://moduncalc.com/en/password" />
+      <EnCalcNote route="/en/password" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "How long should my password be?", a: "A strong password should be at least 12-16 characters long. Each additional character exponentially increases the time needed to crack it. For high-security accounts, use 20+ characters." },

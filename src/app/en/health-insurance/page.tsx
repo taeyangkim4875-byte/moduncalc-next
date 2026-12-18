@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
 import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
@@ -13,7 +14,21 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Healthcare" title="Health Insurance Calculator" description="Estimate your monthly NHI premium as a foreigner in Korea.">
+    <PageLayout eyebrow="Healthcare" title="Health Insurance Calculator" description="Estimate your monthly NHI premium as a foreigner in Korea."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>An employee earning <strong>₩3M a month</strong> pays about <strong>₩122,021 per month</strong> for health insurance plus long-term care — the employer pays the same amount on top.</>}
+          rows={[
+            { label: "Health insurance", value: "3.595% of monthly wage" },
+            { label: "Long-term care", value: "13.14% of health premium" },
+            { label: "Employee share at ₩3M/mo", value: "~₩122,021" },
+            { label: "Self-employed", value: "full 7.19% + LTC, min ~₩142,810" },
+          ]}
+          note="Foreign residents staying 6+ months must enrol in NHI; employees are enrolled automatically by their employer."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Health Insurance Calculator" description="Calculate monthly National Health Insurance premium for foreigners in Korea." url="https://moduncalc.com/en/health-insurance" />
       <EnCalcNote route="/en/health-insurance" />
 

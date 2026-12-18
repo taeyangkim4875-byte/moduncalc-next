@@ -2,7 +2,10 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
 import Link from 'next/link';
+import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const won = (n: number) => '₩' + Math.round(n).toLocaleString();
 
@@ -126,26 +129,32 @@ export default function SalaryNegotiationCalc() {
   const data = DATA[industry];
   const range = data.ranges[experience];
 
+  useEnParams(p => {
+    const i = getEnStr(p, 'industry'); if (i && i in DATA) setIndustry(i as Industry);
+    const e = getEnStr(p, 'experience'); if (e && e in EXP_LABELS) setExperience(e as Experience);
+  });
+
+  const summary = `${data.label} · ${EXP_LABELS[experience]} → median ${won(range.median * 10000)}/mo (${won(range.median * 120000)}/yr)`;
+  useEnCalcSync('/en/salary-negotiation', { industry, experience }, `${data.label} ${EXP_LABELS[experience]}: median ${won(range.median * 10000)}/mo`);
+
   return (
     <>
       <Card>
-        <SectionTitle num="1">Industry</SectionTitle>
-        <div className="grid grid-cols-2 gap-1.5 mb-4">
-          {(Object.keys(DATA) as Industry[]).map(ind => (
-            <button key={ind} onClick={() => setIndustry(ind)} className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${industry === ind ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-              {DATA[ind].label}
-            </button>
-          ))}
-        </div>
-
-        <SectionTitle num="2">Experience Level</SectionTitle>
-        <div className="grid grid-cols-3 gap-1.5">
-          {(Object.keys(EXP_LABELS) as Experience[]).map(exp => (
-            <button key={exp} onClick={() => setExperience(exp)} className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${experience === exp ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-              {EXP_LABELS[exp]}
-            </button>
-          ))}
-        </div>
+        <OptionChips<Industry>
+          className="mb-4"
+          label="Industry"
+          columns={2}
+          value={industry}
+          onChange={setIndustry}
+          options={(Object.keys(DATA) as Industry[]).map(ind => ({ value: ind, label: DATA[ind].label }))}
+        />
+        <OptionChips<Experience>
+          label="Experience Level"
+          columns={3}
+          value={experience}
+          onChange={setExperience}
+          options={(Object.keys(EXP_LABELS) as Experience[]).map(exp => ({ value: exp, label: EXP_LABELS[exp] }))}
+        />
       </Card>
 
       <Card>
@@ -189,9 +198,10 @@ export default function SalaryNegotiationCalc() {
           </ul>
         </div>
 
-        <div className="p-3 bg-[var(--bg)] rounded-xl">
-          <p className="text-sm text-[#4E5968] leading-relaxed">{data.notes}</p>
+        <div className="rounded-xl bg-[var(--bg)] p-3">
+          <p className="text-sm leading-relaxed text-[#4E5968]">{data.notes}</p>
         </div>
+        <ResultShare title="Korea Salary Guide" summary={summary} />
       </Card>
 
       <Card>

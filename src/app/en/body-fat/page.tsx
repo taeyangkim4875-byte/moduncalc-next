@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import BodyFatCalcEn from "./BodyFatCalcEn";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Health" title="Body Fat Calculator" description="Estimate your body fat percentage using the US Navy formula.">
+    <PageLayout eyebrow="Health" title="Body Fat Calculator" description="Estimate your body fat percentage using the US Navy formula."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>For a <strong>175 cm man</strong> with an <strong>85 cm waist</strong> and <strong>38 cm neck</strong>, body fat is about <strong>16.9%</strong> — in the Fitness range for men.</>}
+          rows={[
+            { label: "Men Fitness", value: "14–17%" },
+            { label: "Men Average", value: "18–24%" },
+            { label: "Women Fitness", value: "21–24%" },
+            { label: "Method", value: "US Navy tape formula" },
+          ]}
+          note="Measure waist at navel level and neck just below the Adam's apple; keep the tape snug and level."
+        />
+      }
+    >
       <CalculatorJsonLd name="Body Fat Calculator" description="Calculate body fat percentage using the US Navy method with height, waist, and neck measurements." url="https://moduncalc.com/en/body-fat" />
+      <EnCalcNote route="/en/body-fat" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "How accurate is the US Navy body fat formula?", a: "The US Navy method is accurate within 1-3% for most people when measurements are taken correctly. It is more reliable than BMI alone because it accounts for body composition rather than just weight and height." },

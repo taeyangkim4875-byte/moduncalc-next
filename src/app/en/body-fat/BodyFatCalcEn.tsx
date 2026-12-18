@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 export default function BodyFatCalcEn() {
   const [gender, setGender] = useState<'male' | 'female'>('male');
@@ -9,6 +13,14 @@ export default function BodyFatCalcEn() {
   const [waist, setWaist] = useState(85);
   const [neck, setNeck] = useState(38);
   const [hip, setHip] = useState(95);
+
+  useEnParams(p => {
+    const g = getEnStr(p, 'gender'); if (g === 'male' || g === 'female') setGender(g);
+    const a = getEnParam(p, 'height', 0, 300); if (a !== undefined) setHeight(a);
+    const b = getEnParam(p, 'waist', 0, 300); if (b !== undefined) setWaist(b);
+    const c = getEnParam(p, 'neck', 0, 300); if (c !== undefined) setNeck(c);
+    const d = getEnParam(p, 'hip', 0, 300); if (d !== undefined) setHip(d);
+  });
 
   const h = height || 0;
   const w = waist || 0;
@@ -45,46 +57,29 @@ export default function BodyFatCalcEn() {
 
   const category = getCategory(bodyFat, gender);
 
+  useEnCalcSync('/en/body-fat', { gender, height, waist, neck, hip }, `Body fat ${bodyFat.toFixed(1)}%`);
+  const summary = `${gender} · ${height}cm · waist ${waist} · neck ${neck}${gender === 'female' ? ` · hip ${hip}` : ''} → ${bodyFat.toFixed(1)}% (${category.label})`;
+
   return (
     <>
       <Card>
         <SectionTitle num="1">Gender</SectionTitle>
-        <div className="grid grid-cols-2 gap-2 mb-4">
-          <button
-            onClick={() => setGender('male')}
-            className={`py-3 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${gender === 'male' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`}
-          >
-            Male
-          </button>
-          <button
-            onClick={() => setGender('female')}
-            className={`py-3 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${gender === 'female' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`}
-          >
-            Female
-          </button>
-        </div>
+        <OptionChips<'male' | 'female'>
+          columns={2}
+          value={gender}
+          onChange={setGender}
+          options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]}
+        />
       </Card>
 
       <Card>
         <SectionTitle num="2">Measurements (cm)</SectionTitle>
-        <div className="flex flex-col gap-3">
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Height</label>
-            <input type="number" value={height || ''} onChange={e => setHeight(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Waist circumference (at navel level)</label>
-            <input type="number" value={waist || ''} onChange={e => setWaist(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Neck circumference (below Adam&apos;s apple)</label>
-            <input type="number" value={neck || ''} onChange={e => setNeck(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
+        <div className="flex flex-col gap-4">
+          <NumberField label="Height" value={height} onChange={setHeight} unit="cm" min={0} max={300} presets={[{ label: '160', value: 160 }, { label: '175', value: 175 }, { label: '185', value: 185 }]} />
+          <NumberField label="Waist circumference (at navel level)" value={waist} onChange={setWaist} unit="cm" min={0} max={300} presets={[{ label: '75', value: 75 }, { label: '85', value: 85 }, { label: '95', value: 95 }]} />
+          <NumberField label="Neck circumference (below Adam’s apple)" value={neck} onChange={setNeck} unit="cm" min={0} max={300} decimals={1} presets={[{ label: '35', value: 35 }, { label: '38', value: 38 }, { label: '42', value: 42 }]} />
           {gender === 'female' && (
-            <div>
-              <label className="block text-xs font-bold text-[var(--sub)] mb-1">Hip circumference (widest point)</label>
-              <input type="number" value={hip || ''} onChange={e => setHip(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-            </div>
+            <NumberField label="Hip circumference (widest point)" value={hip} onChange={setHip} unit="cm" min={0} max={300} decimals={1} presets={[{ label: '90', value: 90 }, { label: '95', value: 95 }, { label: '100', value: 100 }]} />
           )}
         </div>
       </Card>
@@ -103,8 +98,10 @@ export default function BodyFatCalcEn() {
           </div>
         </div>
 
-        <div className="mt-4 bg-[var(--bg)] rounded-xl p-4">
-          <div className="text-xs font-bold text-[var(--sub)] mb-2 uppercase">Body Fat Categories ({gender === 'male' ? 'Men' : 'Women'})</div>
+        <ResultShare title="Body Fat Calculator" summary={summary} />
+
+        <div className="mt-4 rounded-xl bg-[var(--bg)] p-4">
+          <div className="mb-2 text-xs font-bold uppercase text-[var(--sub)]">Body Fat Categories ({gender === 'male' ? 'Men' : 'Women'})</div>
           <div className="text-sm flex flex-col gap-1">
             {gender === 'male' ? (
               <>

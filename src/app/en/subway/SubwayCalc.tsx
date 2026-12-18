@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const commonRoutes = [
   { from: 'Seoul Station', to: 'Gangnam', km: 13, line: 'Line 4 + Line 2' },
@@ -27,78 +31,100 @@ function calcFare(distKm: number, isTmoney: boolean): number {
   return baseFare + extra;
 }
 
+const DIST_PRESETS = [
+  { label: '7 km', value: 7 },
+  { label: '10 km', value: 10 },
+  { label: '16 km', value: 16 },
+  { label: '30 km', value: 30 },
+  { label: '58 km', value: 58 },
+];
+
 export default function SubwayCalc() {
   const [distance, setDistance] = useState(10);
   const [isTmoney, setIsTmoney] = useState(true);
+
+  useEnParams(p => {
+    const d = getEnParam(p, 'distance', 0, 200); if (d !== undefined) setDistance(d);
+    const t = getEnBool(p, 'isTmoney'); if (t !== undefined) setIsTmoney(t);
+  });
 
   const dist = distance || 0;
   const fare = calcFare(dist, isTmoney);
   const travelMin = Math.round(dist * 2.5);
   const approxStations = Math.max(1, Math.round(dist / 1.5));
 
+  useEnCalcSync('/en/subway', { distance, isTmoney }, `Subway fare ${fare.toLocaleString()} KRW (${dist} km)`);
+  const summary = `${dist} km · ${isTmoney ? 'T-money' : 'Single ticket'} → ${fare.toLocaleString()} KRW · ~${travelMin} min`;
+
   return (
     <>
       <Card>
         <SectionTitle num="1">Distance &amp; Card Type</SectionTitle>
-        <div className="mb-4">
-          <label className="block text-xs font-bold text-[var(--sub)] mb-1">Distance (km)</label>
-          <input
-            type="number"
-            min={1}
-            max={60}
-            value={distance}
-            onChange={e => setDistance(+e.target.value)}
-            className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center"
-          />
-        </div>
-        <div className="mb-2">
-          <label className="block text-xs font-bold text-[var(--sub)] mb-1">Card Type</label>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={() => setIsTmoney(true)}
-              className={`py-3 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${isTmoney ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}
-            >
-              T-money Card
-            </button>
-            <button
-              onClick={() => setIsTmoney(false)}
-              className={`py-3 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${!isTmoney ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}
-            >
-              Single Ticket
-            </button>
-          </div>
-        </div>
+        <NumberField
+          className="mb-4"
+          label="Distance"
+          hint={`~${travelMin} min · ~${approxStations} stations`}
+          value={distance}
+          onChange={setDistance}
+          unit="km"
+          min={0}
+          max={200}
+          presets={DIST_PRESETS}
+        />
+        <OptionChips<string>
+          label="Card Type"
+          columns={2}
+          value={isTmoney ? 'tmoney' : 'single'}
+          onChange={v => setIsTmoney(v === 'tmoney')}
+          options={[
+            { value: 'tmoney', label: 'T-money Card' },
+            { value: 'single', label: 'Single Ticket' },
+          ]}
+        />
       </Card>
 
       <Card className="!p-6">
-        <div className="grid grid-cols-3 gap-3">
-          <div className="bg-[var(--bg)] rounded-xl p-4 text-center">
-            <div className="text-[10px] text-[var(--sub)] font-bold uppercase">Fare</div>
-            <div className="text-[28px] font-extrabold text-[var(--primary-dark)]">{fare.toLocaleString()}</div>
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="rounded-xl bg-[var(--bg)] p-3 text-center">
+            <div className="text-[10px] font-bold uppercase text-[var(--sub)]">Fare</div>
+            <div className="text-[24px] font-extrabold text-[var(--primary-dark)] tabular-nums sm:text-[28px]">{fare.toLocaleString()}</div>
             <div className="text-xs text-[var(--sub)]">KRW</div>
           </div>
-          <div className="bg-[var(--bg)] rounded-xl p-4 text-center">
-            <div className="text-[10px] text-[var(--sub)] font-bold uppercase">Travel Time</div>
-            <div className="text-[28px] font-extrabold text-[var(--primary-dark)]">~{travelMin}</div>
+          <div className="rounded-xl bg-[var(--bg)] p-3 text-center">
+            <div className="text-[10px] font-bold uppercase text-[var(--sub)]">Travel Time</div>
+            <div className="text-[24px] font-extrabold text-[var(--primary-dark)] tabular-nums sm:text-[28px]">~{travelMin}</div>
             <div className="text-xs text-[var(--sub)]">minutes</div>
           </div>
-          <div className="bg-[var(--bg)] rounded-xl p-4 text-center">
-            <div className="text-[10px] text-[var(--sub)] font-bold uppercase">Stations</div>
-            <div className="text-[28px] font-extrabold text-[var(--primary-dark)]">~{approxStations}</div>
+          <div className="rounded-xl bg-[var(--bg)] p-3 text-center">
+            <div className="text-[10px] font-bold uppercase text-[var(--sub)]">Stations</div>
+            <div className="text-[24px] font-extrabold text-[var(--primary-dark)] tabular-nums sm:text-[28px]">~{approxStations}</div>
             <div className="text-xs text-[var(--sub)]">approx.</div>
           </div>
         </div>
         {!isTmoney && (
-          <p className="text-xs text-[var(--sub)] mt-3 text-center">Single ticket includes a refundable deposit of 500 KRW.</p>
+          <p className="mt-3 text-center text-xs text-[var(--sub)]">Single ticket includes a refundable deposit of 500 KRW.</p>
         )}
+        <ResultShare title="Seoul Subway Fare Calculator" summary={summary} />
       </Card>
 
       <Card>
         <SectionTitle num="2">Common Routes &amp; Fares</SectionTitle>
+        <div className="mb-2 flex flex-wrap gap-1.5">
+          {commonRoutes.slice(0, 5).map(r => (
+            <button
+              key={`${r.from}-${r.to}`}
+              type="button"
+              onClick={() => setDistance(r.km)}
+              className="min-h-[40px] cursor-pointer rounded-xl border-[1.5px] border-[var(--line)] bg-white px-2.5 text-[11.5px] font-bold text-[var(--sub)] transition-all hover:border-[var(--primary)] hover:text-[var(--primary-dark)]"
+            >
+              {r.from} → {r.to}
+            </button>
+          ))}
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-[10px] text-[var(--sub)] uppercase">
+              <tr className="text-left text-[10px] uppercase text-[var(--sub)]">
                 <th className="pb-2">Route</th>
                 <th className="pb-2 text-center">km</th>
                 <th className="pb-2 text-right">T-money</th>
@@ -107,9 +133,9 @@ export default function SubwayCalc() {
             <tbody>
               {commonRoutes.map((r, i) => (
                 <tr key={i} className="border-t border-[var(--line)]">
-                  <td className="py-2 font-bold text-xs">{r.from} &rarr; {r.to}</td>
+                  <td className="py-2 text-xs font-bold">{r.from} &rarr; {r.to}</td>
                   <td className="py-2 text-center text-xs text-[var(--sub)]">{r.km}</td>
-                  <td className="py-2 text-right text-xs font-bold">{calcFare(r.km, true).toLocaleString()}</td>
+                  <td className="py-2 text-right text-xs font-bold tabular-nums">{calcFare(r.km, true).toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>
@@ -118,8 +144,8 @@ export default function SubwayCalc() {
       </Card>
 
       <Card>
-        <h2 className="text-base font-extrabold mb-3">Guide: Using Seoul Metro</h2>
-        <div className="text-sm text-[#4E5968] leading-relaxed flex flex-col gap-3">
+        <h2 className="mb-3 text-base font-extrabold">Guide: Using Seoul Metro</h2>
+        <div className="flex flex-col gap-3 text-sm leading-relaxed text-[#4E5968]">
           <p><b>T-money Card (티머니)</b>: A rechargeable transit card available at every convenience store (GS25, CU, 7-Eleven) for 2,500 KRW. It saves 100 KRW per ride compared to single tickets and works on buses too. You can refund the remaining balance at convenience stores when leaving Korea.</p>
           <p><b>Free transfers</b>: When you tap your T-money card, transfers between subway and bus are free within 30 minutes of tapping off. You can transfer up to 4 times on a single fare. This makes T-money essential for cost-effective travel.</p>
           <p><b>Last train times</b>: Most lines run from approximately 5:30 AM to midnight. Last trains typically depart terminal stations around 11:00-11:30 PM. On Friday and Saturday nights, some lines extend service by about 1 hour. Always check the Kakao Metro or Naver Map app for exact times.</p>

@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const TRIMESTER_MILESTONES = [
   { week: 4, label: 'Implantation complete' },
@@ -22,6 +24,12 @@ export default function DueDateCalcEn() {
   const [lmpMonth, setLmpMonth] = useState(today.getMonth() + 1);
   const [lmpDay, setLmpDay] = useState(today.getDate());
 
+  useEnParams(p => {
+    const y = getEnParam(p, 'year', 1900, 2100); if (y !== undefined) setLmpYear(Math.round(y));
+    const m = getEnParam(p, 'month', 1, 12); if (m !== undefined) setLmpMonth(Math.round(m));
+    const d = getEnParam(p, 'day', 1, 31); if (d !== undefined) setLmpDay(Math.round(d));
+  });
+
   const lmp = new Date(lmpYear, (lmpMonth || 1) - 1, lmpDay || 1);
   const dueDate = new Date(lmp.getTime() + 280 * 24 * 60 * 60 * 1000);
 
@@ -36,6 +44,16 @@ export default function DueDateCalcEn() {
 
   const formatDate = (d: Date) =>
     `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+
+  const summary = `LMP ${formatDate(lmp)} → due ${formatDate(dueDate)} · week ${currentWeek}+${currentDay} · trimester ${trimester}`;
+  useEnCalcSync('/en/due-date', { year: lmpYear, month: lmpMonth, day: lmpDay }, `Due date ${formatDate(dueDate)} (week ${currentWeek})`);
+
+  const setWeeksAgo = (weeks: number) => {
+    const d = new Date(today.getTime() - weeks * 7 * 24 * 60 * 60 * 1000);
+    setLmpYear(d.getFullYear());
+    setLmpMonth(d.getMonth() + 1);
+    setLmpDay(d.getDate());
+  };
 
   return (
     <>
@@ -57,7 +75,19 @@ export default function DueDateCalcEn() {
             <input type="number" min={1} max={31} value={lmpDay || ''} onChange={e => setLmpDay(+e.target.value || 1)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
           </div>
         </div>
-        <p className="text-[11px] text-[var(--sub)] mt-1">Enter the first day of your last menstrual period (마지막 생리 시작일)</p>
+        <p className="mt-1 text-[11px] text-[var(--sub)]">Enter the first day of your last menstrual period (마지막 생리 시작일)</p>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {[4, 8, 12, 20, 28].map(w => (
+            <button
+              key={w}
+              type="button"
+              onClick={() => setWeeksAgo(w)}
+              className="min-h-[40px] cursor-pointer rounded-xl border-[1.5px] border-[var(--line)] bg-white px-2.5 text-[12px] font-bold text-[var(--sub)] transition-all hover:border-[var(--primary)] hover:text-[var(--primary-dark)]"
+            >
+              {w} weeks ago
+            </button>
+          ))}
+        </div>
       </Card>
 
       <Card className="!p-6">
@@ -89,6 +119,7 @@ export default function DueDateCalcEn() {
             <div className="h-full bg-[var(--primary)] rounded-full transition-all" style={{ width: `${progressPercent}%` }} />
           </div>
         </div>
+        <ResultShare title="Due Date Calculator" summary={summary} />
       </Card>
 
       <Card>

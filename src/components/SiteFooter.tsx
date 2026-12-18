@@ -131,7 +131,8 @@ export default function SiteFooter() {
 
   return (
     <footer className="mt-8 pt-6 border-t border-[var(--line)] text-center text-xs text-[var(--sub)]">
-      <SeriesNav />
+      {/* 영문 페이지에는 한국어 자매 사이트 안내를 내보내지 않는다(한국어 문자열 누출 방지) */}
+      {!isEn && <SeriesNav />}
       <nav className="mb-3 flex flex-wrap justify-center gap-x-3 gap-y-0">
         {links.map(l => (
           <Link key={l.href} href={l.href} className="inline-flex min-h-[36px] items-center px-1 text-[var(--sub)] no-underline hover:text-[var(--ink)]">

@@ -2,6 +2,9 @@
 
 import { useState, useMemo } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 interface Holiday {
   name: string;
@@ -31,6 +34,10 @@ const HOLIDAYS_2026: Holiday[] = [
 export default function PublicHolidayCalc() {
   const [filter, setFilter] = useState<'all' | 'upcoming'>('all');
 
+  useEnParams(p => {
+    const f = getEnStr(p, 'filter'); if (f === 'all' || f === 'upcoming') setFilter(f);
+  });
+
   const today = useMemo(() => {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -54,6 +61,9 @@ export default function PublicHolidayCalc() {
   const isPast = (h: Holiday) => h.endDate < today;
   const isCurrent = (h: Holiday) => h.startDate <= today && h.endDate >= today;
 
+  const summary = nextHoliday ? `Next Korean public holiday: ${nextHoliday.name} (${nextHoliday.dates}) · D-${daysUntilNext}` : '2026 Korean public holidays';
+  useEnCalcSync('/en/public-holiday', { filter }, nextHoliday ? `Next holiday ${nextHoliday.name} D-${daysUntilNext}` : '');
+
   return (
     <>
       {nextHoliday && (
@@ -65,22 +75,25 @@ export default function PublicHolidayCalc() {
             {daysUntilNext === 0 ? (
               <div className="inline-block px-3 py-1.5 bg-[var(--primary)] text-white text-sm font-bold rounded-full">Today!</div>
             ) : (
-              <div className="inline-block px-3 py-1.5 bg-[var(--primary-weak)] text-[var(--primary)] text-sm font-bold rounded-full">D-{daysUntilNext}</div>
+              <div className="inline-block rounded-full bg-[var(--primary-weak)] px-3 py-1.5 text-sm font-bold text-[var(--primary)]">D-{daysUntilNext}</div>
             )}
           </div>
+          <ResultShare title="Korean Public Holidays 2026" summary={summary} />
         </Card>
       )}
 
       <Card>
         <SectionTitle num="📅">2026 Korean Public Holidays</SectionTitle>
-        <div className="grid grid-cols-2 gap-1.5 mb-4">
-          <button onClick={() => setFilter('all')} className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${filter === 'all' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-            All holidays ({HOLIDAYS_2026.length})
-          </button>
-          <button onClick={() => setFilter('upcoming')} className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${filter === 'upcoming' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-            Upcoming only
-          </button>
-        </div>
+        <OptionChips<'all' | 'upcoming'>
+          className="mb-4"
+          columns={2}
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { value: 'all', label: `All holidays (${HOLIDAYS_2026.length})` },
+            { value: 'upcoming', label: 'Upcoming only' },
+          ]}
+        />
 
         <div className="space-y-2">
           {displayHolidays.map((h, i) => (

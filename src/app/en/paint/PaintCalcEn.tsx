@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 export default function PaintCalcEn() {
   const [roomWidth, setRoomWidth] = useState(3.3);
@@ -11,6 +15,16 @@ export default function PaintCalcEn() {
   const [windows, setWindows] = useState(1);
   const [coats, setCoats] = useState(2);
   const [mode, setMode] = useState<'paint' | 'wallpaper'>('paint');
+
+  useEnParams(p => {
+    const a = getEnParam(p, 'roomWidth', 0, 100); if (a !== undefined) setRoomWidth(a);
+    const b = getEnParam(p, 'roomLength', 0, 100); if (b !== undefined) setRoomLength(b);
+    const c = getEnParam(p, 'roomHeight', 0, 20); if (c !== undefined) setRoomHeight(c);
+    const d = getEnParam(p, 'doors', 0, 50); if (d !== undefined) setDoors(d);
+    const e = getEnParam(p, 'windows', 0, 50); if (e !== undefined) setWindows(e);
+    const f = getEnParam(p, 'coats', 1, 5); if (f !== undefined) setCoats(f);
+    const m = getEnStr(p, 'mode'); if (m === 'paint' || m === 'wallpaper') setMode(m);
+  });
 
   const w = roomWidth || 0;
   const l = roomLength || 0;
@@ -43,70 +57,54 @@ export default function PaintCalcEn() {
 
   const pyeong = (w * l / 3.305785).toFixed(1);
 
+  const summary = mode === 'paint'
+    ? `${w}×${l}×${h}m · ${c} coat${c > 1 ? 's' : ''} → ${litersNeeded.toFixed(1)} L (${paintCans18L} × 18L cans)`
+    : `${w}×${l}×${h}m · walls ${netWallArea.toFixed(1)}㎡ → ${wallpaperRolls} rolls`;
+  useEnCalcSync('/en/paint', { roomWidth, roomLength, roomHeight, doors, windows, coats, mode }, mode === 'paint' ? `Paint ${litersNeeded.toFixed(1)} L` : `Wallpaper ${wallpaperRolls} rolls`);
+
   return (
     <>
       <Card>
         <SectionTitle num="1">Type</SectionTitle>
-        <div className="grid grid-cols-2 gap-2 mb-4">
-          <button
-            onClick={() => setMode('paint')}
-            className={`py-3 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${mode === 'paint' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`}
-          >
-            Paint (페인트)
-          </button>
-          <button
-            onClick={() => setMode('wallpaper')}
-            className={`py-3 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${mode === 'wallpaper' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`}
-          >
-            Wallpaper (도배)
-          </button>
-        </div>
+        <OptionChips<'paint' | 'wallpaper'>
+          columns={2}
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: 'paint', label: 'Paint (페인트)' },
+            { value: 'wallpaper', label: 'Wallpaper (도배)' },
+          ]}
+        />
       </Card>
 
       <Card>
         <SectionTitle num="2">Room Dimensions</SectionTitle>
-        <div className="flex flex-col gap-3">
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label className="block text-xs font-bold text-[var(--sub)] mb-1">Width (m)</label>
-              <input type="number" step="0.1" value={roomWidth || ''} onChange={e => setRoomWidth(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-[var(--sub)] mb-1">Length (m)</label>
-              <input type="number" step="0.1" value={roomLength || ''} onChange={e => setRoomLength(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-            </div>
+        <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-2 gap-3">
+            <NumberField label="Width" value={roomWidth} onChange={setRoomWidth} unit="m" decimals={1} min={0} max={100} presets={[{ label: '3.3', value: 3.3 }, { label: '4', value: 4 }, { label: '5', value: 5 }]} />
+            <NumberField label="Length" value={roomLength} onChange={setRoomLength} unit="m" decimals={1} min={0} max={100} presets={[{ label: '4', value: 4 }, { label: '5', value: 5 }, { label: '6', value: 6 }]} />
           </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Ceiling Height (m)</label>
-            <input type="number" step="0.1" value={roomHeight || ''} onChange={e => setRoomHeight(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label className="block text-xs font-bold text-[var(--sub)] mb-1">Doors</label>
-              <input type="number" min={0} value={doors || ''} onChange={e => setDoors(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-[var(--sub)] mb-1">Windows</label>
-              <input type="number" min={0} value={windows || ''} onChange={e => setWindows(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-            </div>
+          <NumberField label="Ceiling Height" value={roomHeight} onChange={setRoomHeight} unit="m" decimals={1} min={0} max={20} presets={[{ label: '2.3', value: 2.3 }, { label: '2.4', value: 2.4 }, { label: '2.7', value: 2.7 }]} />
+          <div className="grid grid-cols-2 gap-3">
+            <NumberField label="Doors" value={doors} onChange={setDoors} unit="" min={0} max={50} presets={[{ label: '0', value: 0 }, { label: '1', value: 1 }, { label: '2', value: 2 }]} />
+            <NumberField label="Windows" value={windows} onChange={setWindows} unit="" min={0} max={50} presets={[{ label: '0', value: 0 }, { label: '1', value: 1 }, { label: '2', value: 2 }]} />
           </div>
           {mode === 'paint' && (
-            <div>
-              <label className="block text-xs font-bold text-[var(--sub)] mb-1">Number of Coats</label>
-              <select value={coats} onChange={e => setCoats(+e.target.value)} className="w-full py-3 px-2 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] bg-white text-center">
-                <option value={1}>1 coat</option>
-                <option value={2}>2 coats (recommended)</option>
-                <option value={3}>3 coats</option>
-              </select>
-            </div>
+            <OptionChips<number>
+              label="Number of Coats"
+              columns={3}
+              value={coats}
+              onChange={setCoats}
+              options={[{ value: 1, label: '1 coat' }, { value: 2, label: '2 coats' }, { value: 3, label: '3 coats' }]}
+            />
           )}
         </div>
       </Card>
 
       <Card className="!p-6">
-        <div className="grid grid-cols-2 gap-3 mb-3">
-          <div className="bg-[var(--bg)] rounded-xl p-4 text-center">
-            <div className="text-[10px] text-[var(--sub)] font-bold uppercase">Room Size</div>
+        <div className="mb-3 grid grid-cols-2 gap-3">
+          <div className="rounded-xl bg-[var(--bg)] p-4 text-center">
+            <div className="text-[10px] font-bold uppercase text-[var(--sub)]">Room Size</div>
             <div className="text-[28px] font-extrabold text-[var(--primary-dark)]">{(w * l).toFixed(1)}</div>
             <div className="text-xs text-[var(--sub)]">sq m ({pyeong} pyeong/평)</div>
           </div>
@@ -152,10 +150,11 @@ export default function PaintCalcEn() {
                 <span>Wallpaper (실크벽지)</span>
                 <span className="font-bold">~{wallpaperCost.toLocaleString()} won</span>
               </div>
-              <div className="text-xs text-[var(--sub)] mt-1">* Installation labor not included. Professional 도배 typically costs 150,000-300,000 won per room.</div>
+              <div className="mt-1 text-xs text-[var(--sub)]">* Installation labor not included. Professional 도배 typically costs 150,000-300,000 won per room.</div>
             </div>
           </>
         )}
+        <ResultShare title="Paint & Wallpaper Calculator" summary={summary} />
       </Card>
 
       <Card>

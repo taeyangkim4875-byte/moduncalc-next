@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import ResultShare from '@/components/ResultShare';
+import { useEnHistoryOnly } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
 import ShareButtons from '@/components/ShareButtons';
 import {
@@ -141,6 +143,9 @@ export default function F2PointsCalc() {
   const period = stayPeriod(score.total);
   const progress = Math.min(100, (score.total / PASS_MARK) * 100);
 
+  useEnHistoryOnly('/en/f2-visa-points', { answers: JSON.stringify(answers), bonuses: bonuses.join(',') }, started ? `F-2-7 score ${score.total} / ${eligible ? `eligible · ${period}` : `need ${PASS_MARK - score.total} more`}` : '');
+  const summary = `F-2-7 score ${score.total} points · ${eligible ? `eligible (${period})` : `not yet (needs ${PASS_MARK})`} · age/edu/lang/income ${score.common}`;
+
   const toggle = (list: string[], set: (v: string[]) => void, id: string) =>
     set(list.includes(id) ? list.filter(x => x !== id) : [...list, id]);
 
@@ -242,13 +247,16 @@ export default function F2PointsCalc() {
           </div>
         </div>
         {started && (
-          <button
-            type="button"
-            onClick={reset}
-            className="mt-4 w-full min-h-12 cursor-pointer rounded-xl border-[1.5px] border-[var(--line)] bg-white p-4 text-sm font-bold text-[var(--sub)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
-          >
-            {UI.reset}
-          </button>
+          <>
+            <ResultShare title="F-2-7 Visa Points Calculator" summary={summary} />
+            <button
+              type="button"
+              onClick={reset}
+              className="mt-4 min-h-12 w-full cursor-pointer rounded-xl border-[1.5px] border-[var(--line)] bg-white p-4 text-sm font-bold text-[var(--sub)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+            >
+              {UI.reset}
+            </button>
+          </>
         )}
       </Card>
 

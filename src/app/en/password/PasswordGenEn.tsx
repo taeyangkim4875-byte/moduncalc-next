@@ -1,6 +1,9 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
+import NumberField from '@/components/NumberField';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
 
 export default function PasswordGenEn() {
@@ -12,6 +15,14 @@ export default function PasswordGenEn() {
   const [password, setPassword] = useState('');
   const [copied, setCopied] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
+
+  useEnParams(p => {
+    const l = getEnParam(p, 'length', 4, 64); if (l !== undefined) setLength(Math.round(l));
+    const u = getEnBool(p, 'upper'); if (u !== undefined) setUpper(u);
+    const lo = getEnBool(p, 'lower'); if (lo !== undefined) setLower(lo);
+    const n = getEnBool(p, 'numbers'); if (n !== undefined) setNumbers(n);
+    const s = getEnBool(p, 'symbols'); if (s !== undefined) setSymbols(s);
+  });
 
   const generate = useCallback(() => {
     let chars = '';
@@ -66,29 +77,40 @@ export default function PasswordGenEn() {
   if (poolSize === 0) poolSize = 26;
   const entropy = Math.round((length || 0) * Math.log2(poolSize));
 
+  useEffect(() => { generate(); }, [generate]);
+
+  const summary = `${length}-char password · ${[upper && 'A-Z', lower && 'a-z', numbers && '0-9', symbols && 'symbols'].filter(Boolean).join(' + ')} · ~${entropy} bits entropy`;
+  useEnCalcSync('/en/password', { length, upper, lower, numbers, symbols }, `Password generator: ${length} chars, ~${entropy} bits`);
 
   return (
     <>
       <Card>
         <SectionTitle num="1">Settings</SectionTitle>
-        <div className="mb-4">
-          <label className="block text-xs font-bold text-[var(--sub)] mb-1">Length: {length}</label>
-          <input type="range" min={4} max={64} value={length} onChange={e => setLength(+e.target.value || 8)} className="w-full accent-[var(--primary)]" />
-          <div className="flex justify-between text-[10px] text-[var(--sub)]"><span>4</span><span>64</span></div>
-        </div>
-        <div className="grid grid-cols-2 gap-2 mb-4">
+        <NumberField
+          className="mb-4"
+          label="Password Length"
+          hint={`${length} characters · ~${entropy} bits entropy`}
+          value={length}
+          onChange={setLength}
+          unit="chars"
+          min={4}
+          max={64}
+          presets={[{ label: '8', value: 8 }, { label: '12', value: 12 }, { label: '16', value: 16 }, { label: '24', value: 24 }, { label: '32', value: 32 }]}
+          slider={{ min: 4, max: 64, step: 1, minLabel: '4', maxLabel: '64' }}
+        />
+        <div className="mb-4 grid grid-cols-2 gap-2">
           {[
             { label: 'Uppercase (A-Z)', checked: upper, set: setUpper },
             { label: 'Lowercase (a-z)', checked: lower, set: setLower },
             { label: 'Numbers (0-9)', checked: numbers, set: setNumbers },
             { label: 'Symbols (!@#$)', checked: symbols, set: setSymbols },
           ].map(opt => (
-            <button key={opt.label} onClick={() => opt.set(!opt.checked)} className={`py-2.5 px-3 rounded-xl text-xs font-bold border-[1.5px] transition-colors ${opt.checked ? 'bg-[var(--primary-weak)] border-[var(--primary)] text-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`}>
+            <button key={opt.label} type="button" onClick={() => opt.set(!opt.checked)} className={`min-h-[44px] cursor-pointer rounded-xl border-[1.5px] px-3 text-xs font-bold transition-colors ${opt.checked ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`}>
               {opt.checked ? '✓ ' : ''}{opt.label}
             </button>
           ))}
         </div>
-        <button onClick={generate} className="w-full py-3 rounded-xl text-base font-bold bg-[var(--primary)] text-white hover:opacity-90 transition-opacity">
+        <button type="button" onClick={generate} className="min-h-[48px] w-full cursor-pointer rounded-xl border-0 bg-[var(--primary)] text-base font-bold text-white transition-opacity hover:opacity-90">
           Generate Password
         </button>
       </Card>
@@ -108,6 +130,9 @@ export default function PasswordGenEn() {
             </button>
           </div>
           <div className="grid grid-cols-2 gap-2">
+            <div className="col-span-2">
+              <ResultShare title="Password Generator" summary={summary} />
+            </div>
             <div className="bg-[var(--bg)] rounded-xl p-3 text-center">
               <div className="text-[10px] text-[var(--sub)] font-bold uppercase">Strength</div>
               <div className={`text-lg font-extrabold ${strength.color}`}>{strength.label}</div>

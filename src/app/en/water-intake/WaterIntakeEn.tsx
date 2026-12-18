@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 type Activity = 'sedentary' | 'normal' | 'active' | 'athlete';
 type Season = 'normal' | 'summer';
@@ -21,9 +25,15 @@ const ACTIVITY_MULTIPLIER: Record<Activity, number> = {
 };
 
 export default function WaterIntakeEn() {
-  const [weight, setWeight] = useState('');
+  const [weight, setWeight] = useState('70');
   const [activity, setActivity] = useState<Activity>('normal');
   const [season, setSeason] = useState<Season>('normal');
+
+  useEnParams(p => {
+    const w = getEnParam(p, 'weight', 0, 500); if (w !== undefined) setWeight(String(w));
+    const a = getEnStr(p, 'activity'); if (a === 'sedentary' || a === 'normal' || a === 'active' || a === 'athlete') setActivity(a);
+    const s = getEnStr(p, 'season'); if (s === 'normal' || s === 'summer') setSeason(s);
+  });
 
   const weightNum = +weight || 0;
   const baseML = weightNum * 30;
@@ -32,54 +42,43 @@ export default function WaterIntakeEn() {
   const cups = Math.ceil(totalML / 250);
   const oz = Math.round(totalML * 0.033814 * 10) / 10;
 
+  useEnCalcSync('/en/water-intake', { weight: weightNum, activity, season }, `${totalML.toLocaleString()} ml/day`);
+  const summary = `${weightNum}kg · ${ACTIVITY_LABELS[activity]}${season === 'summer' ? ' · summer' : ''} → ${totalML.toLocaleString()} ml (${cups} cups)`;
+
   return (
     <>
       {/* Input */}
       <Card>
         <SectionTitle num="1">Your Information</SectionTitle>
-        <div className="flex flex-col gap-3">
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">Weight (kg)</label>
-            <input
-              type="number"
-              inputMode="decimal"
-              value={weight}
-              onChange={e => setWeight(e.target.value)}
-              placeholder="e.g. 70"
-              className="w-full py-2.5 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-lg font-bold outline-none focus:border-[var(--primary)] tabular-nums"
-            />
-          </div>
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">Activity Level</label>
-            <div className="grid grid-cols-4 gap-1.5">
-              {(['sedentary', 'normal', 'active', 'athlete'] as const).map(a => (
-                <button
-                  key={a}
-                  onClick={() => setActivity(a)}
-                  className={`py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${activity === a ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-                >
-                  {ACTIVITY_LABELS[a]}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <label className="text-xs font-bold text-[var(--sub)] block mb-1">Season</label>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setSeason('normal')}
-                className={`flex-1 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${season === 'normal' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-              >
-                Spring/Fall/Winter
-              </button>
-              <button
-                onClick={() => setSeason('summer')}
-                className={`flex-1 py-2 rounded-xl text-xs font-bold border-[1.5px] transition-all cursor-pointer ${season === 'summer' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] text-[var(--sub)] bg-white'}`}
-              >
-                Summer (+500ml)
-              </button>
-            </div>
-          </div>
+        <div className="flex flex-col gap-4">
+          <NumberField
+            label="Weight"
+            value={weightNum}
+            onChange={v => setWeight(String(v))}
+            unit="kg"
+            decimals={1}
+            min={0}
+            max={500}
+            placeholder="e.g. 70"
+            presets={[{ label: '55kg', value: 55 }, { label: '70kg', value: 70 }, { label: '85kg', value: 85 }, { label: '100kg', value: 100 }]}
+          />
+          <OptionChips<Activity>
+            label="Activity Level"
+            columns={2}
+            value={activity}
+            onChange={setActivity}
+            options={(['sedentary', 'normal', 'active', 'athlete'] as const).map(a => ({ value: a, label: ACTIVITY_LABELS[a] }))}
+          />
+          <OptionChips<Season>
+            label="Season"
+            columns={2}
+            value={season}
+            onChange={setSeason}
+            options={[
+              { value: 'normal', label: 'Spring/Fall/Winter' },
+              { value: 'summer', label: 'Summer (+500ml)' },
+            ]}
+          />
         </div>
       </Card>
 
@@ -108,6 +107,7 @@ export default function WaterIntakeEn() {
             <div className="text-[9px] text-[var(--sub)] font-bold">fl oz</div>
           </div>
         </div>
+        <ResultShare title="Water Intake Calculator" summary={summary} />
       </Card>
 
       {/* Hydration Schedule */}

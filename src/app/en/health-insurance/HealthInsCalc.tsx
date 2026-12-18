@@ -2,13 +2,31 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import RealityLine from '@/components/RealityLine';
 import { HI_RATE, LTC_RATE } from '@/utils/tax';
 
-import { MAN_SUFFIX_EN_MONTHLY, won } from '@/utils/krwEn';
+import { MAN_SUFFIX_EN_MONTHLY, won, wonFromMan } from '@/utils/krwEn';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
+
+const SALARY_PRESETS = [
+  { label: '₩2.5M', value: 250 },
+  { label: '₩3M', value: 300 },
+  { label: '₩4M', value: 400 },
+  { label: '₩5M', value: 500 },
+  { label: '₩6.59M', value: 659 },
+];
 
 export default function HealthInsCalc() {
   const [type, setType] = useState<'employee' | 'self'>('employee');
   const [salary, setSalary] = useState(300); // 만원/월
+
+  useEnParams(p => {
+    const t = getEnStr(p, 'type'); if (t === 'employee' || t === 'self') setType(t);
+    const s = getEnParam(p, 'salary', 0, 100000); if (s !== undefined) setSalary(s);
+  });
 
   // Employee: 50% split with employer
   const empHI = (salary || 0) * 10000 * HI_RATE;
@@ -23,36 +41,48 @@ export default function HealthInsCalc() {
 
   const premium = type === 'employee' ? empTotal : selfTotal;
 
+  useEnCalcSync('/en/health-insurance', { type, salary }, `NHI premium ${won(premium)}/mo`);
+  const summary = `${type === 'employee' ? 'Employee' : 'Self-employed'} · ${wonFromMan(salary)}/mo → ${won(premium)}/month`;
+
   return (
     <>
       <Card>
-        <div className="flex gap-2 mb-4">
-          <button onClick={() => setType('employee')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] cursor-pointer transition-colors ${type === 'employee' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-            Employee
-          </button>
-          <button onClick={() => setType('self')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] cursor-pointer transition-colors ${type === 'self' ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-            Self-employed / Other
-          </button>
-        </div>
+        <OptionChips<'employee' | 'self'>
+          className="mb-4"
+          columns={2}
+          value={type}
+          onChange={setType}
+          options={[
+            { value: 'employee', label: 'Employee' },
+            { value: 'self', label: 'Self-employed / Other' },
+          ]}
+        />
 
         <SectionTitle num="1">Monthly Income</SectionTitle>
-        <div className="flex items-center gap-2.5 mb-2">
-          <input type="number" value={salary || ''} onChange={e => setSalary(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
-          <span className="text-sm font-bold text-[var(--sub)]">{MAN_SUFFIX_EN_MONTHLY}</span>
-        </div>
-        {type === 'self' && (
-          <div className="text-[11px] text-[var(--sub)] mt-1 mb-2">Self-employed foreigners have a minimum monthly premium of ~₩142,810</div>
-        )}
+        <NumberField
+          className="mb-0"
+          label="Monthly Income"
+          hint={`${wonFromMan(salary)} / mo`}
+          value={salary}
+          onChange={setSalary}
+          unit={MAN_SUFFIX_EN_MONTHLY}
+          min={0}
+          max={100000}
+          presets={SALARY_PRESETS}
+          note={type === 'self' ? 'Self-employed foreigners have a minimum monthly premium of ~₩142,810.' : undefined}
+        />
       </Card>
 
       <Card className="!p-6">
         <div className="text-center">
-          <div className="text-xs font-bold text-[var(--sub)] mb-1">Your Monthly Premium</div>
-          <div className="text-[42px] font-extrabold text-[var(--primary-dark)] tracking-tight">{won(premium)}</div>
-          <div className="text-sm text-[var(--sub)] mt-1">
+          <div className="mb-1 text-xs font-bold text-[var(--sub)]">Your Monthly Premium</div>
+          <div className="text-[38px] font-extrabold tracking-tight text-[var(--primary-dark)] tabular-nums">{won(premium)}</div>
+          <div className="mt-1 text-sm text-[var(--sub)]">
             {type === 'employee' ? 'Your share (employer pays the same)' : 'Total (you pay full amount)'}
           </div>
+          <RealityLine amount={premium} label="Monthly premium" labelEn="Monthly premium" />
         </div>
+        <ResultShare title="Korea Health Insurance Calculator" summary={summary} />
       </Card>
 
       <Card>

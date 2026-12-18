@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import ResultShare from '@/components/ResultShare';
+import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const DAY_NAMES_KR = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 const DAY_NAMES_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -35,6 +37,11 @@ export default function DateConverter() {
   const [dateStr, setDateStr] = useState(`${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`);
   const [arrivalStr, setArrivalStr] = useState('');
 
+  useEnParams(p => {
+    const d = getEnStr(p, 'date'); if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) setDateStr(d);
+    const a = getEnStr(p, 'arrival'); if (a && /^\d{4}-\d{2}-\d{2}$/.test(a)) setArrivalStr(a);
+  });
+
   const date = new Date(dateStr + 'T00:00:00');
   const isValid = !isNaN(date.getTime());
 
@@ -64,6 +71,15 @@ export default function DateConverter() {
   const todayStr = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
   const nextHoliday = HOLIDAYS_2026.find(h => h.date >= todayStr);
 
+  const summary = isValid ? `${isoFormat} → ${koreanFormat} · ${usFormat} · ${zodiac} year` : '';
+  useEnCalcSync('/en/date-converter', { date: dateStr, arrival: arrivalStr }, isValid ? `Korean date ${koreanFormat}` : '');
+  const DATE_PRESETS = [
+    { label: 'Today', value: todayStr },
+    { label: 'Seollal 2026', value: '2026-02-18' },
+    { label: 'Chuseok 2026', value: '2026-09-25' },
+    { label: 'Christmas 2026', value: '2026-12-25' },
+  ];
+
   return (
     <>
       <Card>
@@ -72,8 +88,25 @@ export default function DateConverter() {
           type="date"
           value={dateStr}
           onChange={e => setDateStr(e.target.value)}
-          className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center"
+          className="w-full rounded-xl border-[1.5px] border-[var(--line)] px-3 py-3 text-base font-bold text-[var(--ink)] outline-none focus:border-[var(--primary)]"
         />
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {DATE_PRESETS.map(d => (
+            <button
+              key={d.label}
+              type="button"
+              onClick={() => setDateStr(d.value)}
+              aria-pressed={dateStr === d.value}
+              className={`min-h-[40px] cursor-pointer rounded-xl border-[1.5px] px-2.5 text-[12px] font-bold transition-all ${
+                dateStr === d.value
+                  ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
+                  : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'
+              }`}
+            >
+              {d.label}
+            </button>
+          ))}
+        </div>
       </Card>
 
       <Card className="!p-6">
@@ -101,6 +134,7 @@ export default function DateConverter() {
             <div className="text-xs text-[var(--sub)]">{isValid ? `${zodiacKr}띠` : ''}</div>
           </div>
         </div>
+        <ResultShare title="Korean Date Converter" summary={summary} />
       </Card>
 
       <Card>

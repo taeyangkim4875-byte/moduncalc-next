@@ -1,7 +1,9 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { trackShareClick } from '@/utils/analytics';
+import { isEnPath } from '@/utils/locale';
 
 interface ResultShareProps {
   /** 계산기 이름 — GA 이벤트와 요약 앞머리에 쓴다 */
@@ -40,8 +42,11 @@ async function copyText(text: string): Promise<void> {
  * 결과 카드 바로 아래에 붙는 복사 두 개.
  * - 결과 링크: 지금 입력값이 담긴 주소만 복사 (열면 같은 결과가 다시 나온다)
  * - 한 줄 요약: 입력값과 결과, 주소를 한 줄로 복사 (카톡에 붙여넣으면 그대로 읽힌다)
+ *
+ * /en 페이지에서는 같은 버튼을 영문 라벨로 보여 준다.
  */
 export default function ResultShare({ title, summary, className = '' }: ResultShareProps) {
+  const isEn = isEnPath(usePathname());
   const [copied, setCopied] = useState<'link' | 'summary' | null>(null);
 
   const markCopied = useCallback((kind: 'link' | 'summary') => {
@@ -62,7 +67,7 @@ export default function ResultShare({ title, summary, className = '' }: ResultSh
   }, [markCopied, summary, title]);
 
   const buttonBase =
-    'flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border-[1.5px] bg-white text-[13px] font-bold cursor-pointer transition-all active:scale-[.97]';
+    'flex items-center justify-center gap-1.5 min-h-[44px] py-2.5 px-2 rounded-xl border-[1.5px] bg-white text-[13px] font-bold cursor-pointer transition-all active:scale-[.97]';
 
   return (
     <div className={`mt-3 ${className}`}>
@@ -76,7 +81,7 @@ export default function ResultShare({ title, summary, className = '' }: ResultSh
               : 'border-[var(--line)] text-[var(--ink)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
           }`}
         >
-          {copied === 'link' ? '✓ 복사했어요' : '🔗 결과 링크 복사'}
+          {copied === 'link' ? (isEn ? '✓ Copied' : '✓ 복사했어요') : isEn ? '🔗 Copy result link' : '🔗 결과 링크 복사'}
         </button>
         <button
           type="button"
@@ -87,14 +92,16 @@ export default function ResultShare({ title, summary, className = '' }: ResultSh
               : 'border-[var(--line)] text-[var(--ink)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
           }`}
         >
-          {copied === 'summary' ? '✓ 복사했어요' : '📋 한 줄 요약 복사'}
+          {copied === 'summary' ? (isEn ? '✓ Copied' : '✓ 복사했어요') : isEn ? '📋 Copy one-line summary' : '📋 한 줄 요약 복사'}
         </button>
       </div>
       <p className="m-0 mt-1.5 px-1 text-[11px] leading-relaxed text-[var(--sub)]">
-        카톡에 붙여넣으면 입력값까지 그대로 전달돼요.
+        {isEn
+          ? 'Paste it into a chat — the link reopens with your exact inputs.'
+          : '카톡에 붙여넣으면 입력값까지 그대로 전달돼요.'}
       </p>
       <span aria-live="polite" className="sr-only">
-        {copied ? '클립보드에 복사했습니다.' : ''}
+        {copied ? (isEn ? 'Copied to clipboard.' : '클립보드에 복사했습니다.') : ''}
       </span>
     </div>
   );

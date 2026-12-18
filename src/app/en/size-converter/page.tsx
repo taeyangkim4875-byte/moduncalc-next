@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import SizeConverter from "./SizeConverter";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Shopping" title="Korean Size Converter" description="Convert US, UK, and EU sizes to Korean clothing and shoe sizes.">
+    <PageLayout eyebrow="Shopping" title="Korean Size Converter" description="Convert US, UK, and EU sizes to Korean clothing and shoe sizes."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>A <strong>US men&apos;s size 9</strong> shoe is <strong>KR 275 mm</strong> (EU 42.5, UK 8.5). Korean shoes are labelled in millimetres.</>}
+          rows={[
+            { label: "US 9 men", value: "KR 275 mm" },
+            { label: "US 8 men", value: "KR 265 mm" },
+            { label: "US 10 men", value: "KR 285 mm" },
+            { label: "Women", value: "use the women&apos;s chart" },
+          ]}
+          note="Fit varies by brand; use the full size chart below as a guide."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korean Size Converter" description="Convert US, UK, and EU clothing and shoe sizes to Korean sizes." url="https://moduncalc.com/en/size-converter" />
+      <EnCalcNote route="/en/size-converter" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "What size am I in Korean clothing?", a: "Korean clothing uses number-based sizes: 44 (XS), 55 (S), 66 (M), 77 (L), 88 (XL). Generally, size up 1-2 sizes from your US/EU size as Korean sizes run smaller." },

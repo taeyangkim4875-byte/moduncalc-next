@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
 import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
@@ -24,6 +25,20 @@ export default function Page() {
       eyebrow="Foreign Workers · 2026"
       title="Flat Tax vs Progressive Tax"
       description="Enter your salary to see which tax method saves you more money."
+    
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>At a <strong>₩50M salary</strong> with one dependent, progressive tax is cheaper: you keep about <strong>₩3,506,145 a month</strong> and save roughly <strong>₩7.38M a year</strong> versus the 19% flat rate.</>}
+          rows={[
+            { label: "Flat 19% (+local)", value: "₩10.45M tax / yr" },
+            { label: "Progressive", value: "₩3.07M tax / yr" },
+            { label: "Break-even salary", value: "~₩161.8M" },
+            { label: "Flat tax window", value: "up to 20 years" },
+          ]}
+          note="Flat tax allows no deductions or credits. Most employees under ₩160M are better off with progressive tax."
+        />
+      }
     >
       <CalculatorJsonLd
         name="Korea Flat Tax vs Progressive Tax Calculator"

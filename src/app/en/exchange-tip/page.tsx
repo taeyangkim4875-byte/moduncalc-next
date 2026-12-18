@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import ExchangeTipCalc from "./ExchangeTipCalc";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Living in Korea" title="Korea Currency Exchange Tips" description="Compare exchange methods side-by-side — see how much you lose at the airport vs. Myeongdong money changers, banks, ATMs & cards.">
+    <PageLayout eyebrow="Living in Korea" title="Korea Currency Exchange Tips" description="Compare exchange methods side-by-side — see how much you lose at the airport vs. Myeongdong money changers, banks, ATMs & cards."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>Exchanging <strong>$1,000 USD</strong> at a mid-market rate of about ₩1,380/USD: <strong>Myeongdong money changers</strong> give the best rate (about 0.7% spread), while airport exchange loses roughly 4%.</>}
+          rows={[
+            { label: "Myeongdong", value: "best cash rate (~0.7% spread)" },
+            { label: "Korean bank", value: "~1.5% spread with coupon" },
+            { label: "Card", value: "pay in KRW, never DCC" },
+            { label: "Airport", value: "worst (~4% spread)" },
+          ]}
+          note="Reference rates only — actual rates change daily."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Currency Exchange Comparison" description="Compare exchange rates across different methods in Korea: banks, airport, Myeongdong money changers, ATMs, and card payments." url="https://moduncalc.com/en/exchange-tip" />
+      <EnCalcNote route="/en/exchange-tip" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "Where is the best place to exchange money in Korea?", a: "The best rates are at Myeongdong money changers (명동 환전소), located near exits 5-6 of Myeongdong Station on Line 4. They typically offer rates within 0.5-1% of the mid-market rate, much better than banks (1-2% spread) or the airport (3-5% spread). For digital transfers, Wise (와이즈) offers near mid-market rates with transparent fees of about 0.3-0.5%." },

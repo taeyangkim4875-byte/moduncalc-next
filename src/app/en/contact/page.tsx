@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EN_OPEN_GRAPH } from "@/app/en/sharedMetadata";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
 import Card from "@/components/Card";
 
 /** 영문 문의. 한국어 /contact 와 같은 내용. */

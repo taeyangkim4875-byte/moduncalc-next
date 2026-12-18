@@ -2,6 +2,9 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const FOOD_PRESETS = [
   { label: 'Korean Fried Chicken (치킨)', temp: 200, time: 30 },
@@ -18,6 +21,11 @@ export default function AirFryerCalcEn() {
   const [ovenTemp, setOvenTemp] = useState(200);
   const [ovenTime, setOvenTime] = useState(25);
   const [selectedPreset, setSelectedPreset] = useState<number | null>(null);
+
+  useEnParams(p => {
+    const t = getEnParam(p, 'ovenTemp', 0, 500); if (t !== undefined) setOvenTemp(t);
+    const m = getEnParam(p, 'ovenTime', 0, 600); if (m !== undefined) setOvenTime(m);
+  });
 
   const airFryerTemp = (ovenTemp || 0) - 15;
   const airFryerTime = Math.round((ovenTime || 0) * 0.8);
@@ -39,19 +47,32 @@ export default function AirFryerCalcEn() {
     setSelectedPreset(null);
   };
 
+  useEnCalcSync('/en/air-fryer', { ovenTemp, ovenTime }, `Air fryer ${airFryerTemp}°C for ${airFryerTime} min`);
+  const summary = `Oven ${ovenTemp}°C for ${ovenTime} min → air fryer ${airFryerTemp}°C for ${airFryerTime} min`;
+
   return (
     <>
       <Card>
         <SectionTitle num="1">Oven Settings</SectionTitle>
-        <div className="grid grid-cols-2 gap-3 mb-4">
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Oven Temp (°C)</label>
-            <input type="number" value={ovenTemp || ''} onChange={e => handleTempChange(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Oven Time (min)</label>
-            <input type="number" value={ovenTime || ''} onChange={e => handleTimeChange(+e.target.value)} className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center" />
-          </div>
+        <div className="mb-4 grid grid-cols-1 gap-4 min-[380px]:grid-cols-2">
+          <NumberField
+            label="Oven Temp"
+            value={ovenTemp}
+            onChange={handleTempChange}
+            unit="°C"
+            min={0}
+            max={500}
+            presets={[{ label: '180°C', value: 180 }, { label: '200°C', value: 200 }, { label: '220°C', value: 220 }]}
+          />
+          <NumberField
+            label="Oven Time"
+            value={ovenTime}
+            onChange={handleTimeChange}
+            unit="min"
+            min={0}
+            max={600}
+            presets={[{ label: '15 min', value: 15 }, { label: '25 min', value: 25 }, { label: '30 min', value: 30 }]}
+          />
         </div>
       </Card>
 
@@ -79,6 +100,7 @@ export default function AirFryerCalcEn() {
           <div className="text-lg font-bold text-[var(--primary-dark)]">{airFryerTime} minutes</div>
         </div>
         <div className="mt-3 text-center text-xs text-[var(--sub)]">Temp -15°C, Time x 0.8</div>
+        <ResultShare title="Air Fryer Converter" summary={summary} />
       </Card>
 
       <Card>

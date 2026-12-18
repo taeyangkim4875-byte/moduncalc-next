@@ -1,6 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
 
 const cities = [
@@ -63,12 +66,20 @@ export default function TimezoneCalc() {
   const [now, setNow] = useState(new Date());
   const [selectedCity, setSelectedCity] = useState('America/New_York');
 
+  useEnParams(p => {
+    const c = getEnStr(p, 'city'); if (c && cities.some(x => x.tz === c)) setSelectedCity(c);
+  });
+
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
 
   const selectedCityData = cities.find(c => c.tz === selectedCity);
+  const tzSummary = selectedCityData
+    ? `Seoul (KST, UTC+9) ↔ ${selectedCityData.name}: ${selectedCityData.diff >= 0 ? '+' : ''}${selectedCityData.diff} hours`
+    : '';
+  useEnCalcSync('/en/timezone', { city: selectedCity }, tzSummary);
 
   function getConvertedHour(kstHour: number, diffHours: number): string {
     let h = kstHour + diffHours;
@@ -98,12 +109,29 @@ export default function TimezoneCalc() {
           <select
             value={selectedCity}
             onChange={e => setSelectedCity(e.target.value)}
-            className="w-full py-3 px-2 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] bg-white text-center"
+            className="w-full rounded-xl border-[1.5px] border-[var(--line)] bg-white px-2 py-3 text-center text-base font-bold text-[var(--ink)] outline-none focus:border-[var(--primary)]"
           >
             {cities.map(c => (
               <option key={c.tz} value={c.tz}>{c.name}</option>
             ))}
           </select>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {cities.slice(0, 8).map(c => (
+              <button
+                key={c.tz}
+                type="button"
+                onClick={() => setSelectedCity(c.tz)}
+                aria-pressed={selectedCity === c.tz}
+                className={`min-h-[40px] cursor-pointer rounded-xl border-[1.5px] px-2.5 text-[12px] font-bold transition-all ${
+                  selectedCity === c.tz
+                    ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
+                    : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'
+                }`}
+              >
+                {c.name.split(',')[0]}
+              </button>
+            ))}
+          </div>
         </div>
         {selectedCityData && (
           <div className="grid grid-cols-2 gap-3">
@@ -116,6 +144,9 @@ export default function TimezoneCalc() {
               <div className="text-[10px] text-[var(--sub)] font-bold uppercase">{selectedCityData.name}</div>
               <div className="text-[24px] font-extrabold text-[var(--primary-dark)]">{formatTime(now, selectedCity)}</div>
               <div className="text-xs text-[var(--sub)]">{formatDate(now, selectedCity)}</div>
+            </div>
+            <div className="col-span-2">
+              <ResultShare title="Korea Time Zone Converter" summary={tzSummary} />
             </div>
           </div>
         )}

@@ -2,6 +2,9 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 type InternetType = 'home' | 'mobile';
 
@@ -56,6 +59,12 @@ export default function InternetSpeedCalc() {
   const [selectedMobile, setSelectedMobile] = useState<number | null>(null);
   const [mobileFilter, setMobileFilter] = useState<'all' | 'Major' | 'MVNO'>('all');
 
+  useEnParams(p => {
+    const t = getEnStr(p, 'type'); if (t === 'home' || t === 'mobile') setInternetType(t as InternetType);
+    const h = getEnParam(p, 'homeIdx', 0, 100); if (h !== undefined) setSelectedHome(Math.round(h));
+    const m = getEnParam(p, 'mobileIdx', 0, 100); if (m !== undefined) setSelectedMobile(Math.round(m));
+  });
+
   const selectedHomePlan = selectedHome !== null ? HOME_PLANS[selectedHome] : null;
   const selectedMobilePlan = selectedMobile !== null ? MOBILE_PLANS[selectedMobile] : null;
 
@@ -65,6 +74,11 @@ export default function InternetSpeedCalc() {
   const yearlyMobile = selectedMobilePlan ? selectedMobilePlan.monthly * 12 : 0;
   const totalMonthly = (selectedHomePlan?.monthly || 0) + (selectedMobilePlan?.monthly || 0);
   const totalYearly = totalMonthly * 12;
+
+  const summary = totalMonthly > 0
+    ? `${selectedHomePlan ? `${selectedHomePlan.provider} ${selectedHomePlan.speed} ₩${selectedHomePlan.monthly.toLocaleString()}` : 'No home plan'}${selectedMobilePlan ? ` + ${selectedMobilePlan.provider} ${selectedMobilePlan.data} ₩${selectedMobilePlan.monthly.toLocaleString()}` : ''} → ₩${totalMonthly.toLocaleString()}/mo`
+    : '';
+  useEnCalcSync('/en/internet-speed', { type: internetType, homeIdx: selectedHome ?? -1, mobileIdx: selectedMobile ?? -1 }, totalMonthly > 0 ? `Internet total ₩${totalMonthly.toLocaleString()}/mo` : '');
 
   return (
     <>
@@ -182,10 +196,11 @@ export default function InternetSpeedCalc() {
         </div>
         {totalMonthly > 0 && (
           <div className="border-t border-[var(--line)] pt-3">
-            <div className="flex justify-between text-sm mb-1"><span className="text-[var(--sub)]">Total Monthly</span><span className="font-extrabold text-[var(--primary-dark)]">{totalMonthly.toLocaleString()} won</span></div>
+            <div className="mb-1 flex justify-between text-sm"><span className="text-[var(--sub)]">Total Monthly</span><span className="font-extrabold text-[var(--primary-dark)]">{totalMonthly.toLocaleString()} won</span></div>
             <div className="flex justify-between text-sm"><span className="text-[var(--sub)]">Total Yearly</span><span className="font-bold">{totalYearly.toLocaleString()} won</span></div>
           </div>
         )}
+        {summary && <ResultShare title="Korea Internet & Mobile Plan Calculator" summary={summary} />}
       </Card>
 
       <Card>

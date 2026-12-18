@@ -7,7 +7,7 @@
  * 그쳐 모바일에서 옆 버튼을 잘못 누르기 쉬웠다(권장 44px). 여기서는 최소 42px,
  * 두 줄로 접히면 각 칩이 같은 폭을 갖도록 flex-wrap 대신 grid 를 기본으로 쓴다.
  */
-interface OptionChipsProps<T extends string> {
+interface OptionChipsProps<T extends string | number> {
   label?: React.ReactNode;
   options: { value: T; label: React.ReactNode }[];
   value: T;
@@ -17,7 +17,7 @@ interface OptionChipsProps<T extends string> {
   className?: string;
 }
 
-export default function OptionChips<T extends string>({
+export default function OptionChips<T extends string | number>({
   label,
   options,
   value,
@@ -38,7 +38,7 @@ export default function OptionChips<T extends string>({
           const active = o.value === value;
           return (
             <button
-              key={o.value}
+              key={String(o.value)}
               type="button"
               aria-pressed={active}
               onClick={() => onChange(o.value)}

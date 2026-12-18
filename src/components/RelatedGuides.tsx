@@ -101,14 +101,100 @@ const GUIDES: Record<string, { href: string; title: string }[]> = {
   ],
 };
 
+const GUIDES_EN: Record<string, { href: string; title: string }[]> = {
+  '/en/salary': [
+    { href: '/en/guide/salary-guide', title: '📖 Understanding Your Payslip' },
+    { href: '/en/guide/year-end-settlement', title: '📖 Year-End Tax Settlement' },
+  ],
+  '/en/tax-comparison': [
+    { href: '/en/guide/tax-guide', title: '📖 Korea Income Tax Guide' },
+    { href: '/en/guide/year-end-settlement', title: '📖 Year-End Tax Settlement' },
+  ],
+  '/en/income-tax': [
+    { href: '/en/guide/tax-guide', title: '📖 Korea Income Tax Guide' },
+    { href: '/en/guide/freelancer-tax', title: '📖 Freelancer Tax Guide' },
+  ],
+  '/en/pension-refund': [
+    { href: '/en/guide/pension-guide', title: '📖 National Pension for Foreigners' },
+    { href: '/en/guide/pension-refund-countries', title: '📖 Pension Refund by Nationality' },
+    { href: '/en/guide/leaving-korea-checklist', title: '📖 Leaving Korea Checklist' },
+  ],
+  '/en/severance': [
+    { href: '/en/guide/severance-guide', title: '📖 Severance Pay (퇴직금)' },
+    { href: '/en/guide/leaving-korea-checklist', title: '📖 Leaving Korea Checklist' },
+  ],
+  '/en/health-insurance': [
+    { href: '/en/guide/health-insurance-guide', title: '📖 Korean Health Insurance (NHI)' },
+  ],
+  '/en/hospital': [
+    { href: '/en/guide/healthcare-guide', title: '📖 Using the Healthcare System' },
+  ],
+  '/en/rent': [
+    { href: '/en/guide/housing-guide', title: '📖 Jeonse, Wolse and Everything Between' },
+    { href: '/en/guide/apartment-guide', title: '📖 Renting an Apartment' },
+  ],
+  '/en/move-in-cost': [
+    { href: '/en/guide/apartment-guide', title: '📖 Renting an Apartment' },
+    { href: '/en/guide/housing-guide', title: '📖 Jeonse, Wolse and Everything Between' },
+  ],
+  '/en/cost-of-living': [
+    { href: '/en/guide/cost-of-living-guide', title: '📖 Cost of Living in Korea' },
+  ],
+  '/en/grocery': [
+    { href: '/en/guide/cost-of-living-guide', title: '📖 Cost of Living in Korea' },
+    { href: '/en/guide/korean-food-guide', title: '📖 Korean Food Guide' },
+  ],
+  '/en/subway': [
+    { href: '/en/guide/transportation-guide', title: '📖 Subway, Bus, KTX and Taxi' },
+  ],
+  '/en/phone-cost': [
+    { href: '/en/guide/phone-guide', title: '📖 Getting a Phone' },
+  ],
+  '/en/delivery-fee': [
+    { href: '/en/guide/delivery-apps', title: '📖 Korean Delivery Apps' },
+  ],
+  '/en/exchange-tip': [
+    { href: '/en/guide/remittance-guide', title: '📖 Sending Money Home' },
+    { href: '/en/guide/banking-guide', title: '📖 Opening a Bank Account' },
+  ],
+  '/en/visa-check': [
+    { href: '/en/guide/visa-guide', title: '📖 Korea Visa Types for Workers' },
+    { href: '/en/guide/first-90-days', title: '📖 First 90 Days in Korea' },
+  ],
+  '/en/f2-visa-points': [
+    { href: '/en/guide/visa-guide', title: '📖 Korea Visa Types for Workers' },
+    { href: '/en/guide/learning-korean', title: '📖 Learning Korean' },
+  ],
+  '/en/korean-age': [
+    { href: '/en/guide/korean-age-guide', title: '📖 The Korean Age System' },
+  ],
+  '/en/size-converter': [
+    { href: '/en/guide/shopping-guide', title: '📖 Shopping in Korea' },
+  ],
+  '/en/salary-negotiation': [
+    { href: '/en/guide/salary-guide', title: '📖 Understanding Your Payslip' },
+    { href: '/en/guide/working-rights', title: '📖 Foreign Worker Rights' },
+  ],
+  '/en/tax-calendar': [
+    { href: '/en/guide/tax-guide', title: '📖 Korea Income Tax Guide' },
+    { href: '/en/guide/year-end-settlement', title: '📖 Year-End Tax Settlement' },
+  ],
+  '/en/internet-speed': [
+    { href: '/en/guide/phone-guide', title: '📖 Getting a Phone' },
+  ],
+};
+
 export default function RelatedGuides() {
   const pathname = usePathname();
-  const items = GUIDES[pathname];
+  const isEn = pathname.startsWith('/en');
+  const items = isEn ? GUIDES_EN[pathname] : GUIDES[pathname];
   if (!items || items.length === 0) return null;
 
   return (
     <div className="mt-3 mb-2">
-      <div className="text-xs font-bold text-[var(--sub)] mb-2 px-1">📚 관련 가이드</div>
+      <div className="text-xs font-bold text-[var(--sub)] mb-2 px-1">
+        {isEn ? '📚 Related guides' : '📚 관련 가이드'}
+      </div>
       <div className="flex flex-col gap-1.5">
         {items.map(item => (
           <Link
@@ -117,7 +203,7 @@ export default function RelatedGuides() {
             className="flex items-center justify-between px-3.5 py-2.5 bg-[var(--bg)] rounded-xl no-underline text-[var(--ink)] hover:bg-[var(--primary-weak)] transition-colors"
           >
             <span className="text-sm font-semibold">{item.title}</span>
-            <span className="text-xs text-[var(--sub)]">읽기 →</span>
+            <span className="text-xs text-[var(--sub)]">{isEn ? 'Read →' : '읽기 →'}</span>
           </Link>
         ))}
       </div>

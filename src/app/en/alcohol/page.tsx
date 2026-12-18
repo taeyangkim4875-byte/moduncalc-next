@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import AlcoholCalcEn from "./AlcoholCalcEn";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Daily" title="Blood Alcohol Calculator" description="Estimate your BAC and find out when you can safely drive in Korea.">
+    <PageLayout eyebrow="Daily" title="Blood Alcohol Calculator" description="Estimate your BAC and find out when you can safely drive in Korea."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>One <strong>50 ml shot of soju (17%)</strong> by a <strong>70 kg man</strong> gives an estimated BAC of <strong>0.001%</strong> — well below Korea&apos;s <strong>0.03%</strong> legal driving limit.</>}
+          rows={[
+            { label: "Legal limit", value: "0.03% suspension · 0.08%+ revocation" },
+            { label: "0.03%–0.08%", value: "licence suspension + fine" },
+            { label: "0.08%+", value: "licence revocation + criminal charges" },
+            { label: "Burn-off rate", value: "~0.015% per hour" },
+          ]}
+          note="Estimate only — food, metabolism and body composition change real BAC. Never drive after drinking."
+        />
+      }
+    >
       <CalculatorJsonLd name="Blood Alcohol Calculator (Korea)" description="Calculate estimated BAC using the Widmark formula and find out when you can safely drive under Korea's strict DUI limits." url="https://moduncalc.com/en/alcohol" />
+      <EnCalcNote route="/en/alcohol" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "What is the legal BAC limit for driving in Korea?", a: "Korea has one of the strictest DUI laws in the world. A BAC of 0.03% or above results in license suspension and fines. A BAC of 0.08% or above leads to license revocation, criminal charges, and possible imprisonment." },

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import RandomPickerEn from "./RandomPickerEn";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Tools" title="Random Generator" description="Generate random numbers, pick lottery numbers, or shuffle a list.">
+    <PageLayout eyebrow="Tools" title="Random Generator" description="Generate random numbers, pick lottery numbers, or shuffle a list."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>Pick a number range and count to generate random numbers, draw a <strong>6/45 lottery ticket</strong>, or shuffle a list — using your browser&apos;s cryptographic random generator.</>}
+          rows={[
+            { label: "6/45 lottery", value: "6 numbers from 1–45" },
+            { label: "Random numbers", value: "any range" },
+            { label: "No-duplicate option", value: "available" },
+            { label: "Shuffle", value: "paste one item per line" },
+          ]}
+          note="Past draws never affect future ones; for entertainment only. Click Generate to redraw."
+        />
+      }
+    >
       <CalculatorJsonLd name="Random Number Generator" description="Generate random numbers, pick lottery numbers (including Korean Lotto 6/45), or shuffle a list randomly." url="https://moduncalc.com/en/random" />
+      <EnCalcNote route="/en/random" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "Is this random generator truly random?", a: "This tool uses the Web Crypto API (crypto.getRandomValues), which provides cryptographically secure pseudo-random numbers. It is suitable for fair draws, lotteries, and any application requiring unbiased randomness." },

@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 export default function CalorieCalcEn() {
   const [gender, setGender] = useState<'male' | 'female'>('male');
@@ -9,6 +13,14 @@ export default function CalorieCalcEn() {
   const [height, setHeight] = useState(175);
   const [weight, setWeight] = useState(70);
   const [activity, setActivity] = useState(1.55);
+
+  useEnParams(p => {
+    const g = getEnStr(p, 'gender'); if (g === 'male' || g === 'female') setGender(g);
+    const a = getEnParam(p, 'age', 0, 120); if (a !== undefined) setAge(a);
+    const h = getEnParam(p, 'height', 0, 300); if (h !== undefined) setHeight(h);
+    const w = getEnParam(p, 'weight', 0, 500); if (w !== undefined) setWeight(w);
+    const ac = getEnParam(p, 'activity', 1, 3); if (ac !== undefined) setActivity(ac);
+  });
 
   // Mifflin-St Jeor
   const bmr = gender === 'male'
@@ -37,29 +49,24 @@ export default function CalorieCalcEn() {
     { name: 'Japchae (잡채)', cal: '~270 kcal', note: 'per serving' },
   ];
 
-  const inputClass = "w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center";
+  useEnCalcSync('/en/calorie', { gender, age, height, weight, activity }, `TDEE ${tdee.toLocaleString()} kcal/day`);
+  const summary = `${gender} · ${age}y · ${height}cm · ${weight}kg · activity ${activity} → TDEE ${tdee.toLocaleString()} kcal/day`;
 
   return (
     <>
       <Card>
         <SectionTitle num="1">Your Information</SectionTitle>
-        <div className="flex gap-2 mb-4">
-          <button onClick={() => setGender('male')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${gender === 'male' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`}>Male</button>
-          <button onClick={() => setGender('female')} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${gender === 'female' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`}>Female</button>
-        </div>
-        <div className="grid grid-cols-3 gap-2 mb-4">
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Age</label>
-            <input type="number" value={age || ''} onChange={e => setAge(+e.target.value)} className={inputClass} />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Height (cm)</label>
-            <input type="number" value={height || ''} onChange={e => setHeight(+e.target.value)} className={inputClass} />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--sub)] mb-1">Weight (kg)</label>
-            <input type="number" value={weight || ''} onChange={e => setWeight(+e.target.value)} className={inputClass} />
-          </div>
+        <OptionChips<'male' | 'female'>
+          className="mb-4"
+          columns={2}
+          value={gender}
+          onChange={setGender}
+          options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]}
+        />
+        <div className="mb-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-3">
+          <NumberField label="Age" value={age} onChange={setAge} unit="yrs" min={0} max={120} presets={[{ label: '25', value: 25 }, { label: '30', value: 30 }, { label: '40', value: 40 }]} />
+          <NumberField label="Height" value={height} onChange={setHeight} unit="cm" min={0} max={300} presets={[{ label: '160', value: 160 }, { label: '175', value: 175 }, { label: '185', value: 185 }]} />
+          <NumberField label="Weight" value={weight} onChange={setWeight} unit="kg" min={0} max={500} presets={[{ label: '55', value: 55 }, { label: '70', value: 70 }, { label: '85', value: 85 }]} />
         </div>
         <div>
           <label className="block text-xs font-bold text-[var(--sub)] mb-1">Activity Level</label>
@@ -105,6 +112,7 @@ export default function CalorieCalcEn() {
             <div className="text-[10px] text-blue-600">+0.3 kg/wk</div>
           </div>
         </div>
+        <ResultShare title="Calorie Calculator" summary={summary} />
       </Card>
 
       <Card>

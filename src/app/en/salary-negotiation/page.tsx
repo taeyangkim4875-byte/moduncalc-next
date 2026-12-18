@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
 import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
@@ -13,7 +14,21 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Living in Korea" title="Korea Salary Guide for Foreigners" description="Expected salaries by industry and experience level — IT, teaching, engineering, finance & more. Plus negotiation tips.">
+    <PageLayout eyebrow="Living in Korea" title="Korea Salary Guide for Foreigners" description="Expected salaries by industry and experience level — IT, teaching, engineering, finance & more. Plus negotiation tips."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>For <strong>IT / Tech</strong> with <strong>1–3 years</strong> of experience, the typical monthly salary is about <strong>₩4.5M</strong> (₩54M a year), with a range of ₩3.5M–5.5M.</>}
+          rows={[
+            { label: "Entry (0–1 yr)", value: "₩3.5M/mo" },
+            { label: "Junior (1–3 yr)", value: "₩4.5M/mo" },
+            { label: "Mid (3–5 yr)", value: "₩5.8M/mo" },
+            { label: "Senior (5–10 yr)", value: "₩7.5M/mo" },
+          ]}
+          note="Reference ranges; bonuses (상여금) and housing support can add significantly to total compensation."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Salary Guide for Foreigners" description="Interactive salary reference for foreigners in Korea. Compare expected pay by industry, experience level, and visa type." url="https://moduncalc.com/en/salary-negotiation" />
       <EnCalcNote route="/en/salary-negotiation" />
 

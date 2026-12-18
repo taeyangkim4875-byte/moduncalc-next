@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import GroceryCalcEn from "./GroceryCalcEn";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Living in Korea" title="Grocery Price Guide" description="Reference prices for common groceries and a monthly food budget calculator.">
+    <PageLayout eyebrow="Living in Korea" title="Grocery Price Guide" description="Reference prices for common groceries and a monthly food budget calculator."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>Tap items to build a weekly shopping list. A typical staples basket (rice, eggs, milk, kimchi, chicken) costs roughly <strong>₩46,000–72,000 a week</strong>.</>}
+          rows={[
+            { label: "Rice 10 kg", value: "₩25,000–40,000" },
+            { label: "Eggs (30)", value: "₩5,000–7,000" },
+            { label: "Milk 1L", value: "₩2,500–3,500" },
+            { label: "Kimchi 1 kg", value: "₩5,000–10,000" },
+          ]}
+          note="Approximate 2026 Korean retail prices; the cheapest place per item is shown in the list."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Grocery Price Guide" description="Reference prices for common groceries in Korea with budget calculator for foreigners." url="https://moduncalc.com/en/grocery" />
+      <EnCalcNote route="/en/grocery" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "How much does food cost in Korea per month?", a: "A single person can spend 300,000-600,000 won/month on groceries depending on diet. Cooking at home is much cheaper than eating out. Budget shoppers using traditional markets and Coupang can keep costs under 400,000 won." },

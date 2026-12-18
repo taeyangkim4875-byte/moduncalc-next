@@ -2,6 +2,10 @@
 
 import { useState, useMemo } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import ResultShare from '@/components/ResultShare';
+import { useEnHistoryOnly } from '@/utils/enCalc';
+
+const SAMPLE = 'Living in Korea? Calculate your take-home pay and see which tax option saves you more.';
 
 export default function CharCountEn() {
   const [text, setText] = useState('');
@@ -24,6 +28,9 @@ export default function CharCountEn() {
     return { chars, charsNoSpaces, bytes, words, sentences, lines, readingMin, topKeywords };
   }, [text]);
 
+  useEnHistoryOnly('/en/character-counter', { chars: stats.chars, words: stats.words }, stats.chars > 0 ? `${stats.chars} chars · ${stats.words} words · ${stats.bytes} bytes` : '');
+  const summary = `${stats.chars} chars · ${stats.charsNoSpaces} no spaces · ${stats.words} words · ${stats.bytes} bytes`;
+
   const platforms = [
     { name: 'Twitter/X', limit: 280, unit: 'chars' },
     { name: 'Instagram Caption', limit: 2200, unit: 'chars' },
@@ -40,8 +47,14 @@ export default function CharCountEn() {
           value={text}
           onChange={e => setText(e.target.value)}
           placeholder="Type or paste your text here..."
-          className="w-full h-40 p-3 border-[1.5px] border-[var(--line)] rounded-xl text-sm outline-none focus:border-[var(--primary)] resize-y"
+          className="w-full min-w-0 h-40 p-3 border-[1.5px] border-[var(--line)] rounded-xl text-base sm:text-sm outline-none focus:border-[var(--primary)] resize-y"
         />
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          <button type="button" onClick={() => setText(SAMPLE)} className="min-h-[40px] cursor-pointer rounded-xl border-[1.5px] border-[var(--line)] bg-white px-2.5 text-[12px] font-bold text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]">Try sample text</button>
+          {text && (
+            <button type="button" onClick={() => setText('')} className="min-h-[40px] cursor-pointer rounded-xl border-[1.5px] border-[var(--line)] bg-white px-2.5 text-[12px] font-bold text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]">Clear</button>
+          )}
+        </div>
       </Card>
 
       <Card>
@@ -77,6 +90,7 @@ export default function CharCountEn() {
           <div className="text-lg font-extrabold text-[var(--primary-dark)]">{stats.readingMin} min</div>
           <div className="text-xs text-[var(--sub)]">Based on 200 words/min</div>
         </div>
+        <ResultShare title="Character Counter" summary={summary} />
       </Card>
 
       <Card>

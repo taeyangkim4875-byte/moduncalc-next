@@ -64,6 +64,39 @@ export function shortWon(n: number): string {
 }
 
 /**
+ * 영문 페이지용 같은 환산. 단위 가격은 한국 체감 값 그대로 쓰고 이름만 영문으로 쓴다.
+ */
+const UNITS_EN: { price: number; name: string; plural: string }[] = [
+  { price: 13_000_000, name: 'a used compact car', plural: 'used compact cars' },
+  { price: 4_500_000, name: 'a trip to Europe', plural: 'trips to Europe' },
+  { price: 1_400_000, name: 'an iPhone', plural: 'iPhones' },
+  { price: 600_000, name: 'a month\u2019s rent', plural: 'months\u2019 rent' },
+  { price: 120_000, name: 'a grocery run', plural: 'grocery runs' },
+  { price: 80_000, name: 'a tank of gas', plural: 'tanks of gas' },
+  { price: 45_000, name: 'a monthly phone bill', plural: 'monthly phone bills' },
+  { price: 23_000, name: 'an order of fried chicken', plural: 'orders of fried chicken' },
+  { price: 15_000, name: 'a movie ticket', plural: 'movie tickets' },
+  { price: 4_500, name: 'a cup of coffee', plural: 'cups of coffee' },
+  { price: 1_200, name: 'a pack of ramyeon', plural: 'packs of ramyeon' },
+];
+
+/** 영문 금액 표기: 42,000 → "₩42,000" */
+export function shortWonEn(n: number): string {
+  const v = Math.round(Number.isFinite(n) ? n : 0);
+  return `\u20A9${Math.max(0, v).toLocaleString('en-US')}`;
+}
+
+/** 영문 환산 한 줄. 예) 42,000 → "about 9 cups of coffee" */
+export function realityComparisonEn(amountWon: number): string | null {
+  if (!Number.isFinite(amountWon) || amountWon < UNITS_EN[UNITS_EN.length - 1].price) return null;
+  const found = UNITS_EN.find(u => amountWon >= u.price);
+  if (!found) return null;
+  const count = Math.max(1, Math.round(amountWon / found.price));
+  if (count >= 100) return null;
+  return `about ${count} ${count === 1 ? found.name : found.plural}`;
+}
+
+/**
  * 금액을 생활 단위로 바꾼 한 줄. 1,200원보다 작으면 감이 안 오니 null.
  * 예) 42_000 → "치킨 두 마리 값이에요."
  */

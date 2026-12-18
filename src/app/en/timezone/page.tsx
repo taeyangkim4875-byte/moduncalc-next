@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import TimezoneCalc from "./TimezoneCalc";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Travel" title="Korea Time Zone Converter (KST)" description="Convert Korea Standard Time to your time zone and see current time in Seoul.">
+    <PageLayout eyebrow="Travel" title="Korea Time Zone Converter (KST)" description="Convert Korea Standard Time to your time zone and see current time in Seoul."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>Korea Standard Time (KST) is <strong>UTC+9 all year</strong>, with no daylight saving. Use the converter to see the current time and business-hour overlap with your home country.</>}
+          rows={[
+            { label: "KST", value: "UTC+9, no DST" },
+            { label: "Seoul ↔ London", value: "−9 hours (winter)" },
+            { label: "Seoul ↔ New York", value: "−14 hours (winter)" },
+            { label: "Seoul ↔ Los Angeles", value: "−17 hours (winter)" },
+          ]}
+          note="Offsets of cities that observe daylight saving shift by an hour seasonally."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Time Zone Converter" description="Convert Korea Standard Time (KST/UTC+9) to your time zone with live clock." url="https://moduncalc.com/en/timezone" />
+      <EnCalcNote route="/en/timezone" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "What time zone is Korea in?", a: "South Korea uses Korea Standard Time (KST), which is UTC+9. It is 9 hours ahead of Greenwich Mean Time (GMT). Korea does not observe daylight saving time." },

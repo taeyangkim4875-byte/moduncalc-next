@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import PyeongCalcEn from "./PyeongCalcEn";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Real Estate" title="Pyeong Converter" description="Convert between pyeong (평) and square meters for Korean real estate.">
+    <PageLayout eyebrow="Real Estate" title="Pyeong Converter" description="Convert between pyeong (평) and square meters for Korean real estate."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<><strong>33 pyeong = 109.1㎡</strong> (about 1,175 sq ft), and <strong>84㎡ = 25.4 pyeong</strong>. One pyeong is exactly 3.3058㎡.</>}
+          rows={[
+            { label: "33 pyeong", value: "109.1㎡ · ~84㎡ exclusive" },
+            { label: "24 pyeong", value: "79.3㎡ · ~59㎡ exclusive" },
+            { label: "59㎡", value: "17.8 pyeong" },
+            { label: "84㎡", value: "25.4 pyeong" },
+          ]}
+          note="Apartment ads quote supply area (공급면적); exclusive area (전용면적) is typically 20–25% smaller."
+        />
+      }
+    >
       <CalculatorJsonLd name="Pyeong to Square Meters Converter" description="Convert pyeong (평) to square meters (㎡) and vice versa. Essential for understanding Korean apartment sizes." url="https://moduncalc.com/en/pyeong" />
+      <EnCalcNote route="/en/pyeong" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "What is a pyeong?", a: "Pyeong (평) is a traditional Korean unit of area. 1 pyeong equals approximately 3.3058 square meters (㎡) or about 35.58 square feet. It is still widely used in Korean real estate despite the official metric system." },

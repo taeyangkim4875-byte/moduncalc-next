@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import QuickAnswer from "@/components/QuickAnswer";
 import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
@@ -13,7 +14,21 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Foreigners Leaving Korea" title="Pension Refund Calculator" description="Estimate your National Pension lump-sum refund when you leave Korea.">
+    <PageLayout eyebrow="Foreigners Leaving Korea" title="Pension Refund Calculator" description="Estimate your National Pension lump-sum refund when you leave Korea."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>On a <strong>₩3M monthly salary for 24 months</strong>, your National Pension contributions are about <strong>₩142,500 a month</strong>, and the estimated lump-sum refund is about <strong>₩3,488,400</strong> including simple interest.</>}
+          rows={[
+            { label: "Employee rate", value: "4.75% of monthly salary" },
+            { label: "2 years at ₩3M/mo", value: "~₩3.42M contributions" },
+            { label: "Monthly cap", value: "₩6,590,000 base" },
+            { label: "Treaty country", value: "refund may not be available" },
+          ]}
+          note="Only your own contributions are refunded — the employer's matching half stays in the fund. Apply within 3 years of leaving."
+        />
+      }
+    >
       <CalculatorJsonLd name="Korea Pension Refund Calculator" description="Calculate National Pension lump-sum refund for foreigners leaving Korea." url="https://moduncalc.com/en/pension-refund" />
       <EnCalcNote route="/en/pension-refund" />
 

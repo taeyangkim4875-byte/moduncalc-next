@@ -1,6 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
 
 type Tab = 'shoes' | 'tops' | 'pants';
@@ -75,20 +78,30 @@ export default function SizeConverter() {
 
   const matchedPants = pantsSizes.find(p => +p.inches === (waistInches || 0));
 
+  useEnParams(p => {
+    const t = getEnStr(p, 'tab'); if (t === 'shoes' || t === 'tops' || t === 'pants') setTab(t);
+    const m = getEnBool(p, 'men'); if (m !== undefined) setIsMen(m);
+    const s = getEnStr(p, 'shoeSize'); if (s) setShoeSize(s);
+    const sy = getEnStr(p, 'system'); if (sy === 'us' || sy === 'uk' || sy === 'eu') setSizeSystem(sy);
+    const w = getEnParam(p, 'waist', 0, 100); if (w !== undefined) setWaistInches(w);
+  });
+
+  const summary = tab === 'shoes' && matchedShoe
+    ? `${isMen ? "Men's" : "Women's"} shoe ${sizeSystem.toUpperCase()} ${shoeSize} → KR ${matchedShoe.kr}mm`
+    : tab === 'pants' && matchedPants
+      ? `Waist ${waistInches}" → KR ${matchedPants.kr}`
+      : `Korean size chart: ${tab}`;
+  useEnCalcSync('/en/size-converter', { tab, men: isMen, shoeSize, system: sizeSystem, waist: waistInches }, summary);
+
   return (
     <>
       <Card>
-        <div className="grid grid-cols-3 gap-2 mb-1">
-          {tabs.map(t => (
-            <button
-              key={t.key}
-              onClick={() => setTab(t.key)}
-              className={`py-3 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${tab === t.key ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+        <OptionChips<Tab>
+          columns={3}
+          value={tab}
+          onChange={setTab}
+          options={tabs.map(t => ({ value: t.key, label: t.label }))}
+        />
       </Card>
 
       {tab === 'shoes' && (
@@ -143,6 +156,7 @@ export default function SizeConverter() {
                 <div className="text-[10px] text-[var(--sub)] font-bold uppercase mb-1">Your Korean Shoe Size</div>
                 <div className="text-[48px] font-extrabold text-[var(--primary-dark)]">{matchedShoe.kr}</div>
                 <div className="text-sm text-[var(--sub)]">mm ({sizeSystem.toUpperCase()} {shoeSize} = KR {matchedShoe.kr})</div>
+                <ResultShare title="Korean Size Converter" summary={summary} />
               </div>
             ) : (
               <div className="text-center text-sm text-[var(--sub)]">Select a valid size above.</div>

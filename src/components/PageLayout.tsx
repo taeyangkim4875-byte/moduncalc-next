@@ -23,14 +23,22 @@ interface PageLayoutProps {
    * 있는 경우가 많다. 상단 배너보다도 위, 제목 바로 아래에 답을 먼저 둔다.
    */
   quickAnswer?: React.ReactNode;
+  /**
+   * 영문 페이지(/en)는 한국어 패밀리 바·광고를 싣지 않는다.
+   * 영문 계산기는 noindex 이고 AdSense/AdFit/한국어 제휴 카드를 넣지 않는 것이
+   * 정책이다. 라우트 경로가 아니라 이 prop 으로 명시해서, 영문 페이지가
+   * 실수로 광고 슬롯을 물려받지 않게 한다.
+   */
+  locale?: 'ko' | 'en';
   children: React.ReactNode;
 }
 
-export default function PageLayout({ eyebrow, title, description, quickAnswer, children }: PageLayoutProps) {
+export default function PageLayout({ eyebrow, title, description, quickAnswer, locale = 'ko', children }: PageLayoutProps) {
+  const isEn = locale === 'en';
   return (
     <div className="max-w-[560px] mx-auto">
       {/* 모든 페이지 맨 위, 검색창보다 먼저 — 본문 폭(560px)에 맞춰 한 줄로 둔다 */}
-      <FamilyBar />
+      {!isEn && <FamilyBar />}
       <div className="px-4 py-5">
         <SearchBar />
         <header className="px-1 pb-5">
@@ -39,7 +47,7 @@ export default function PageLayout({ eyebrow, title, description, quickAnswer, c
           <p className="m-0 text-sm text-[var(--sub)]">{description}</p>
         </header>
         {quickAnswer}
-        <AdFitBanner slot="top" />
+        {!isEn && <AdFitBanner slot="top" />}
         {children}
         <RelatedGuides />
         <RelatedCalcs />
@@ -47,7 +55,7 @@ export default function PageLayout({ eyebrow, title, description, quickAnswer, c
         <PageMeta />
         <SiteFooter />
         {/* ins 가 모두 DOM 에 올라간 뒤 스크립트가 실행되도록 마지막에 둔다 */}
-        <AdFitLoader />
+        {!isEn && <AdFitLoader />}
       </div>
     </div>
   );

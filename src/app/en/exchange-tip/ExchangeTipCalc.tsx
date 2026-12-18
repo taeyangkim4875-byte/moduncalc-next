@@ -2,6 +2,10 @@
 
 import { useState, useMemo } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const won = (n: number) => '₩' + Math.round(n).toLocaleString();
 
@@ -49,6 +53,11 @@ export default function ExchangeTipCalc() {
   const [currency, setCurrency] = useState<Currency>('USD');
   const [amount, setAmount] = useState('1000');
 
+  useEnParams(p => {
+    const c = getEnStr(p, 'currency'); if (c && c in REF_RATES) setCurrency(c as Currency);
+    const a = getEnParam(p, 'amount', 0, 1e9); if (a !== undefined) setAmount(String(a));
+  });
+
   const result = useMemo(() => {
     const amt = Number(amount) || 0;
     if (amt <= 0) return null;
@@ -68,34 +77,33 @@ export default function ExchangeTipCalc() {
   const amt = Number(amount) || 0;
   const midMarketKRW = amt * REF_RATES[currency];
 
+  const best = result?.[0];
+  const summary = best ? `${amt.toLocaleString('en-US')} ${currency} → best: ${best.name} ${won(best.receivedKRW)} (loss ${won(best.loss)})` : '';
+  useEnCalcSync('/en/exchange-tip', { currency, amount: amt }, best ? `Best exchange: ${best.name} ${won(best.receivedKRW)} for ${amt} ${currency}` : '');
+
   return (
     <>
       <Card>
-        <SectionTitle num="1">Your Currency</SectionTitle>
-        <div className="grid grid-cols-4 gap-1.5 mb-4">
-          {(Object.keys(REF_RATES) as Currency[]).map(c => (
-            <button key={c} onClick={() => setCurrency(c)} className={`py-2.5 rounded-xl text-xs font-bold cursor-pointer border-[1.5px] transition-colors ${currency === c ? 'border-[var(--primary)] bg-[var(--primary-weak)] text-[var(--primary-dark)]' : 'border-[var(--line)] bg-white text-[var(--sub)]'}`}>
-              {c}
-            </button>
-          ))}
-        </div>
-
-        <SectionTitle num="2">Amount to Exchange</SectionTitle>
-        <div className="flex items-center gap-2 mb-2">
-          <input
-            type="number"
-            inputMode="numeric"
-            value={amount}
-            onChange={e => setAmount(e.target.value)}
-            className="flex-1 h-11 px-3 rounded-xl border-[1.5px] border-[var(--line)] text-sm font-bold text-right focus:outline-none focus:border-[var(--primary)]"
-          />
-          <span className="text-sm font-bold text-[var(--sub)] whitespace-nowrap">{CURRENCY_LABELS[currency]}</span>
-        </div>
-        <p className="text-xs text-[#8B95A1]">
-          Reference mid-market rate: 1 {currency} ≈ {won(REF_RATES[currency])}
-          {amt > 0 && ` = ${won(midMarketKRW)} total`}
-        </p>
-        <p className="text-[10px] text-[#8B95A1] mt-1">Note: These are reference rates for comparison. Actual rates vary daily.</p>
+        <OptionChips<Currency>
+          className="mb-4"
+          label="Your Currency"
+          columns={4}
+          value={currency}
+          onChange={setCurrency}
+          options={(Object.keys(REF_RATES) as Currency[]).map(c => ({ value: c, label: c }))}
+        />
+        <NumberField
+          label="Amount to Exchange"
+          hint={CURRENCY_LABELS[currency]}
+          value={amt}
+          onChange={v => setAmount(String(v))}
+          unit={currency}
+          thousand
+          min={0}
+          max={1e9}
+          presets={[{ label: '100', value: 100 }, { label: '500', value: 500 }, { label: '1,000', value: 1000 }, { label: '5,000', value: 5000 }]}
+          note={`Reference mid-market rate: 1 ${currency} ≈ ${won(REF_RATES[currency])}${amt > 0 ? ` = ${won(midMarketKRW)} total` : ''}. Actual rates vary daily.`}
+        />
       </Card>
 
       {result && amt > 0 && (
@@ -134,6 +142,7 @@ export default function ExchangeTipCalc() {
                 <b>You save {won(result[result.length - 1].loss - result[0].loss)}</b> by using {result[0].name} instead of {result[result.length - 1].name} for this amount.
               </p>
             )}
+            <ResultShare title="Korea Exchange Rate Comparison" summary={summary} />
           </Card>
 
           <Card>

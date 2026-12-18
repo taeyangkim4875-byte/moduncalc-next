@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
+import PageLayout from "@/app/en/EnPageLayout";
+import EnCalcNote from "@/components/EnCalcNote";
+import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import PaintCalcEn from "./PaintCalcEn";
@@ -12,8 +14,23 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageLayout eyebrow="Daily" title="Paint Calculator" description="Calculate paint and wallpaper needed for your room.">
+    <PageLayout eyebrow="Daily" title="Paint Calculator" description="Calculate paint and wallpaper needed for your room."
+      quickAnswer={
+        <QuickAnswer
+          title="Quick answer"
+          lead={<>A <strong>3.3 × 4.0 m room</strong> with a 2.4 m ceiling, one door and one window needs about <strong>11.2 L of paint</strong> for two coats (walls + ceiling, 44.7㎡), or about <strong>3 rolls of wallpaper</strong>.</>}
+          rows={[
+            { label: "Net wall area", value: "31.5㎡" },
+            { label: "Paint (2 coats)", value: "11.2 L" },
+            { label: "18 L cans", value: "1" },
+            { label: "Wallpaper", value: "~3 rolls" },
+          ]}
+          note="Excludes primer, labour and furniture; Korean apartments usually use wallpaper rather than paint."
+        />
+      }
+    >
       <CalculatorJsonLd name="Paint Calculator" description="Calculate how much paint and wallpaper you need based on room dimensions." url="https://moduncalc.com/en/paint" />
+      <EnCalcNote route="/en/paint" />
       <SeoFaq
         title="Frequently asked questions" items={[
         { q: "How much area does 1 liter of paint cover?", a: "One liter of paint typically covers about 6-8 square meters per coat, depending on the paint type and surface texture. Two coats are recommended for best results, so plan for about 3-4 sq meters per liter in practice." },

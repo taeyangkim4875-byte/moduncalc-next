@@ -2,12 +2,21 @@
 
 import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import NumberField from '@/components/NumberField';
+import OptionChips from '@/components/OptionChips';
+import ResultShare from '@/components/ResultShare';
+import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const PYEONG_TO_SQM = 3.3058;
 
 export default function PyeongCalcEn() {
   const [mode, setMode] = useState<'toSqm' | 'toPyeong'>('toSqm');
   const [value, setValue] = useState(33);
+
+  useEnParams(p => {
+    const m = getEnStr(p, 'mode'); if (m === 'toSqm' || m === 'toPyeong') setMode(m);
+    const v = getEnParam(p, 'value', 0, 1e6); if (v !== undefined) setValue(v);
+  });
 
   const resultSqm = mode === 'toSqm' ? (value || 0) * PYEONG_TO_SQM : (value || 0);
   const converted = mode === 'toSqm' ? resultSqm : (value || 0) / PYEONG_TO_SQM;
@@ -24,20 +33,35 @@ export default function PyeongCalcEn() {
     { pyeong: 55, type: 'Premium Apartment', rooms: '4+ BR' },
   ];
 
-  const inputClass = "w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center";
+  const pyeongPresets = [15, 24, 33, 43, 55].map(v => ({ label: `${v} pyeong`, value: v }));
+  const sqmPresets = [59, 84, 99, 109, 142].map(v => ({ label: `${v}㎡`, value: v }));
+  const summary = mode === 'toSqm' ? `${value} pyeong → ${displaySqm.toFixed(1)}㎡ · ${displaySqft.toFixed(0)} sq ft` : `${value}㎡ → ${displayPyeong.toFixed(1)} pyeong · ${displaySqft.toFixed(0)} sq ft`;
+  useEnCalcSync('/en/pyeong', { mode, value }, mode === 'toSqm' ? `${value} pyeong = ${displaySqm.toFixed(1)}㎡` : `${value}㎡ = ${displayPyeong.toFixed(1)} pyeong`);
 
   return (
     <>
       <Card>
         <SectionTitle num="1">Convert</SectionTitle>
-        <div className="flex gap-2 mb-4">
-          <button onClick={() => { setMode('toSqm'); setValue(33); }} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${mode === 'toSqm' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`}>Pyeong → ㎡</button>
-          <button onClick={() => { setMode('toPyeong'); setValue(109); }} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] transition-colors ${mode === 'toPyeong' ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'border-[var(--line)] text-[var(--sub)]'}`}>㎡ → Pyeong</button>
-        </div>
-        <div>
-          <label className="block text-xs font-bold text-[var(--sub)] mb-1">{mode === 'toSqm' ? 'Pyeong (평)' : 'Square Meters (㎡)'}</label>
-          <input type="number" value={value || ''} onChange={e => setValue(+e.target.value)} className={inputClass} />
-        </div>
+        <OptionChips<'toSqm' | 'toPyeong'>
+          className="mb-4"
+          columns={2}
+          value={mode}
+          onChange={m => { setMode(m); setValue(m === 'toSqm' ? 33 : 109); }}
+          options={[
+            { value: 'toSqm', label: 'Pyeong → ㎡' },
+            { value: 'toPyeong', label: '㎡ → Pyeong' },
+          ]}
+        />
+        <NumberField
+          label={mode === 'toSqm' ? 'Pyeong (평)' : 'Square Meters (㎡)'}
+          value={value}
+          onChange={setValue}
+          unit={mode === 'toSqm' ? 'pyeong' : '㎡'}
+          decimals={2}
+          min={0}
+          max={1e6}
+          presets={mode === 'toSqm' ? pyeongPresets : sqmPresets}
+        />
       </Card>
 
       <Card className="!p-6">
@@ -56,6 +80,7 @@ export default function PyeongCalcEn() {
             <div className="text-2xl font-extrabold text-[var(--primary-dark)]">{displaySqft.toFixed(0)}</div>
           </div>
         </div>
+        <ResultShare title="Pyeong Converter" summary={summary} />
       </Card>
 
       <Card>
