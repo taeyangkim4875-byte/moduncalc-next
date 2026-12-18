@@ -1,58 +1,27 @@
 import type { Metadata } from "next";
+import { staticShareMetadata } from "@/utils/shareOg";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import SeriesLinks from "@/components/SeriesLinks";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
-import { ogImageUrl } from "@/utils/og";
-import { won } from "@/utils/format";
 import AcqTaxCalc from "./AcqTaxCalc";
 
-type Props = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+const share = staticShareMetadata('acqtax');
+
+export const metadata: Metadata = {
+  title: share.title,
+  description: share.description,
+  alternates: { canonical: share.canonical },
+  openGraph: {
+    ...KO_OPEN_GRAPH,
+    title: share.ogTitle,
+    description: share.ogDescription,
+    url: share.canonical,
+    images: [{ url: share.imageUrl, width: 1200, height: 630 }],
+  },
 };
-
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const sp = await searchParams;
-  const price = sp.price ? +sp.price : 0;
-  const houseCount = sp.houseCount ? +sp.houseCount : 1;
-  const area = sp.area ? +sp.area : 85;
-
-  const base: Metadata = {
-    title: "취득세 계산기 - 주택 매매 취득세·농특세·교육세",
-    description: "6억짜리 집을 사면 취득세가 얼마일까요? 매매가와 주택 수만 넣으면 취득세·농어촌특별세·지방교육세가 나옵니다. 6억~9억 구간 계산식까지 정리했습니다.",
-    alternates: { canonical: "https://moduncalc.com/realestate/acqtax" },
-    openGraph: {
-      ...KO_OPEN_GRAPH,
-      title: "취득세 계산기 - 주택 매매 취득세·농특세·교육세 (2026)",
-      description: "6억짜리 집을 사면 취득세가 얼마일까요? 매매가와 주택 수만 넣으면 취득세·농어촌특별세·지방교육세가 나옵니다. 6억~9억 구간 계산식까지 정리했습니다.",
-      url: "https://moduncalc.com/realestate/acqtax",
-    },
-  };
-
-  if (price > 0) {
-    const priceWon = price * 10000;
-    let rate: number;
-    if (houseCount === 1) {
-      if (price <= 60000) rate = 0.01;
-      else if (price <= 90000) { const r = (price / 10000 * 2 / 3 - 3) / 100; rate = Math.max(0.01, Math.min(0.03, r)); }
-      else rate = 0.03;
-    } else if (houseCount === 2) rate = 0.08;
-    else rate = 0.12;
-    const acqTax = Math.round(priceWon * rate);
-    const nongTax = area <= 85 ? 0 : Math.round(priceWon * 0.002);
-    const eduTax = houseCount >= 2 ? Math.round(priceWon * 0.004) : Math.round(acqTax * 0.1);
-    const total = acqTax + nongTax + eduTax;
-
-    base.openGraph = {
-      ...base.openGraph,
-      images: [{ url: ogImageUrl({ title: '취득세 계산기', result: won(total), inputs: `매매가 ${price.toLocaleString()}만원 · ${houseCount}주택` }), width: 1200, height: 630 }],
-    };
-  }
-
-  return base;
-}
 
 export default function Page() {
   return (

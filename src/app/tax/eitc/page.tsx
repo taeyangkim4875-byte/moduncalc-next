@@ -1,44 +1,26 @@
 import type { Metadata } from "next";
+import { staticShareMetadata } from "@/utils/shareOg";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import SeriesLinks from "@/components/SeriesLinks";
-import { ogImageUrl } from "@/utils/og";
-import { won } from "@/utils/format";
 import EitcCalc from "./EitcCalc";
 
-type Props = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+const share = staticShareMetadata('eitc');
+
+export const metadata: Metadata = {
+  title: share.title,
+  description: share.description,
+  alternates: { canonical: share.canonical },
+  openGraph: {
+    ...KO_OPEN_GRAPH,
+    title: share.ogTitle,
+    description: share.ogDescription,
+    url: share.canonical,
+    images: [{ url: share.imageUrl, width: 1200, height: 630 }],
+  },
 };
-
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const sp = await searchParams;
-  const income = sp.income ? +sp.income : 0;
-  const type = sp.type ? String(sp.type) : '';
-
-  const base: Metadata = {
-    title: "근로장려금 계산기 - 자녀장려금 포함 예상 수령액 (2026)",
-    description: "총급여 2,200만원 단독가구라면 근로장려금이 얼마 나오는지, 가구 유형과 재산으로 계산합니다. 자녀장려금과 재산 감액까지 반영합니다.",
-    alternates: { canonical: "https://moduncalc.com/tax/eitc" },
-    openGraph: {
-      ...KO_OPEN_GRAPH,
-      title: "근로장려금 계산기 - 자녀장려금 포함 예상 수령액 (2026)",
-      description: "총급여 2,200만원 단독가구라면 근로장려금이 얼마 나오는지, 가구 유형과 재산으로 계산합니다. 자녀장려금과 재산 감액까지 반영합니다.",
-      url: "https://moduncalc.com/tax/eitc",
-    },
-  };
-
-  if (income > 0 && type) {
-    const typeLabel = type === 'single' ? '단독가구' : type === 'one-earner' ? '홑벌이' : '맞벌이';
-    base.openGraph = {
-      ...base.openGraph,
-      images: [{ url: ogImageUrl({ title: '근로장려금 계산기', result: `총급여 ${income.toLocaleString()}만원`, inputs: typeLabel, desc: '예상 장려금 확인' }), width: 1200, height: 630 }],
-    };
-  }
-
-  return base;
-}
 
 export default function Page() {
   return (

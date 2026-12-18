@@ -1,46 +1,26 @@
 import type { Metadata } from "next";
+import { staticShareMetadata } from "@/utils/shareOg";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { SeoSource, SeoSection, SeoFaq, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { ogImageUrl } from "@/utils/og";
 import BmiCalculator from "./BmiCalculator";
 import AffiliateCard from '@/components/AffiliateCard';
 
-type Props = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+const share = staticShareMetadata('bmi');
+
+export const metadata: Metadata = {
+  title: share.title,
+  description: share.description,
+  alternates: { canonical: share.canonical },
+  openGraph: {
+    ...KO_OPEN_GRAPH,
+    title: share.ogTitle,
+    description: share.ogDescription,
+    url: share.canonical,
+    images: [{ url: share.imageUrl, width: 1200, height: 630 }],
+  },
 };
-
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const sp = await searchParams;
-  const height = sp.height ? +sp.height : 0;
-  const weight = sp.weight ? +sp.weight : 0;
-
-  const base: Metadata = {
-    title: "BMI 계산기 - 체질량지수·비만도 판정",
-    description: "키와 체중만 넣으면 BMI가 나옵니다. 한국은 23부터 과체중으로 보는 아시아태평양 기준을 씁니다. 근육이 많으면 BMI가 높게 나오는 이유까지 설명합니다.",
-    alternates: { canonical: "https://moduncalc.com/health/bmi" },
-    openGraph: {
-      ...KO_OPEN_GRAPH,
-      title: "BMI 계산기 - 체질량지수·비만도 판정",
-      description: "키와 체중만 넣으면 BMI가 나옵니다. 한국은 23부터 과체중으로 보는 아시아태평양 기준을 씁니다. 근육이 많으면 BMI가 높게 나오는 이유까지 설명합니다.",
-      url: "https://moduncalc.com/health/bmi",
-    },
-  };
-
-  if (height > 0 && weight > 0) {
-    const bmi = weight / Math.pow(height / 100, 2);
-    base.openGraph = {
-      ...KO_OPEN_GRAPH,
-      title: "BMI 계산기 - 체질량지수·비만도 판정",
-      description: "키와 체중만 넣으면 BMI가 나옵니다. 한국은 23부터 과체중으로 보는 아시아태평양 기준을 씁니다. 근육이 많으면 BMI가 높게 나오는 이유까지 설명합니다.",
-      url: "https://moduncalc.com/health/bmi",
-      images: [{ url: ogImageUrl({ title: 'BMI 계산기', result: `BMI ${bmi.toFixed(1)}`, inputs: `${height}cm · ${weight}kg` }), width: 1200, height: 630 }],
-    };
-  }
-
-  return base;
-}
 
 export default function Page() {
   return (

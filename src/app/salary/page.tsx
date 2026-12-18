@@ -1,48 +1,26 @@
 import type { Metadata } from 'next';
+import { staticShareMetadata } from "@/utils/shareOg";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from '@/components/PageLayout';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from '@/components/SeoContent';
 import SeriesLinks from '@/components/SeriesLinks';
-import { ogImageUrl } from '@/utils/og';
-import { won, fmtSalary } from '@/utils/format';
-import { netPay } from '@/utils/tax';
 import SalaryCalculator from './SalaryCalculator';
 
-type Props = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+const share = staticShareMetadata('salary');
+
+export const metadata: Metadata = {
+  title: share.title,
+  description: share.description,
+  alternates: { canonical: share.canonical },
+  openGraph: {
+    ...KO_OPEN_GRAPH,
+    title: share.ogTitle,
+    description: share.ogDescription,
+    url: share.canonical,
+    images: [{ url: share.imageUrl, width: 1200, height: 630 }],
+  },
 };
-
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const sp = await searchParams;
-  const salary = sp.salary ? +sp.salary : 0;
-  const dependents = sp.dependents ? +sp.dependents : 1;
-  const nontax = sp.nontax !== 'false';
-
-  const base: Metadata = {
-    title: '연봉 실수령액 계산기 · 2026',
-    description: '연봉 5,000만원이면 4대보험·소득세 떼고 매달 얼마 들어올까요? 실수령액과 같은 또래 상위 몇 %인지까지 한 번에 보여드립니다.',
-    alternates: { canonical: "https://moduncalc.com/salary" },
-    openGraph: {
-      ...KO_OPEN_GRAPH,
-      title: "2026 연봉 실수령액 계산기 - 4대보험 공제 후 실수령액",
-      description: "연봉 5,000만원이면 4대보험·소득세 떼고 매달 얼마 들어올까요? 실수령액과 같은 또래 상위 몇 %인지까지 한 번에 보여드립니다.",
-      url: "https://moduncalc.com/salary",
-    },
-  };
-
-  if (salary > 0) {
-    const pay = netPay(salary, dependents, nontax);
-    const resultText = `월 ${won(pay.netMonth)}`;
-    const inputsText = `연봉 ${fmtSalary(salary)}원`;
-    base.openGraph = {
-      ...base.openGraph,
-      images: [{ url: ogImageUrl({ title: '연봉 실수령액 계산기', result: resultText, inputs: inputsText, desc: '4대보험·소득세 공제 후' }), width: 1200, height: 630 }],
-    };
-  }
-
-  return base;
-}
 
 export default function SalaryPage() {
   return (

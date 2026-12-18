@@ -1,51 +1,27 @@
 import type { Metadata } from "next";
+import { staticShareMetadata } from "@/utils/shareOg";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import SeriesLinks from "@/components/SeriesLinks";
-import { ogImageUrl } from "@/utils/og";
-import { won } from "@/utils/format";
 import LoanCalculator from "./LoanCalculator";
 import AffiliateCard from '@/components/AffiliateCard';
 
-type Props = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+const share = staticShareMetadata('loan');
+
+export const metadata: Metadata = {
+  title: share.title,
+  description: share.description,
+  alternates: { canonical: share.canonical },
+  openGraph: {
+    ...KO_OPEN_GRAPH,
+    title: share.ogTitle,
+    description: share.ogDescription,
+    url: share.canonical,
+    images: [{ url: share.imageUrl, width: 1200, height: 630 }],
+  },
 };
-
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const sp = await searchParams;
-  const amount = sp.amount ? +sp.amount : 0;
-  const rate = sp.rate ? +sp.rate : 0;
-  const term = sp.term ? +sp.term : 0;
-
-  const base: Metadata = {
-    title: "대출 이자 계산기 - 원리금균등·원금균등 상환",
-    description: "3억을 30년 원리금균등으로 빌리면 월 얼마일까요? 원금균등과 나란히 놓고 월 납입액과 총 이자 차이를 비교합니다. 거치기간도 넣을 수 있습니다.",
-    alternates: { canonical: "https://moduncalc.com/loan" },
-    openGraph: {
-      ...KO_OPEN_GRAPH,
-      title: "대출 이자 계산기 - 원리금균등 vs 원금균등 비교 (2026)",
-      description: "3억을 30년 원리금균등으로 빌리면 월 얼마일까요? 원금균등과 나란히 놓고 월 납입액과 총 이자 차이를 비교합니다. 거치기간도 넣을 수 있습니다.",
-      url: "https://moduncalc.com/loan",
-    },
-  };
-
-  if (amount > 0 && rate > 0 && term > 0) {
-    const P = amount * 10000;
-    const r = rate / 100 / 12;
-    const n = term * 12;
-    const monthly = r > 0 ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n;
-    const resultText = `월 ${won(monthly)}`;
-    const inputsText = `${amount.toLocaleString()}만원 · 연 ${rate}% · ${term}년`;
-    base.openGraph = {
-      ...base.openGraph,
-      images: [{ url: ogImageUrl({ title: '대출 이자 계산기', result: resultText, inputs: inputsText, desc: '원리금균등 월 상환액' }), width: 1200, height: 630 }],
-    };
-  }
-
-  return base;
-}
 
 export default function Page() {
   return (

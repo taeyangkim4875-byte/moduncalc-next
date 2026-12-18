@@ -1,49 +1,25 @@
 import type { Metadata } from "next";
+import { staticShareMetadata } from "@/utils/shareOg";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
-import { ogImageUrl } from "@/utils/og";
-import { won } from "@/utils/format";
 import { SeoSection, SeoFaq, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import PensionCalculator from "./PensionCalculator";
 
-type Props = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+const share = staticShareMetadata('nps');
+
+export const metadata: Metadata = {
+  title: share.title,
+  description: share.description,
+  alternates: { canonical: share.canonical },
+  openGraph: {
+    ...KO_OPEN_GRAPH,
+    title: share.ogTitle,
+    description: share.ogDescription,
+    url: share.canonical,
+    images: [{ url: share.imageUrl, width: 1200, height: 630 }],
+  },
 };
-
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const sp = await searchParams;
-  const income = sp.income ? +sp.income : 0;
-  const years = sp.years ? +sp.years : 0;
-
-  const base: Metadata = {
-    title: "2026 국민연금 계산기 - 예상 월 수령액",
-    description: "내 국민연금, 노후에 매달 얼마 받을까요? 소득과 가입기간을 넣으면 예상 수령액이 나옵니다. 2026년 연금개혁 보험료율 9.5%까지 반영했습니다.",
-    alternates: { canonical: "https://moduncalc.com/pension/nps" },
-    openGraph: {
-      ...KO_OPEN_GRAPH,
-      title: "2026 국민연금 계산기 - 예상 월 수령액 조회",
-      description: "내 국민연금, 노후에 매달 얼마 받을까요? 소득과 가입기간을 넣으면 예상 수령액이 나옵니다. 2026년 연금개혁 보험료율 9.5%까지 반영했습니다.",
-      url: "https://moduncalc.com/pension/nps",
-    },
-  };
-
-  if (income > 0 && years >= 10) {
-    const NPS_CONST = 1.29, NPS_A = 3193511, NPS_CAP = 6590000, NPS_FLOOR = 410000;
-    const B = Math.min(Math.max(income * 10000, NPS_FLOOR), NPS_CAP);
-    const n = Math.max(0, (years - 20)) * 12;
-    const baseRatio = Math.min(years, 20) / 20;
-    const basicYear = NPS_CONST * (NPS_A + B) * baseRatio * (1 + 0.05 * n / 12);
-    const monthly = basicYear / 12;
-
-    base.openGraph = {
-      ...base.openGraph,
-      images: [{ url: ogImageUrl({ title: '국민연금 계산기', result: `월 ${won(monthly)}`, inputs: `월 소득 ${income}만원 · ${years}년 가입` }), width: 1200, height: 630 }],
-    };
-  }
-
-  return base;
-}
 
 export default function Page() {
   return (

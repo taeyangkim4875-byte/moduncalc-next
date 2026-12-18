@@ -1,52 +1,27 @@
 import type { Metadata } from "next";
+import { staticShareMetadata } from "@/utils/shareOg";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import SeriesLinks from "@/components/SeriesLinks";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
-import { ogImageUrl } from "@/utils/og";
-import { won } from "@/utils/format";
 import InsuranceCalc from "./InsuranceCalc";
 
-type Props = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+const share = staticShareMetadata('insurance');
+
+export const metadata: Metadata = {
+  title: share.title,
+  description: share.description,
+  alternates: { canonical: share.canonical },
+  openGraph: {
+    ...KO_OPEN_GRAPH,
+    title: share.ogTitle,
+    description: share.ogDescription,
+    url: share.canonical,
+    images: [{ url: share.imageUrl, width: 1200, height: 630 }],
+  },
 };
-
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const sp = await searchParams;
-  const salary = sp.salary ? +sp.salary : 0;
-
-  const base: Metadata = {
-    title: "4대보험 계산기 - 국민연금·건강보험·고용보험 보험료 계산 (2026)",
-    description: "월급 300만원이면 4대보험으로 얼마가 빠질까요? 국민연금·건강보험·장기요양·고용보험을 근로자와 사업주 부담으로 나눠 계산합니다.",
-    alternates: { canonical: "https://moduncalc.com/salary/insurance" },
-    openGraph: {
-      ...KO_OPEN_GRAPH,
-      title: "4대보험 계산기 - 국민연금·건강보험·고용보험 보험료 (2026)",
-      description: "월급 300만원이면 4대보험으로 얼마가 빠질까요? 국민연금·건강보험·장기요양·고용보험을 근로자와 사업주 부담으로 나눠 계산합니다.",
-      url: "https://moduncalc.com/salary/insurance",
-    },
-  };
-
-  if (salary > 0) {
-    const s = salary * 10000;
-    const npBase = Math.min(s, 6590000);
-    const np = Math.round(npBase * 0.0475);
-    const hi = Math.round(s * 0.03595);
-    const ltc = Math.round(hi * 0.1314);
-    const ei = Math.round(s * 0.009);
-    const total = np + hi + ltc + ei;
-    const resultText = `월 ${won(total)}`;
-    const inputsText = `월 급여 ${salary.toLocaleString()}만원`;
-    base.openGraph = {
-      ...base.openGraph,
-      images: [{ url: ogImageUrl({ title: '4대보험 계산기', result: resultText, inputs: inputsText, desc: '근로자 부담 보험료' }), width: 1200, height: 630 }],
-    };
-  }
-
-  return base;
-}
 
 export default function Page() {
   return (

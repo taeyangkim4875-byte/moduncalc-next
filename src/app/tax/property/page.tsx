@@ -1,70 +1,25 @@
 import type { Metadata } from "next";
+import { staticShareMetadata } from "@/utils/shareOg";
 import { KO_OPEN_GRAPH } from "@/app/sharedMetadata";
 import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
-import { ogImageUrl } from "@/utils/og";
-import { won } from "@/utils/format";
 import PropertyTaxCalc from "./PropertyTaxCalc";
 
-type Props = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+const share = staticShareMetadata('property');
+
+export const metadata: Metadata = {
+  title: share.title,
+  description: share.description,
+  alternates: { canonical: share.canonical },
+  openGraph: {
+    ...KO_OPEN_GRAPH,
+    title: share.ogTitle,
+    description: share.ogDescription,
+    url: share.canonical,
+    images: [{ url: share.imageUrl, width: 1200, height: 630 }],
+  },
 };
-
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const sp = await searchParams;
-  const price = sp.price ? +sp.price : 0;
-  const type = sp.type === 'general' ? 'general' : 'single';
-
-  const base: Metadata = {
-    title: "종합부동산세 계산기 - 1주택·다주택 종부세 시뮬레이션 (2026)",
-    description: "공시가격 15억짜리 아파트, 종부세가 얼마일까요? 1주택 공제 12억과 공정시장가액비율 60%를 반영해 종부세와 농특세를 계산합니다.",
-    alternates: { canonical: "https://moduncalc.com/tax/property" },
-    openGraph: {
-      ...KO_OPEN_GRAPH,
-      title: "종합부동산세 계산기 - 1주택·다주택 종부세 시뮬레이션 (2026)",
-      description: "공시가격 15억짜리 아파트, 종부세가 얼마일까요? 1주택 공제 12억과 공정시장가액비율 60%를 반영해 종부세와 농특세를 계산합니다.",
-      url: "https://moduncalc.com/tax/property",
-    },
-  };
-
-  if (price > 0) {
-    const deduction = type === 'single' ? 120000 : 90000;
-    const taxableMan = Math.max(0, price - deduction);
-    const taxBase = taxableMan * 0.6;
-
-    if (taxBase > 0) {
-      let mainTax: number;
-      if (type === 'single') {
-        if (taxBase <= 30000) mainTax = taxBase * 0.005;
-        else if (taxBase <= 60000) mainTax = 150 + (taxBase - 30000) * 0.007;
-        else if (taxBase <= 120000) mainTax = 360 + (taxBase - 60000) * 0.01;
-        else if (taxBase <= 250000) mainTax = 960 + (taxBase - 120000) * 0.013;
-        else if (taxBase <= 500000) mainTax = 2650 + (taxBase - 250000) * 0.015;
-        else if (taxBase <= 940000) mainTax = 6400 + (taxBase - 500000) * 0.02;
-        else mainTax = 15200 + (taxBase - 940000) * 0.027;
-      } else {
-        if (taxBase <= 30000) mainTax = taxBase * 0.005;
-        else if (taxBase <= 60000) mainTax = 150 + (taxBase - 30000) * 0.007;
-        else if (taxBase <= 120000) mainTax = 360 + (taxBase - 60000) * 0.01;
-        else if (taxBase <= 250000) mainTax = 960 + (taxBase - 120000) * 0.013;
-        else if (taxBase <= 500000) mainTax = 2650 + (taxBase - 250000) * 0.02;
-        else if (taxBase <= 940000) mainTax = 7650 + (taxBase - 500000) * 0.03;
-        else mainTax = 20850 + (taxBase - 940000) * 0.05;
-      }
-      mainTax = Math.round(mainTax * 10000);
-      const total = mainTax + Math.round(mainTax * 0.2);
-      const priceUk = (price / 10000).toFixed(1);
-
-      base.openGraph = {
-        ...base.openGraph,
-        images: [{ url: ogImageUrl({ title: '종합부동산세 계산기', result: won(total), inputs: `공시가격 ${priceUk}억원 · ${type === 'single' ? '1주택' : '다주택'}`, desc: '종부세+농특세 합계' }), width: 1200, height: 630 }],
-      };
-    }
-  }
-
-  return base;
-}
 
 export default function Page() {
   return (
