@@ -7,6 +7,7 @@ import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
 import EnNextSteps from '@/components/EnNextSteps';
 import { useEnCalcSync } from '@/utils/enCalc';
+import { extendBreak } from '@/utils/enHoliday';
 
 interface Holiday {
   name: string;
@@ -72,31 +73,7 @@ function fmt(d: Date): string {
   return `${MONTH_NAMES[d.getMonth()]} ${d.getDate()} (${DAY_NAMES[d.getDay()]})`;
 }
 
-/** 공휴일 앞/뒤로 연차를 붙였을 때의 연휴 기간과 총 일수. 주말은 자동으로 낀다. */
-function extendBreak(startIso: string, endIso: string, leaveDays: number, side: Side) {
-  const from = parseLocal(startIso);
-  const to = parseLocal(endIso);
-  let remaining = Math.max(0, Math.round(leaveDays));
-  if (remaining > 0) {
-    if (side === 'before') {
-      const d = new Date(from);
-      while (remaining > 0) {
-        d.setDate(d.getDate() - 1);
-        from.setTime(d.getTime());
-        if (d.getDay() !== 0 && d.getDay() !== 6) remaining -= 1;
-      }
-    } else {
-      const d = new Date(to);
-      while (remaining > 0) {
-        d.setDate(d.getDate() + 1);
-        to.setTime(d.getTime());
-        if (d.getDay() !== 0 && d.getDay() !== 6) remaining -= 1;
-      }
-    }
-  }
-  const totalDays = Math.round((to.getTime() - from.getTime()) / 86_400_000) + 1;
-  return { from, to, totalDays };
-}
+/** 공휴일 앞/뒤로 연차를 붙였을 때의 연휴 기간과 총 일수 — utils/enHoliday 에서 계산한다. */
 
 export default function LunarCalendarEn() {
   const [selectedHoliday, setSelectedHoliday] = useState<number | null>(null);
@@ -270,7 +247,7 @@ export default function LunarCalendarEn() {
           </div>
         </div>
         <p className="mt-2 text-[11px] leading-relaxed text-[var(--sub)]">
-          Based on the 2026 holiday ranges above; weekends inside the span are included automatically. Substitute holidays can shift individual dates — check the official announcement before booking flights.
+          Based on the 2026 holiday ranges above; weekends inside the span — and at either end of it — are included automatically. Substitute holidays can shift individual dates — check the official announcement before booking flights.
         </p>
       </Card>
 
