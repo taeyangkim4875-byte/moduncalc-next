@@ -5,6 +5,7 @@ import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import PensionRefundCalc from "./PensionRefundCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Korea Pension Refund Calculator - Lump-Sum Withdrawal for Foreigners",
@@ -39,6 +40,7 @@ export default function Page() {
         { q: "Which countries have pension treaties with Korea?", a: "Countries with treaties include the USA, Canada, Germany, France, Japan, Australia, and others. Citizens of these countries may not be eligible for a lump-sum refund but can transfer credits." },
       ]} />
       <PensionRefundCalc />
+      <KoreaCultureTip route="/en/pension-refund" />
     </PageLayout>
   );
 }

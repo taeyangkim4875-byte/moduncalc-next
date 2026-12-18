@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import AirFryerCalcEn from "./AirFryerCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Air Fryer Converter - Oven to Air Fryer Time & Temperature",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Do I need to preheat an air fryer?", a: "Most air fryers benefit from 2-3 minutes of preheating, especially for foods that need a crispy exterior. However, for frozen foods or longer cooking times, preheating is less critical. Always check your specific model's instructions." },
       ]} />
       <AirFryerCalcEn />
+      <KoreaCultureTip route="/en/air-fryer" />
+      <EnNextSteps from="/en/air-fryer" />
     </PageLayout>
   );
 }

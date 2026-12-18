@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import NumberField from '@/components/NumberField';
 import ResultShare from '@/components/ResultShare';
+import EnNextSteps from '@/components/EnNextSteps';
 import RealityLine from '@/components/RealityLine';
 import { MAN_SUFFIX_EN, won, wonFromMan } from '@/utils/krwEn';
 import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
@@ -104,6 +105,8 @@ export default function SeveranceCalcEn() {
         </div>
         <ResultShare title="Korea Severance Pay Calculator" summary={summary} />
       </Card>
+
+      <EnNextSteps from="/en/severance" params={{ monthlySalary }} />
 
       {eligible && (
         <Card>

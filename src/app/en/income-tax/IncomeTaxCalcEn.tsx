@@ -5,6 +5,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import NumberField from '@/components/NumberField';
 import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
+import EnNextSteps from '@/components/EnNextSteps';
 import Link from 'next/link';
 import { getEnParam, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 import { progressiveTax, earnedIncomeDeduction, earnedTaxCredit, NP_RATE, NP_CAP, HI_RATE, LTC_RATE, EI_RATE } from '@/utils/tax';
@@ -174,6 +175,8 @@ export default function IncomeTaxCalcEn() {
             </div>
             <ResultShare title="Korea Income Tax Calculator" summary={summary} />
           </Card>
+
+          <EnNextSteps from="/en/income-tax" params={{ grossMan, dependents, mealAllowance }} />
 
           <Card>
             <h2 className="text-base font-extrabold mb-3">Progressive vs. 19% Flat Tax</h2>

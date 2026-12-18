@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import EmergencyGuide from "./EmergencyGuide";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Emergency Numbers & Useful Contacts for Foreigners",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "What should I do if I lose my ARC (Alien Registration Card) in Korea?", a: "If you lose your ARC (외국인등록증), report the loss at the nearest police station and get a loss report (분실신고). Then visit your local immigration office (출입국관리사무소) within 14 days with your passport, a passport photo, the police report, and ₩30,000 reissue fee. You can also report online via HiKorea (hikorea.go.kr)." },
       ]} />
       <EmergencyGuide />
+      <KoreaCultureTip route="/en/emergency" />
+      <EnNextSteps from="/en/emergency" />
     </PageLayout>
   );
 }

@@ -5,6 +5,7 @@ import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import HealthInsCalc from "./HealthInsCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Korea Health Insurance Calculator for Foreigners (2026)",
@@ -39,6 +40,7 @@ export default function Page() {
         { q: "What does Korean health insurance cover?", a: "NHI covers about 60-70% of medical costs at hospitals and clinics. You pay 30% copay for outpatient visits and 20% for inpatient stays. Dental, mental health, and prescriptions are partially covered." },
       ]} />
       <HealthInsCalc />
+      <KoreaCultureTip route="/en/health-insurance" />
     </PageLayout>
   );
 }

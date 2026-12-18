@@ -6,6 +6,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import F2PointsCalc from "./F2PointsCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "F-2-7 Visa Points Calculator (2026) - Check Your Korea Residence Score",
@@ -226,6 +228,8 @@ export default function Page() {
           given salary goes far enough.
         </p>
       </SeoSection>
+      <KoreaCultureTip route="/en/f2-visa-points" />
+      <EnNextSteps from="/en/f2-visa-points" />
     </PageLayout>
   );
 }

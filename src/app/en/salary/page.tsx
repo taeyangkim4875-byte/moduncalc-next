@@ -5,6 +5,7 @@ import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import SalaryCalcEn from "./SalaryCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Korea Salary Calculator - Net Pay After Tax & Insurance (2026)",
@@ -38,6 +39,7 @@ export default function Page() {
         { q: "How is Korean income tax calculated?", a: "Korea uses a progressive tax system with 8 brackets from 6% to 45%. Local income tax of 10% is added on top. Various deductions and credits can reduce the amount." },
       ]} />
       <SalaryCalcEn />
+      <KoreaCultureTip route="/en/salary" />
     </PageLayout>
   );
 }

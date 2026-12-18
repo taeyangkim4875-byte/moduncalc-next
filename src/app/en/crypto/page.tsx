@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import CryptoCalcEn from "./CryptoCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Crypto Profit Calculator - Bitcoin & Crypto Investment Returns",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "How is the return calculated?", a: "Return = (Current Price - Buy Price) / Buy Price x 100. Net profit deducts both buy and sell transaction fees from the gross profit." },
       ]} />
       <CryptoCalcEn />
+      <KoreaCultureTip route="/en/crypto" />
+      <EnNextSteps from="/en/crypto" />
     </PageLayout>
   );
 }

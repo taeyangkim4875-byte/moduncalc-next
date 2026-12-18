@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import SleepCalcEn from "./SleepCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Sleep Calculator - Best Time to Sleep & Wake Up (90-min Cycles)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Why does the calculator account for falling asleep time?", a: "It typically takes 10-20 minutes to fall asleep after getting into bed. Without factoring this in, your sleep cycle timing would be off, causing you to wake during deep sleep and feel groggy." },
       ]} />
       <SleepCalcEn />
+      <KoreaCultureTip route="/en/sleep" />
+      <EnNextSteps from="/en/sleep" />
     </PageLayout>
   );
 }

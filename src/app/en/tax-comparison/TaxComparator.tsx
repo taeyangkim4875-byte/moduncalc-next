@@ -6,6 +6,7 @@ import NumberField from '@/components/NumberField';
 import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
 import RealityLine from '@/components/RealityLine';
+import EnNextSteps from '@/components/EnNextSteps';
 import { compareTax } from '@/utils/foreignerTax';
 import { MAN_SUFFIX_EN, eokFromMan, won, wonFromMan as wonMan } from '@/utils/krwEn';
 import { getEnParam, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
@@ -100,6 +101,8 @@ export default function TaxComparator() {
             <RealityLine amount={best.netMonthly} label="Monthly take-home" labelEn="Monthly take-home" />
             <ResultShare title="Flat vs Progressive Tax Calculator" summary={summary} />
           </Card>
+
+          <EnNextSteps from="/en/tax-comparison" params={{ salary, dependents, nontax }} />
 
           {/* Side-by-side comparison */}
           <Card>

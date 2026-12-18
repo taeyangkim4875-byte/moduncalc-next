@@ -6,6 +6,7 @@ import NumberField from '@/components/NumberField';
 import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
 import RealityLine from '@/components/RealityLine';
+import EnNextSteps from '@/components/EnNextSteps';
 import { netPay } from '@/utils/tax';
 import { MAN_SUFFIX_EN, won, wonFromMan } from '@/utils/krwEn';
 import { getEnParam, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
@@ -98,6 +99,8 @@ export default function SalaryCalcEn() {
         <RealityLine amount={result.netMonth} label="Monthly net pay" labelEn="Monthly net pay" />
         <ResultShare title="Korea Salary Calculator" summary={summary} />
       </Card>
+
+      <EnNextSteps from="/en/salary" params={{ salary, dependents, nontax }} />
 
       <Card>
         <SectionTitle num="2">Monthly Deductions</SectionTitle>

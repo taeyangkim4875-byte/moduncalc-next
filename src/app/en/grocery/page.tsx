@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import GroceryCalcEn from "./GroceryCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Grocery Price Guide - How Much Does Food Cost? (2026)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "What Korean grocery terms should I know?", a: "Key terms: 할인 (discount), 1+1 (buy one get one), 국산 (domestic), 수입 (imported), 유기농 (organic), 냉동 (frozen), 신선 (fresh), 계산 (checkout). Most large supermarkets have English signage." },
       ]} />
       <GroceryCalcEn />
+      <KoreaCultureTip route="/en/grocery" />
+      <EnNextSteps from="/en/grocery" />
     </PageLayout>
   );
 }

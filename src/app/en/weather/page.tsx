@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import WeatherGuide from "./WeatherGuide";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Weather & Seasons Guide - What to Expect Each Month",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "How should I prepare for Korean summers?", a: "Korean summers (June-August) are extremely hot and humid, with temperatures of 28-38°C and humidity reaching 80%+. The monsoon (장마) brings heavy rain from mid-June to late July. Prepare by: (1) Bringing light, breathable clothing and a rain jacket, (2) Carrying a portable fan (휴대용 선풍기, available at Daiso for ₩3,000-5,000), (3) Using sunscreen SPF50+ daily, (4) Staying hydrated — buy drinks at any convenience store, (5) Taking advantage of Korea's strong air conditioning in buildings, subways, and buses." },
       ]} />
       <WeatherGuide />
+      <KoreaCultureTip route="/en/weather" />
+      <EnNextSteps from="/en/weather" />
     </PageLayout>
   );
 }

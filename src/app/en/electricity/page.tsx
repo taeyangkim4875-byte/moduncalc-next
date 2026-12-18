@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import ElectricCalcEn from "./ElectricCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Electricity Bill Calculator - Understand Your 전기요금 (2026)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "How can I save on electricity in Korea?", a: "Use inverter AC units, set AC to 26-28C, use fans alongside AC, unplug devices when not in use, and try to stay under 200kWh/month. The jump from tier 1 to tier 3 nearly triples your per-kWh rate." },
       ]} />
       <ElectricCalcEn />
+      <KoreaCultureTip route="/en/electricity" />
+      <EnNextSteps from="/en/electricity" />
     </PageLayout>
   );
 }

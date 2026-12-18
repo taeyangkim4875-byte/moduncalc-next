@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import CalorieCalcEn from "./CalorieCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Calorie Calculator - Daily TDEE & Weight Loss Plan",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "How many calories should I cut to lose weight?", a: "A safe and sustainable calorie deficit is 500 calories per day, which leads to approximately 0.45 kg (1 pound) of weight loss per week. Going below 1,200 calories (women) or 1,500 calories (men) is generally not recommended without medical supervision." },
       ]} />
       <CalorieCalcEn />
+      <KoreaCultureTip route="/en/calorie" />
+      <EnNextSteps from="/en/calorie" />
     </PageLayout>
   );
 }

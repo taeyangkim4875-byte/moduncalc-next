@@ -5,6 +5,7 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import PublicHolidayCalc from "./PublicHolidayCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Korea Public Holidays 2026 - Complete Calendar for Foreigners",
@@ -38,6 +39,7 @@ export default function Page() {
         { q: "Do foreigners get public holidays off in Korea?", a: "Yes, under the Korean Labor Standards Act (근로기준법), all employees — including foreign workers — are entitled to paid public holidays off at companies with 5 or more employees. If you must work on a public holiday, your employer should pay holiday premium pay (휴일 근로수당) at 150% of your regular hourly wage. This applies to all visa types including E-2 English teachers and E-7 professionals." },
       ]} />
       <PublicHolidayCalc />
+      <KoreaCultureTip route="/en/public-holiday" />
     </PageLayout>
   );
 }

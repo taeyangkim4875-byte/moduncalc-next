@@ -5,6 +5,7 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import SubwayCalc from "./SubwayCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Seoul Subway Fare Calculator - Metro Cost & Travel Time",
@@ -38,6 +39,7 @@ export default function Page() {
         { q: "Can I transfer between subway and bus for free?", a: "Yes, with a T-money card, transfers between subway and bus are free within 30 minutes of tapping off. You can transfer up to 4 times on a single fare." },
       ]} />
       <SubwayCalc />
+      <KoreaCultureTip route="/en/subway" />
     </PageLayout>
   );
 }

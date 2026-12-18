@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import TaxCalendarCalc from "./TaxCalendarCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Tax Calendar 2026 - Important Deadlines for Foreigners",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Do foreigners pay property tax in Korea?", a: "Yes, if you own property in Korea, you must pay property tax (재산세) in two installments: June and September. The tax is based on the government-assessed value (공시가격) of the property. Additionally, if your total property value exceeds certain thresholds, you may owe Comprehensive Real Estate Tax (종합부동산세) in December." },
       ]} />
       <TaxCalendarCalc />
+      <KoreaCultureTip route="/en/tax-calendar" />
+      <EnNextSteps from="/en/tax-calendar" />
     </PageLayout>
   );
 }

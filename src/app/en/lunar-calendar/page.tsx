@@ -5,6 +5,7 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import LunarCalendarEn from "./LunarCalendarEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Korean Lunar Calendar 2026 - Important Dates & Holidays",
@@ -38,6 +39,7 @@ export default function Page() {
         { q: "Why does Korea use the lunar calendar?", a: "Korea traditionally followed the Chinese lunisolar calendar for thousands of years. While the Gregorian (solar) calendar is used for daily life, many cultural events, birthdays, and traditional holidays still follow the lunar calendar. About 20-30% of older Koreans celebrate their birthday on the lunar date." },
       ]} />
       <LunarCalendarEn />
+      <KoreaCultureTip route="/en/lunar-calendar" />
     </PageLayout>
   );
 }

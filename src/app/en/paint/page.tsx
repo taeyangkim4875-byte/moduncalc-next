@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import PaintCalcEn from "./PaintCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Paint Calculator - How Much Paint Do I Need? (Room Size to Liters)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Is it cheaper to paint or wallpaper in Korea?", a: "Paint is generally cheaper for materials (about 30,000-50,000 won for a room) but requires more labor. Korean-style wallpaper (도배) is the traditional choice and typically costs 150,000-300,000 won per room including installation. Most Korean apartments use wallpaper." },
       ]} />
       <PaintCalcEn />
+      <KoreaCultureTip route="/en/paint" />
+      <EnNextSteps from="/en/paint" />
     </PageLayout>
   );
 }

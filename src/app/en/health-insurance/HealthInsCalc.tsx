@@ -5,6 +5,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import NumberField from '@/components/NumberField';
 import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
+import EnNextSteps from '@/components/EnNextSteps';
 import RealityLine from '@/components/RealityLine';
 import { HI_RATE, LTC_RATE } from '@/utils/tax';
 
@@ -84,6 +85,8 @@ export default function HealthInsCalc() {
         </div>
         <ResultShare title="Korea Health Insurance Calculator" summary={summary} />
       </Card>
+
+      <EnNextSteps from="/en/health-insurance" params={{ salary, type }} />
 
       <Card>
         <SectionTitle num="2">Breakdown</SectionTitle>

@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import DueDateCalcEn from "./DueDateCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Pregnancy Due Date Calculator - Week by Week Tracker",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "How do I find an English-speaking OB-GYN in Korea?", a: "Major hospitals in Seoul (Samsung Medical Center, Asan Medical Center, Severance Hospital) have international clinics with English-speaking staff. Search for '산부인과' (OB-GYN) on Naver Maps. Many clinics in Itaewon, Gangnam, and areas with expat communities have English-speaking doctors." },
       ]} />
       <DueDateCalcEn />
+      <KoreaCultureTip route="/en/due-date" />
+      <EnNextSteps from="/en/due-date" />
     </PageLayout>
   );
 }

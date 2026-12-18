@@ -5,6 +5,7 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import KoreanAgeCalc from "./KoreanAgeCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Korean Age Calculator - International vs Korean Age",
@@ -37,6 +38,7 @@ export default function Page() {
         { q: "Does Korea still use Korean age?", a: "Officially, no. Korea unified to the international age system in June 2023. But many Koreans still use Korean age in casual conversation." },
       ]} />
       <KoreanAgeCalc />
+      <KoreaCultureTip route="/en/korean-age" />
     </PageLayout>
   );
 }

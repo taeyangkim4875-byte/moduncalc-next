@@ -5,6 +5,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import NumberField from '@/components/NumberField';
 import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
+import EnNextSteps from '@/components/EnNextSteps';
 import { getEnParam, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const tippingByCountry = [
@@ -36,6 +37,9 @@ export default function TipCalc() {
   const tipAmount = Math.round(billVal * (tipPercent / 100));
   const total = billVal + tipAmount;
   const perPerson = Math.round(total / peopleVal);
+  // Korean cash has no 1-won coin: the smallest coin is ₩10, so cash totals round to 10.
+  const cashTotal = Math.round(total / 10) * 10;
+  const usStyleTotal = billVal + Math.round(billVal * 0.2);
 
   const tipOptions = [0, 5, 10, 15, 20];
 
@@ -102,7 +106,30 @@ export default function TipCalc() {
             <div className="text-xs text-[var(--sub)]">KRW</div>
           </div>
         </div>
+        <div className="mt-3 grid grid-cols-1 gap-1.5 rounded-xl bg-[#FFF9EC] p-3 text-xs sm:grid-cols-2">
+          <div className="font-semibold text-[#8A5300]">
+            🇰🇷 In Korea: <span className="font-extrabold">₩{billVal.toLocaleString()}</span> — tip ₩0
+          </div>
+          <div className="font-semibold text-[var(--sub)]">
+            🇺🇸 With a 20% US tip: <span className="font-extrabold text-[var(--ink)]">₩{usStyleTotal.toLocaleString()}</span> (+₩{(usStyleTotal - billVal).toLocaleString()})
+          </div>
+          <div className="text-[11px] font-medium text-[var(--sub)] sm:col-span-2">
+            Paying cash? Korean won has no 1-won coin — the smallest is ₩10, so cash totals round to <span className="font-bold text-[var(--ink)]">₩{cashTotal.toLocaleString()}</span>. Card payments can be exact.
+          </div>
+        </div>
         <ResultShare title="Tip Calculator" summary={summary} />
+      </Card>
+
+      <EnNextSteps from="/en/tip-calculator" params={{ bill, tipPercent, people }} />
+
+      <Card className="!bg-[#FFF9EC] !border !border-[#FFE0A3]">
+        <h2 className="mb-3 text-base font-extrabold text-[var(--ink)]">🇰🇷 How paying works in Korea</h2>
+        <div className="flex flex-col gap-2.5 text-sm leading-relaxed text-[#4E5968]">
+          <p className="m-0"><b className="text-[var(--ink)]">Tipping: 0%.</b> Service is built into the price at restaurants, cafes, taxis and hotels. Leaving extra money on the table can confuse staff — they may run after you to give it back.</p>
+          <p className="m-0"><b className="text-[var(--ink)]">Splitting the bill: 더치페이 (or N빵).</b> When friends eat together, one person pays and everyone sends their share on the spot by KakaoPay or Toss. It is completely normal — nobody waits for the next round to even out.</p>
+          <p className="m-0"><b className="text-[var(--ink)]">At the counter (계산대):</b> say <b>카드</b> (card) or <b>현금</b> (cash) — most places take card, and the receipt is offered by default. Some upscale or hotel restaurants add a 10% service charge automatically; it will be printed on the bill, so you do not tip on top.</p>
+          <p className="m-0"><b className="text-[var(--ink)]">Cash rounding:</b> the smallest Korean coin is ₩10 (there is no ₩1 coin), so cash payments are rounded to the nearest ₩10. In supermarkets, plastic bags cost about ₩100–500 extra.</p>
+        </div>
       </Card>
 
       <Card>

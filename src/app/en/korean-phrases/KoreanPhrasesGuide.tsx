@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
+import EnNextSteps from '@/components/EnNextSteps';
 import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
 
@@ -120,14 +121,77 @@ const PHRASES: Record<Tab, { title: string; icon: string; phrases: Phrase[] }> =
   },
 };
 
+/** 클립보드 복사 — HTTPS 가 아니거나 권한이 막혀도 textarea 방식으로 시도한다. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to the legacy path
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+function CopyButton({ text, label, display }: { text: string; label: string; display: string }) {
+  const [copied, setCopied] = useState(false);
+  const onCopy = async () => {
+    const ok = await copyText(text);
+    if (!ok) return;
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1300);
+  };
+  return (
+    <button
+      type="button"
+      onClick={onCopy}
+      aria-label={`Copy ${label}: ${text}`}
+      className={`inline-flex min-h-[34px] min-w-[74px] cursor-pointer items-center justify-center rounded-lg border px-2 text-[11px] font-bold transition-colors ${
+        copied
+          ? 'border-[var(--green)] bg-[var(--green-weak)] text-[#00945A]'
+          : 'border-[var(--line)] bg-white text-[var(--sub)] hover:border-[var(--primary)] hover:text-[var(--primary-dark)]'
+      }`}
+    >
+      {copied ? '✓ Copied' : display}
+    </button>
+  );
+}
+
 export default function KoreanPhrasesGuide() {
   const [tab, setTab] = useState<Tab>('greetings');
+  const [query, setQuery] = useState('');
 
   useEnParams(p => {
     const t = getEnStr(p, 'tab'); if (t && t in PHRASES) setTab(t as Tab);
   });
 
   const current = PHRASES[tab];
+  const q = query.trim().toLowerCase();
+  const visible = useMemo(() => {
+    if (!q) return current.phrases;
+    return current.phrases.filter(p =>
+      p.korean.toLowerCase().includes(q) ||
+      p.romanization.toLowerCase().includes(q) ||
+      p.english.toLowerCase().includes(q),
+    );
+  }, [current, q]);
+
+  const allTabs = Object.keys(PHRASES) as Tab[];
   const summary = `Korean phrases: ${current.title} — ${current.phrases.length} phrases (e.g. "${current.phrases[0]?.korean ?? ''}")`;
   useEnCalcSync('/en/korean-phrases', { tab }, `Korean phrases: ${current.title}`);
 
@@ -137,29 +201,109 @@ export default function KoreanPhrasesGuide() {
         <OptionChips<Tab>
           columns={3}
           value={tab}
-          onChange={setTab}
-          options={(Object.keys(PHRASES) as Tab[]).map(key => ({ value: key, label: PHRASES[key].title }))}
+          onChange={t => { setTab(t); }}
+          options={allTabs.map(key => ({ value: key, label: PHRASES[key].title }))}
         />
         <ResultShare title="Korean Phrases Guide" summary={summary} />
       </Card>
 
+      {/* Speech levels — culture */}
+      <Card className="!bg-[#FFF9EC] !border !border-[#FFE0A3]">
+        <h2 className="mb-2 text-base font-extrabold text-[var(--ink)]">🇰🇷 존댓말 vs 반말: which ending should you use?</h2>
+        <p className="mb-3 text-xs leading-relaxed text-[#4E5968]">
+          Korean verbs change shape depending on who you are talking to. The safe default as a foreigner is the polite <b>-요</b> form — it works with strangers, shop staff, and elders alike.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-[12px]">
+            <thead>
+              <tr className="text-left text-[10px] uppercase text-[var(--sub)]">
+                <th className="pb-1.5">Level</th>
+                <th className="pb-1.5">Ending</th>
+                <th className="pb-1.5">Use it with</th>
+              </tr>
+            </thead>
+            <tbody className="text-[#4E5968]">
+              <tr className="border-t border-[#F3D08A]">
+                <td className="py-2 pr-2 font-bold text-[var(--ink)]">Formal polite</td>
+                <td className="py-2 pr-2 font-semibold">-습니다 / -ㅂ니다</td>
+                <td className="py-2">Offices, announcements, very first meeting</td>
+              </tr>
+              <tr className="border-t border-[#F3D08A] bg-white/60">
+                <td className="py-2 pr-2 font-bold text-[var(--primary-dark)]">Polite (safe default)</td>
+                <td className="py-2 pr-2 font-semibold">-요 (해요체)</td>
+                <td className="py-2">Strangers, shop staff, elders — use this everywhere</td>
+              </tr>
+              <tr className="border-t border-[#F3D08A]">
+                <td className="py-2 pr-2 font-bold text-[var(--ink)]">Casual (반말)</td>
+                <td className="py-2 pr-2 font-semibold">no ending</td>
+                <td className="py-2">Close friends of the same age or younger, children</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-[#4E5968]">
+          Koreans may switch to 반말 once you are close — wait for them to offer (they may ask <b>&quot;말 놓아도 돼요?&quot;</b>, &quot;can we drop the formal speech?&quot;). Never start with 반말 to someone older or to a stranger: it comes across as rude.
+        </p>
+      </Card>
+
       {/* Phrases Table */}
       <Card>
-        <SectionTitle num={String((Object.keys(PHRASES) as Tab[]).indexOf(tab) + 1)}>{current.title}</SectionTitle>
-        <div className="flex flex-col gap-2">
-          {current.phrases.map((phrase, i) => (
-            <div key={i} className="px-4 py-3 rounded-xl border-[1.5px] border-[var(--line)] hover:border-[var(--primary)] transition-all">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-base font-bold text-[#333]">{phrase.korean}</span>
-                <span className="text-sm text-[#4E5968] font-semibold text-right">{phrase.english}</span>
-              </div>
-              <div className="text-xs text-[var(--sub)] mt-0.5">{phrase.romanization}</div>
-            </div>
-          ))}
+        <SectionTitle num={current.icon}>{current.title}</SectionTitle>
+
+        <div className="relative mb-3">
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[var(--sub)]" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            enterKeyHint="search"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder={`Search in ${current.title.split(' (')[0]}…`}
+            aria-label="Search phrases"
+            className="w-full min-w-0 rounded-xl border-[1.5px] border-[var(--line)] bg-white py-2.5 pl-9 pr-3 text-sm font-semibold text-[var(--ink)] outline-none transition-colors placeholder:font-medium placeholder:text-[var(--sub)] focus:border-[var(--primary)]"
+          />
         </div>
+
+        <div className="mb-2 flex items-center justify-between gap-2 text-[11px] font-bold text-[var(--sub)]">
+          <span>{visible.length} of {current.phrases.length} phrases</span>
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="cursor-pointer border-0 bg-transparent text-[11px] font-bold text-[var(--primary)]"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+
+        {visible.length === 0 ? (
+          <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-4 text-center text-xs text-[var(--sub)]">
+            No phrases match “{query}” in this situation. Try another tab or clear the search.
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2">
+            {visible.map((phrase, i) => (
+              <div key={`${phrase.korean}-${i}`} className="rounded-xl border-[1.5px] border-[var(--line)] px-3.5 py-3 transition-all hover:border-[var(--primary)]">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-base font-bold text-[#333]">{phrase.korean}</div>
+                    <div className="mt-0.5 text-xs text-[var(--sub)]">{phrase.romanization}</div>
+                  </div>
+                  <div className="flex flex-none flex-col gap-1">
+                    <CopyButton text={phrase.korean} label="Korean" display="한국어 Copy" />
+                    <CopyButton text={phrase.romanization} label="romanization" display="Roman. Copy" />
+                  </div>
+                </div>
+                <div className="mt-1.5 text-sm font-semibold text-[#4E5968]">{phrase.english}</div>
+              </div>
+            ))}
+          </div>
+        )}
       </Card>
 
       {/* Pronunciation Guide */}
+      <EnNextSteps from="/en/korean-phrases" params={{ tab }} />
+
       <Card>
         <h2 className="text-base font-extrabold mb-3">Korean Pronunciation Basics</h2>
         <div className="text-sm text-[#4E5968] leading-relaxed flex flex-col gap-3">

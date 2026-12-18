@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import VisaCheckCalc from "./VisaCheckCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Visa Checker - Which Visa Do You Need? (2026)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Do I need to speak Korean to get a visa?", a: "Not for all visa types. Tourist visas and E-2 (English teaching) visas don't require Korean. However, for long-term visas like F-2 (points-based resident) and F-5 (permanent resident), Korean proficiency (TOPIK scores) significantly helps your application and earns you extra points." },
       ]} />
       <VisaCheckCalc />
+      <KoreaCultureTip route="/en/visa-check" />
+      <EnNextSteps from="/en/visa-check" />
     </PageLayout>
   );
 }

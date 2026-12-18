@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import PhoneCostCalc from "./PhoneCostCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Phone Plan Calculator - Compare Mobile Costs (2026)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Should I get a Korean SIM card at the airport?", a: "Airport SIM cards and eSIMs are convenient for short-term visitors. Providers like KT Roaming and SK Telecom offer tourist SIMs at Incheon Airport for about ₩30,000~55,000 for 5-30 days. For stays longer than a month, getting a regular plan with ARC is much cheaper." },
       ]} />
       <PhoneCostCalc />
+      <KoreaCultureTip route="/en/phone-cost" />
+      <EnNextSteps from="/en/phone-cost" />
     </PageLayout>
   );
 }

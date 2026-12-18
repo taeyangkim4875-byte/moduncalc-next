@@ -6,6 +6,7 @@ import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import TaxComparator from "./TaxComparator";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Korea Flat Tax vs Progressive Tax Calculator for Foreigners (2026)",
@@ -56,6 +57,7 @@ export default function Page() {
         { q: "What deductions am I giving up with flat tax?", a: "Under flat tax, you cannot claim earned income deduction, personal exemptions, or earned income tax credit. The 19% applies to your entire gross salary." },
       ]} />
       <TaxComparator />
+      <KoreaCultureTip route="/en/tax-comparison" />
     </PageLayout>
   );
 }

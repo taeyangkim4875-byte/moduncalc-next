@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import RandomPickerEn from "./RandomPickerEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Random Number Generator - Lottery, Picker & Shuffler",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Can I use this for giveaways and drawings?", a: "Yes. The cryptographically secure random generation ensures fair and unbiased results. For official contests, consider documenting the process with screen recordings for transparency." },
       ]} />
       <RandomPickerEn />
+      <KoreaCultureTip route="/en/random" />
+      <EnNextSteps from="/en/random" />
     </PageLayout>
   );
 }

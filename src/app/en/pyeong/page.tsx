@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import PyeongCalcEn from "./PyeongCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Pyeong to Square Meters Converter - Korean Apartment Size Guide",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "What size apartment should I look for in Korea?", a: "For a single person, 15-24 pyeong (50-80㎡) is common. For a couple, 24-33 pyeong (80-109㎡) is typical. Families usually prefer 33-43 pyeong (109-142㎡) for 3-4 bedrooms." },
       ]} />
       <PyeongCalcEn />
+      <KoreaCultureTip route="/en/pyeong" />
+      <EnNextSteps from="/en/pyeong" />
     </PageLayout>
   );
 }

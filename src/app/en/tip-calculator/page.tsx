@@ -5,6 +5,7 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import TipCalc from "./TipCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Korea Tipping Guide & Calculator - Do You Tip in Korea?",
@@ -38,6 +39,7 @@ export default function Page() {
         { q: "When should I tip in Korea?", a: "Tipping is almost never expected. The only exceptions are private tour guides, golf caddies, and exceptional service at international luxury hotels. Even then, it is optional and considered a bonus." },
       ]} />
       <TipCalc />
+      <KoreaCultureTip route="/en/tip-calculator" />
     </PageLayout>
   );
 }

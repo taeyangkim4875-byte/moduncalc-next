@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import ExchangeTipCalc from "./ExchangeTipCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Won Exchange Tips - Best Ways to Exchange Currency (2026)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "How do I withdraw Korean Won from an ATM with a foreign card?", a: "Use Global ATMs at 7-Eleven (세븐일레븐) or CU convenience stores — they are available 24/7 and accept Visa, Mastercard, Cirrus, Plus, and UnionPay. The ATM fee is ₩3,000-5,000 per transaction, plus your home bank may charge a foreign ATM fee (typically $2-5). Withdraw larger amounts less frequently to minimize per-transaction fees. Maximum withdrawal is usually ₩1,000,000 per transaction." },
       ]} />
       <ExchangeTipCalc />
+      <KoreaCultureTip route="/en/exchange-tip" />
+      <EnNextSteps from="/en/exchange-tip" />
     </PageLayout>
   );
 }

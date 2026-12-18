@@ -5,6 +5,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import NumberField from '@/components/NumberField';
 import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
+import EnNextSteps from '@/components/EnNextSteps';
 import RealityLine from '@/components/RealityLine';
 import { getEnParam, getEnStr, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
@@ -227,6 +228,8 @@ export default function MoveInCostCalc() {
         <RealityLine amount={result.firstMonthTotal} label="Move-in cost" labelEn="Move-in cost" />
         <ResultShare title="Korea Move-in Cost Calculator" summary={summary} />
       </Card>
+
+      <EnNextSteps from="/en/move-in-cost" params={{ rentType, monthlyRent, deposit }} />
 
       {/* Guide */}
       <Card>

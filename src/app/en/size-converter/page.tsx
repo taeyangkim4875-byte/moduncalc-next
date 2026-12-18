@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import SizeConverter from "./SizeConverter";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korean Size Converter - Clothing & Shoe Size Chart (US/UK/EU to Korean)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "What does 'Free Size' mean in Korea?", a: "Free Size (프리 사이즈) is a one-size-fits-all label common in Korean fashion. It typically fits smaller body types, roughly equivalent to US Women's sizes 0-6 or XS-S." },
       ]} />
       <SizeConverter />
+      <KoreaCultureTip route="/en/size-converter" />
+      <EnNextSteps from="/en/size-converter" />
     </PageLayout>
   );
 }

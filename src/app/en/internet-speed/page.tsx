@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import InternetSpeedCalc from "./InternetSpeedCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Internet Plans & Speed Guide for Foreigners",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "What is the cheapest internet option in Korea?", a: "For home internet, MVNO (알뜰폰) resellers offer plans from 15,000-20,000 won/month. For mobile, MVNOs like Mint Mobile Korea or Hello Mobile offer unlimited data from 20,000-35,000 won/month. Major carriers start around 50,000 won/month for unlimited." },
       ]} />
       <InternetSpeedCalc />
+      <KoreaCultureTip route="/en/internet-speed" />
+      <EnNextSteps from="/en/internet-speed" />
     </PageLayout>
   );
 }

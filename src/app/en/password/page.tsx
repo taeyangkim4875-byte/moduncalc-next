@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import PasswordGenEn from "./PasswordGenEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Password Generator - Create Strong Random Passwords",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Should I use a password manager?", a: "Absolutely. A password manager lets you use unique, strong passwords for every account without memorizing them. Popular options include Bitwarden (free/open-source), 1Password, and LastPass." },
       ]} />
       <PasswordGenEn />
+      <KoreaCultureTip route="/en/password" />
+      <EnNextSteps from="/en/password" />
     </PageLayout>
   );
 }

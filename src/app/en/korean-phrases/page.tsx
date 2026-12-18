@@ -5,6 +5,7 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import KoreanPhrasesGuide from "./KoreanPhrasesGuide";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Essential Korean Phrases for Foreigners - Daily Life Survival Guide",
@@ -38,6 +39,7 @@ export default function Page() {
         { q: "What is the difference between formal and informal Korean?", a: "Korean has different speech levels based on formality. 합쇼체 (formal polite, ending in -ㅂ니다) is used in business, news, and with strangers. 해요체 (informal polite, ending in -요) is the most common in daily conversation and is safe to use in most situations. 반말 (casual speech, no -요 ending) is only for close friends of similar age or younger people. As a foreigner, always use 해요체 (informal polite) to be safe." },
       ]} />
       <KoreanPhrasesGuide />
+      <KoreaCultureTip route="/en/korean-phrases" />
     </PageLayout>
   );
 }

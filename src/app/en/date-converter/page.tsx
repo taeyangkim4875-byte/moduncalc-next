@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import DateConverter from "./DateConverter";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korean Date Format Converter - YYYY년 MM월 DD일 Explained",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "What are the most important Korean holidays for foreigners to know?", a: "Key holidays: 설날 (Lunar New Year, Jan/Feb), 삼일절 (March 1st, Independence Movement Day), 어린이날 (May 5, Children's Day), 추석 (Sep/Oct, Korean Thanksgiving), 한글날 (Oct 9, Hangul Day), and 크리스마스 (Dec 25). Banks, offices, and many shops close on these days." },
       ]} />
       <DateConverter />
+      <KoreaCultureTip route="/en/date-converter" />
+      <EnNextSteps from="/en/date-converter" />
     </PageLayout>
   );
 }

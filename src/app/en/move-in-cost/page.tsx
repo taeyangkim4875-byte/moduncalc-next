@@ -5,6 +5,7 @@ import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import MoveInCostCalc from "./MoveInCostCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Korea Move-in Cost Calculator - Deposit, Agent Fee & Setup Costs",
@@ -39,6 +40,7 @@ export default function Page() {
         { q: "What hidden costs should I watch for when renting in Korea?", a: "Common hidden costs include: maintenance fee (관리비, ₩50,000-200,000/month), utility deposits for electricity/gas/water (~₩100,000), internet installation (~₩30,000), door lock replacement (₩100,000-200,000), and moving service (₩200,000-500,000). Always ask about 관리비 before signing as it can significantly increase your monthly expenses." },
       ]} />
       <MoveInCostCalc />
+      <KoreaCultureTip route="/en/move-in-cost" />
     </PageLayout>
   );
 }

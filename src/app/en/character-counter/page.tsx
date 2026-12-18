@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import CharCountEn from "./CharCountEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Character Counter - Word Count, Byte, Sentence Counter",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "How is reading time estimated?", a: "Reading time is estimated at approximately 200 words per minute for English text, which is the average adult reading speed." },
       ]} />
       <CharCountEn />
+      <KoreaCultureTip route="/en/character-counter" />
+      <EnNextSteps from="/en/character-counter" />
     </PageLayout>
   );
 }

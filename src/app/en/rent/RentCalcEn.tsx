@@ -5,6 +5,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import NumberField from '@/components/NumberField';
 import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
+import EnNextSteps from '@/components/EnNextSteps';
 import RealityLine from '@/components/RealityLine';
 import { MAN_SUFFIX_EN, MAN_SUFFIX_EN_MONTHLY, won, wonFromMan } from '@/utils/krwEn';
 import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
@@ -63,6 +64,10 @@ export default function RentCalcEn() {
     : `Jeonse ${wonFromMan(Math.round(jeonseEquiv))}`;
 
   useEnCalcSync('/en/rent', { mode, jeonse, deposit, rate, wolse, wolseDeposit }, primaryOutput);
+
+  // 원 단위로 맞춘 '실제 월세·보증금' — 다음 계산기(이사 비용)로 넘길 때 쓴다.
+  const effectiveDepositWon = Math.round((mode === 'toWolse' ? deposit : wolseDeposit || 0) * 10000);
+  const effectiveMonthlyRentWon = mode === 'toWolse' ? Math.round(monthlyRent) : Math.round((wolse || 0) * 10000);
 
   const summary = mode === 'toWolse'
     ? `Jeonse ${wonFromMan(jeonse)} → deposit ${wonFromMan(deposit)} · ${rate}% → ${won(monthlyRent)}/month`
@@ -172,6 +177,11 @@ export default function RentCalcEn() {
         </div>
         <ResultShare title="Jeonse vs Wolse Calculator" summary={summary} />
       </Card>
+
+      <EnNextSteps
+        from="/en/rent"
+        params={{ depositWon: effectiveDepositWon, monthlyRentWon: effectiveMonthlyRentWon, jeonse, deposit, rate, wolse, wolseDeposit }}
+      />
 
       <Card>
         <h2 className="mb-3 text-base font-extrabold">📖 Understanding Korean Rentals</h2>

@@ -5,6 +5,7 @@ import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import SeveranceCalcEn from "./SeveranceCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Korea Severance Pay Calculator - Retirement Allowance for Foreigners",
@@ -38,6 +39,7 @@ export default function Page() {
         { q: "How much severance pay do I get?", a: "At minimum, 30 days of average wages for each year of continuous service. Average wage is calculated from your last 3 months of pay." },
       ]} />
       <SeveranceCalcEn />
+      <KoreaCultureTip route="/en/severance" />
     </PageLayout>
   );
 }

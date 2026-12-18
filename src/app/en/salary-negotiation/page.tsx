@@ -5,6 +5,8 @@ import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import SalaryNegotiationCalc from "./SalaryNegotiationCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Salary Guide for Foreigners - Expected Pay by Industry (2026)",
@@ -39,6 +41,8 @@ export default function Page() {
         { q: "What benefits should foreigners negotiate in Korea besides salary?", a: "Beyond base salary, foreigners should negotiate: (1) Housing support — free company housing or ₩500K-1M/month allowance, worth ₩6-12M/year in Seoul. (2) Flights home — annual round-trip tickets for you and family. (3) Bonuses — ask about performance bonuses (성과급) and holiday bonuses (명절 상여금), which can add 100-400% of monthly salary. (4) Severance pay (퇴직금) is legally guaranteed at 1 month per year worked. (5) Korean language class support. (6) Pension refund eligibility when leaving Korea." },
       ]} />
       <SalaryNegotiationCalc />
+      <KoreaCultureTip route="/en/salary-negotiation" />
+      <EnNextSteps from="/en/salary-negotiation" />
     </PageLayout>
   );
 }

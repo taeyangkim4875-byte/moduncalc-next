@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import TimezoneCalc from "./TimezoneCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Time Zone Converter (KST) - What Time Is It in Korea?",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "What is the time difference between Korea and the US?", a: "Korea is 14 hours ahead of US Eastern Time and 17 hours ahead of US Pacific Time during standard time. During US daylight saving time, the difference is 13 hours (ET) and 16 hours (PT)." },
       ]} />
       <TimezoneCalc />
+      <KoreaCultureTip route="/en/timezone" />
+      <EnNextSteps from="/en/timezone" />
     </PageLayout>
   );
 }

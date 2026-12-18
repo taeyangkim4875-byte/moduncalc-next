@@ -5,6 +5,8 @@ import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import CostOfLivingCalc from "./CostOfLivingCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Cost of Living Calculator - Monthly Budget Estimator (2026)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Is Korea expensive for foreigners?", a: "Korea is moderate compared to Western countries. Rent and dining out are cheaper than most Western capitals, but imported goods and international schools are expensive. Public transport is very affordable." },
       ]} />
       <CostOfLivingCalc />
+      <KoreaCultureTip route="/en/cost-of-living" />
+      <EnNextSteps from="/en/cost-of-living" />
     </PageLayout>
   );
 }

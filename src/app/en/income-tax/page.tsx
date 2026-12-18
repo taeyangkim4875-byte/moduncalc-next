@@ -5,6 +5,7 @@ import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import IncomeTaxCalcEn from "./IncomeTaxCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Korea Income Tax Calculator for Foreigners (2026)",
@@ -39,6 +40,7 @@ export default function Page() {
         { q: "Do foreigners pay social insurance (4대보험) in Korea?", a: "Yes, most foreign workers on employment visas (E-1 through E-7, H-1) must pay the same 4 social insurance premiums as Korean workers: National Pension (국민연금, 4.75%), National Health Insurance (건강보험, 3.595% + long-term care), and Employment Insurance (고용보험, 0.9%). These are split 50/50 between employee and employer. Some countries have pension totalization agreements with Korea, allowing exemption from National Pension contributions." },
       ]} />
       <IncomeTaxCalcEn />
+      <KoreaCultureTip route="/en/income-tax" />
     </PageLayout>
   );
 }

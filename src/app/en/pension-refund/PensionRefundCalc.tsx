@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import NumberField from '@/components/NumberField';
 import ResultShare from '@/components/ResultShare';
+import EnNextSteps from '@/components/EnNextSteps';
 import { NP_RATE, NP_CAP } from '@/utils/tax';
 import { MAN_SUFFIX_EN_MONTHLY, won, wonFromMan } from '@/utils/krwEn';
 import { getEnParam, getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
@@ -138,6 +139,8 @@ export default function PensionRefundCalc() {
         </div>
         <ResultShare title="Korea Pension Refund Calculator" summary={summary} />
       </Card>
+
+      <EnNextSteps from="/en/pension-refund" params={{ monthlySalary, months }} />
 
       <Card>
         <SectionTitle num="2">Breakdown</SectionTitle>

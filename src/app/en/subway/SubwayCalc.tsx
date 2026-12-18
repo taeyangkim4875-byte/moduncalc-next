@@ -5,6 +5,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import NumberField from '@/components/NumberField';
 import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
+import EnNextSteps from '@/components/EnNextSteps';
 import { getEnParam, getEnBool, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 
 const commonRoutes = [
@@ -42,10 +43,12 @@ const DIST_PRESETS = [
 export default function SubwayCalc() {
   const [distance, setDistance] = useState(10);
   const [isTmoney, setIsTmoney] = useState(true);
+  const [rides, setRides] = useState(40);
 
   useEnParams(p => {
     const d = getEnParam(p, 'distance', 0, 200); if (d !== undefined) setDistance(d);
     const t = getEnBool(p, 'isTmoney'); if (t !== undefined) setIsTmoney(t);
+    const r = getEnParam(p, 'rides', 0, 300); if (r !== undefined) setRides(Math.round(r));
   });
 
   const dist = distance || 0;
@@ -53,7 +56,14 @@ export default function SubwayCalc() {
   const travelMin = Math.round(dist * 2.5);
   const approxStations = Math.max(1, Math.round(dist / 1.5));
 
-  useEnCalcSync('/en/subway', { distance, isTmoney }, `Subway fare ${fare.toLocaleString()} KRW (${dist} km)`);
+  const ridesVal = Math.max(0, rides || 0);
+  const tmoneyFare = calcFare(dist, true);
+  const singleFare = calcFare(dist, false);
+  const monthlyTmoney = ridesVal * tmoneyFare;
+  const monthlySingle = ridesVal * singleFare;
+  const monthlySavings = monthlySingle - monthlyTmoney;
+
+  useEnCalcSync('/en/subway', { distance, isTmoney, rides }, `Subway fare ${fare.toLocaleString()} KRW (${dist} km)`);
   const summary = `${dist} km · ${isTmoney ? 'T-money' : 'Single ticket'} → ${fare.toLocaleString()} KRW · ~${travelMin} min`;
 
   return (
@@ -144,6 +154,46 @@ export default function SubwayCalc() {
       </Card>
 
       <Card>
+        <SectionTitle num="3">Monthly Commute Planner</SectionTitle>
+        <div className="mb-3 grid grid-cols-3 gap-1.5 rounded-xl bg-[var(--primary-weak)] p-2 text-center text-[10.5px] font-bold leading-snug text-[var(--primary-dark)]">
+          <div>1 · Tap on<br /><span className="font-semibold text-[#4E5968]">T-money card</span></div>
+          <div>2 · Transfer<br /><span className="font-semibold text-[#4E5968]">free within 30 min</span></div>
+          <div>3 · Tap off<br /><span className="font-semibold text-[#4E5968]">up to 4 transfers</span></div>
+        </div>
+        <NumberField
+          className="mb-4"
+          label="One-way rides per month"
+          hint="commuting both ways · 20 workdays = 40 rides"
+          value={rides}
+          onChange={setRides}
+          unit="rides"
+          min={0}
+          max={300}
+          presets={[{ label: '20', value: 20 }, { label: '40', value: 40 }, { label: '60', value: 60 }, { label: '80', value: 80 }]}
+        />
+        <div className="grid grid-cols-3 gap-2">
+          <div className="rounded-xl bg-[var(--bg)] p-3 text-center">
+            <div className="text-[10px] font-bold uppercase text-[var(--sub)]">T-money / mo</div>
+            <div className="text-[19px] font-extrabold tabular-nums text-[var(--primary-dark)]">{monthlyTmoney.toLocaleString()}</div>
+            <div className="text-[10px] text-[var(--sub)]">KRW</div>
+          </div>
+          <div className="rounded-xl bg-[var(--bg)] p-3 text-center">
+            <div className="text-[10px] font-bold uppercase text-[var(--sub)]">Single / mo</div>
+            <div className="text-[19px] font-extrabold tabular-nums text-[var(--primary-dark)]">{monthlySingle.toLocaleString()}</div>
+            <div className="text-[10px] text-[var(--sub)]">KRW</div>
+          </div>
+          <div className="rounded-xl bg-[var(--green-weak)] p-3 text-center">
+            <div className="text-[10px] font-bold uppercase text-[#00945A]">You save</div>
+            <div className="text-[19px] font-extrabold tabular-nums text-[#00945A]">{monthlySavings.toLocaleString()}</div>
+            <div className="text-[10px] text-[var(--sub)]">KRW / mo</div>
+          </div>
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-[#4E5968]">
+          T-money is 100 KRW cheaper per ride, and your transfers between subway and bus are free when you tap within 30 minutes (up to 4 transfers on one fare). At {ridesVal} rides a month that is <b>{monthlySavings.toLocaleString()} KRW a month</b>, or <b>{(monthlySavings * 12).toLocaleString()} KRW a year</b>, compared with single tickets.
+        </p>
+      </Card>
+
+      <Card>
         <h2 className="mb-3 text-base font-extrabold">Guide: Using Seoul Metro</h2>
         <div className="flex flex-col gap-3 text-sm leading-relaxed text-[#4E5968]">
           <p><b>T-money Card (티머니)</b>: A rechargeable transit card available at every convenience store (GS25, CU, 7-Eleven) for 2,500 KRW. It saves 100 KRW per ride compared to single tickets and works on buses too. You can refund the remaining balance at convenience stores when leaving Korea.</p>
@@ -154,6 +204,8 @@ export default function SubwayCalc() {
           <p><b>Tips for tourists</b>: Consider the Seoul Metro 1-day pass (5,000 KRW) or multi-day passes if you plan heavy subway use. The Discover Seoul Pass also includes unlimited transit. During rush hours (7:30-9:00 AM, 6:00-7:30 PM), trains are very crowded - plan accordingly.</p>
         </div>
       </Card>
+
+      <EnNextSteps from="/en/subway" params={{ distance, isTmoney, rides }} />
     </>
   );
 }

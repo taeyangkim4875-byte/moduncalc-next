@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import BodyFatCalcEn from "./BodyFatCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Body Fat Calculator - US Navy Formula (Free & Accurate)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Why is body fat percentage better than BMI?", a: "BMI only considers weight and height, so muscular people can be classified as overweight. Body fat percentage directly measures how much of your body is fat vs lean mass, giving a more accurate picture of health." },
       ]} />
       <BodyFatCalcEn />
+      <KoreaCultureTip route="/en/body-fat" />
+      <EnNextSteps from="/en/body-fat" />
     </PageLayout>
   );
 }

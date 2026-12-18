@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import WaterIntakeEn from "./WaterIntakeEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Daily Water Intake Calculator - How Much Water Should You Drink?",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Can you drink too much water?", a: "Extremely excessive water intake can cause hyponatremia (water intoxication). For healthy adults, up to 3-4 liters per day is generally safe. If exercising heavily, replenish electrolytes too." },
       ]} />
       <WaterIntakeEn />
+      <KoreaCultureTip route="/en/water-intake" />
+      <EnNextSteps from="/en/water-intake" />
     </PageLayout>
   );
 }

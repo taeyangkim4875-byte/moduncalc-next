@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import AlcoholCalcEn from "./AlcoholCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Blood Alcohol Calculator - When Can I Drive? (Korea BAC Limits)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "What is a designated driver service (대리운전) in Korea?", a: "Daeri-unjeon (대리운전) is an affordable designated driver service unique to Korea. You call a service (via apps like Kakao T), and a driver comes to drive YOUR car home while you sit in the passenger seat. It typically costs 15,000-30,000 won depending on distance." },
       ]} />
       <AlcoholCalcEn />
+      <KoreaCultureTip route="/en/alcohol" />
+      <EnNextSteps from="/en/alcohol" />
     </PageLayout>
   );
 }

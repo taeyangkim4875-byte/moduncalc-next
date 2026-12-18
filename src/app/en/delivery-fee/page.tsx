@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import DeliveryFeeCalc from "./DeliveryFeeCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Delivery & Shipping Cost Calculator - 택배비 Guide",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "How do I send a package from a Korean convenience store?", a: "Visit any CU, GS25, or 7-Eleven and tell the cashier you want to send a package (택배 보내려고요). Fill out the shipping label with sender/receiver info, pay the fee, and they will arrange pickup. You can also use the convenience store's app for door-to-door pickup service." },
       ]} />
       <DeliveryFeeCalc />
+      <KoreaCultureTip route="/en/delivery-fee" />
+      <EnNextSteps from="/en/delivery-fee" />
     </PageLayout>
   );
 }

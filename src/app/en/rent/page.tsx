@@ -5,6 +5,7 @@ import EnCalcNote from '@/components/EnCalcNote';
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import RentCalcEn from "./RentCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
 
 export const metadata: Metadata = {
   title: "Jeonse vs Wolse Calculator - Korean Rent Deposit Explained",
@@ -39,6 +40,7 @@ export default function Page() {
         { q: "Which is better for foreigners?", a: "Wolse (monthly rent) is usually more practical for foreigners since jeonse requires a very large deposit. However, if you have the capital, jeonse can save money long-term." },
       ]} />
       <RentCalcEn />
+      <KoreaCultureTip route="/en/rent" />
     </PageLayout>
   );
 }

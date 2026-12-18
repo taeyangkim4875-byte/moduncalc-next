@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import GoldCalcEn from "./GoldCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Gold Price Calculator - Grams, Ounces & Korean Don (돈)",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "Is there tax on gold purchases in Korea?", a: "Physical gold (gold bars) purchases in Korea include 10% VAT. However, trading through KRX Gold Market is VAT-exempt and capital gains tax-free, making it more tax-efficient." },
       ]} />
       <GoldCalcEn />
+      <KoreaCultureTip route="/en/gold" />
+      <EnNextSteps from="/en/gold" />
     </PageLayout>
   );
 }

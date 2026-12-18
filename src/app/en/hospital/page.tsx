@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import HospitalCostCalc from "./HospitalCostCalc";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Korea Hospital Cost Guide - Medical Expenses for Foreigners",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "What should I bring to a Korean hospital?", a: "Bring your ARC (외국인등록증 / Alien Registration Card), health insurance card (건강보험증), and any previous medical records. At the reception (접수), you'll fill out a form with basic info. Some hospitals accept walk-ins, but large hospitals usually require appointments through their app or phone." },
       ]} />
       <HospitalCostCalc />
+      <KoreaCultureTip route="/en/hospital" />
+      <EnNextSteps from="/en/hospital" />
     </PageLayout>
   );
 }

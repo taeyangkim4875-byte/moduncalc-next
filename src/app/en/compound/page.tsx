@@ -5,6 +5,8 @@ import QuickAnswer from "@/components/QuickAnswer";
 import { SeoFaq } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import CompoundCalcEn from "./CompoundCalcEn";
+import KoreaCultureTip from '@/components/KoreaCultureTip';
+import EnNextSteps from '@/components/EnNextSteps';
 
 export const metadata: Metadata = {
   title: "Compound Interest Calculator - Investment Growth Simulator",
@@ -38,6 +40,8 @@ export default function Page() {
         { q: "What are typical investment returns in Korea?", a: "Korean bank savings deposits (적금) typically offer 3-4% annually. The Korean stock market (KOSPI) has averaged about 7-8% over the long term. Global stock index funds can offer 7-10% average annual returns over long periods, though with higher volatility." },
       ]} />
       <CompoundCalcEn />
+      <KoreaCultureTip route="/en/compound" />
+      <EnNextSteps from="/en/compound" />
     </PageLayout>
   );
 }
