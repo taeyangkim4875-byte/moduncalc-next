@@ -184,7 +184,7 @@ export default function LoanCalculator({ afterResult }: { afterResult?: React.Re
       {grace>0&&<div className="text-xs text-[var(--sub)] text-center">거치기간 {grace}개월 이자: {won(result.graceInt)}</div>}
     </div>}
     {afterResult}
-    {result && <LoanExtras amount={amount} rate={rate} term={term} grace={grace} />}
+    {result && <LoanExtras key={`${amount}-${rate}-${term}-${grace}`} amount={amount} rate={rate} term={term} grace={grace} />}
     {result && <MissingBenefits route="/loan" amount={amount} />}
     {result && <NextStepCards from="/loan" outputs={{ amount }} />}
     <SavePrompt />

@@ -196,6 +196,7 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
         </div>
       </div>
       <DsrExtras
+        key={`${income}-${existingPayment}-${loanAmount}-${rate}-${term}-${method}`}
         income={income}
         existingPayment={existingPayment}
         loanAmount={loanAmount}

@@ -192,6 +192,7 @@ export default function CompoundCalc({ afterResult }: { afterResult?: React.Reac
       </Card>
 
       <CompoundExtras
+        key={`${principal}-${monthly}-${rate}-${years}`}
         principal={+principal || 0}
         monthly={+monthly || 0}
         rate={+rate || 0}

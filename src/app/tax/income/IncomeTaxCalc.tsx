@@ -192,7 +192,7 @@ export default function IncomeTaxCalc({ afterResult }: { afterResult?: React.Rea
       </div>
     </div>}
     {result && (
-      <IncomeTaxExtras income={income} deduction={deduction} dependents={Number(dependents) || 1} />
+      <IncomeTaxExtras key={`${income}-${deduction}-${dependents}`} income={income} deduction={deduction} dependents={Number(dependents) || 1} />
     )}
     {result && <MissingBenefits route="/tax/income" salary={income} />}
     {result && <NextStepCards from="/tax/income" outputs={{ income }} />}

@@ -410,6 +410,7 @@ export default function MiraeCalculator({ afterResult }: { afterResult?: React.R
 
       {result && (
         <MiraeExtras
+          key={`${state.pay}-${state.salary}-${state.size}-${state.houseIncome}-${state.dual}-${totalRate}`}
           pay={state.pay}
           salary={state.salary}
           size={state.size}

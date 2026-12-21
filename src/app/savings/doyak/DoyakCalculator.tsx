@@ -385,6 +385,7 @@ export default function DoyakCalculator({ afterResult }: { afterResult?: React.R
 
       {result && (
         <DoyakExtras
+          key={`${state.pay}-${state.salary}-${state.baseRate}-${state.varRate}-${state.dohyakBonus}-${state.bonusStart}`}
           pay={state.pay}
           salary={state.salary}
           baseRate={state.baseRate}
