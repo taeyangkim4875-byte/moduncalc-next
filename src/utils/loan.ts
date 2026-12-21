@@ -79,3 +79,74 @@ export function calcLoan(
     payMonths: payM,
   };
 }
+
+export interface ExtraRepaymentResult {
+  /** 추가 상환 없이 낼 때의 원리금균등 총 이자 (원) */
+  baseInterest: number;
+  /** 추가 상환을 넣었을 때의 총 이자 (원) */
+  newInterest: number;
+  /** 아낀 이자 (원) */
+  savedInterest: number;
+  /** 다 갚는 데 걸리는 개월 수 (거치기간 포함) */
+  newMonths: number;
+  /** 추가 상환을 넣었을 때 매달 내는 돈 (원) */
+  monthlyPayment: number;
+  /** 원래 기간보다 줄어든 개월 수 */
+  savedMonths: number;
+}
+
+/**
+ * 원리금균등 상환에 매달 같은 금액을 원금에 더 넣었을 때의 이자·기간을 구한다.
+ * 거치기간에는 이자만 내고 추가 상환은 하지 않는다(원금 상환 시작 전).
+ */
+export function calcExtraRepayment(
+  amountMan: number,
+  ratePct: number,
+  termYears: number,
+  graceMonths = 0,
+  extraMonthlyMan = 0,
+): ExtraRepaymentResult {
+  const base = calcLoan(amountMan, ratePct, termYears, graceMonths);
+  const P = safeMoney(amountMan) * 10000;
+  const rate = Number.isFinite(ratePct) && ratePct > 0 ? ratePct : 0;
+  const r = rate / 100 / 12;
+  const totalM = Math.max(1, Math.round(safeMoney(termYears) * 12) || 12);
+  const graceM = Math.min(Math.max(0, Math.round(graceMonths) || 0), totalM - 1);
+  const extra = Math.max(0, (Number.isFinite(extraMonthlyMan) ? extraMonthlyMan : 0) * 10000);
+
+  if (P <= 0) {
+    return {
+      baseInterest: 0, newInterest: 0, savedInterest: 0,
+      newMonths: 0, monthlyPayment: 0, savedMonths: 0,
+    };
+  }
+
+  let balance = P;
+  let interestTotal = 0;
+  let months = 0;
+  // 거치기간: 이자만 납부
+  for (let i = 0; i < graceM; i++) {
+    interestTotal += balance * r;
+    months++;
+  }
+  const monthlyPayment = base.eqMonthly + extra;
+  const maxIter = totalM + 1200;
+  while (balance > 1 && months < maxIter) {
+    const interest = balance * r;
+    let principalPaid = monthlyPayment - interest;
+    if (principalPaid <= 0) break;
+    if (principalPaid > balance) principalPaid = balance;
+    balance -= principalPaid;
+    interestTotal += interest;
+    months++;
+  }
+
+  return {
+    baseInterest: base.eqTotalInterest,
+    newInterest: interestTotal,
+    savedInterest: Math.max(0, base.eqTotalInterest - interestTotal),
+    newMonths: months,
+    monthlyPayment,
+    savedMonths: Math.max(0, totalM - months),
+  };
+}

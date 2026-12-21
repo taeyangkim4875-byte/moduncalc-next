@@ -10,6 +10,10 @@ import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
 import { getParamsWithProfile, setParams } from '@/utils/params';
 import SavePrompt from '@/components/SavePrompt';
+import ProfileBanner from '@/components/ProfileBanner';
+import MissingBenefits from '@/components/MissingBenefits';
+import { clearProfileKeys } from '@/utils/profile';
+import { trackPrefillUsed } from '@/utils/analytics';
 
 interface ReverseResult {
   maxAmount: number;
@@ -25,15 +29,19 @@ export default function LoanReverse({ afterResult }: { afterResult?: React.React
   const [grace, setGrace] = useState(0);
   const [result, setResult] = useState<ReverseResult | null>(null);
   const [autoCalc, setAutoCalc] = useState(false);
+  const [profileFilled, setProfileFilled] = useState<string[]>([]);
 
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    const { params: p } = getParamsWithProfile();
+    const { params: p, profileKeys } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
     if (p.monthly) setMonthly(+p.monthly);
     if (p.rate) setRate(+p.rate);
     if (p.term) setTerm(+p.term);
     if (p.grace) setGrace(+p.grace);
+    const filled = profileKeys.filter(k => ['rate', 'term'].includes(k));
+    setProfileFilled(filled);
+    trackPrefillUsed(filled);
     setAutoCalc(true);
   }, []);
 
@@ -85,6 +93,18 @@ export default function LoanReverse({ afterResult }: { afterResult?: React.React
 
   return (<>
     <ModeToggle forwardHref="/loan" reverseHref="/loan/reverse" mode="reverse" forwardLabel="대출금 → 월 상환액" reverseLabel="월 상환액 → 대출 한도" />
+    <ProfileBanner
+      filledKeys={profileFilled}
+      onReset={() => {
+        clearProfileKeys(profileFilled);
+        setProfileFilled([]);
+        setResult(null);
+        setMonthly(100);
+        setRate(3.5);
+        setTerm(30);
+        setGrace(0);
+      }}
+    />
 
     <Card><SectionTitle num="1">상환 조건 입력</SectionTitle>
       <SliderInput
@@ -159,6 +179,7 @@ export default function LoanReverse({ afterResult }: { afterResult?: React.React
       </div>
     )}
 
+    {result && <MissingBenefits route="/loan/reverse" />}
     <SavePrompt />
     {result && <ShareButtons title="대출 한도 역산 결과" />}
     {!result && <Card className="text-center text-[var(--sub)] text-sm py-8">버튼을 누르면 대출 가능 금액을 역산해 드려요.</Card>}

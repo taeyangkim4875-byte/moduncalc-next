@@ -18,6 +18,8 @@ import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import NextStepCards from '@/components/NextStepCards';
 import ProfileBanner from '@/components/ProfileBanner';
+import MissingBenefits from '@/components/MissingBenefits';
+import { clearProfileKeys } from '@/utils/profile';
 import SavePrompt from '@/components/SavePrompt';
 import ModeToggle from '@/components/ModeToggle';
 import TrustBadge from '@/components/TrustBadge';
@@ -137,7 +139,15 @@ export default function SalaryCalculator({ afterResult }: { afterResult?: React.
     <>
       <ChainBanner />
       <JourneyBreadcrumb currentHref="/salary" />
-      <ProfileBanner filledKeys={profileFilled} />
+      <ProfileBanner
+        filledKeys={profileFilled}
+        onReset={() => {
+          clearProfileKeys(profileFilled);
+          setProfileFilled([]);
+          setResult(null);
+          setState({ age: 30, salary: 3600, nontax: true, dependents: 1 });
+        }}
+      />
       <ModeToggle forwardHref="/salary" reverseHref="/salary/reverse" mode="forward" forwardLabel="연봉 → 실수령액" reverseLabel="실수령액 → 연봉" />
       <TrustBadge />
       <Card>
@@ -351,6 +361,9 @@ export default function SalaryCalculator({ afterResult }: { afterResult?: React.
       )}
       {result && (
         <SalaryExtras salary={state.salary} dependents={state.dependents} nontax={state.nontax} />
+      )}
+      {result && (
+        <MissingBenefits route="/salary" age={state.age} salary={state.salary} dependents={state.dependents} />
       )}
       {result && <NextStepCards from="/salary" outputs={{ salary: state.salary, age: state.age }} />}
       <SavePrompt />

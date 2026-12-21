@@ -77,7 +77,7 @@ export function getProfileEntries(): Record<string, ProfileEntry> {
 
 export function setParams(
   state: Record<string, string | number | boolean>,
-  options?: { calcId?: string; primaryOutput?: string },
+  options?: { calcId?: string; primaryOutput?: string; skipProfileSave?: boolean },
 ) {
   if (typeof window === 'undefined') return;
   const params = new URLSearchParams();
@@ -89,7 +89,8 @@ export function setParams(
   notifyParamsChanged();
 
   const calcId = options?.calcId ?? window.location.pathname;
-  saveProfile(state, calcId);
+  /* 연 단위 총수입(종합소득세)처럼 저장된 '월 소득'과 뜻이 다른 값은 프로필을 덮어쓰지 않는다. */
+  if (!options?.skipProfileSave) saveProfile(state, calcId);
 
   if (options?.primaryOutput) {
     saveHistory(calcId, state, options.primaryOutput);

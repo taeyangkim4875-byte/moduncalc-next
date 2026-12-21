@@ -7,28 +7,22 @@ import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
 import NextStepCards from '@/components/NextStepCards';
-import { getParams, setParams } from '@/utils/params';
+import ProfileBanner from '@/components/ProfileBanner';
+import MissingBenefits from '@/components/MissingBenefits';
+import MiraeExtras from './MiraeExtras';
+import { getParamsWithProfile, setParams } from '@/utils/params';
+import { clearProfileKeys } from '@/utils/profile';
+import { trackPrefillUsed } from '@/utils/analytics';
+import {
+  calcMiraePlan,
+  miraeType,
+  rentInterest,
+  MIRAE_MONTHS,
+  MIRAE_PAY_CAP,
+  MIRAE_MEDIAN_2026 as MEDIAN_2026,
+} from '@/utils/savings';
 
-const MEDIAN_2026: Record<number, number> = {1:2564238,2:4199292,3:5359036,4:6494738,5:7556719,6:8555952};
-const MIRAE_MONTHS = 36;
-const MIRAE_PAY_CAP = 500000;
 const NORMAL_TAX_RATE = 0.154;
-
-function rentInterest(monthly: number, annualRate: number, months: number) {
-  return monthly * (annualRate / 12) * months * (months + 1) / 2;
-}
-
-function miraeType(s: number, mr: number, sz: number, dual: boolean) {
-  if (s > 7500) return { type: '이용불가', rate: 0, cap: 0, label: '' };
-  const ec = sz === 2 ? 250 : 200;
-  if (mr > ec) return { type: '이용불가', rate: 0, cap: 0, label: '' };
-  let uc = 150;
-  if (dual && sz === 2) uc = 200;
-  if (s <= 3600 && mr <= uc) return { type: '우대형', rate: 0.12, cap: 60000, label: '우대형 (납입액 12%)' };
-  let nc = 200; if (sz === 2) nc = 250;
-  if (s <= 6000 && mr <= nc) return { type: '일반형', rate: 0.06, cap: 30000, label: '일반형 (납입액 6%)' };
-  return { type: '비과세형', rate: 0, cap: 0, label: '비과세만 (기여금 없음)' };
-}
 
 // 은행별 우대금리 데이터 (2026년 6월 기준)
 interface BankRate {
@@ -111,13 +105,14 @@ export default function MiraeCalculator({ afterResult }: { afterResult?: React.R
   const [currentResult, setCurrentResult] = useState<{months:number;principal:number;contrib:number;interest:number;total:number;monthlyData:{m:number;principal:number;contrib:number;interest:number;total:number}[]}|null>(null);
   const [elapsedMonths, setElapsedMonths] = useState(6);
   const [autoCalc, setAutoCalc] = useState(false);
+  const [profileFilled, setProfileFilled] = useState<string[]>([]);
 
   /* URL 쿼리스트링(외부 시스템)에서 초기값을 복원하는 구간.
      브라우저 전용 값이라 렌더 중에는 읽을 수 없고(정적 프리렌더와 hydration 불일치),
      effect 안에서 state를 채우는 방법뿐이라 아래 두 effect에 한해 규칙을 해제한다. */
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    const p = getParams();
+    const { params: p, profileKeys } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
     const bankIdx = p.bank ? +p.bank : 0;
     // 체크된 우대항목 복원
@@ -137,6 +132,9 @@ export default function MiraeCalculator({ afterResult }: { afterResult?: React.R
       bank: bankIdx,
       checkedItems: restored,
     }));
+    const filled = profileKeys.filter(k => ['salary', 'pay', 'houseIncome'].includes(k));
+    setProfileFilled(filled);
+    trackPrefillUsed(filled);
     setAutoCalc(true);
   }, []);
 
@@ -169,14 +167,14 @@ export default function MiraeCalculator({ afterResult }: { afterResult?: React.R
     const mt = miraeType(s.salary || 0, mr, s.size, s.dual);
     if (mt.type === '이용불가') { setResult(null); return; }
 
-    const rate = totalRate / 100;
-    const cm = Math.min(payM * mt.rate, mt.cap);
-    const principal = payM * MIRAE_MONTHS;
-    const contrib = cm * MIRAE_MONTHS;
-    const ip = rentInterest(payM, rate, MIRAE_MONTHS);
-    const ic = rentInterest(cm, rate, MIRAE_MONTHS);
-    const interest = ip + ic;
-    const total = principal + contrib + interest;
+    const plan = calcMiraePlan({
+      pay: s.pay, salary: s.salary, size: s.size, houseIncome: s.houseIncome, dual: s.dual, totalRate,
+    });
+    if (!plan.ok) { setResult(null); return; }
+
+    const rate = plan.rate / 100;
+    const cm = plan.contrib / MIRAE_MONTHS;
+    const { principal, contrib, interest, total } = plan;
     const ben = interest + contrib;
     const sum = MIRAE_MONTHS * (MIRAE_MONTHS + 1) / 2;
     const rEff = payM > 0 ? ben / (payM * sum / 12) : 0;
@@ -221,6 +219,20 @@ export default function MiraeCalculator({ afterResult }: { afterResult?: React.R
 
   return (
     <>
+      <ProfileBanner
+        filledKeys={profileFilled}
+        onReset={() => {
+          clearProfileKeys(profileFilled);
+          setProfileFilled([]);
+          setResult(null);
+          setCurrentResult(null);
+          setElapsedMonths(6);
+          setState({
+            size: 3, salary: 3000, houseIncome: 400, dual: false,
+            pay: 50, bank: 0, checkedItems: {},
+          });
+        }}
+      />
       <Card>
         <SectionTitle num="1">개인 · 가구 정보</SectionTitle>
         <div className="mb-4">
@@ -379,6 +391,18 @@ export default function MiraeCalculator({ afterResult }: { afterResult?: React.R
         </div>
       )}
 
+      {result && (
+        <MiraeExtras
+          pay={state.pay}
+          salary={state.salary}
+          size={state.size}
+          houseIncome={state.houseIncome}
+          dual={state.dual}
+          totalRate={totalRate}
+          bankName={bank.name}
+        />
+      )}
+      {result && <MissingBenefits route="/savings/mirae" salary={state.salary} pay={state.pay} />}
       {result && <NextStepCards from="/savings/mirae" outputs={{ size: state.size, salary: state.salary, houseIncome: state.houseIncome, pay: state.pay }} />}
       {result && <ShareButtons title="미래적금 수령액" />}
 

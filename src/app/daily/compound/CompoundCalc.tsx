@@ -1,8 +1,14 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ResultPanel from '@/components/ResultPanel';
 import ShareButtons from '@/components/ShareButtons';
+import ProfileBanner from '@/components/ProfileBanner';
+import MissingBenefits from '@/components/MissingBenefits';
+import CompoundExtras from './CompoundExtras';
+import { getParamsWithProfile, readNum } from '@/utils/params';
+import { clearProfileKeys, saveProfile } from '@/utils/profile';
+import { trackPrefillUsed } from '@/utils/analytics';
 
 const fmtW=(n:number)=>{
   if(n>=10000)return `${(n/10000).toFixed(1)}억원`;
@@ -14,6 +20,58 @@ export default function CompoundCalc({ afterResult }: { afterResult?: React.Reac
   const [monthly,setMonthly]=useState('100');
   const [rate,setRate]=useState('7');
   const [years,setYears]=useState('10');
+  const [profileFilled, setProfileFilled] = useState<string[]>([]);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  /* 주소에 값이 있으면 그 값을, 없으면 이 브라우저에 저장된 내 조건을 불러온다. */
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const { params: p, profileKeys } = getParamsWithProfile();
+    if (!Object.keys(p).length) return;
+    /* 주소로 들어온 값이면 그대로 쓰고, 저장된 내 조건은 초기 원금·월 저축액·기간만
+       불러온다. 수익률(rate)은 대출 금리와 뜻이 달라 덮어쓰지 않는다. */
+    const fromProfile = profileKeys.length > 0;
+    const investKeys = ['principal', 'pay', 'years'];
+    const hasInvest = !fromProfile || profileKeys.some(k => investKeys.includes(k));
+    const principalP = readNum(p.principal);
+    const payP = readNum(p.pay);
+    const rateP = readNum(p.rate);
+    const yearsP = readNum(p.years);
+    if (!hasInvest) return;
+    if (principalP !== undefined) setPrincipal(String(principalP));
+    if (payP !== undefined) setMonthly(String(payP));
+    // 수익률은 주소로 들어온 경우에만 반영한다(저장된 rate 는 대출 금리라 뜻이 다르다).
+    if (!fromProfile && rateP !== undefined) setRate(String(rateP));
+    if (yearsP !== undefined) setYears(String(yearsP));
+    const filled = profileKeys.filter(k => investKeys.includes(k));
+    setProfileFilled(filled);
+    trackPrefillUsed(filled);
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  /** 입력을 바꾸면 이 브라우저에만 저장해 다른 저축 계산기에서도 이어진다. */
+  function persist(next: { principal?: string; monthly?: string; years?: string }) {
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    const payload = {
+      principal: Number(next.principal ?? principal) || 0,
+      pay: Number(next.monthly ?? monthly) || 0,
+      years: Number(next.years ?? years) || 0,
+    };
+    saveTimer.current = setTimeout(() => {
+      const clean: Record<string, number> = {};
+      for (const [k, v] of Object.entries(payload)) if (v > 0) clean[k] = v;
+      if (Object.keys(clean).length) saveProfile(clean, '/daily/compound');
+    }, 600);
+  }
+
+  function resetFromProfile() {
+    clearProfileKeys(profileFilled);
+    setProfileFilled([]);
+    setPrincipal('1000');
+    setMonthly('100');
+    setRate('7');
+    setYears('10');
+  }
 
   const p=(+principal||0)*10000;
   const m=(+monthly||0)*10000;
@@ -50,16 +108,17 @@ export default function CompoundCalc({ afterResult }: { afterResult?: React.Reac
   }
 
   return(<>
+    <ProfileBanner filledKeys={profileFilled} onReset={resetFromProfile} />
     <Card><SectionTitle num="💰">투자 조건 입력</SectionTitle>
       <div className="flex gap-2 mb-4">
         <div className="flex-1">
           <label className="block text-xs font-bold text-[var(--sub)] mb-1">초기 원금 (만원)</label>
-          <input type="number" value={principal || ''} onChange={e=>setPrincipal(e.target.value)} min={0} max={100000} inputMode="numeric"
+          <input type="number" value={principal || ''} onChange={e=>{setPrincipal(e.target.value); persist({ principal: e.target.value });}} min={0} max={100000} inputMode="numeric"
             className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center"/>
         </div>
         <div className="flex-1">
           <label className="block text-xs font-bold text-[var(--sub)] mb-1">월 적립액 (만원)</label>
-          <input type="number" value={monthly || ''} onChange={e=>setMonthly(e.target.value)} min={0} max={1000} inputMode="numeric"
+          <input type="number" value={monthly || ''} onChange={e=>{setMonthly(e.target.value); persist({ monthly: e.target.value });}} min={0} max={1000} inputMode="numeric"
             className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center"/>
         </div>
       </div>
@@ -71,7 +130,7 @@ export default function CompoundCalc({ afterResult }: { afterResult?: React.Reac
         </div>
         <div className="flex-1">
           <label className="block text-xs font-bold text-[var(--sub)] mb-1">투자 기간 (년)</label>
-          <input type="number" value={years || ''} onChange={e=>setYears(e.target.value)} min={1} max={40} inputMode="numeric"
+          <input type="number" value={years || ''} onChange={e=>{setYears(e.target.value); persist({ years: e.target.value });}} min={1} max={40} inputMode="numeric"
             className="w-full py-3 px-3 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)] text-center"/>
         </div>
       </div>
@@ -132,6 +191,13 @@ export default function CompoundCalc({ afterResult }: { afterResult?: React.Reac
         </div>
       </Card>
 
+      <CompoundExtras
+        principal={+principal || 0}
+        monthly={+monthly || 0}
+        rate={+rate || 0}
+        years={+years || 0}
+      />
+      <MissingBenefits route="/daily/compound" salary={+principal || 0} pay={+monthly || 0} />
     </>}
 
     <Card>

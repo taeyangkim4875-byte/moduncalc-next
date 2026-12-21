@@ -10,63 +10,36 @@ import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
 import NextStepCards from '@/components/NextStepCards';
-import { getParams, setParams } from '@/utils/params';
-
-const MEDIAN_2026: Record<number, number> = {1:2564238,2:4199292,3:5359036,4:6494738,5:7556719,6:8555952};
-const DOHYAK_MONTHS = 60;
-
-function rentInterestSchedule(monthly: number, rateArr: number[]) {
-  const n = rateArr.length;
-  let acc = 0;
-  for (let m = 1; m <= n; m++) acc += (rateArr[m - 1] / 12) * (n - m + 1);
-  return monthly * acc;
-}
-
-function dohyakSchedule(baseRate: number, varRate: number, bonus: number, incomeBonus: number, startMonth: number) {
-  const arr: number[] = [];
-  for (let m = 1; m <= 60; m++) {
-    const base = m <= 36 ? baseRate : varRate;
-    const bn = m >= startMonth ? bonus : 0;
-    arr.push((base + bn + incomeBonus) / 100);
-  }
-  return arr;
-}
-
-function dohyakRateSegments(baseRate: number, varRate: number, bonus: number, incomeBonus: number, startMonth: number) {
-  const bounds = [...new Set([1, startMonth, 37].filter(x => x >= 1 && x <= 60))].sort((a, b) => a - b);
-  return bounds.map((from, i) => {
-    const to = i + 1 < bounds.length ? bounds[i + 1] - 1 : 60;
-    const base = from <= 36 ? baseRate : varRate;
-    const bn = from >= startMonth ? bonus : 0;
-    return { from, to, rate: base + bn + incomeBonus };
-  });
-}
-
-function dohyakTier(s: number) {
-  if (s <= 2400) return { limit: 400000, ratio: 0.06, label: '총급여 2,400만 이하', desc: '월 최대 2.4만원' };
-  if (s <= 3600) return { limit: 500000, ratio: 0.046, label: '총급여 3,600만 이하', desc: '월 최대 2.3만원' };
-  if (s <= 4800) return { limit: 600000, ratio: 0.037, label: '총급여 4,800만 이하', desc: '월 최대 2.22만원' };
-  if (s <= 6000) return { limit: 700000, ratio: 0.03, label: '총급여 6,000만 이하', desc: '월 최대 2.1만원' };
-  if (s <= 7500) return { limit: 0, ratio: 0, label: '비과세만 적용', desc: '기여금 없음' };
-  return null;
-}
+import ProfileBanner from '@/components/ProfileBanner';
+import MissingBenefits from '@/components/MissingBenefits';
+import DoyakExtras from './DoyakExtras';
+import { getParamsWithProfile, setParams } from '@/utils/params';
+import { clearProfileKeys } from '@/utils/profile';
+import { trackPrefillUsed } from '@/utils/analytics';
+import {
+  calcDoyakPlan,
+  dohyakRateSegments,
+  MIRAE_MEDIAN_2026 as MEDIAN_2026,
+  type DoyakTier,
+} from '@/utils/savings';
 
 export default function DoyakCalculator({ afterResult }: { afterResult?: React.ReactNode }) {
   const [state, setState] = useState({
     size: 3, salary: 3000, houseIncome: 400,
     pay: 70, baseRate: 4.5, varRate: 3.0, dohyakBonus: 1.5, bonusStart: 13,
   });
-  const [result, setResult] = useState<{total:number;principal:number;contrib:number;interest:number;segLabel:string;tier:ReturnType<typeof dohyakTier>}|null>(null);
+  const [result, setResult] = useState<{total:number;principal:number;contrib:number;interest:number;segLabel:string;tier:DoyakTier | null}|null>(null);
   const [currentResult, setCurrentResult] = useState<{months:number;principal:number;contrib:number;interest:number;total:number;monthlyData:{m:number;principal:number;contrib:number;interest:number;total:number}[]}|null>(null);
   const [elapsedMonths, setElapsedMonths] = useState(12);
   const [autoCalc, setAutoCalc] = useState(false);
+  const [profileFilled, setProfileFilled] = useState<string[]>([]);
 
   /* URL 쿼리스트링(외부 시스템)에서 초기값을 복원하는 구간.
      브라우저 전용 값이라 렌더 중에는 읽을 수 없고(정적 프리렌더와 hydration 불일치),
      effect 안에서 state를 채우는 방법뿐이라 아래 두 effect에 한해 규칙을 해제한다. */
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    const p = getParams();
+    const { params: p, profileKeys } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
     setState(prev => ({
       ...prev,
@@ -79,6 +52,9 @@ export default function DoyakCalculator({ afterResult }: { afterResult?: React.R
       ...(p.dohyakBonus ? { dohyakBonus: +p.dohyakBonus } : {}),
       ...(p.bonusStart ? { bonusStart: +p.bonusStart } : {}),
     }));
+    const filled = profileKeys.filter(k => ['salary', 'pay', 'houseIncome'].includes(k));
+    setProfileFilled(filled);
+    trackPrefillUsed(filled);
     setAutoCalc(true);
   }, []);
 
@@ -97,20 +73,23 @@ export default function DoyakCalculator({ afterResult }: { afterResult?: React.R
 
   function calculate() {
     const s = state;
-    const payM = (s.pay || 0) * 10000;
-    const tier = dohyakTier(s.salary || 0);
-    if (!tier) return;
+    const plan = calcDoyakPlan({
+      pay: s.pay,
+      salary: s.salary,
+      baseRate: s.baseRate,
+      varRate: s.varRate,
+      dohyakBonus: s.dohyakBonus,
+      bonusStart: s.bonusStart,
+    });
+    const tier = plan.tier;
+    if (!plan.ok || !tier) return;
 
     const incomeBonus = (s.salary || 0) <= 2400 ? 0.5 : 0;
-    const sched = dohyakSchedule(s.baseRate, s.varRate, s.dohyakBonus, incomeBonus, s.bonusStart);
+    const sched = plan.schedule;
     const segs = dohyakRateSegments(s.baseRate, s.varRate, s.dohyakBonus, incomeBonus, s.bonusStart);
-    const cm = Math.min(payM, tier.limit) * tier.ratio;
-    const principal = payM * DOHYAK_MONTHS;
-    const contrib = cm * DOHYAK_MONTHS;
-    const ip = rentInterestSchedule(payM, sched);
-    const ic = rentInterestSchedule(cm, sched);
-    const interest = ip + ic;
-    const total = principal + contrib + interest;
+    const payM = plan.payWon;
+    const cm = plan.monthlyContrib;
+    const { principal, contrib, interest, total } = plan;
     const segLabel = segs.map(g => `${g.from}~${g.to}개월 연 ${g.rate.toFixed(1)}%`).join(' → ');
 
     setResult({ total, principal, contrib, interest, segLabel, tier });
@@ -169,6 +148,20 @@ export default function DoyakCalculator({ afterResult }: { afterResult?: React.R
 
   return (
     <>
+      <ProfileBanner
+        filledKeys={profileFilled}
+        onReset={() => {
+          clearProfileKeys(profileFilled);
+          setProfileFilled([]);
+          setResult(null);
+          setCurrentResult(null);
+          setElapsedMonths(12);
+          setState({
+            size: 3, salary: 3000, houseIncome: 400,
+            pay: 70, baseRate: 4.5, varRate: 3.0, dohyakBonus: 1.5, bonusStart: 13,
+          });
+        }}
+      />
       <Card>
         <SectionTitle num="1">개인 · 가구 정보</SectionTitle>
         <OptionChips<string>
@@ -373,6 +366,17 @@ export default function DoyakCalculator({ afterResult }: { afterResult?: React.R
         </div>
       )}
 
+      {result && (
+        <DoyakExtras
+          pay={state.pay}
+          salary={state.salary}
+          baseRate={state.baseRate}
+          varRate={state.varRate}
+          dohyakBonus={state.dohyakBonus}
+          bonusStart={state.bonusStart}
+        />
+      )}
+      {result && <MissingBenefits route="/savings/doyak" salary={state.salary} pay={state.pay} />}
       {result && <NextStepCards from="/savings/doyak" outputs={{ size: state.size, salary: state.salary, houseIncome: state.houseIncome, pay: state.pay }} />}
       {result && <ShareButtons title="도약계좌 수령액" />}
 

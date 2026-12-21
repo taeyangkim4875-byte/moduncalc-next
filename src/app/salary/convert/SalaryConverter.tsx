@@ -1,7 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
+import ProfileBanner from '@/components/ProfileBanner';
+import MissingBenefits from '@/components/MissingBenefits';
+import { getParamsWithProfile, readNum, clampNum } from '@/utils/params';
+import { clearProfileKeys, saveProfile } from '@/utils/profile';
+import { trackPrefillUsed } from '@/utils/analytics';
 
 const ITEMS = [
   { name: '아메리카노 1잔', price: 5000, emoji: '☕' },
@@ -18,6 +23,36 @@ const ITEMS = [
 
 export default function SalaryConverter({ afterResult }: { afterResult?: React.ReactNode }) {
   const [salary, setSalary] = useState(4500);
+  const [profileFilled, setProfileFilled] = useState<string[]>([]);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  /* 주소에 값이 있으면 그 값을, 없으면 이 브라우저에 저장된 연봉을 불러온다. */
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const { params: p, profileKeys } = getParamsWithProfile();
+    const salaryP = readNum(p.salary);
+    if (salaryP !== undefined) setSalary(clampNum(salaryP, 0, 100000));
+    const filled = profileKeys.filter(k => k === 'salary');
+    if (filled.length > 0) {
+      setProfileFilled(filled);
+      trackPrefillUsed(filled);
+    }
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  /** 입력을 바꾸면 이 브라우저에만 저장해 /salary 등에서도 그대로 이어진다. */
+  function changeSalary(v: number) {
+    const next = Number.isFinite(v) ? v : 0;
+    setSalary(next);
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => saveProfile({ salary: next }, '/salary/convert'), 600);
+  }
+
+  function resetFromProfile() {
+    clearProfileKeys(profileFilled);
+    setProfileFilled([]);
+    setSalary(4500);
+  }
 
   const workSecondsPerYear = 252 * 8 * 3600;
   const perSecond = ((salary || 0) * 10000) / workSecondsPerYear;
@@ -67,6 +102,7 @@ export default function SalaryConverter({ afterResult }: { afterResult?: React.R
 
   return (
     <>
+      <ProfileBanner filledKeys={profileFilled} onReset={resetFromProfile} />
       <Card>
         <SectionTitle num="💰">연봉 입력</SectionTitle>
         <div className="mb-4">
@@ -77,12 +113,12 @@ export default function SalaryConverter({ afterResult }: { afterResult?: React.R
             <input
               type="number"
               value={salary}
-              onChange={e => setSalary(+e.target.value)}
+              onChange={e => changeSalary(+e.target.value)}
               className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"
             />
             <span className="text-sm font-bold text-[var(--sub)]">만원</span>
           </div>
-          <input type="range" min={2000} max={15000} step={100} value={salary} onChange={e => setSalary(+e.target.value)} className="w-full mt-3.5" />
+          <input type="range" min={2000} max={15000} step={100} value={salary} onChange={e => changeSalary(+e.target.value)} className="w-full mt-3.5" />
         </div>
 
         <div className="grid grid-cols-2 gap-2 mb-2">
@@ -120,6 +156,8 @@ export default function SalaryConverter({ afterResult }: { afterResult?: React.R
           })}
         </div>
       </Card>
+
+      {salary > 0 && <MissingBenefits route="/salary/convert" salary={salary} />}
 
       <button
         onClick={shareText}

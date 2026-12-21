@@ -1,10 +1,16 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ShareButtons from '@/components/ShareButtons';
+import ProfileBanner from '@/components/ProfileBanner';
+import MissingBenefits from '@/components/MissingBenefits';
+import DsrExtras from './DsrExtras';
 import { won } from '@/utils/format';
-import { readNum, clampNum } from '@/utils/params';
+import { getParamsWithProfile, readNum, clampNum } from '@/utils/params';
+import { clearProfileKeys, saveProfile } from '@/utils/profile';
+import { trackPrefillUsed } from '@/utils/analytics';
+import { calcDsrPlan, type DsrMethod } from '@/utils/dsr';
 
 export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [income, setIncome] = useState(5000);
@@ -13,74 +19,65 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
   const [rate, setRate] = useState(4.0);
   const [term, setTerm] = useState(30);
   const [method, setMethod] = useState<'equal' | 'principal'>('equal');
+  const [profileFilled, setProfileFilled] = useState<string[]>([]);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  /* 홈 대시보드처럼 다른 화면에서 넘어올 때는 주소에 조건이 실려 온다.
-     주소로 들어온 값만 반영하고(프로필은 건드리지 않는다), 없으면 기본값 그대로 둔다.
+  /* 홈 대시보드처럼 다른 화면에서 넘어올 때는 주소에 조건이 실려 오고,
+     주소가 없으면 이 브라우저에 저장된 내 조건(연봉·대출)에서 불러온다.
      브라우저 전용 값이라 렌더 중에 읽을 수 없어 effect 에서 채운다. */
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    const sp = new URLSearchParams(window.location.search);
-    if ([...sp.keys()].length === 0) return;
-    const incomeP = readNum(sp.get('income'));
-    const existingP = readNum(sp.get('existing'));
-    const amountP = readNum(sp.get('amount'));
-    const rateP = readNum(sp.get('rate'));
-    const termP = readNum(sp.get('term'));
+    const { params: p, profileKeys } = getParamsWithProfile();
+    if (Object.keys(p).length === 0) return;
+
+    // 연소득 입력은 연봉과 같은 단위(만원/년)라 저장된 연봉을 우선한다.
+    const incomeP = readNum(p.salary) ?? readNum(p.income);
+    const existingP = readNum(p.existing);
+    const amountP = readNum(p.amount);
+    const rateP = readNum(p.rate);
+    const termP = readNum(p.term);
     if (incomeP !== undefined) setIncome(clampNum(incomeP, 0, 100000));
     if (existingP !== undefined) setExistingPayment(clampNum(existingP, 0, 100000));
     if (amountP !== undefined) setLoanAmount(clampNum(amountP, 0, 200000));
     if (rateP !== undefined) setRate(clampNum(rateP, 0, 30));
     if (termP !== undefined) setTerm(clampNum(termP, 1, 50));
-    const methodP = sp.get('method');
+    const methodP = p.method;
     if (methodP === 'equal' || methodP === 'principal') setMethod(methodP);
+    const filled = profileKeys.filter(k => ['salary', 'income', 'amount', 'rate', 'term'].includes(k));
+    setProfileFilled(filled);
+    trackPrefillUsed(filled);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  const result = useMemo(() => {
-    const annualIncome = (income || 0) * 10000;
-    const existingAnnual = (existingPayment || 0) * 10000;
-    const principal = (loanAmount || 0) * 10000;
-    const monthlyRate = (rate || 0) / 100 / 12;
-    const months = (term || 1) * 12;
-
-    let monthlyPayment = 0;
-    if (method === 'equal') {
-      if (monthlyRate > 0) {
-        monthlyPayment = principal * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
-      } else {
-        monthlyPayment = principal / months;
-      }
-    } else {
-      const principalPart = principal / months;
-      monthlyPayment = principalPart + principal * monthlyRate;
-    }
-
-    const newAnnual = monthlyPayment * 12;
-    const dsr = annualIncome > 0 ? ((existingAnnual + newAnnual) / annualIncome) * 100 : 0;
-
-    const calcMaxLoan = (dsrLimit: number) => {
-      const maxAnnualPayment = annualIncome * dsrLimit / 100 - existingAnnual;
-      if (maxAnnualPayment <= 0) return 0;
-      const maxMonthly = maxAnnualPayment / 12;
-      if (method === 'equal') {
-        if (monthlyRate > 0) {
-          return maxMonthly * (Math.pow(1 + monthlyRate, months) - 1) / (monthlyRate * Math.pow(1 + monthlyRate, months));
-        }
-        return maxMonthly * months;
-      } else {
-        return maxMonthly / (1 / months + monthlyRate) ;
-      }
+  /** 입력을 바꾸면 이 브라우저에만 저장하는 '내 조건'도 같이 갱신한다. */
+  function persist(next: { income?: number; loanAmount?: number; rate?: number; term?: number }) {
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    const payload = {
+      salary: next.income ?? income,
+      amount: next.loanAmount ?? loanAmount,
+      rate: next.rate ?? rate,
+      term: next.term ?? term,
     };
+    saveTimer.current = setTimeout(() => {
+      saveProfile(payload, '/loan/dsr');
+    }, 600);
+  }
 
-    return {
-      dsr,
-      monthlyPayment,
-      newAnnual,
-      max40: calcMaxLoan(40),
-      max50: calcMaxLoan(50),
-      max60: calcMaxLoan(60),
-    };
-  }, [income, existingPayment, loanAmount, rate, term, method]);
+  function resetFromProfile() {
+    clearProfileKeys(profileFilled);
+    setProfileFilled([]);
+    setIncome(5000);
+    setExistingPayment(500);
+    setLoanAmount(30000);
+    setRate(4.0);
+    setTerm(30);
+    setMethod('equal');
+  }
+
+  const result = useMemo(
+    () => calcDsrPlan({ income, existingPayment, loanAmount, rate, term, method }),
+    [income, existingPayment, loanAmount, rate, term, method],
+  );
 
   const fmtAmt = (n: number) => {
     if (n >= 100000000) return `${(n / 100000000).toFixed(1)}억원`;
@@ -98,16 +95,17 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
 
   return (
     <>
+      <ProfileBanner filledKeys={profileFilled} onReset={resetFromProfile} />
       <Card>
         <SectionTitle num="1">소득 정보</SectionTitle>
         <div className="mb-4">
           <label className="block text-sm font-bold mb-2">연소득 (세전) <span className="text-xs text-[var(--sub)] font-medium ml-1">{(income || 0).toLocaleString()}만원</span></label>
-          <input type="range" min={1000} max={30000} step={100} value={income} onChange={e => setIncome(+e.target.value)} className="w-full" />
+          <input type="range" min={1000} max={30000} step={100} value={income} onChange={e => { const v = +e.target.value; setIncome(v); persist({ income: v }); }} className="w-full" />
         </div>
         <div className="mb-0">
           <label className="block text-sm font-bold mb-2">기존 대출 연간 원리금 상환액</label>
           <div className="flex items-center gap-2.5">
-            <input type="number" value={existingPayment || ''} onChange={e => setExistingPayment(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
+            <input type="number" value={existingPayment || ''} onChange={e => setExistingPayment(+e.target.value)} className="min-w-0 flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
             <span className="text-sm font-bold text-[var(--sub)]">만원</span>
           </div>
         </div>
@@ -118,18 +116,18 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
         <div className="mb-4">
           <label className="block text-sm font-bold mb-2">신규 대출 희망액</label>
           <div className="flex items-center gap-2.5">
-            <input type="number" value={loanAmount || ''} onChange={e => setLoanAmount(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
+            <input type="number" value={loanAmount || ''} onChange={e => { const v = +e.target.value; setLoanAmount(v); persist({ loanAmount: v }); }} className="min-w-0 flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
             <span className="text-sm font-bold text-[var(--sub)]">만원</span>
           </div>
           <div className="text-xs text-[var(--sub)] mt-1">{fmtAmt((loanAmount || 0) * 10000)}</div>
         </div>
         <div className="mb-4">
           <label className="block text-sm font-bold mb-2">대출 금리 <span className="text-xs text-[var(--sub)] font-medium ml-1">연 {rate}%</span></label>
-          <input type="range" min={1} max={10} step={0.1} value={rate} onChange={e => setRate(+e.target.value)} className="w-full" />
+          <input type="range" min={1} max={10} step={0.1} value={rate} onChange={e => { const v = +e.target.value; setRate(v); persist({ rate: v }); }} className="w-full" />
         </div>
         <div className="mb-4">
           <label className="block text-sm font-bold mb-2">대출 기간 <span className="text-xs text-[var(--sub)] font-medium ml-1">{term}년</span></label>
-          <input type="range" min={5} max={40} step={1} value={term} onChange={e => setTerm(+e.target.value)} className="w-full" />
+          <input type="range" min={5} max={40} step={1} value={term} onChange={e => { const v = +e.target.value; setTerm(v); persist({ term: v }); }} className="w-full" />
         </div>
         <div className="mb-0">
           <label className="block text-sm font-bold mb-2">상환 방식</label>
@@ -189,6 +187,16 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
           </div>
         </div>
       </div>
+      <DsrExtras
+        income={income}
+        existingPayment={existingPayment}
+        loanAmount={loanAmount}
+        rate={rate}
+        term={term}
+        method={method as DsrMethod}
+      />
+      <MissingBenefits route="/loan/dsr" salary={income} amount={loanAmount} />
+
       <ShareButtons title="DSR 계산 결과" />
 
       {afterResult}

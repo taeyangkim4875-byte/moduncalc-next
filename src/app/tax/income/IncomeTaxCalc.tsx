@@ -9,12 +9,15 @@ import { won } from '@/utils/format';
 import { progressiveTax } from '@/utils/tax';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, readNum } from '@/utils/params';
 import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import NextStepCards from '@/components/NextStepCards';
 import ProfileBanner from '@/components/ProfileBanner';
 import SavePrompt from '@/components/SavePrompt';
+import MissingBenefits from '@/components/MissingBenefits';
+import IncomeTaxExtras from './IncomeTaxExtras';
+import { clearProfileKeys } from '@/utils/profile';
 
 /** 과세표준 구간별 한계세율 — 결과에 '어느 구간인지' 배지로 보여 준다. */
 const BRACKETS = [
@@ -66,10 +69,23 @@ export default function IncomeTaxCalc({ afterResult }: { afterResult?: React.Rea
   useEffect(() => {
     const { params: p, profileKeys } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
-    if (p.income) setIncome(+p.income);
-    if (p.deduction) setDeduction(+p.deduction);
-    if (p.dependents) setDependents(String(+p.dependents));
-    setProfileFilled(profileKeys.filter(k => ['income', 'dependents'].includes(k)));
+    /* 주소로 들어온 값이면 그대로 쓰고, 저장된 내 조건에서 불러올 때는
+       연 단위인 연봉(salary)을 총 수입금액으로 우선 반영한다. */
+    const fromProfile = profileKeys.length > 0;
+    const incomeValue = fromProfile
+      ? readNum(p.salary) ?? readNum(p.income)
+      : readNum(p.income);
+    if (incomeValue !== undefined) setIncome(incomeValue);
+    const deductionValue = readNum(p.deduction);
+    if (deductionValue !== undefined) setDeduction(deductionValue);
+    const depValue = readNum(p.dependents);
+    if (depValue !== undefined) setDependents(String(depValue));
+    const usedSalary = fromProfile && readNum(p.salary) !== undefined;
+    setProfileFilled(profileKeys.filter(k =>
+      (k === 'salary' && usedSalary) ||
+      (k === 'income' && !usedSalary) ||
+      k === 'dependents',
+    ));
     setAutoCalc(true);
   }, []);
 
@@ -91,14 +107,24 @@ export default function IncomeTaxCalc({ afterResult }: { afterResult?: React.Rea
       base, tax: Math.round(tax), local, total, effectiveRate,
       marginal: bracket.rate, bracketText: bracket.text,
     });
-    setParams({ income, deduction, dependents: dep }, { primaryOutput: won(total) });
+    setParams({ income, deduction, dependents: dep }, { primaryOutput: won(total), skipProfileSave: true });
     scrollToResult();
   }
 
   return (<>
     <ChainBanner />
     <JourneyBreadcrumb currentHref="/tax/income" />
-    <ProfileBanner filledKeys={profileFilled} />
+    <ProfileBanner
+      filledKeys={profileFilled}
+      onReset={() => {
+        clearProfileKeys(profileFilled);
+        setProfileFilled([]);
+        setResult(null);
+        setIncome(5000);
+        setDeduction(1000);
+        setDependents('1');
+      }}
+    />
     <Card><SectionTitle num="1">소득 정보</SectionTitle>
       <NumberField
         className="mb-4"
@@ -160,6 +186,10 @@ export default function IncomeTaxCalc({ afterResult }: { afterResult?: React.Rea
         </div>
       </div>
     </div>}
+    {result && (
+      <IncomeTaxExtras income={income} deduction={deduction} dependents={Number(dependents) || 1} />
+    )}
+    {result && <MissingBenefits route="/tax/income" salary={income} />}
     {result && <NextStepCards from="/tax/income" outputs={{ income }} />}
     <SavePrompt />
     {result && <ShareButtons title="종합소득세 결과" />}

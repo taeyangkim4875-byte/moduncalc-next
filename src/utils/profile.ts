@@ -36,6 +36,9 @@ export const PROFILE_FIELDS: Record<string, ProfileFieldMeta> = {
   years: { label: '가입기간', unit: '년' },
   rate: { label: '금리', unit: '%' },
   term: { label: '대출기간', unit: '년' },
+  pay: { label: '월 저축액', unit: '만원' },
+  houseIncome: { label: '가구 월소득', unit: '만원' },
+  principal: { label: '초기 원금', unit: '만원' },
 };
 
 function read(): ProfileStore {
@@ -95,6 +98,28 @@ export function deleteProfileKey(key: string): void {
   const store = read();
   delete store.entries[key];
   write(store);
+}
+
+/** 저장된 조건 중 일부만 지운다 — '저장된 값 반영됨 · 초기화' 버튼이 쓴다. */
+export function clearProfileKeys(keys: string[]): void {
+  if (typeof window === 'undefined' || keys.length === 0) return;
+  const store = read();
+  let changed = false;
+  for (const key of keys) {
+    if (key in store.entries) {
+      delete store.entries[key];
+      changed = true;
+    }
+  }
+  if (changed) write(store);
+}
+
+/** 저장된 항목을 화면에 보여 줄 짧은 이름으로 — 예: ['salary','age'] → '연봉, 나이' */
+export function profileLabels(keys: string[]): string {
+  return keys
+    .map(k => PROFILE_FIELDS[k]?.label)
+    .filter((v): v is string => Boolean(v))
+    .join(', ');
 }
 
 export function clearProfile(): void {

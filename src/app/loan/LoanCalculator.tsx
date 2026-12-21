@@ -16,6 +16,8 @@ import LoanExtras from './LoanExtras';
 import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import ProfileBanner from '@/components/ProfileBanner';
+import MissingBenefits from '@/components/MissingBenefits';
+import { clearProfileKeys } from '@/utils/profile';
 import SavePrompt from '@/components/SavePrompt';
 import NextStepCards from '@/components/NextStepCards';
 import ModeToggle from '@/components/ModeToggle';
@@ -78,7 +80,15 @@ export default function LoanCalculator({ afterResult }: { afterResult?: React.Re
   return(<>
     <ChainBanner />
     <JourneyBreadcrumb currentHref="/loan" />
-    <ProfileBanner filledKeys={profileFilled} />
+    <ProfileBanner
+      filledKeys={profileFilled}
+      onReset={() => {
+        clearProfileKeys(profileFilled);
+        setProfileFilled([]);
+        setResult(null);
+        setAmount(30000); setRate(3.5); setTerm(30); setGrace(0);
+      }}
+    />
     <ModeToggle forwardHref="/loan" reverseHref="/loan/reverse" mode="forward" forwardLabel="대출금 → 월 상환액" reverseLabel="월 상환액 → 대출 한도" />
     <TrustBadge />
     <Card><SectionTitle num="1">대출 정보 입력</SectionTitle>
@@ -175,6 +185,7 @@ export default function LoanCalculator({ afterResult }: { afterResult?: React.Re
     </div>}
     {afterResult}
     {result && <LoanExtras amount={amount} rate={rate} term={term} grace={grace} />}
+    {result && <MissingBenefits route="/loan" amount={amount} />}
     {result && <NextStepCards from="/loan" outputs={{ amount }} />}
     <SavePrompt />
     {result && <ShareButtons title="대출 상환 비교" />}

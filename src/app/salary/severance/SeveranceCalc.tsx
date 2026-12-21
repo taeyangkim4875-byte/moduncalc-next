@@ -8,8 +8,12 @@ import ResultShare from '@/components/ResultShare';
 import RealityLine from '@/components/RealityLine';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParams, setParams, readNum, clampNum } from '@/utils/params';
+import { getParamsWithProfile, setParams, readNum, clampNum } from '@/utils/params';
 import { addMonthsToDate, calcSeverance, daysBetween } from '@/utils/severance';
+import { clearProfileKeys } from '@/utils/profile';
+import { trackPrefillUsed } from '@/utils/analytics';
+import ProfileBanner from '@/components/ProfileBanner';
+import MissingBenefits from '@/components/MissingBenefits';
 import SeveranceExtras from './SeveranceExtras';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -33,13 +37,15 @@ export default function SeveranceCalc({ afterResult }: { afterResult?: React.Rea
   const [annualLeave, setAnnualLeave] = useState(0);
   const [result, setResult] = useState<{ severance: number; days: number; dailyAvg: number; years: number; months: number } | null>(null);
   const [autoCalc, setAutoCalc] = useState(false);
+  const [profileFilled, setProfileFilled] = useState<string[]>([]);
 
-  /* URL 쿼리스트링(외부 시스템)에서 초기값을 복원하는 구간.
+  /* URL 쿼리스트링(외부 시스템)에서 초기값을 복원하는 구간. 주소에 값이 없으면
+     이 브라우저에 저장된 월평균 임금(wage)을 불러온다.
      브라우저 전용 값이라 렌더 중에는 읽을 수 없고(정적 프리렌더와 hydration 불일치),
      effect 안에서 state를 채우는 방법뿐이라 아래 두 effect에 한해 규칙을 해제한다. */
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    const p = getParams();
+    const { params: p, profileKeys } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
     const start = dateParam(p.startDate);
     const end = dateParam(p.endDate);
@@ -56,6 +62,9 @@ export default function SeveranceCalc({ afterResult }: { afterResult?: React.Rea
     const leaveParam = readNum(p.annualLeave);
     if (bonusParam !== undefined) setBonus(clampNum(bonusParam, 0, 100000));
     if (leaveParam !== undefined) setAnnualLeave(clampNum(leaveParam, 0, 100000));
+    const filled = profileKeys.filter(k => k === 'wage');
+    setProfileFilled(filled);
+    trackPrefillUsed(filled);
     setAutoCalc(true);
   }, []);
 
@@ -82,6 +91,17 @@ export default function SeveranceCalc({ afterResult }: { afterResult?: React.Rea
   }
 
   return (<>
+    <ProfileBanner
+      filledKeys={profileFilled}
+      onReset={() => {
+        clearProfileKeys(profileFilled);
+        setProfileFilled([]);
+        setResult(null);
+        setWage(300);
+        setBonus(0);
+        setAnnualLeave(0);
+      }}
+    />
     <Card>
       <SectionTitle num="1">재직 정보</SectionTitle>
       <div className="mb-4">
@@ -181,6 +201,7 @@ export default function SeveranceCalc({ afterResult }: { afterResult?: React.Rea
         annualLeave={annualLeave}
       />
     )}
+    {result && <MissingBenefits route="/salary/severance" wage={wage} />}
     {result && <ShareButtons title="퇴직금 계산 결과" />}
 
     {!result && <Card className="text-center text-[var(--sub)] text-sm py-8">버튼을 누르면 예상 퇴직금을 계산해 드려요.</Card>}
