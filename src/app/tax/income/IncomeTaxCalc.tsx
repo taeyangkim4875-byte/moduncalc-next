@@ -72,15 +72,20 @@ export default function IncomeTaxCalc({ afterResult }: { afterResult?: React.Rea
     /* 주소로 들어온 값이면 그대로 쓰고, 저장된 내 조건에서 불러올 때는
        연 단위인 연봉(salary)을 총 수입금액으로 우선 반영한다. */
     const fromProfile = profileKeys.length > 0;
-    const incomeValue = fromProfile
-      ? readNum(p.salary) ?? readNum(p.income)
-      : readNum(p.income);
+    const salaryP = readNum(p.salary);
+    const monthlyP = readNum(p.income);
+    // 저장된 '월 소득'(income)만 있으면 연 단위로 환산한다. 주소로 온 값은 이미 연 단위다.
+    const incomeValue = salaryP !== undefined
+      ? salaryP
+      : monthlyP !== undefined
+        ? (fromProfile ? monthlyP * 12 : monthlyP)
+        : undefined;
     if (incomeValue !== undefined) setIncome(incomeValue);
     const deductionValue = readNum(p.deduction);
     if (deductionValue !== undefined) setDeduction(deductionValue);
     const depValue = readNum(p.dependents);
     if (depValue !== undefined) setDependents(String(depValue));
-    const usedSalary = fromProfile && readNum(p.salary) !== undefined;
+    const usedSalary = fromProfile && salaryP !== undefined;
     setProfileFilled(profileKeys.filter(k =>
       (k === 'salary' && usedSalary) ||
       (k === 'income' && !usedSalary) ||

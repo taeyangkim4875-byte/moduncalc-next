@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
 import { won } from '@/utils/format';
@@ -106,6 +106,7 @@ export default function MiraeCalculator({ afterResult }: { afterResult?: React.R
   const [elapsedMonths, setElapsedMonths] = useState(6);
   const [autoCalc, setAutoCalc] = useState(false);
   const [profileFilled, setProfileFilled] = useState<string[]>([]);
+  const salarySkippedRef = useRef(false);
 
   /* URL 쿼리스트링(외부 시스템)에서 초기값을 복원하는 구간.
      브라우저 전용 값이라 렌더 중에는 읽을 수 없고(정적 프리렌더와 hydration 불일치),
@@ -114,6 +115,10 @@ export default function MiraeCalculator({ afterResult }: { afterResult?: React.R
   useEffect(() => {
     const { params: p, profileKeys } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
+    const fromProfile = profileKeys.length > 0;
+    // 저장된 연봉이 가입 기준(총급여 7,500만원)을 넘으면 불러오지 않고, 덮어쓰지도 않는다.
+    const salaryOk = !!p.salary && !(fromProfile && +p.salary > 7500);
+    salarySkippedRef.current = fromProfile && !!p.salary && +p.salary > 7500;
     const bankIdx = p.bank ? +p.bank : 0;
     // 체크된 우대항목 복원
     const restored: Record<string, boolean> = {};
@@ -125,17 +130,20 @@ export default function MiraeCalculator({ afterResult }: { afterResult?: React.R
     setState(prev => ({
       ...prev,
       ...(p.size ? { size: +p.size } : {}),
-      ...(p.salary ? { salary: +p.salary } : {}),
+      ...(salaryOk ? { salary: +p.salary } : {}),
       ...(p.houseIncome ? { houseIncome: +p.houseIncome } : {}),
       ...(p.dual !== undefined ? { dual: p.dual === 'true' } : {}),
       ...(p.pay ? { pay: +p.pay } : {}),
       bank: bankIdx,
       checkedItems: restored,
     }));
-    const filled = profileKeys.filter(k => ['salary', 'pay', 'houseIncome'].includes(k));
+    const filled = profileKeys.filter(k =>
+      (k === 'salary' ? salaryOk : ['pay', 'houseIncome'].includes(k)),
+    );
     setProfileFilled(filled);
     trackPrefillUsed(filled);
-    setAutoCalc(true);
+    // 저장된 조건 중 이 계산기에 쓸 값이 없으면 기본값으로 덮어 저장하지 않는다.
+    if (!fromProfile || filled.length > 0) setAutoCalc(true);
   }, []);
 
   useEffect(() => {
@@ -144,7 +152,10 @@ export default function MiraeCalculator({ afterResult }: { afterResult?: React.R
   }, [autoCalc]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  const update = (key: string, val: number | boolean) => setState(prev => ({ ...prev, [key]: val }));
+  const update = (key: string, val: number | boolean) => {
+    if (key === 'salary') salarySkippedRef.current = false;
+    setState(prev => ({ ...prev, [key]: val }));
+  };
   const bank = BANKS[state.bank];
   const checkedBonus = bank.items.reduce((sum, item) => sum + (state.checkedItems[`${state.bank}-${item.label}`] ? item.rate : 0), 0);
   const totalBonus = Math.min(checkedBonus, bank.maxBonus);
@@ -213,7 +224,13 @@ export default function MiraeCalculator({ afterResult }: { afterResult?: React.R
 
     // 체크된 우대항목 인덱스를 URL에 저장
     const checkedIndices = bank.items.map((item, i) => state.checkedItems[`${state.bank}-${item.label}`] ? i : -1).filter(i => i >= 0);
-    setParams({ size: s.size, salary: s.salary, houseIncome: s.houseIncome, dual: s.dual, pay: s.pay, bank: s.bank, checked: checkedIndices.join(',') });
+    setParams(
+      {
+        size: s.size, houseIncome: s.houseIncome, dual: s.dual, pay: s.pay,
+        bank: s.bank, checked: checkedIndices.join(','),
+        ...(salarySkippedRef.current ? {} : { salary: s.salary }),
+      },
+    );
     scrollToResult();
   }
 

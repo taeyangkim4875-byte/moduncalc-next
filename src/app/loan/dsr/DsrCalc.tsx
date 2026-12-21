@@ -30,8 +30,16 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
     const { params: p, profileKeys } = getParamsWithProfile();
     if (Object.keys(p).length === 0) return;
 
-    // 연소득 입력은 연봉과 같은 단위(만원/년)라 저장된 연봉을 우선한다.
-    const incomeP = readNum(p.salary) ?? readNum(p.income);
+    // 연소득 입력은 연 단위(만원/년)다. 저장된 연봉을 우선하고,
+    // 저장된 '월 소득'(income)뿐이면 12개월로 환산한다. 주소로 온 값은 이미 연 단위다.
+    const fromProfile = profileKeys.length > 0;
+    const salaryP = readNum(p.salary);
+    const monthlyP = readNum(p.income);
+    const incomeP = salaryP !== undefined
+      ? salaryP
+      : monthlyP !== undefined
+        ? (fromProfile ? monthlyP * 12 : monthlyP)
+        : undefined;
     const existingP = readNum(p.existing);
     const amountP = readNum(p.amount);
     const rateP = readNum(p.rate);

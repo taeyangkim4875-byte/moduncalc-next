@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
 import NumberField from '@/components/NumberField';
@@ -33,6 +33,7 @@ export default function DoyakCalculator({ afterResult }: { afterResult?: React.R
   const [elapsedMonths, setElapsedMonths] = useState(12);
   const [autoCalc, setAutoCalc] = useState(false);
   const [profileFilled, setProfileFilled] = useState<string[]>([]);
+  const salarySkippedRef = useRef(false);
 
   /* URL 쿼리스트링(외부 시스템)에서 초기값을 복원하는 구간.
      브라우저 전용 값이라 렌더 중에는 읽을 수 없고(정적 프리렌더와 hydration 불일치),
@@ -41,10 +42,14 @@ export default function DoyakCalculator({ afterResult }: { afterResult?: React.R
   useEffect(() => {
     const { params: p, profileKeys } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
+    const fromProfile = profileKeys.length > 0;
+    // 저장된 연봉이 가입 기준(총급여 7,500만원)을 넘으면 불러오지 않고, 덮어쓰지도 않는다.
+    const salaryOk = !!p.salary && !(fromProfile && +p.salary > 7500);
+    salarySkippedRef.current = fromProfile && !!p.salary && +p.salary > 7500;
     setState(prev => ({
       ...prev,
       ...(p.size ? { size: +p.size } : {}),
-      ...(p.salary ? { salary: +p.salary } : {}),
+      ...(salaryOk ? { salary: +p.salary } : {}),
       ...(p.houseIncome ? { houseIncome: +p.houseIncome } : {}),
       ...(p.pay ? { pay: +p.pay } : {}),
       ...(p.baseRate ? { baseRate: +p.baseRate } : {}),
@@ -52,10 +57,13 @@ export default function DoyakCalculator({ afterResult }: { afterResult?: React.R
       ...(p.dohyakBonus ? { dohyakBonus: +p.dohyakBonus } : {}),
       ...(p.bonusStart ? { bonusStart: +p.bonusStart } : {}),
     }));
-    const filled = profileKeys.filter(k => ['salary', 'pay', 'houseIncome'].includes(k));
+    const filled = profileKeys.filter(k =>
+      (k === 'salary' ? salaryOk : ['pay', 'houseIncome'].includes(k)),
+    );
     setProfileFilled(filled);
     trackPrefillUsed(filled);
-    setAutoCalc(true);
+    // 저장된 조건 중 이 계산기에 쓸 값이 없으면 기본값으로 덮어 저장하지 않는다.
+    if (!fromProfile || filled.length > 0) setAutoCalc(true);
   }, []);
 
   useEffect(() => {
@@ -64,7 +72,10 @@ export default function DoyakCalculator({ afterResult }: { afterResult?: React.R
   }, [autoCalc]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  const update = (key: string, val: number) => setState(prev => ({ ...prev, [key]: val }));
+  const update = (key: string, val: number) => {
+    if (key === 'salary') salarySkippedRef.current = false;
+    setState(prev => ({ ...prev, [key]: val }));
+  };
 
   const medianRatio = () => {
     const median = MEDIAN_2026[state.size];
@@ -142,7 +153,13 @@ export default function DoyakCalculator({ afterResult }: { afterResult?: React.R
       setCurrentResult(null);
     }
 
-    setParams({ size: s.size, salary: s.salary, houseIncome: s.houseIncome, pay: s.pay, baseRate: s.baseRate, varRate: s.varRate, dohyakBonus: s.dohyakBonus, bonusStart: s.bonusStart });
+    setParams(
+      {
+        size: s.size, houseIncome: s.houseIncome, pay: s.pay,
+        baseRate: s.baseRate, varRate: s.varRate, dohyakBonus: s.dohyakBonus, bonusStart: s.bonusStart,
+        ...(salarySkippedRef.current ? {} : { salary: s.salary }),
+      },
+    );
     scrollToResult();
   }
 
