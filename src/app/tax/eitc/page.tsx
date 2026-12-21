@@ -6,6 +6,7 @@ import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/Json
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import SeriesLinks from "@/components/SeriesLinks";
 import EitcCalc from "./EitcCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 
 const share = staticShareMetadata('eitc');
 
@@ -32,7 +33,7 @@ export default function Page() {
         { q: "자녀장려금은 근로장려금과 별개인가요?", a: "네, 별도입니다. 18세 미만 부양자녀가 있는 홑벌이·맞벌이 가구는 자녀 1인당 최대 100만원까지 추가로 받을 수 있습니다." },
         { q: "언제 신청하나요?", a: "정기 신청은 매년 5월 1일~31일이며, 반기 신청은 상반기분 9월, 하반기분 3월에 합니다. 기한 후 신청(6~11월)도 가능하지만 10% 감액됩니다." },
       ]} />
-      <EitcCalc />
+      <EitcCalc afterResult={<AffiliateCard route="/tax/eitc" />} />
       <SeriesLinks route="/tax/eitc" />
 
       <SeoSection title="근로장려금이란?">

@@ -7,7 +7,7 @@ import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
 
-export default function FireCalc() {
+export default function FireCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [age, setAge] = useState(30);
   const [monthlyIncome, setMonthlyIncome] = useState(400);
   const [monthlyExpense, setMonthlyExpense] = useState(250);
@@ -201,6 +201,7 @@ export default function FireCalc() {
         </table>
       </Card>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">몇 살에 은퇴할 수 있을지 궁금하면 한번 넣어보세요. 저축률이 핵심이에요.</p>

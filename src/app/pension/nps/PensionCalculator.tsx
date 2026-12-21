@@ -19,7 +19,7 @@ import { trackCalcComplete, trackPrefillUsed } from '@/utils/analytics';
 const NPS_CONST=1.29, NPS_A=3193511, NPS_CAP=6590000, NPS_FLOOR=410000;
 function pensionAge(by:number){if(by<=1952)return 60;if(by<=1956)return 61;if(by<=1960)return 62;if(by<=1964)return 63;if(by<=1968)return 64;return 65;}
 
-export default function PensionCalculator(){
+export default function PensionCalculator({ afterResult }: { afterResult?: React.ReactNode }) {
   const [age,setAge]=useState(35);
   const [income,setIncome]=useState(300);
   const [years,setYears]=useState(30);
@@ -150,6 +150,7 @@ export default function PensionCalculator(){
       <div className="mt-3.5 bg-[#FBFCFD] border border-[var(--line)] rounded-xl p-3.5 text-[11px] text-[#8B95A1]">참고용 추정 도구입니다. 정확한 예상연금은 국민연금공단(nps.or.kr)에서 확인하세요.</div>
     </footer>
 
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">노후에 국민연금 얼마 받을지 미리 알아두면 좋아요. 가입기간이 길수록 유리합니다.</p>

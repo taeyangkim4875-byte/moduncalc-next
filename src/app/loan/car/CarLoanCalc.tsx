@@ -8,7 +8,7 @@ import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
 import { getParams, setParams } from '@/utils/params';
 
-export default function CarLoanCalc() {
+export default function CarLoanCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [price, setPrice] = useState(3000);
   const [carType, setCarType] = useState<'normal'|'light'|'ev'>('normal');
   const [downPay, setDownPay] = useState(500);
@@ -172,6 +172,7 @@ export default function CarLoanCalc() {
 
       {!result && <Card className="text-center text-[var(--sub)] text-sm py-8">버튼을 누르면 할부 납입액과 취등록세를 계산해 드려요.</Card>}
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">자동차 할부 월 납입액이 궁금하면 여기서 바로 계산해보세요. 취등록세까지 포함이에요.</p>

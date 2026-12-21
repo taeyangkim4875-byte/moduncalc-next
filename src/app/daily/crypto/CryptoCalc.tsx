@@ -5,7 +5,7 @@ import Card, { SectionTitle } from '@/components/Card';
 
 type InputMode = 'quantity' | 'investment';
 
-export default function CryptoCalc() {
+export default function CryptoCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [inputMode, setInputMode] = useState<InputMode>('investment');
   const [buyPrice, setBuyPrice] = useState('');
   const [currentPrice, setCurrentPrice] = useState('');
@@ -190,6 +190,7 @@ export default function CryptoCalc() {
       </Card>
 
       {/* 가이드 */}
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">코인 수익률 계산할 때 수수료까지 빼면 생각보다 적어요. 매수·매도 수수료를 반영한 실수익을 바로 확인할 수 있어요.</p>

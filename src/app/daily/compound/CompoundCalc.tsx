@@ -9,7 +9,7 @@ const fmtW=(n:number)=>{
   return `${Math.round(n).toLocaleString()}만원`;
 };
 
-export default function CompoundCalc(){
+export default function CompoundCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [principal,setPrincipal]=useState('1000');
   const [monthly,setMonthly]=useState('100');
   const [rate,setRate]=useState('7');
@@ -143,6 +143,7 @@ export default function CompoundCalc(){
       </div>
     </Card>
 
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">궁금하실 만한 것들</h2>
       <div className="flex flex-col gap-4">

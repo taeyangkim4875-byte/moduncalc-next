@@ -4,7 +4,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import ResultPanel from '@/components/ResultPanel';
 import ShareButtons from '@/components/ShareButtons';
 const fmt=(n:number)=>parseFloat(n.toFixed(4)).toLocaleString('ko-KR',{maximumFractionDigits:4});
-export default function UnitCalc(){
+export default function UnitCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [len,setLen]=useState(1);const [wt,setWt]=useState(1);const [temp,setTemp]=useState(36.5);const [area,setArea]=useState(33);
   return(<>
     <Card><SectionTitle num="📏">길이</SectionTitle>
@@ -23,6 +23,7 @@ export default function UnitCalc(){
       <div className="flex items-center gap-2.5 mb-3"><input type="number" value={area || ''} onChange={e=>setArea(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">㎡</span></div>
       <div className="grid grid-cols-2 gap-2"><ResultPanel size="sm" value={fmt(area/3.3058)} sub="평"/><ResultPanel size="sm" value={fmt(area*10.7639)} sub="ft²"/></div>
     </Card>
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">길이, 무게, 온도 단위 변환이 필요할 때 바로 쓰세요. 해외 쇼핑이나 여행할 때 특히 유용해요.</p>

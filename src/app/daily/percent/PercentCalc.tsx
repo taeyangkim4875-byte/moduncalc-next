@@ -5,7 +5,7 @@ import ResultPanel from '@/components/ResultPanel';
 import ShareButtons from '@/components/ShareButtons';
 const fmt=(n:number)=>isNaN(n)?'—':parseFloat(n.toFixed(4)).toLocaleString('ko-KR',{maximumFractionDigits:4});
 
-export default function PercentCalc(){
+export default function PercentCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [a1,setA1]=useState(10000);const [b1,setB1]=useState(10);
   const [a2,setA2]=useState(100);const [b2,setB2]=useState(130);
   const [a3,setA3]=useState(30);const [b3,setB3]=useState(200);
@@ -26,6 +26,7 @@ export default function PercentCalc(){
       <div className="mb-0"><label className="block text-sm font-bold mb-2">전체 값 B</label><div className="flex items-center gap-2.5"><input type="number" value={b3} onChange={e=>setB3(+e.target.value)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/></div></div>
       <ResultPanel className="mt-3" value={`${fmt(r3)}%`} sub={`${fmt(a3)}은 ${fmt(b3)}의 ${fmt(r3)}%`}/>
     </Card>
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">퍼센트 계산이 헷갈릴 때 여기서 바로 하세요. A의 B%, 변화율, A는 B의 몇 % 세 가지를 한번에 계산해요.</p>

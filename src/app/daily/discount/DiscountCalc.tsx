@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ResultPanel from '@/components/ResultPanel';
 import ShareButtons from '@/components/ShareButtons';
-export default function DiscountCalc(){
+export default function DiscountCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [price,setPrice]=useState(50000);const [rate,setRate]=useState(30);const [bp,setBp]=useState(3000);
   return(<>
     <Card><SectionTitle num="💰">할인가 계산</SectionTitle>
@@ -21,6 +21,7 @@ export default function DiscountCalc(){
         <ResultPanel value={`${Math.round(bp/3).toLocaleString()}원`} sub="2+1 개당"/>
       </div>
     </Card>
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">할인율 계산이랑 1+1 단가 비교할 때 쓰세요. 1+1은 50% 할인, 2+1은 약 33% 할인과 같아요.</p>

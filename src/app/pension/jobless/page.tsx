@@ -6,6 +6,7 @@ import { SeoSection, SeoFaq, SeoLink, SeoSource } from "@/components/SeoContent"
 import SeriesLinks from "@/components/SeriesLinks";
 import { SeoBarChart } from "@/components/SeoChart";
 import JoblessCalculator from "./JoblessCalculator";
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: "2026 실업급여 계산기 - 구직급여 예상 수령액",
@@ -20,7 +21,7 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '연금', href: '/pension' }, { name: '실업급여', href: '/pension/jobless' }]} />
       <CalculatorJsonLd name="실업급여 계산기" description="2026년 기준 실업급여(구직급여) 1일액, 소정급여일수, 총 수령액을 계산하세요." url="https://moduncalc.com/pension/jobless" />
       <FaqJsonLd items={[{q:"자발적 퇴사도 실업급여를 받을 수 있나요?",a:"원칙적으로 불가하지만, 임금체불·직장 내 괴롭힘·통근 곤란 등 정당한 사유가 있으면 수급 가능합니다."},{q:"실업급여는 얼마나 오래 받을 수 있나요?",a:"나이와 고용보험 가입기간에 따라 120~270일입니다."},{q:"실업급여 신청은 어디서 하나요?",a:"거주지 관할 고용센터에 방문하거나, 고용24 온라인으로 신청할 수 있습니다."}]} />
-      <JoblessCalculator />
+      <JoblessCalculator afterResult={<AffiliateCard route="/pension/jobless" />} />
       <SeriesLinks route="/pension/jobless" />
 
       <SeoBarChart

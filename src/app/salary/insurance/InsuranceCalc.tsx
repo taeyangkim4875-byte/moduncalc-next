@@ -61,7 +61,7 @@ function Bar({ label, value, max, color }: { label: string; value: number; max: 
   );
 }
 
-export default function InsuranceCalc() {
+export default function InsuranceCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [salary, setSalary] = useState(300);
   const [result, setResult] = useState<InsResult | null>(null);
 
@@ -156,6 +156,7 @@ export default function InsuranceCalc() {
           <SavePrompt />
         </div>
       )}
+    {afterResult}
     </>
   );
 }

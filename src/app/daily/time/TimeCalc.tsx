@@ -21,7 +21,7 @@ function formatDecimal(totalMin: number): string {
   return (totalMin / 60).toFixed(1);
 }
 
-export default function TimeCalc() {
+export default function TimeCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [tab, setTab] = useState<Tab>('diff');
 
   // 시간 차이
@@ -243,6 +243,7 @@ export default function TimeCalc() {
       )}
 
       {/* 가이드 */}
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">출퇴근 시간 차이나 알바 근무시간 계산할 때 편해요. 시급 넣으면 일급·주급도 바로 나와요.</p>

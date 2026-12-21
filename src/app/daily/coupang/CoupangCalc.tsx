@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ShareButtons from '@/components/ShareButtons';
 
-export default function CoupangCalc() {
+export default function CoupangCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [dailyClicks, setDailyClicks] = useState(100);
   const [convRate, setConvRate] = useState(3);
   const [avgOrder, setAvgOrder] = useState(30000);
@@ -122,6 +122,7 @@ export default function CoupangCalc() {
       </Card>
 
       {/* 가이드 */}
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">쿠팡 파트너스 수익이 궁금하면 클릭수랑 전환율 넣어보세요. 카테고리별 수수료율은 보통 1~3% 수준이에요.</p>

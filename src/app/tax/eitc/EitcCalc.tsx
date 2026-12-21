@@ -68,7 +68,7 @@ const LABELS: Record<HouseholdType, string> = {
   'dual-earner': '맞벌이가구',
 };
 
-export default function EitcCalc() {
+export default function EitcCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [type, setType] = useState<HouseholdType>('single');
   const [income, setIncome] = useState(2000);
   const [children, setChildren] = useState(0);
@@ -250,6 +250,7 @@ export default function EitcCalc() {
         </div>
       )}
       <div className="pb-24" />
+    {afterResult}
     </>
   );
 }

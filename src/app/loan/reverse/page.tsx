@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoLink } from "@/components/SeoContent";
 import LoanReverse from "./LoanReverse";
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: "월 상환액으로 대출 한도 역산 - 대출 역방향 계산기",
@@ -17,7 +18,7 @@ export default function Page() {
     <PageLayout eyebrow="역방향 계산" title="월 상환액 → 대출 한도" description="매달 낼 수 있는 금액으로 빌릴 수 있는 최대 대출 금액을 역산해 드려요.">
       <CalculatorJsonLd name="대출 한도 역산 계산기" description="월 상환 가능 금액, 금리, 기간을 입력하면 원리금균등 기준 최대 대출 한도를 역산합니다." url="https://moduncalc.com/loan/reverse" />
       <FaqJsonLd items={[{q:"월 100만원이면 얼마까지 빌릴 수 있나요?",a:"금리와 기간에 따라 다릅니다. 연 3.5%, 30년 기준 약 2억 2천만원까지 가능합니다."},{q:"거치기간이 있으면 한도가 달라지나요?",a:"거치기간은 상환 기간을 줄이므로 같은 월 납입액 대비 대출 한도가 줄어듭니다."}]} />
-      <LoanReverse />
+      <LoanReverse afterResult={<AffiliateCard route="/loan/reverse" />} />
 
       <SeoSection title="월 상환액으로 대출 한도를 역산하는 방법">
         <p>

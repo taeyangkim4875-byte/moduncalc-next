@@ -42,7 +42,7 @@ interface ReverseResult {
   lateWarning: boolean;
 }
 
-export default function PensionReverse() {
+export default function PensionReverse({ afterResult }: { afterResult?: React.ReactNode }) {
   const [targetMonthly, setTargetMonthly] = useState(100);
   const [age, setAge] = useState(35);
   const [income, setIncome] = useState(300);
@@ -167,6 +167,7 @@ export default function PensionReverse() {
         </Card>
       )}
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">

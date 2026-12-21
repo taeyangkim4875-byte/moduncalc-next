@@ -61,3 +61,8 @@ export function trackCompareRemove(calculator: string) {
 export function trackRecentDrawer(action: 'open' | 'reopen', value: number) {
   send('recent_drawer', { action, value });
 }
+
+/** 제휴 카드 클릭 — 어느 페이지에서 어떤 상품 CTA 를 눌렀는지 GA4 로 본다. */
+export function trackAffiliateClick(route: string, product: string) {
+  send('affiliate_click', { route, product });
+}

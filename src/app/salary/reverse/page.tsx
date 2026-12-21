@@ -4,6 +4,7 @@ import PageLayout from '@/components/PageLayout';
 import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import SalaryReverse from './SalaryReverse';
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: '실수령액으로 연봉 역산 - 희망 실수령 연봉 계산기',
@@ -38,7 +39,7 @@ export default function Page() {
           { q: '부양가족이 늘면 필요 연봉이 줄어드나요?', a: '네. 실수령 300만원 기준으로 부양가족 1인은 4,140만원, 4인은 4,040만원이 필요합니다. 1인당 약 30~40만원씩 줄어듭니다.' },
         ]}
       />
-      <SalaryReverse />
+      <SalaryReverse afterResult={<AffiliateCard route="/salary/reverse" />} />
 
       <SeoSection title="실수령액 → 연봉 역산표 (2026년 기준)">
         <p>

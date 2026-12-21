@@ -101,7 +101,7 @@ const BANKS: BankRate[] = [
   ]},
 ];
 
-export default function MiraeCalculator() {
+export default function MiraeCalculator({ afterResult }: { afterResult?: React.ReactNode }) {
   const [state, setState] = useState({
     size: 3, salary: 3000, houseIncome: 400, dual: false,
     pay: 50, bank: 0, // bank index
@@ -409,6 +409,7 @@ export default function MiraeCalculator() {
         <p className="text-sm text-[#4E5968] leading-relaxed mb-3"><b>은행 선택 팁:</b> 최고 금리에 현혹되지 마세요. 1그룹 은행은 전부 최대 8%인데, 중요한 건 3년 동안 우대 조건을 실제로 채울 수 있느냐입니다. 저는 이미 KB에서 급여이체를 하고 있어서 KB가 편했어요. 주거래 은행으로 가는 게 가장 현실적입니다.</p>
         <p className="text-sm text-[#4E5968] leading-relaxed"><b>주의할 점:</b> 환승할 때 순서가 중요합니다. 미래적금 먼저 개설 → 그 다음 도약계좌 특별중도해지. 도약계좌를 먼저 해지하면 환승 혜택을 못 받아요. 실제로 주변에서 순서를 잘못 해서 낭패 본 사람이 있었습니다.</p>
       </Card>
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">❓ 자주 묻는 질문</h2>
         <div className="flex flex-col gap-4">

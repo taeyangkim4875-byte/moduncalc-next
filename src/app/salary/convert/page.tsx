@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { SeoSource, SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import SalaryConverter from "./SalaryConverter";
+import AffiliateCard from '@/components/AffiliateCard';
 import ShareButtons from '@/components/ShareButtons';
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '연봉', href: '/salary' }, { name: '연봉 환산기', href: '/salary/convert' }]} />
       <CalculatorJsonLd name="연봉 환산기" description="연봉을 입력하면 아이폰, 테슬라, 아파트 등을 사려면 며칠을 일해야 하는지 계산합니다." url="https://moduncalc.com/salary/convert" />
       <FaqJsonLd items={[{q:"세후 기준으로 볼 수 있나요?",a:"현재는 세전 기준입니다. 실수령액 기준으로 보려면 연봉 실수령액 계산기에서 실수령액을 확인한 후 그 금액을 입력하세요."},{q:"근무일 252일은 어떤 기준인가요?",a:"연 365일에서 주말 104일, 공휴일 약 15일을 제외한 평균 근무일수입니다."}]} />
-      <SalaryConverter />
+      <SalaryConverter afterResult={<AffiliateCard route="/salary/convert" />} />
       <ShareButtons title="연봉 환산 결과" />
 
       <SeoSection title="내 월급으로 아이폰 사려면 며칠을 일해야 할까">

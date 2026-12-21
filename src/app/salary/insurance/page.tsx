@@ -7,6 +7,7 @@ import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/c
 import SeriesLinks from "@/components/SeriesLinks";
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import InsuranceCalc from "./InsuranceCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 
 const share = staticShareMetadata('insurance');
 
@@ -33,7 +34,7 @@ export default function Page() {
         { q: "국민연금 상한액은 얼마인가요?", a: "2026년 7월부터 기준소득월액 상한은 659만원입니다. 월 급여가 659만원을 넘어도 국민연금은 659만원 기준으로 계산됩니다." },
         { q: "4대보험은 누가 내나요?", a: "근로자와 사업주가 절반씩 부담합니다. 다만 고용보험은 사업주가 근로자보다 약간 더 부담합니다 (150인 미만 기준 사업주 1.35%)." },
       ]} />
-      <InsuranceCalc />
+      <InsuranceCalc afterResult={<AffiliateCard route="/salary/insurance" />} />
       <SeriesLinks route="/salary/insurance" />
 
       <SeoSampleIO

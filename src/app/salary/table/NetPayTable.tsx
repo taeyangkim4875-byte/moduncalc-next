@@ -26,7 +26,7 @@ const LANDMARKS: Record<number, string> = {
   6100: '50대 평균(508만/월)',
 };
 
-export default function NetPayTable() {
+export default function NetPayTable({ afterResult }: { afterResult?: React.ReactNode }) {
   const [expanded, setExpanded] = useState<number | null>(null);
 
   const rows = useMemo(
@@ -99,6 +99,7 @@ export default function NetPayTable() {
         </div>
       </footer>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">연봉별 실수령액을 표로 한눈에 비교할 수 있어요. 연봉 협상 전에 꼭 확인해보세요.</p>

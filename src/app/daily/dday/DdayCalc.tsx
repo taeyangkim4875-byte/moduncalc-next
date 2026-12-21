@@ -5,7 +5,7 @@ import ResultPanel from '@/components/ResultPanel';
 import ShareButtons from '@/components/ShareButtons';
 const DAYS=['일','월','화','수','목','금','토'];
 const today=()=>new Date().toISOString().slice(0,10);
-export default function DdayCalc(){
+export default function DdayCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [from,setFrom]=useState(today());const [to,setTo]=useState('');
   const [addFrom,setAddFrom]=useState(today());const [addDays,setAddDays]=useState(100);
   const dday=()=>{if(!from||!to)return null;const a=new Date(from+'T00:00:00'),b=new Date(to+'T00:00:00');const diff=Math.round((b.getTime()-a.getTime())/864e5);const abs=Math.abs(diff),w=Math.floor(abs/7),r=abs%7;return{diff,abs,w,r,day:DAYS[b.getDay()],date:to};};
@@ -22,6 +22,7 @@ export default function DdayCalc(){
       <div className="mb-0"><label className="block text-sm font-bold mb-2">더할 일수</label><div className="flex items-center gap-2.5"><input type="number" value={addDays || ''} onChange={e=>setAddDays(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">일</span></div></div>
       <ResultPanel className="mt-3" value={da.date} sub={`${da.day}요일`}/>
     </Card>
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">두 날짜 사이 며칠인지, 날짜 더하기 빼기 바로 계산해요. 시험, 기념일, 프로젝트 마감 관리할 때 유용해요.</p>

@@ -51,7 +51,7 @@ function dohyakTier(s: number) {
   return null;
 }
 
-export default function DoyakCalculator() {
+export default function DoyakCalculator({ afterResult }: { afterResult?: React.ReactNode }) {
   const [state, setState] = useState({
     size: 3, salary: 3000, houseIncome: 400,
     pay: 70, baseRate: 4.5, varRate: 3.0, dohyakBonus: 1.5, bonusStart: 13,
@@ -423,6 +423,7 @@ export default function DoyakCalculator() {
         </table>
       </Card>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">❓ 자주 묻는 질문</h2>
         <div className="flex flex-col gap-4">

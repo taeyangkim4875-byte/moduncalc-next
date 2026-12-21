@@ -18,7 +18,7 @@ interface ReverseResult {
   graceInt: number;
 }
 
-export default function LoanReverse() {
+export default function LoanReverse({ afterResult }: { afterResult?: React.ReactNode }) {
   const [monthly, setMonthly] = useState(100);
   const [rate, setRate] = useState(3.5);
   const [term, setTerm] = useState(30);
@@ -171,6 +171,7 @@ export default function LoanReverse() {
       </div>
     </Card>
 
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">자주 묻는 질문</h2>
       <div className="flex flex-col gap-4">

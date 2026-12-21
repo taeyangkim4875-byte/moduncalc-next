@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoFormula, SeoLink } from "@/components/SeoContent";
 import LifetimeCalc from "./LifetimeCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 export const metadata: Metadata = { title: "평생 근로소득 계산기 - 나는 평생 얼마를 벌까?", description: "평생 일해서 버는 돈을 세어보면 생각보다 큽니다. 지금 월급과 임금 상승률, 은퇴 나이를 넣으면 세전·세후 평생 소득이 나옵니다. 3%와 5% 차이가 큽니다.", alternates: { canonical: "https://moduncalc.com/salary/lifetime" },
   openGraph: {
     ...KO_OPEN_GRAPH,
@@ -17,7 +18,7 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '연봉', href: '/salary' }, { name: '평생 근로소득', href: '/salary/lifetime' }]} />
       <CalculatorJsonLd name="평생 근로소득 계산기" description="현재 월급과 임금 상승률로 은퇴까지 총 얼마를 벌 수 있는지 계산하세요." url="https://moduncalc.com/salary/lifetime" />
       <FaqJsonLd items={[{q:"임금 상승률은 어느 정도가 현실적인가요?",a:"한국 평균 임금상승률은 연 3~5% 수준입니다. 보수적으로 3%를 추천합니다."},{q:"세후 실수령은 정확한가요?",a:"간이세율 기반 추정치입니다. 정확한 세후 금액은 매년 소득에 따라 달라집니다."},{q:"이직하면 어떻게 되나요?",a:"이직 시 연봉 상승을 반영하려면 현재 연봉을 이직 후 기준으로 입력하세요."}]} />
-      <LifetimeCalc />
+      <LifetimeCalc afterResult={<AffiliateCard route="/salary/lifetime" />} />
 
       <SeoSection title="평생 번 돈, 생각보다 많을까 적을까">
         <p>30세에 연봉 4,000만원으로 시작해서 60세까지 일한다고 해봐요. 임금 상승률 3%를 적용하면 평생 근로소득이 세전 약 19억원입니다. 많아 보이지만 세금, 4대보험 떼면 14억원 정도고, 여기서 주거비·생활비·교육비 빼면 순수 저축은 3~4억이 현실이에요.</p>

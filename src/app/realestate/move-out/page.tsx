@@ -5,6 +5,7 @@ import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from '@/components/Json
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import SeriesLinks from '@/components/SeriesLinks';
 import MoveOutCalc from './MoveOutCalc';
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: '이사 정산 계산기 - 보증금·장기수선충당금 받을 금액 계산',
@@ -67,7 +68,7 @@ export default function Page() {
         ]}
       />
 
-      <MoveOutCalc />
+      <MoveOutCalc afterResult={<AffiliateCard route="/realestate/move-out" />} />
       <SeriesLinks route="/realestate/move-out" />
 
       <SeoSection title="장기수선충당금이란">

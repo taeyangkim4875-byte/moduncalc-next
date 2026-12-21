@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import CoupangCalc from "./CoupangCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: "쿠팡 파트너스 수익 계산기 - 예상 수익 시뮬레이션",
@@ -31,7 +32,7 @@ export default function Page() {
         { q: "전환율 3%는 현실적인가요?", a: "블로그 품질과 상품 관련성에 따라 1~10%까지 다양합니다. 상품 리뷰 글은 5% 이상도 가능하며, 일반 배너는 1~2% 정도입니다." },
         { q: "쿠팡 파트너스와 애드센스를 동시에 할 수 있나요?", a: "네, 동시 운영이 가능합니다. 애드센스로 광고 수익을, 쿠팡 파트너스로 제휴 수익을 함께 올릴 수 있습니다." },
       ]} />
-      <CoupangCalc />
+      <CoupangCalc afterResult={<AffiliateCard route="/daily/coupang" />} />
 
       <SeoSection title="쿠팡 파트너스, 현실적인 수익은 얼마일까">
         <p>

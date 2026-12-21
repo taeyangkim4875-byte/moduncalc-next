@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { SeoSource, SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from '@/components/SeoContent';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import CryptoCalc from "./CryptoCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 import NextSteps from "@/components/NextSteps";
 import ShareButtons from '@/components/ShareButtons';
 
@@ -29,7 +30,7 @@ export default function Page() {
         { q: "거래소 수수료는 얼마인가요?", a: "업비트 0.05%, 빗썸 0.04%(쿠폰 적용 시 0.01%), 코인원 0.2%, 바이낸스 0.1%가 기본입니다. 거래소와 결제 수단에 따라 다를 수 있습니다." },
         { q: "수익률은 어떻게 계산하나요?", a: "수익률 = (현재가 - 매수가) / 매수가 × 100입니다. 수수료를 반영한 실수익은 매수·매도 수수료를 차감한 후 계산됩니다." },
       ]} />
-      <CryptoCalc />
+      <CryptoCalc afterResult={<AffiliateCard route="/daily/crypto" />} />
       <NextSteps route="/daily/crypto" />
       <ShareButtons title="가상자산 수익 계산 결과" />
 

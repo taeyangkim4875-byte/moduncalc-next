@@ -4,6 +4,7 @@ import PageLayout from '@/components/PageLayout';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from '@/components/SeoContent';
 import NetPayTable from './NetPayTable';
+import AffiliateCard from '@/components/AffiliateCard';
 import ShareButtons from '@/components/ShareButtons';
 import SeriesLinks from '@/components/SeriesLinks';
 
@@ -24,7 +25,7 @@ export default function NetPayTablePage() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '연봉', href: '/salary' }, { name: '실수령액 표', href: '/salary/table' }]} />
       <CalculatorJsonLd name="연봉 실수령액표" description="2026년 연봉별 실수령액을 한눈에 비교하세요. 2,000만원부터 1억 5,000만원까지." url="https://moduncalc.com/salary/table" />
       <FaqJsonLd items={[{q:"표에서 내 연봉 구간을 어떻게 찾나요?",a:"연봉은 100만원 단위로 나열되어 있으며, Ctrl+F로 검색하거나 스크롤하세요."},{q:"부양가족이 많으면 실수령액이 달라지나요?",a:"네, 부양가족 수에 따라 소득세가 달라져 실수령액이 변합니다."}]} />
-      <NetPayTable />
+      <NetPayTable afterResult={<AffiliateCard route="/salary/table" />} />
       <ShareButtons title="실수령액 표" />
       <SeriesLinks route="/salary/table" />
 

@@ -15,7 +15,7 @@ const fmtBig = (n: number) => {
   return `${Math.round(n / 10000).toLocaleString()}만`;
 };
 
-export default function LifetimeCalc() {
+export default function LifetimeCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [age, setAge] = useState(30);
   const [monthlySalary, setMonthlySalary] = useState(300);
   const [retireAge, setRetireAge] = useState(60);
@@ -152,6 +152,7 @@ export default function LifetimeCalc() {
 
       {!result && <Card className="text-center text-[var(--sub)] text-sm py-8">버튼을 누르면 평생 근로소득을 계산해 드려요.</Card>}
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">은퇴까지 총 얼마를 벌 수 있을지 궁금하지 않으세요? 생각보다 큰 숫자가 나와요.</p>

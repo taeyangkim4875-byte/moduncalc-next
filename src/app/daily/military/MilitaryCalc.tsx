@@ -12,7 +12,7 @@ const BRANCHES = [
 ];
 const DAYS = ['일','월','화','수','목','금','토'];
 
-export default function MilitaryCalc() {
+export default function MilitaryCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [branch, setBranch] = useState(0);
   const [enlistDate, setEnlistDate] = useState('');
 
@@ -119,6 +119,7 @@ export default function MilitaryCalc() {
         </table>
       </Card>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">전역일 계산은 입대일만 넣으면 돼요. 군별 복무기간 자동 반영. 진행률도 바로 확인할 수 있어요.</p>

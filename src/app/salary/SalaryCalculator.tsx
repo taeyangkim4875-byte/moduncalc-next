@@ -80,7 +80,7 @@ interface CalcResult {
   band: AgeBand | null;
 }
 
-export default function SalaryCalculator() {
+export default function SalaryCalculator({ afterResult }: { afterResult?: React.ReactNode }) {
   const [state, setState] = useState({
     age: 30,
     salary: 3600,
@@ -357,6 +357,7 @@ export default function SalaryCalculator() {
       {result && <ShareButtons title="연봉 분석 결과" />}
       <EmbedCode href="/salary" />
 
+      {afterResult}
       <footer className="mt-2 px-1.5 pt-4 text-[11.5px] text-[var(--sub)] leading-relaxed">
         <b className="text-[#6B7684]">계산 가정</b><br />
         · 2026년 4대보험 요율 적용 (국민연금 4.75%, 건강 3.595%, 고용 0.9%)<br />

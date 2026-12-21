@@ -5,6 +5,7 @@ import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from '@/components/Json
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from '@/components/SeoContent';
 import SeriesLinks from "@/components/SeriesLinks";
 import HolidayPayCalc from './HolidayPayCalc';
+import AffiliateCard from '@/components/AffiliateCard';
 import { SMALL_WORKPLACE_APPLIES, SMALL_WORKPLACE_EXEMPT } from '@/data/labor';
 
 export const metadata: Metadata = {
@@ -68,7 +69,7 @@ export default function Page() {
         ]}
       />
 
-      <HolidayPayCalc />
+      <HolidayPayCalc afterResult={<AffiliateCard route="/salary/holiday-pay" />} />
       <SeriesLinks route="/salary/holiday-pay" />
 
       <SeoSection title="주휴수당이란">

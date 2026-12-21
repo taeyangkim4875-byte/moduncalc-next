@@ -4,6 +4,7 @@ import PageLayout from '@/components/PageLayout';
 import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from '@/components/SeoContent';
 import PensionReverse from './PensionReverse';
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: '목표 연금액으로 필요 가입기간 역산 - 국민연금 역방향 계산기',
@@ -36,7 +37,7 @@ export default function Page() {
         { q: '10년 미만 가입하면 어떻게 되나요?', a: '노령연금 수급 요건인 최소 가입기간 10년을 채우지 못하면 매달 받는 연금 대신 반환일시금으로 돌려받습니다. 낸 보험료에 이자를 더한 금액입니다.' },
         { q: '가입기간을 늘리는 방법이 있나요?', a: '추후납부(추납), 임의가입, 임의계속가입, 실업크레딧·군복무크레딧·출산크레딧 등이 있습니다. 경력 단절 기간이 있다면 추납으로 메울 수 있습니다.' },
       ]} />
-      <PensionReverse />
+      <PensionReverse afterResult={<AffiliateCard route="/pension/nps/reverse" />} />
 
       <SeoSection title="소득별 필요 가입기간 (목표 연금액 기준)">
         <p>

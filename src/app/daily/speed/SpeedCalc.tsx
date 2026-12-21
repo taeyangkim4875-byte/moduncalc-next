@@ -4,7 +4,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import ResultPanel from '@/components/ResultPanel';
 import ShareButtons from '@/components/ShareButtons';
 const fmt=(n:number)=>parseFloat(n.toFixed(2)).toLocaleString('ko-KR',{maximumFractionDigits:2});
-export default function SpeedCalc(){
+export default function SpeedCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [dist,setDist]=useState(300);const [speed,setSpeed]=useState(100);const [conv,setConv]=useState(100);
   const h=speed?dist/speed:0;const hr=Math.floor(h);const mn=Math.round((h-hr)*60);
   return(<>
@@ -17,6 +17,7 @@ export default function SpeedCalc(){
       <div className="flex items-center gap-2.5 mb-3"><input type="number" value={conv || ''} onChange={e=>setConv(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">km/h</span></div>
       <div className="grid grid-cols-2 gap-2.5"><ResultPanel value={fmt(conv/3.6)} sub="m/s"/><ResultPanel value={fmt(conv*0.621371)} sub="mph"/></div>
     </Card>
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">거리랑 속도 넣으면 소요 시간 바로 나와요. 속도 단위 변환(km/h, m/s, mph)도 할 수 있어요.</p>

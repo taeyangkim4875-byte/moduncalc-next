@@ -129,7 +129,7 @@ function LeverageSim() {
   );
 }
 
-export default function StockCalc() {
+export default function StockCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   // 수익률 계산
   const [buyPrice, setBuyPrice] = useState(44000);
   const [curPrice, setCurPrice] = useState(12000);
@@ -292,6 +292,7 @@ export default function StockCalc() {
       {/* 레버리지 시뮬레이터 */}
       <LeverageSim />
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">주식 수익률 계산이 은근 헷갈리잖아요. 물타기하면 평단가 얼마 되는지도 바로 나옵니다.</p>

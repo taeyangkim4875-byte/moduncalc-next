@@ -16,7 +16,7 @@ const ITEMS = [
   { name: '치킨 100마리', price: 2200000, emoji: '🍗' },
 ];
 
-export default function SalaryConverter() {
+export default function SalaryConverter({ afterResult }: { afterResult?: React.ReactNode }) {
   const [salary, setSalary] = useState(4500);
 
   const workSecondsPerYear = 252 * 8 * 3600;
@@ -128,6 +128,7 @@ export default function SalaryConverter() {
         📤 결과 공유하기
       </button>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">내 월급으로 아이폰 사려면 며칠 일해야 할까? 재미로 한번 계산해보세요.</p>

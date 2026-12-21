@@ -1,4 +1,5 @@
 import { resolveAffiliateOffer, isNaverConnectUrl, NAVER_DISCLOSURE } from '@/data/affiliateOffers';
+import AffiliateCta from './AffiliateCta';
 
 /**
  * 계산 결과 아래에 붙는 상품 추천 카드 (서버 컴포넌트).
@@ -82,6 +83,12 @@ export default function AffiliateCard({ route }: { route: string }) {
         )}
 
         <div className="min-w-0 flex-1 pt-0.5">
+          {offer.hook && (
+            <p className="mb-1 flex items-start gap-1 text-[11.5px] font-bold leading-snug text-[var(--primary-dark)]">
+              <span aria-hidden="true" className="mt-px shrink-0">✦</span>
+              <span>{offer.hook}</span>
+            </p>
+          )}
           <span className="inline-block rounded bg-[var(--primary-weak)] px-1.5 py-0.5 text-[9.5px] font-extrabold text-[var(--primary-dark)]">
             {offer.badge}
           </span>
@@ -100,17 +107,17 @@ export default function AffiliateCard({ route }: { route: string }) {
         </div>
       </div>
 
-      <a
+      <AffiliateCta
         href={offer.url}
-        target="_blank"
-        rel="sponsored nofollow noopener noreferrer"
+        route={route}
+        product={offer.title}
         className={`mt-3.5 flex items-center justify-center gap-1.5 rounded-xl px-3 py-3 text-[14.5px] font-extrabold text-white no-underline shadow-[0_4px_12px_rgba(3,199,90,0.28)] transition-all hover:-translate-y-px hover:shadow-[0_6px_16px_rgba(3,199,90,0.36)] ${
           isNaverConnect ? 'bg-[#03C75A] hover:bg-[#02B152]' : 'bg-[var(--primary)] hover:bg-[var(--primary-dark)]'
         }`}
       >
         {offer.ctaLabel}
         <span aria-hidden="true">→</span>
-      </a>
+      </AffiliateCta>
 
       <p className="mt-2 text-[10.5px] leading-snug text-[var(--sub)]">{offer.disclosureText}</p>
       {isNaverConnect && (

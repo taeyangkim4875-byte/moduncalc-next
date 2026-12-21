@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink } from "@/components/SeoContent";
 import TimeCalc from "./TimeCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: "시간 계산기 - 시간 더하기 빼기 · 근무시간 · 시간 차이",
@@ -27,7 +28,7 @@ export default function Page() {
         {q:"주 52시간제란 무엇인가요?",a:"주 52시간제는 1주 법정근로시간 40시간 + 연장근로 12시간으로 최대 주 52시간까지 근무할 수 있는 제도입니다. 5인 이상 사업장에 적용됩니다."},
         {q:"휴게시간은 법적으로 어떻게 되나요?",a:"근로기준법상 4시간 근무 시 30분 이상, 8시간 근무 시 1시간 이상의 휴게시간을 부여해야 합니다. 휴게시간은 근로시간에 포함되지 않습니다."},
       ]} />
-      <TimeCalc />
+      <TimeCalc afterResult={<AffiliateCard route="/daily/time" />} />
 
       <SeoSection title="알바 시급 제대로 받고 있는지 확인하는 법">
         <p>편의점에서 오후 6시부터 밤 12시까지 일했는데, 사장님이 6시간분만 주면 안 되거든요. 22시 이후 2시간은 야간수당이 붙어서 시급의 1.5배를 받아야 합니다. 2026년 최저시급 10,320원 기준으로 22시~24시는 시간당 15,480원이에요.</p>

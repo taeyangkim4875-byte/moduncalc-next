@@ -22,7 +22,7 @@ function joblessDays(years:number, age:number){
   return old?270:240;
 }
 
-export default function JoblessCalculator(){
+export default function JoblessCalculator({ afterResult }: { afterResult?: React.ReactNode }) {
   const [age,setAge]=useState(35);
   const [wage,setWage]=useState(300);
   const [years,setYears]=useState(2);
@@ -147,6 +147,7 @@ export default function JoblessCalculator(){
       <div className="text-[11px] text-[var(--sub)] mt-2">2026년 기준 · 상한 68,100원 · 하한 66,048원</div>
     </Card>
 
+    {afterResult}
     <footer className="mt-2 px-1.5 pt-4 text-[11.5px] text-[var(--sub)] leading-relaxed">
       <b className="text-[#6B7684]">계산 가정</b><br/>· 구직급여 1일액 = 평균임금 × 60%, 상한·하한 클램프<br/>· 7일 대기기간 후 지급
       <div className="mt-3.5 bg-[#FBFCFD] border border-[var(--line)] rounded-xl p-3.5 text-[11px] text-[#8B95A1]">참고용 추정 도구입니다. 정확한 내용은 고용24(work24.go.kr)에서 확인하세요.</div>

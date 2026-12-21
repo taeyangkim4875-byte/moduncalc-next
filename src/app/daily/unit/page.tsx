@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoList, SeoLink, SeoFormula } from "@/components/SeoContent";
 import UnitCalc from "./UnitCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: "단위 변환기 - 길이·무게·온도·면적 한번에 변환",
@@ -23,7 +24,7 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '단위변환', href: '/daily/unit' }]} />
       <CalculatorJsonLd name="단위 변환기" description="길이, 무게, 온도, 면적을 한 번에 변환하세요." url="https://moduncalc.com/daily/unit" />
       <FaqJsonLd items={[{q:"1평은 몇 ㎡인가요?",a:"1평은 약 3.3058㎡입니다."},{q:"화씨를 섭씨로 빠르게 환산하려면?",a:"(화씨 - 32) × 5/9 = 섭씨입니다. 간단히 (화씨-30)÷2로 근사할 수 있습니다."}]} />
-      <UnitCalc />
+      <UnitCalc afterResult={<AffiliateCard route="/daily/unit" />} />
 
       <SeoSection title="자주 쓰는 단위 변환 한눈에 보기">
         <p>해외 직구, 요리, 여행 등에서 자주 필요한 변환을 정리했습니다.</p>

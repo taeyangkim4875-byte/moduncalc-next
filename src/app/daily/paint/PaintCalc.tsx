@@ -8,7 +8,7 @@ import { getParams, setParams } from '@/utils/params';
 
 const fmt=(n:number)=>n.toLocaleString('ko-KR');
 
-export default function PaintCalc(){
+export default function PaintCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [roomW,setRoomW]=useState(4);
   const [roomD,setRoomD]=useState(3.5);
   const [ceilH,setCeilH]=useState(2.4);
@@ -112,6 +112,7 @@ export default function PaintCalc(){
     </div>}
     {result && <ShareButtons title="페인트/벽지 계산 결과" />}
     {!result&&<Card className="text-center text-[var(--sub)] text-sm py-8">버튼을 누르면 필요한 자재량을 계산해 드려요.</Card>}
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">방 크기 넣으면 페인트 몇 리터, 벽지 몇 롤 필요한지 알려드려요. 예상 비용도 같이 나와요.</p>

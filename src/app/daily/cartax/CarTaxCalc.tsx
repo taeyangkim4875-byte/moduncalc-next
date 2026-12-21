@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ShareButtons from '@/components/ShareButtons';
 
-export default function CarTaxCalc() {
+export default function CarTaxCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [cc, setCc] = useState(2000);
   const [year, setYear] = useState(2023);
   const [usage, setUsage] = useState<'personal' | 'business'>('personal');
@@ -184,6 +184,7 @@ export default function CarTaxCalc() {
         </table>
       </Card>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">자동차세 얼마 나오는지 배기량이랑 연식 넣으면 바로 나와요. 연납하면 4.58% 할인돼요. 전기차는 연 13만원 고정이에요.</p>

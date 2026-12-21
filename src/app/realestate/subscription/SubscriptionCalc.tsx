@@ -53,7 +53,7 @@ const ACCOUNT_OPTIONS = [
   { label: '15년 이상', score: 17 },
 ];
 
-export default function SubscriptionCalc() {
+export default function SubscriptionCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [homelessIdx, setHomelessIdx] = useState(0);
   const [familyIdx, setFamilyIdx] = useState(0);
   const [accountIdx, setAccountIdx] = useState(0);
@@ -182,6 +182,7 @@ export default function SubscriptionCalc() {
       </Card>
 
       {/* 가이드 */}
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">청약 가점 몇 점인지 미리 알아두세요. 84점 만점이에요. 무주택 기간, 부양가족, 통장 가입 기간으로 계산해요.</p>

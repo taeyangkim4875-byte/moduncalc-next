@@ -140,6 +140,26 @@ export default function SiteFooter() {
           </Link>
         ))}
       </nav>
+      {!isEn && (
+        <div className="mb-3 flex justify-center">
+          {/* 검은망고(개발자·AI 툴 큐레이션 마켓) 공식 소개 글 배지 — 2026-12-21 공개 */}
+          <a
+            href="https://www.mangomarket.ai.kr/service/moduncalc?ref=moduncalc"
+            target="_blank"
+            rel="noopener"
+            className="inline-block rounded-xl no-underline opacity-90 transition-opacity hover:opacity-100"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- 공식 제공 SVG 배지 */}
+            <img
+              src="https://www.mangomarket.ai.kr/assets/badge.svg?v=46"
+              alt="검은망고에서 만나보세요"
+              width={150}
+              height={39}
+              loading="lazy"
+            />
+          </a>
+        </div>
+      )}
       {isEn && (
         <p className="mt-0 mb-2 text-[11px] text-[var(--sub)]">
           The changelog is published in Korean only.

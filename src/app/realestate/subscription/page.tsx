@@ -4,6 +4,7 @@ import PageLayout from "@/components/PageLayout";
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SeoSection, SeoFaq, SeoSource } from "@/components/SeoContent";
 import SubscriptionCalc from "./SubscriptionCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: "청약 가점 계산기 - 무주택 · 부양가족 · 청약통장 가점 (2026)",
@@ -27,7 +28,7 @@ export default function Page() {
         {q:"가점제와 추첨제의 차이는 무엇인가요?",a:"가점제는 무주택 기간, 부양가족 수, 통장 가입 기간의 점수 합계가 높은 순으로 당첨자를 선정합니다. 추첨제는 신청자 중 무작위로 당첨자를 선정합니다. 전용 85m2 이하 민영주택은 가점제 40~100% 적용됩니다."},
         {q:"부양가족 수는 어떻게 산정하나요?",a:"배우자, 직계존속(부모·조부모), 직계비속(자녀) 중 세대원으로 등록된 가족 수입니다. 배우자는 주민등록 분리 시에도 인정됩니다. 직계존속은 3년 이상 동일 세대, 미혼 자녀는 30세 미만이어야 합니다."},
       ]} />
-      <SubscriptionCalc />
+      <SubscriptionCalc afterResult={<AffiliateCard route="/realestate/subscription" />} />
 
       <SeoSection title="청약 가점, 1점 차이로 떨어지는 현실">
         <p>

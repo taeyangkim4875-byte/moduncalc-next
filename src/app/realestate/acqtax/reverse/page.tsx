@@ -4,6 +4,7 @@ import PageLayout from '@/components/PageLayout';
 import { CalculatorJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink, SeoSource } from "@/components/SeoContent";
 import AcqTaxReverse from './AcqTaxReverse';
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: '취득세 예산으로 매수 가능 금액 역산 - 취득세 역방향 계산기',
@@ -35,7 +36,7 @@ export default function Page() {
         { q: '취득세 예산은 매매가의 몇 %로 잡아야 하나요?', a: '1주택 6억 이하는 1.1%(지방교육세 포함), 6억 초과 9억 이하는 1.1~3.3%, 9억 초과는 3.3%입니다. 85㎡를 넘으면 농어촌특별세 0.2%가 추가됩니다. 2주택은 8.8%, 3주택 이상은 13.2%까지 올라갑니다.' },
         { q: '생애 첫 주택 감면은 반영되나요?', a: '이 계산기는 법정 기본 세율 기준입니다. 생애최초 주택 구입 감면(최대 200만원) 대상이라면 실제로는 더 비싼 집을 살 수 있습니다.' },
       ]} />
-      <AcqTaxReverse />
+      <AcqTaxReverse afterResult={<AffiliateCard route="/realestate/acqtax/reverse" />} />
 
       <SeoSection title="취득세 예산별 매수 가능 금액">
         <p>

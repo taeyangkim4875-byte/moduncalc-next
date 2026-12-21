@@ -117,7 +117,7 @@ function NamedAmountList({
   );
 }
 
-export default function MoveOutCalc() {
+export default function MoveOutCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [role, setRole] = useState<SettlementRole>('tenant');
   const [deposit, setDeposit] = useState(0);
 
@@ -498,6 +498,7 @@ export default function MoveOutCalc() {
 
       {hasAnything && <SettlementLetter result={result} role={role} />}
 
+      {afterResult}
       <div className="bg-[var(--bg)] rounded-xl p-3.5 text-xs text-[var(--sub)] leading-relaxed mb-3.5">
         입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.
         이 계산은 <strong>참고용</strong>이며 실제 금액은 관리사무소 납부확인서와 계약 내용에 따라 다를 수 있습니다.

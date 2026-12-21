@@ -27,7 +27,7 @@ function calcGiftTax(amount:number,deduction:number){
   return {taxBase,tax,reportDiscount,finalTax};
 }
 
-export default function GiftTaxCalc(){
+export default function GiftTaxCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [amount,setAmount]=useState(10000);
   const [relation,setRelation]=useState<Relation>('adult');
   const [marriageBirth,setMarriageBirth]=useState(false);
@@ -136,6 +136,7 @@ export default function GiftTaxCalc(){
       </table>
     </Card>
 
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">자녀한테 증여할 때 세금 얼마 나오는지 미리 계산해보세요. 관계별 공제 한도가 다르고, 10년 합산 기준이에요.</p>

@@ -6,7 +6,7 @@ import ShareButtons from '@/components/ShareButtons';
 import { won } from '@/utils/format';
 import { readNum, clampNum } from '@/utils/params';
 
-export default function DsrCalc() {
+export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [income, setIncome] = useState(5000);
   const [existingPayment, setExistingPayment] = useState(500);
   const [loanAmount, setLoanAmount] = useState(30000);
@@ -191,6 +191,7 @@ export default function DsrCalc() {
       </div>
       <ShareButtons title="DSR 계산 결과" />
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">대출 얼마까지 받을 수 있는지 DSR로 확인해보세요. 40% 넘으면 은행에서 안 해줘요.</p>

@@ -17,7 +17,7 @@ function clamp(n: number, min: number, max: number) {
   return Math.min(Math.max(n, min), max);
 }
 
-export default function InterestCalc(){
+export default function InterestCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [type,setType]=useState<Kind>('savings');
   const [principal,setPrincipal]=useState(100);
   const [rate,setRate]=useState(3.5);
@@ -170,6 +170,7 @@ export default function InterestCalc(){
       />
     </div>
 
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">적금 만기 때 실제로 얼마 받는지 궁금하면 여기서 계산해보세요. 세금 떼고 나면 생각보다 적어요.</p>

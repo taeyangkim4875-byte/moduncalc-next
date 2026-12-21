@@ -29,7 +29,7 @@ interface ReverseResult {
   deductMonth: number;
 }
 
-export default function SalaryReverse() {
+export default function SalaryReverse({ afterResult }: { afterResult?: React.ReactNode }) {
   const [targetNet, setTargetNet] = useState(300);
   const [dependents, setDependents] = useState(1);
   const [nontax, setNontax] = useState(true);
@@ -213,6 +213,7 @@ export default function SalaryReverse() {
         </div>
       </Card>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-3">자주 묻는 질문</h2>
         <div className="flex flex-col gap-4">

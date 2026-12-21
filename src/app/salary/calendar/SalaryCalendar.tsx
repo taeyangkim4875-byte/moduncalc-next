@@ -23,7 +23,7 @@ function getWorkDaysBetween(year: number, month: number, fromDay: number, toDay:
   return count;
 }
 
-export default function SalaryCalendar() {
+export default function SalaryCalendar({ afterResult }: { afterResult?: React.ReactNode }) {
   const [salary, setSalary] = useState(4500);
   const [payday, setPayday] = useState(25);
   const [mounted, setMounted] = useState(false);
@@ -220,6 +220,7 @@ export default function SalaryCalendar() {
         </div>
       </Card>
 
+      {afterResult}
       <Card>
         <h2 className="text-base font-extrabold mb-2">이 계산기는요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed">월급날까지 며칠 남았는지 매일 확인하고 싶어서 만들었어요.</p>

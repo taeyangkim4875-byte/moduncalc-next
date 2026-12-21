@@ -5,6 +5,7 @@ import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from "@/components/Json
 import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/SeoContent";
 import { SeoSampleIO } from "@/components/SeoChart";
 import PercentCalc from "./PercentCalc";
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: "퍼센트 계산기 - 비율·변화율·할인율 계산",
@@ -24,7 +25,7 @@ export default function Page() {
       <BreadcrumbJsonLd items={[{ name: '홈', href: '/' }, { name: '일상', href: '/daily' }, { name: '퍼센트', href: '/daily/percent' }]} />
       <CalculatorJsonLd name="퍼센트 계산기" description="비율, 변화율, 할인율을 빠르게 계산해요." url="https://moduncalc.com/daily/percent" />
       <FaqJsonLd items={[{q:"퍼센트포인트(%p)와 퍼센트(%)의 차이는?",a:"퍼센트포인트는 두 비율의 절대적 차이, 퍼센트는 상대적 변화율입니다. 예: 3%→5%는 2%p 증가, 약 66.7% 증가."},{q:"할인된 가격에서 원래 가격을 구하려면?",a:"할인된 가격 ÷ (1 - 할인율)로 역산합니다."}]} />
-      <PercentCalc />
+      <PercentCalc afterResult={<AffiliateCard route="/daily/percent" />} />
 
       <SeoSampleIO
         inputs={[

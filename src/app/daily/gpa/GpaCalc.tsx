@@ -28,7 +28,7 @@ function defaultSubjects(): Subject[] {
   return Array.from({ length: 5 }, (_, i) => ({ name: `과목 ${i + 1}`, credit: 3, grade: 'A+' }));
 }
 
-export default function GpaCalc() {
+export default function GpaCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [subjects, setSubjects] = useState<Subject[]>(defaultSubjects);
 
   const update = (idx: number, field: keyof Subject, val: string | number) => {
@@ -111,6 +111,7 @@ export default function GpaCalc() {
       <div className="mt-3.5 bg-[#FBFCFD] border border-[var(--line)] rounded-xl p-3.5 text-[11px] text-[#8B95A1]">4.5 만점 기준입니다. 학교별 기준이 다를 수 있으니 참고용으로 활용하세요.</div>
     </footer>
 
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">학점 평균 계산할 때 과목별로 넣으면 바로 나와요. 4.5 만점 기준이에요.</p>

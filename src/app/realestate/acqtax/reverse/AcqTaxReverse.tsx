@@ -39,7 +39,7 @@ interface Result {
   rate: number;
 }
 
-export default function AcqTaxReverse() {
+export default function AcqTaxReverse({ afterResult }: { afterResult?: React.ReactNode }) {
   const [targetTax, setTargetTax] = useState(500);
   const [houseCount, setHouseCount] = useState(1);
   const [area, setArea] = useState(85);
@@ -166,6 +166,7 @@ export default function AcqTaxReverse() {
       <div className="bg-[#FBFCFD] border border-[var(--line)] rounded-xl p-3.5 text-[11px] text-[#8B95A1]">참고용 추정치입니다. 정확한 세액은 관할 지자체에 확인하세요.</div>
     </footer>
 
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">취득세 예산이 정해져 있을 때, 그 안에서 살 수 있는 최대 집값을 역산해 드려요. 주택 수와 면적에 따라 세율이 달라지는 것도 자동 반영됩니다.</p>

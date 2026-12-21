@@ -35,7 +35,7 @@ const REASON_TEXT: Record<string, { title: string; detail: string }> = {
   },
 };
 
-export default function HolidayPayCalc() {
+export default function HolidayPayCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [mode, setMode] = useState<InputMode>('daily');
   const [state, setState] = useState({
     hourly: minimumWageOf(CURRENT_YEAR),
@@ -321,6 +321,7 @@ export default function HolidayPayCalc() {
         </>
       )}
 
+      {afterResult}
       <div className="bg-[var(--bg)] rounded-xl p-3.5 text-xs text-[var(--sub)] leading-relaxed mb-3.5">
         입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.
         이 계산은 <strong>참고용 추정치</strong>로 실제 지급액과 다를 수 있습니다.

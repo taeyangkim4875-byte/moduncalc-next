@@ -18,7 +18,7 @@ import TrustBadge from '@/components/TrustBadge';
 import EmbedCode from '@/components/EmbedCode';
 import { trackCalcComplete, trackPrefillUsed } from '@/utils/analytics';
 
-export default function AcqTaxCalc(){
+export default function AcqTaxCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [price,setPrice]=useState(50000);
   const [houseType,setHouseType]=useState('apt');
   const [houseCount,setHouseCount]=useState(1);
@@ -126,6 +126,7 @@ export default function AcqTaxCalc(){
     <footer className="mt-2 px-1.5 pt-4 text-[11.5px] text-[var(--sub)] leading-relaxed">
       <div className="bg-[#FBFCFD] border border-[var(--line)] rounded-xl p-3.5 text-[11px] text-[#8B95A1]">참고용 추정치입니다. 정확한 세액은 관할 지자체에 확인하세요.</div>
     </footer>
+    {afterResult}
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>
       <p className="text-sm text-[#4E5968] leading-relaxed">집 살 때 취득세 얼마 나오는지 매매가 넣으면 바로 나와요. 주택 수에 따라 1~12%까지 세율이 달라져요.</p>
