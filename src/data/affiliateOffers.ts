@@ -440,8 +440,7 @@ export const AFFILIATE_OFFERS: Record<string, AffiliateOffer> = {
     badge: '직장인 컨디션 추천',
     disclosureText: AFFILIATE_DISCLOSURE,
     imageUrl: '/images/affiliate/orthomol.jpg',
-    priceText: '94,900원 (26% 할인 · 별점 4.91, 리뷰 101,988)',
-    discountBadge: '26%',
+    priceText: '74,900원 (별점 4.91, 리뷰 101,988)',
   },
 
   '/salary/annual': {
@@ -453,8 +452,7 @@ export const AFFILIATE_OFFERS: Record<string, AffiliateOffer> = {
     badge: '직장인 컨디션 추천',
     disclosureText: AFFILIATE_DISCLOSURE,
     imageUrl: '/images/affiliate/orthomol.jpg',
-    priceText: '94,900원 (26% 할인 · 별점 4.91, 리뷰 101,988)',
-    discountBadge: '26%',
+    priceText: '74,900원 (별점 4.91, 리뷰 101,988)',
   },
 
   '/realestate/convert': {
@@ -516,7 +514,7 @@ export const AFFILIATE_OFFERS: Record<string, AffiliateOffer> = {
     badge: '주방 살림 추천',
     disclosureText: AFFILIATE_DISCLOSURE,
     imageUrl: '/images/affiliate/airfryer-foil.jpg',
-    priceText: '9,900원 (별점 4.8, 리뷰 1,364)',
+    priceText: '7,900원 (별점 4.8, 리뷰 1,364)',
   },
 
   '/daily/travel': {
