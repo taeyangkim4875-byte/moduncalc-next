@@ -67,7 +67,7 @@ export default function SalaryNetPayGuidePage() {
             description:
               "연봉별 실수령액과 공제 항목을 상세히 설명합니다.",
             datePublished: "2026-01-01",
-            dateModified: "2026-07-12",
+            dateModified: "2026-12-23",
             author: {
               "@type": "Organization",
               name: "모든 계산기",

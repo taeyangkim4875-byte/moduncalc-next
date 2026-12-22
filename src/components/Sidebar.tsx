@@ -142,6 +142,14 @@ const MENUS_KO: MenuItem[] = [
     { label: '대출 상환 비교', href: '/guide/loan-comparison' },
     { label: '주식 세금 총정리', href: '/guide/investment-tax' },
     { label: 'FIRE 조기 은퇴', href: '/guide/fire-retirement' },
+    { label: '실업급여·조기재취업', href: '/guide/unemployment-benefit' },
+    { label: '증여세 면제한도', href: '/guide/gift-tax' },
+    { label: '양도세 비과세·장특공제', href: '/guide/capital-gains-tax' },
+    { label: '프리랜서 세금', href: '/guide/freelancer-tax' },
+    { label: 'DSR·주담대 한도', href: '/guide/dsr-loan-limit' },
+    { label: '월세 세액공제', href: '/guide/monthly-rent-tax-credit' },
+    { label: '국민연금 수령액', href: '/guide/national-pension' },
+    { label: '지역 건보료', href: '/guide/regional-health-insurance' },
   ]},
 ];
 

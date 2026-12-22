@@ -109,19 +109,19 @@ export default function Home() {
       <Card className="mt-4">
         <h2 className="text-base font-extrabold mb-3">📖 모든 계산기란?</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed mb-3">모든 계산기(moduncalc.com)는 연봉, 적금, 대출, 부동산, 건강, 세금 등 일상에서 자주 필요한 계산을 한 곳에서 무료로 이용할 수 있는 웹 서비스입니다. 2026년 최신 정책·세율·요율이 반영되어 있으며, 모든 계산은 브라우저에서 즉시 처리됩니다.</p>
-        <p className="text-sm text-[#4E5968] leading-relaxed">청년도약계좌·미래적금, 연봉 실수령액, 최저시급·주휴수당, 실업급여, 국민연금, DSR, 취득세, 양도소득세, BMI, 퇴직금, 에어컨 전기요금 등 한국어 계산기 85종과 가이드 15편을 제공하며, 한국에 사는 외국인을 위한 영문 계산기 46종과 영문 가이드 30편도 함께 운영하고 있습니다.</p>
+        <p className="text-sm text-[#4E5968] leading-relaxed">청년도약계좌·미래적금, 연봉 실수령액, 최저시급·주휴수당, 실업급여, 국민연금, DSR, 취득세, 양도소득세, BMI, 퇴직금, 에어컨 전기요금 등 한국어 계산기 85종과 가이드 30편을 제공하며, 한국에 사는 외국인을 위한 영문 계산기 46종과 영문 가이드 30편도 함께 운영하고 있습니다.</p>
       </Card>
 
       <Card className="mt-3">
         <h2 className="text-base font-extrabold mb-2">🧭 누가 만들고, 어떻게 확인하나요</h2>
         <p className="text-sm text-[#4E5968] leading-relaxed mb-2.5">
-          계산기 85종과 가이드 15편은 김태양이 혼자 만들고 운영합니다.
+          계산기 85종과 가이드 30편은 김태양이 혼자 만들고 운영합니다.
           세율·요율은 국세청·국민연금공단·건강보험공단·고용노동부 고시를 직접 확인해 반영하고,
           값이 바뀌면 날짜와 근거를 남깁니다. 페이지마다 계산 근거와 적용 기준일을 함께 적어 두어
           숫자가 어디서 왔는지 직접 확인하실 수 있습니다.
         </p>
         <p className="text-sm text-[#4E5968] leading-relaxed">
-          최종 검토일은 2026년 12월 6일입니다. 운영 방식과 검수 절차는 <SeoLink href="/about">소개</SeoLink>,
+          최종 검토일은 2026년 12월 23일입니다. 운영 방식과 검수 절차는 <SeoLink href="/about">소개</SeoLink>와 <SeoLink href="/editorial-policy">편집·검수 원칙</SeoLink>,
           바뀐 내용은 <SeoLink href="/changelog">변경 이력</SeoLink>,
           오류 제보는 <SeoLink href="/contact">문의하기</SeoLink>에서 확인하실 수 있습니다.
         </p>
@@ -142,6 +142,23 @@ export default function Home() {
         </SeoList>
       </SeoSection>
 
+      <SeoSection title="2026년 새로 추가한 심층 가이드">
+        <p>
+          계산기 결과 너머의 제도와 예외를 다룬 장문 가이드 15편을 새로 추가했습니다.
+          모든 글에 실제 숫자로 검산한 예시 표와 공공기관 출처, 관련 계산기 링크를 함께 담았습니다.
+        </p>
+        <SeoList>
+          <li><SeoLink href="/guide/unemployment-benefit">실업급여 수급 조건과 조기재취업수당</SeoLink> · <SeoLink href="/guide/retirement-pension-tax">퇴직금 IRP·연금 수령 세금</SeoLink> · <SeoLink href="/guide/national-pension">국민연금 수령액·조기·연기</SeoLink></li>
+          <li><SeoLink href="/guide/gift-tax">증여세 면제한도·신고 절차</SeoLink> · <SeoLink href="/guide/inheritance-tax">상속세 공제·세율</SeoLink> · <SeoLink href="/guide/capital-gains-tax">1세대1주택 양도세 비과세</SeoLink></li>
+          <li><SeoLink href="/guide/freelancer-tax">프리랜서 3.3%와 종합소득세</SeoLink> · <SeoLink href="/guide/vat-simplified">간이과세 vs 일반과세</SeoLink> · <SeoLink href="/guide/regional-health-insurance">지역가입자 건강보험료</SeoLink></li>
+          <li><SeoLink href="/guide/dsr-loan-limit">DSR 3단계와 주담대 한도</SeoLink> · <SeoLink href="/guide/monthly-rent-tax-credit">전월세 전환율·월세 세액공제</SeoLink> · <SeoLink href="/guide/property-tax">재산세·종합부동산세</SeoLink></li>
+          <li><SeoLink href="/guide/weekly-holiday-allowance">주휴수당·연장근로수당 실전</SeoLink> · <SeoLink href="/guide/annual-leave">연차 유급휴가·연차수당</SeoLink> · <SeoLink href="/guide/savings-interest">적금·예금 이자와 세금 15.4%</SeoLink></li>
+        </SeoList>
+        <p>
+          전체 목록은 <SeoLink href="/guide">가이드 페이지</SeoLink>에서 주제별로 볼 수 있습니다.
+        </p>
+      </SeoSection>
+
       <SeoSection title="이런 상황에서 이렇게 쓰세요">
         <p>
           계산기가 많아서 어디서 시작할지 모를 때, 실제로 가장 많이 찾는 세 가지 상황으로 정리했습니다.
@@ -149,7 +166,10 @@ export default function Home() {
         <SeoList>
           <li><strong>이직·연봉 협상 앞두고</strong> — 먼저 <SeoLink href="/salary">연봉 실수령액 계산기</SeoLink>로 제시받은 연봉의 세후 금액을 확인하고, 받고 싶은 실수령액이 있다면 <SeoLink href="/salary/reverse">실수령액 역산 계산기</SeoLink>로 필요 연봉을 구합니다. 협상 중 연봉이 어느 정도 수준인지 감이 필요하면 <SeoLink href="/salary/table">연봉별 실수령액표</SeoLink>를 같이 봅니다.</li>
           <li><strong>이사·집을 구할 때</strong> — 전세를 월세로 바꾸는 조건은 <SeoLink href="/realestate/convert">전월세 전환 계산기</SeoLink>, 매매라면 <SeoLink href="/realestate/acqtax">취득세</SeoLink>와 <SeoLink href="/realestate/commission">중개보수</SeoLink>를 함께 계산합니다. 면적이 헷갈리면 <SeoLink href="/daily/pyeong">평수 계산기</SeoLink>를 쓰세요.</li>
-          <li><strong>연말정산·5월 신고 때</strong> — 직장인은 <SeoLink href="/guide/year-end-tax">연말정산 가이드</SeoLink>로 공제 항목을 점검하고, 부수입이 있으면 <SeoLink href="/tax/income">종합소득세 계산기</SeoLink>로 추가 세금을 미리 가늠해 봅니다.</li>
+          <li><strong>연말정산·5월 신고 때</strong> — 직장인은 <SeoLink href="/guide/year-end-tax">연말정산 가이드</SeoLink>로 공제 항목을 점검하고, 부수입이 있으면 <SeoLink href="/guide/freelancer-tax">프리랜서 세금 가이드</SeoLink>와 <SeoLink href="/tax/income">종합소득세 계산기</SeoLink>로 추가 세금을 미리 가늠해 봅니다.</li>
+          <li><strong>퇴사·이직을 앞두고</strong> — 실업급여 조건은 <SeoLink href="/guide/unemployment-benefit">실업급여 수급 조건 가이드</SeoLink>, 퇴직금을 IRP로 옮길 때의 세금은 <SeoLink href="/guide/retirement-pension-tax">퇴직금·IRP 세금 가이드</SeoLink>에서 확인하고, 내 퇴직금은 <SeoLink href="/salary/severance">퇴직금 계산기</SeoLink>로 계산합니다.</li>
+          <li><strong>사업·프리랜서를 시작하면</strong> — <SeoLink href="/guide/vat-simplified">간이과세·일반과세 가이드</SeoLink>와 <SeoLink href="/guide/regional-health-insurance">지역가입자 건강보험료 가이드</SeoLink>, <SeoLink href="/tax/vat">부가세 계산기</SeoLink>를 함께 봅니다.</li>
+          <li><strong>집을 사고팔 때</strong> — 팔기 전에는 <SeoLink href="/guide/capital-gains-tax">1세대1주택 양도세 가이드</SeoLink>와 <SeoLink href="/realestate/transfer">양도소득세 계산기</SeoLink>, 보유 중에는 <SeoLink href="/guide/property-tax">재산세·종합부동산세 가이드</SeoLink>, 대출은 <SeoLink href="/guide/dsr-loan-limit">DSR·주담대 한도 가이드</SeoLink>를 참고합니다.</li>
         </SeoList>
         <p>
           결과가 예상과 다를 때는 먼저 <strong>기준 시점</strong>을 확인하세요. 요율은 연도와 월(국민연금 상·하한은 매년 7월)에 따라

@@ -224,7 +224,6 @@ export const EN_NOTES: Record<string, EnNote> = {
     sources: [
       { name: 'Seoul Metro', url: 'https://www.seoulmetro.co.kr' },
     ],
-    koPath: '/daily/transport',
   },
   '/en/korean-age': {
     intro: 'Korea moved to international age (만 나이) for all legal purposes in June 2023. The traditional Korean age (세는 나이) and year age (연 나이) still appear in everyday conversation and a few school-related rules.',
@@ -374,7 +373,6 @@ export const EN_NOTES: Record<string, EnNote> = {
       'Packages above the size or weight limit can be refused or charged a surcharge — check the limit shown for each size.',
       'International shipping options listed are typical ranges only; exact rates depend on destination weight and service.',
     ],
-    koPath: '/daily/delivery',
   },
   '/en/due-date': {
     intro: 'The due date is estimated with Naegele’s rule: the first day of the last menstrual period plus 280 days (40 weeks).',
@@ -409,7 +407,6 @@ export const EN_NOTES: Record<string, EnNote> = {
       'Reference rates used here are illustrative; real rates change daily and card issuers add their own spread.',
       'Always choose to pay in KRW (not DCC) when a merchant offers to convert.',
     ],
-    koPath: '/daily/exchange',
   },
   '/en/gold': {
     formula: [
@@ -429,7 +426,6 @@ export const EN_NOTES: Record<string, EnNote> = {
       'Weekly estimate = sum of quantity × low/high price; monthly estimate multiplies by 4.',
       'Traditional markets and Coupang are usually cheapest for fresh produce and bulk staples respectively.',
     ],
-    koPath: '/daily/grocery',
   },
   '/en/hospital': {
     points: [
@@ -440,7 +436,6 @@ export const EN_NOTES: Record<string, EnNote> = {
     sources: [
       { name: 'National Health Insurance Service', url: 'https://www.nhis.or.kr' },
     ],
-    koPath: '/daily/hospital',
   },
   '/en/internet-speed': {
     points: [
@@ -448,7 +443,6 @@ export const EN_NOTES: Record<string, EnNote> = {
       'Home internet contracts in Korea usually run 3 years with an early-termination fee if you leave early.',
       'An ARC (Alien Registration Card) is needed to sign up in store or online.',
     ],
-    koPath: '/daily/telecom',
   },
   '/en/korean-phrases': {
     points: [
@@ -495,7 +489,6 @@ export const EN_NOTES: Record<string, EnNote> = {
       'Contract discounts shown (about 15% for 1 year, 25% for 2 years) are typical carrier discounts; no-contract options are MVNO plans.',
       'An ARC is needed to register a number; MVNOs (알뜰폰) usually offer the cheapest no-contract plans.',
     ],
-    koPath: '/daily/phone',
   },
   '/en/public-holiday': {
     points: [
@@ -506,7 +499,7 @@ export const EN_NOTES: Record<string, EnNote> = {
     sources: [
       { name: 'Korea Public Holiday Calendar', url: 'https://www.korea.net' },
     ],
-    koPath: '/daily/holiday',
+    koPath: '/daily/lunar',
   },
   '/en/pyeong': {
     intro: 'Pyeong (평) is the traditional Korean unit of floor area. Official listings use square metres, but people still talk about apartment sizes in pyeong.',
@@ -560,7 +553,6 @@ export const EN_NOTES: Record<string, EnNote> = {
     sources: [
       { name: 'National Tax Service (Hometax)', url: 'https://www.hometax.go.kr' },
     ],
-    koPath: '/tax/calendar',
   },
   '/en/timezone': {
     points: [
@@ -568,7 +560,6 @@ export const EN_NOTES: Record<string, EnNote> = {
       'Offsets to other cities shown are the difference from Seoul; cities with daylight saving may shift by an hour seasonally.',
       'Use the business-hours table to find a good time to call home or attend a meeting.',
     ],
-    koPath: '/daily/timezone',
   },
   '/en/tip-calculator': {
     points: [

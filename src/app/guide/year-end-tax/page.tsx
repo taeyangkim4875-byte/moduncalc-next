@@ -66,7 +66,7 @@ export default function YearEndTaxGuidePage() {
             description:
               "연말정산 절차와 공제 항목을 초보자도 이해하기 쉽게 정리합니다.",
             datePublished: "2026-01-01",
-            dateModified: "2026-07-12",
+            dateModified: "2026-12-23",
             author: {
               "@type": "Organization",
               name: "모든 계산기",

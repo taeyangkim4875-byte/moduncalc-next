@@ -8,12 +8,12 @@ import { SeoSection, SeoFaq, SeoLink } from '@/components/SeoContent';
 
 export const metadata: Metadata = {
   title: '가이드 - 연봉·4대보험·전세·연말정산·퇴직금·전기차 완전 정리',
-  description: '계산기 숫자만으로는 답이 안 나올 때. 연봉·4대보험·전세·연말정산·퇴직금·전기차까지, 제도와 배경을 15편으로 풀어 썼습니다.',
+  description: '계산기 숫자만으로는 답이 안 나올 때. 연봉·세금·부동산·실업급여·노후·전기차까지, 제도와 배경을 30편으로 풀어 썼습니다.',
   alternates: { canonical: 'https://moduncalc.com/guide' },
   openGraph: {
     ...KO_OPEN_GRAPH,
     title: '모든 계산기 가이드',
-    description: '계산기 숫자만으로는 답이 안 나올 때. 연봉·4대보험·전세·연말정산·퇴직금·전기차까지, 제도와 배경을 15편으로 풀어 썼습니다.',
+    description: '계산기 숫자만으로는 답이 안 나올 때. 연봉·세금·부동산·실업급여·노후·전기차까지, 제도와 배경을 30편으로 풀어 썼습니다.',
     url: 'https://moduncalc.com/guide',
   },
 };
@@ -29,20 +29,27 @@ interface GuideItem {
 const SECTIONS: { title: string; note: string; items: GuideItem[] }[] = [
   {
     title: '💰 일하고 받는 돈',
-    note: '월급명세서에서 빠져나가는 항목들이 왜, 얼마나 빠지는지 정리했습니다.',
+    note: '월급명세서에서 빠져나가는 항목과 일한 만큼 받아야 할 수당을 정리했습니다.',
     items: [
       { href: '/guide/salary-net-pay', emoji: '💰', title: '연봉 실수령액 완전 정리', desc: '세전 연봉에서 통장에 꽂히는 금액까지, 공제 항목을 하나씩 따라가며 설명합니다.', reads: '연봉 협상 전' },
       { href: '/guide/4-insurance', emoji: '🛡️', title: '4대보험 완전 정리', desc: '국민연금·건강보험·고용보험·산재보험의 2026년 요율과 계산 방식, 회사와 나의 부담 비율.', reads: '월급명세서가 이해 안 될 때' },
       { href: '/guide/minimum-wage', emoji: '⏱️', title: '2026 최저시급 완전 정리', desc: '시급 10,320원 기준 월급, 주휴수당 조건, 수습 감액, 위반 시 대응까지.', reads: '알바·시급 계약 전' },
+      { href: '/guide/weekly-holiday-allowance', emoji: '🧮', title: '주휴수당·연장근로수당 실전 사례', desc: '주휴시간 8시간 상한과 연장·야간·휴일 50% 가산을 실제 근무 시간으로 계산한 예시.', reads: '알바·단시간 근무 중' },
+      { href: '/guide/annual-leave', emoji: '🏖️', title: '연차 유급휴가와 연차수당', desc: '1년 미만 월 1일·1년 이상 15일, 가산 일수와 통상시급 기준 연차수당 계산식.', reads: '연차 정산·퇴사 전' },
       { href: '/guide/severance-pay', emoji: '💼', title: '퇴직금 계산법 정리', desc: '평균임금 산정 기준, 1년 미만 퇴사, 퇴직소득세, 퇴직연금(DB·DC) 차이.', reads: '퇴사를 앞두고' },
     ],
   },
   {
     title: '🧾 세금과 환급',
-    note: '해마다 돌아오는 신고와 정산을 놓치지 않기 위한 내용입니다.',
+    note: '해마다 돌아오는 신고와 정산, 한 번의 선택이 오래 남는 세금을 정리했습니다.',
     items: [
       { href: '/guide/year-end-tax', emoji: '🧾', title: '연말정산 초보 가이드', desc: '소득공제와 세액공제의 차이, 놓치기 쉬운 항목, 맞벌이 부부의 공제 배분 전략.', reads: '매년 1~2월' },
       { href: '/guide/investment-tax', emoji: '📈', title: '주식·투자 세금 총정리', desc: '국내주식 양도세, 해외주식 22%, 배당소득세, 금융소득종합과세 기준선.', reads: '투자 수익이 생겼을 때' },
+      { href: '/guide/gift-tax', emoji: '🎁', title: '증여세 면제한도·신고 절차', desc: '10년 합산 공제 한도, 혼인·출산 공제 1억원, 증여세율과 3개월 신고 기한.', reads: '자녀·배우자에게 넘기기 전' },
+      { href: '/guide/inheritance-tax', emoji: '📜', title: '상속세 공제·세율·신고 절차', desc: '일괄공제 5억원, 배우자상속공제 최대 30억원, 10~50% 세율과 6개월 신고 기한.', reads: '상속을 준비할 때' },
+      { href: '/guide/capital-gains-tax', emoji: '🏠', title: '1세대1주택 양도세 비과세·장특공제', desc: '12억원 비과세 기준, 12억 초과분 과세 계산, 보유·거주 기간별 장기보유특별공제.', reads: '집을 팔기 전' },
+      { href: '/guide/freelancer-tax', emoji: '💻', title: '프리랜서 3.3%와 종합소득세', desc: '3.3% 원천징수의 의미, 5월 신고 계산 예시, 필요경비와 노란우산공제·IRP 절세.', reads: '첫 프리랜서 신고 전' },
+      { href: '/guide/vat-simplified', emoji: '🧮', title: '부가가치세 간이과세 vs 일반과세', desc: '간이과세 기준 1억 400만원, 업종별 부가가치율, 세금 비교와 전환 시점.', reads: '사업자등록·과세 유형 확인 시' },
     ],
   },
   {
@@ -50,7 +57,20 @@ const SECTIONS: { title: string; note: string; items: GuideItem[] }[] = [
     note: '금액이 큰 만큼 한 번의 실수가 오래 남는 분야입니다.',
     items: [
       { href: '/guide/jeonse', emoji: '🔑', title: '전세 계약 안전하게 하는 법', desc: '등기부등본 보는 법, 근저당 확인, 확정일자와 전입신고, 전세보증보험 가입 조건.', reads: '전세 계약 전' },
+      { href: '/guide/monthly-rent-tax-credit', emoji: '🏡', title: '전월세 전환율·월세 세액공제', desc: '법정 전환율(기준금리 + 2%p) 계산과 월세 15~17% 세액공제 조건·증빙.', reads: '전세↔월세 변경·연말정산 전' },
       { href: '/guide/loan-comparison', emoji: '🏦', title: '대출 상환 방식 비교', desc: '원리금균등·원금균등·만기일시의 총이자 차이와, 어떤 상황에 무엇이 유리한지.', reads: '대출 실행 전' },
+      { href: '/guide/dsr-loan-limit', emoji: '📉', title: 'DSR 3단계와 주담대 한도', desc: '2026년 스트레스 DSR 3단계 적용 방식과 40% 한도, 한도를 늘리는 실전 순서.', reads: '주택담보대출 신청 전' },
+      { href: '/guide/property-tax', emoji: '🏢', title: '재산세·종합부동산세 계산', desc: '2026년 공정시장가액비율과 1세대1주택 특례세율, 종부세 12억원 공제와 세율표.', reads: '보유세 고지서를 받았을 때' },
+    ],
+  },
+  {
+    title: '🛡️ 보험과 노후',
+    note: '일을 그만두거나 나이가 들면서 계산이 달라지는 제도들입니다.',
+    items: [
+      { href: '/guide/unemployment-benefit', emoji: '📋', title: '실업급여 수급 조건과 조기재취업수당', desc: '2026년 상·하한액 66,048~68,100원, 소정급여일수표, 조기재취업수당 계산 예시.', reads: '퇴사 전후' },
+      { href: '/guide/retirement-pension-tax', emoji: '💼', title: '퇴직금 IRP 이체와 연금 수령 세금', desc: '퇴직소득세 30~50% 감면, 연금수령한도 계산, 55세 전 해지 시 불이익.', reads: '퇴직금을 받을 때' },
+      { href: '/guide/national-pension', emoji: '👵', title: '국민연금 수령액·조기·연기', desc: '2026년 보험료율 9.5%와 A값, 예상 수령액 산식, 조기 30% 감액·연기 36% 가산.', reads: '노후 수령 시기 결정 전' },
+      { href: '/guide/regional-health-insurance', emoji: '🩺', title: '지역가입자 건강보험료 계산·절감', desc: '2026년 보험료율 7.19%와 재산 점수, 피부양자 기준, 보험료를 줄이는 방법.', reads: '퇴직·프리랜서 전환 시' },
     ],
   },
   {
@@ -58,6 +78,7 @@ const SECTIONS: { title: string; note: string; items: GuideItem[] }[] = [
     note: '지금 모으는 돈이 나중에 어떤 모양이 되는지 계산해 본 글들입니다.',
     items: [
       { href: '/guide/doyak-vs-mirae', emoji: '🏦', title: '청년도약계좌 vs 청년미래적금', desc: '두 상품의 정부기여금·금리·만기 구조를 비교하고, 환승이 유리한 경우를 따져봅니다.', reads: '청년 적금 가입 전' },
+      { href: '/guide/savings-interest', emoji: '💵', title: '적금·예금 이자 계산과 세금 15.4%', desc: '월 단리 적금이 예금보다 이자가 적은 이유, 이자소득세와 비과세·예금자보호 1억원.', reads: '적금·예금 만기 전' },
       { href: '/guide/fire-retirement', emoji: '🔥', title: 'FIRE 조기 은퇴 가이드', desc: '4% 법칙, 필요 자산 규모, 국민연금 개시 전까지의 공백을 메우는 방법.', reads: '은퇴를 계획할 때' },
     ],
   },
@@ -142,6 +163,7 @@ export default function Page() {
           금액이 크거나 조건이 복잡한 경우에는 세무사·노무사·변호사 등 전문가나
           관할 기관(국세청 ☎ 126, 고용노동부 ☎ 1350)에 확인하시기 바랍니다.
           자세한 내용은 <SeoLink href="/disclaimer">면책조항</SeoLink>에 정리해 두었습니다.
+          검증 절차와 광고·제휴 고지 원칙은 <SeoLink href="/editorial-policy">편집·검수 원칙</SeoLink>에서 더 자세히 볼 수 있습니다.
         </p>
       </SeoSection>
       <SeoFaq

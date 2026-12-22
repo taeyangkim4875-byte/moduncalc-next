@@ -122,6 +122,7 @@ export default function SiteFooter() {
       ]
     : [
         { href: '/about', label: '소개' },
+        { href: '/editorial-policy', label: '편집 원칙' },
         { href: '/changelog', label: '변경 이력' },
         { href: '/contact', label: '문의하기' },
         { href: '/privacy', label: '개인정보처리방침' },

@@ -60,7 +60,7 @@ export default function DoyakVsMiraeGuidePage() {
             description:
               "두 상품의 금리, 정부지원, 가입조건을 상세 비교합니다.",
             datePublished: "2026-01-01",
-            dateModified: "2026-07-12",
+            dateModified: "2026-12-23",
             author: {
               "@type": "Organization",
               name: "모든 계산기",

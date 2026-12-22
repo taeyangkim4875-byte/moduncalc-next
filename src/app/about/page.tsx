@@ -30,7 +30,7 @@ export default function Page() {
           2026년 최신 세법·보험 요율·정책을 반영하여 정확한 계산 결과를 제공합니다.
         </p>
         <p className="text-sm text-[#4E5968] leading-relaxed">
-          현재 <b>한국어 계산기 85종</b>과 <b>한국어 가이드 15편</b>을 제공하고 있습니다. 여기에 한국에 거주하는 외국인을 위한 <b>영문 계산기 46종</b>과 <b>영문 가이드 30편</b>을 더해 모두 176개 페이지를 운영하며, 새로운 계산기와 콘텐츠를 지속적으로 추가하고 있습니다.
+          현재 <b>한국어 계산기 85종</b>과 <b>한국어 가이드 30편</b>을 제공하고 있습니다. 여기에 한국에 거주하는 외국인을 위한 <b>영문 계산기 46종</b>과 <b>영문 가이드 30편</b>을 더해 운영하며, 새로운 계산기와 콘텐츠를 지속적으로 추가하고 있습니다.
         </p>
       </Card>
 
@@ -91,6 +91,11 @@ export default function Page() {
           <p>
             본문에 오류를 발견하시면 <Link href="/contact" className="text-[var(--primary)] font-bold no-underline hover:underline">문의하기</Link>
             로 알려주세요. 접수 후 영업일 2~3일 안에 계산 로직과 본문을 대조해 확인하고, 수정한 내용은 변경 이력에 기록합니다.
+          </p>
+          <p>
+            산식 검증 방법, 공공 출처 반영 원칙, 오류 제보 절차, 광고·제휴 고지 원칙은{' '}
+            <Link href="/editorial-policy" className="text-[var(--primary)] font-bold no-underline hover:underline">편집·검수 원칙</Link>
+            페이지에 하나하나 적어 두었습니다.
           </p>
           <p>
             광고는 운영비를 위해 싣지만, 광고의 내용이나 배치가 계산 결과와 본문의 판단에 영향을 주지 않습니다.
@@ -217,7 +222,7 @@ export default function Page() {
         </div>
       </Card>
 
-      <p className="text-xs text-[var(--sub)] text-center mt-4">최종 수정일: 2026년 12월 4일</p>
+      <p className="text-xs text-[var(--sub)] text-center mt-4">최종 수정일: 2026년 12월 23일</p>
     </PageLayout>
   );
 }

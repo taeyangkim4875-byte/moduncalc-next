@@ -46,6 +46,8 @@ const MOTIE: Authority = { name: '산업통상자원부', url: 'https://www.moti
 const ME: Authority = { name: '환경부', url: 'https://www.me.go.kr' };
 const KDCA: Authority = { name: '질병관리청', url: 'https://www.kdca.go.kr' };
 const HUG: Authority = { name: '주택도시보증공사', url: 'https://www.khug.or.kr' };
+const HOMETAX: Authority = { name: '국세청 홈택스', url: 'https://www.hometax.go.kr' };
+const WORK24: Authority = { name: '고용24', url: 'https://www.work24.go.kr' };
 
 /** 법령 원문은 국가법령정보센터에서 확인할 수 있습니다. */
 export const LAW_PORTAL = { name: '국가법령정보센터', url: 'https://www.law.go.kr' };
@@ -366,5 +368,81 @@ export const CALC_SOURCES: Record<string, SourceEntry> = {
     laws: ['전기사업법'],
     authorities: [KEPCO, ME],
     basis: '2026년 주택용 전력 요금표·급속충전기 요금 기준',
+  },
+  /* ── 2026-12-23 신규 심층 가이드 ──────────────────────── */
+  '/guide/unemployment-benefit': {
+    laws: ['고용보험법', '고용보험법 시행령'],
+    authorities: [MOEL, WORK24],
+    basis: '2026년 구직급여 1일 상한 68,100원·하한 66,048원, 소정급여일수 120~270일 기준',
+  },
+  '/guide/dsr-loan-limit': {
+    laws: [],
+    authorities: [FSC, FSS],
+    basis: '2026년 스트레스 DSR 3단계 행정지도(2026.7.1~12.31, 2026.12.18 연장 공고) · DSR 40/50% 기준',
+  },
+  '/guide/capital-gains-tax': {
+    laws: ['소득세법', '소득세법 시행령'],
+    authorities: [NTS, HOMETAX, MOLIT],
+    basis: '2026년 1세대1주택 12억원 비과세·장기보유특별공제·기본세율 기준',
+  },
+  '/guide/gift-tax': {
+    laws: ['상속세 및 증여세법'],
+    authorities: [NTS, HOMETAX],
+    basis: '2026년 증여재산공제(10년 합산)·혼인·출산 공제·증여세율 기준',
+  },
+  '/guide/inheritance-tax': {
+    laws: ['상속세 및 증여세법'],
+    authorities: [NTS, HOMETAX],
+    basis: '2026년 일괄공제 5억원·배우자상속공제·상속세율 10~50% 기준',
+  },
+  '/guide/freelancer-tax': {
+    laws: ['소득세법', '조세특례제한법'],
+    authorities: [NTS, HOMETAX, NHIS],
+    basis: '2026년 사업소득 원천징수 3.3%·종합소득세 누진세율·연금계좌 세액공제 기준',
+  },
+  '/guide/monthly-rent-tax-credit': {
+    laws: ['조세특례제한법', '주택임대차보호법'],
+    authorities: [NTS, MOLIT, BOK],
+    basis: '2026년 월세 세액공제(총급여 8,000만원 이하, 15~17%)·법정 전월세전환율 기준',
+  },
+  '/guide/vat-simplified': {
+    laws: ['부가가치세법', '부가가치세법 시행령'],
+    authorities: [NTS, HOMETAX],
+    basis: '2026년 간이과세 기준 공급대가 1억 400만원·업종별 부가가치율 15~40% 기준',
+  },
+  '/guide/regional-health-insurance': {
+    laws: ['국민건강보험법', '국민건강보험법 시행령'],
+    authorities: [NHIS, MOHW],
+    basis: '2026년 건강보험료율 7.19%·장기요양보험료율 0.9448%·부과점수당 211.5원 기준',
+  },
+  '/guide/national-pension': {
+    laws: ['국민연금법', '국민연금법 시행령'],
+    authorities: [NPS, MOHW],
+    basis: '2026년 보험료율 9.5%·A값 3,193,511원·조기노령연금 감액·연기연금 가산 기준',
+  },
+  '/guide/property-tax': {
+    laws: ['지방세법', '지방세법 시행령', '종합부동산세법'],
+    authorities: [MOIS, NTS, MOLIT],
+    basis: '2026년 재산세 공정시장가액비율·종합부동산세 공제 12억/9억·공정시장가액비율 60% 기준',
+  },
+  '/guide/retirement-pension-tax': {
+    laws: ['소득세법', '근로자퇴직급여 보장법'],
+    authorities: [NTS, MOEL, FSS],
+    basis: '2026년 이연퇴직소득 연금수령 감면(30/40/50%)·연금수령한도·퇴직소득세 기준',
+  },
+  '/guide/weekly-holiday-allowance': {
+    laws: ['근로기준법', '최저임금법'],
+    authorities: [MOEL, MINWAGE],
+    basis: '2026년 최저시급 10,320원·주휴시간 8시간 상한·가산수당 50% 기준',
+  },
+  '/guide/annual-leave': {
+    laws: ['근로기준법'],
+    authorities: [MOEL],
+    basis: '2026년 근로기준법 제60조 연차 유급휴가·제59조 연차수당 기준',
+  },
+  '/guide/savings-interest': {
+    laws: ['소득세법'],
+    authorities: [NTS, FSC, FSS],
+    basis: '2026년 이자소득세 15.4%·이자소득 종합과세 2,000만원 기준',
   },
 };

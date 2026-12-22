@@ -110,6 +110,47 @@ export function OrganizationJsonLd() {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
+/**
+ * 가이드 글용 Article 구조화 데이터.
+ *
+ * 작성자는 실제 운영자(김태양) 개인으로 둡니다. 화면에 드러난 작성·검토 정보와
+ * 구조화 데이터가 어긋나지 않도록 author 를 Organization 이 아닌 Person 으로 명시합니다.
+ */
+export function ArticleJsonLd({
+  headline,
+  description,
+  url,
+  datePublished,
+  dateModified,
+}: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified: string;
+}) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline,
+    description,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    datePublished,
+    dateModified,
+    inLanguage: 'ko',
+    author: { '@type': 'Person', name: '김태양', url: 'https://moduncalc.com/about' },
+    publisher: {
+      '@type': 'Organization',
+      name: '모든 계산기',
+      url: 'https://moduncalc.com',
+      logo: { '@type': 'ImageObject', url: 'https://moduncalc.com/icons/icon.svg' },
+    },
+    isPartOf: { '@type': 'WebSite', name: '모든 계산기', url: 'https://moduncalc.com' },
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
 export function PersonJsonLd() {
   const data = {
     '@context': 'https://schema.org',

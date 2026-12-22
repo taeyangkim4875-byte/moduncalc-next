@@ -60,7 +60,7 @@ export default function FourInsuranceGuidePage() {
             description:
               "국민연금, 건강보험, 고용보험, 산재보험의 요율과 혜택을 총정리합니다.",
             datePublished: "2026-01-01",
-            dateModified: "2026-07-12",
+            dateModified: "2026-12-23",
             author: {
               "@type": "Organization",
               name: "모든 계산기",

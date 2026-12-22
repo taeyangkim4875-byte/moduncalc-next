@@ -33,6 +33,14 @@ export default function PageMeta() {
         >
           {isEn ? 'See what changed' : '변경 이력 보기'}
         </Link>
+        {!isEn && (
+          <Link
+            href="/editorial-policy"
+            className="text-[var(--sub)] font-medium no-underline hover:text-[var(--ink)] underline-offset-2 hover:underline"
+          >
+            편집 원칙
+          </Link>
+        )}
       </div>
 
       {isEn ? (

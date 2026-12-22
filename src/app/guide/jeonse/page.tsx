@@ -60,7 +60,7 @@ export default function JeonseGuidePage() {
             description:
               "전세 계약 전 꼭 알아야 할 보증금 보호 방법과 체크리스트.",
             datePublished: "2026-01-01",
-            dateModified: "2026-07-12",
+            dateModified: "2026-12-23",
             author: {
               "@type": "Organization",
               name: "모든 계산기",
