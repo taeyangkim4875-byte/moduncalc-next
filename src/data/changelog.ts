@@ -160,6 +160,28 @@ export interface ChangeEntry {
 /** 최신순 */
 export const CHANGELOG: ChangeEntry[] = [
   {
+    appliedDate: '2026-12-23',
+    type: 'correction',
+    category: '세금',
+    title: '부가가치세 간이과세 기준을 1억 400만원으로 정정',
+    before: '부가가치세 페이지·중개보수 FAQ에 간이과세 기준을 옛 기준인 연 매출 8,000만원으로 표기',
+    after: '직전 연도 공급대가(부가세 포함) 1억 400만원 미만(부동산임대업·과세유흥장소는 4,800만원 미만)으로 수정. 공급대가 4,800만원 이상 간이과세자는 세금계산서 발급 의무가 있다는 설명도 반영',
+    basis: '부가가치세법 제61조·제62조, 같은 법 시행령 제109조 제1항(2024.1.1 이후 과세기간부터 1억 400만원 적용)',
+    affected: ['/tax/vat', '/realestate/commission', '/guide/vat-simplified'],
+    note: '2024년부터 간이과세 기준이 8,000만원에서 1억 400만원으로 올라갔는데 본문에 옛 기준이 남아 있었습니다. 새로 추가한 간이과세·일반과세 가이드와 같은 값으로 맞췄습니다.',
+  },
+  {
+    appliedDate: '2026-12-23',
+    type: 'correction',
+    category: '기타',
+    title: '심층 가이드 15편·편집 원칙 페이지 추가, 영문 페이지 깨진 내부 링크 정정',
+    before: '한국어 가이드 15편, 편집·검수 원칙 문서 없음. 영문 계산기 하단의 한국어 안내 링크 10곳이 존재하지 않는 경로(/daily/hospital 등)를 가리킴',
+    after: '심층 가이드 15편(실업급여·DSR·양도세·증여세·상속세·프리랜서 세금·월세 공제·간이과세·지역 건보료·국민연금·보유세·퇴직 IRP·주휴수당·연차·적금 이자)과 /editorial-policy 신설. 한국어 가이드 30편으로 확대하고 영문 안내 링크는 실제 있는 페이지로 정리',
+    basis: '각 가이드에 표시한 법령·공공기관 고시(국세청·고용노동부·국민연금공단·국민건강보험공단·금융위원회 등) 및 사이트 자체 감사 스크립트(깨진 내부 링크 0개)',
+    affected: ['/guide', '/about', '/', '/editorial-policy', '가이드 15편 신규', '영문 계산기 20곳'],
+    note: '가이드마다 실제 숫자로 검산한 예시 표, 계산 근거·출처 블록, Article·BreadcrumbList·FAQPage 구조화 데이터를 넣었습니다. 제휴 카드 73곳과 광고 설정은 그대로 두었습니다.',
+  },
+  {
     appliedDate: '2026-12-12',
     type: 'law',
     effectiveDate: '2026-01-01',
@@ -440,4 +462,4 @@ export const UPCOMING: UpcomingChange[] = [
   },
 ];
 
-export const CHANGELOG_UPDATED = '2026년 12월 12일';
+export const CHANGELOG_UPDATED = '2026년 12월 23일';
