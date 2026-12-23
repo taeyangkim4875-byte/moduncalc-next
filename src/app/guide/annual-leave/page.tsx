@@ -139,6 +139,7 @@ export default function Page() {
           통상임금에는 기본급뿐 아니라 정기적으로 지급되는 수당도 포함될 수 있으니 급여명세서를 확인하세요.
         </p>
         <p className="text-sm text-[#4E5968] leading-relaxed mt-3">
+          내 입사일 기준 발생 연차는 <SeoLink href="/salary/annual">연차 계산기</SeoLink>에서,
           내 시급 기준 주휴수당은 <SeoLink href="/salary/holiday-pay">주휴수당 계산기</SeoLink>에서,
           최저임금과 고용 형태별 적용은 <SeoLink href="/guide/weekly-holiday-allowance">주휴수당·가산수당 가이드</SeoLink>에서 확인하세요.
           퇴직금은 <SeoLink href="/salary/severance">퇴직금 계산기</SeoLink>로 계산할 수 있습니다.

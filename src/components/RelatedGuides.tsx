@@ -18,6 +18,9 @@ const GUIDES: Record<string, { href: string; title: string }[]> = {
     { href: '/guide/annual-leave', title: '📖 연차 유급휴가와 연차수당' },
     { href: '/guide/minimum-wage', title: '📖 2026 최저시급 완전 정리' },
   ],
+  '/salary/annual': [
+    { href: '/guide/annual-leave', title: '📖 연차 유급휴가 발생 일수와 연차수당' },
+  ],
   '/salary/minimum': [
     { href: '/guide/minimum-wage', title: '📖 2026 최저시급 완전 정리' },
     { href: '/guide/weekly-holiday-allowance', title: '📖 주휴수당·연장수당 계산 실전' },
