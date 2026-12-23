@@ -29,13 +29,15 @@ export default function SeveranceCalcEn() {
 
   const start = new Date(startDate);
   const end = new Date(endDate);
-  const diffMs = end.getTime() - start.getTime();
+  /* A cleared or malformed date field gives NaN — show an empty state instead of "NaN원". */
+  const rangeValid = Number.isFinite(start.getTime()) && Number.isFinite(end.getTime());
+  const diffMs = rangeValid ? end.getTime() - start.getTime() : 0;
   const totalDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
   const years = totalDays / 365;
 
   const dailyWage = ((monthlySalary || 0) * 10000) / 30;
-  const severance = dailyWage * 30 * years;
-  const eligible = totalDays >= 365;
+  const severance = rangeValid ? dailyWage * 30 * years : 0;
+  const eligible = rangeValid && totalDays >= 365;
 
   const summary = `${startDate} → ${endDate} · ${wonFromMan(monthlySalary)}/mo → severance ${won(severance)}`;
   useEnCalcSync('/en/severance', { startDate, endDate, monthlySalary }, eligible ? `Severance ${won(severance)}` : 'Not eligible (under 1 year)');
@@ -88,7 +90,13 @@ export default function SeveranceCalcEn() {
 
       <Card className="!p-6">
         <div className="text-center">
-          {!eligible ? (
+          {!rangeValid ? (
+            <>
+              <div className="mb-2 text-2xl">📅</div>
+              <div className="text-sm font-bold text-[var(--sub)]">Enter both dates</div>
+              <div className="mt-1 text-xs text-[var(--sub)]">Pick a start and end date to see your severance pay.</div>
+            </>
+          ) : !eligible ? (
             <>
               <div className="mb-2 text-2xl">⚠️</div>
               <div className="text-sm font-bold text-amber-700">Not yet eligible</div>

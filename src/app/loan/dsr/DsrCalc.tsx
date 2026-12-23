@@ -6,8 +6,9 @@ import ShareButtons from '@/components/ShareButtons';
 import ProfileBanner from '@/components/ProfileBanner';
 import MissingBenefits from '@/components/MissingBenefits';
 import DsrExtras from './DsrExtras';
-import { won } from '@/utils/format';
-import { getParamsWithProfile, readNum, clampNum } from '@/utils/params';
+import ResultShare from '@/components/ResultShare';
+import { won, compactWon } from '@/utils/format';
+import { getParamsWithProfile, readNum, clampNum, setUrlParams } from '@/utils/params';
 import { clearProfileKeys, saveProfile } from '@/utils/profile';
 import { trackPrefillUsed } from '@/utils/analytics';
 import { calcDsrPlan, type DsrMethod } from '@/utils/dsr';
@@ -44,30 +45,44 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
     const amountP = readNum(p.amount);
     const rateP = readNum(p.rate);
     const termP = readNum(p.term);
-    if (incomeP !== undefined) setIncome(clampNum(incomeP, 0, 100000));
-    if (existingP !== undefined) setExistingPayment(clampNum(existingP, 0, 100000));
-    if (amountP !== undefined) setLoanAmount(clampNum(amountP, 0, 200000));
-    if (rateP !== undefined) setRate(clampNum(rateP, 0, 30));
-    if (termP !== undefined) setTerm(clampNum(termP, 1, 50));
+    const vIncome = incomeP !== undefined ? clampNum(incomeP, 0, 100000) : income;
+    const vExisting = existingP !== undefined ? clampNum(existingP, 0, 100000) : existingPayment;
+    const vAmount = amountP !== undefined ? clampNum(amountP, 0, 200000) : loanAmount;
+    const vRate = rateP !== undefined ? clampNum(rateP, 0, 30) : rate;
+    const vTerm = termP !== undefined ? clampNum(termP, 1, 50) : term;
     const methodP = p.method;
+    const vMethod: DsrMethod = methodP === 'equal' || methodP === 'principal' ? methodP : method;
+    if (incomeP !== undefined) setIncome(vIncome);
+    if (existingP !== undefined) setExistingPayment(vExisting);
+    if (amountP !== undefined) setLoanAmount(vAmount);
+    if (rateP !== undefined) setRate(vRate);
+    if (termP !== undefined) setTerm(vTerm);
     if (methodP === 'equal' || methodP === 'principal') setMethod(methodP);
+    /* 지금 화면과 주소가 같은 조건을 가리키도록 주소를 맞춰 둔다 — 공유 버튼이 이 주소를 복사한다. */
+    setUrlParams({ income: vIncome, existing: vExisting, amount: vAmount, rate: vRate, term: vTerm, method: vMethod });
     const filled = profileKeys.filter(k => ['salary', 'income', 'amount', 'rate', 'term'].includes(k));
     setProfileFilled(filled);
     trackPrefillUsed(filled);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  /** 입력을 바꾸면 이 브라우저에만 저장하는 '내 조건'도 같이 갱신한다. */
-  function persist(next: { income?: number; loanAmount?: number; rate?: number; term?: number }) {
-    if (saveTimer.current) clearTimeout(saveTimer.current);
-    const payload = {
-      salary: next.income ?? income,
+  /** 입력을 바꾸면 이 브라우저에만 저장하는 '내 조건'과 주소를 같이 갱신한다. */
+  function persist(next: {
+    income?: number; existing?: number; loanAmount?: number; rate?: number; term?: number; method?: DsrMethod;
+  }) {
+    const merged = {
+      income: next.income ?? income,
+      existing: next.existing ?? existingPayment,
       amount: next.loanAmount ?? loanAmount,
       rate: next.rate ?? rate,
       term: next.term ?? term,
+      method: next.method ?? method,
     };
+    if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => {
-      saveProfile(payload, '/loan/dsr');
+      // 연소득은 프로필의 '연봉'(salary)에 대응한다. 'income'(월 소득)으로 덮어쓰면 단위가 어긋난다.
+      saveProfile({ salary: merged.income, amount: merged.amount, rate: merged.rate, term: merged.term }, '/loan/dsr');
+      setUrlParams(merged);
     }, 600);
   }
 
@@ -80,6 +95,8 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
     setRate(4.0);
     setTerm(30);
     setMethod('equal');
+    // 이전 조건이 주소에 남아 있으면 새로고침 때 그 값으로 돌아가버린다.
+    setUrlParams({ income: null, existing: null, amount: null, rate: null, term: null, method: null });
   }
 
   const result = useMemo(
@@ -87,11 +104,9 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
     [income, existingPayment, loanAmount, rate, term, method],
   );
 
-  const fmtAmt = (n: number) => {
-    if (n >= 100000000) return `${(n / 100000000).toFixed(1)}억원`;
-    if (n >= 10000) return `${Math.round(n / 10000).toLocaleString()}만원`;
-    return n.toLocaleString() + '원';
-  };
+  /* 한도 금액 표기는 compactWon 한 가지로 통일 (1억 이상 억원·그 아래 만원·1만원 미만 원).
+     시뮬레이터 배지(DsrExtras)와 같은 함수를 쓴다. */
+  const fmtAmt = (n: number) => compactWon(n);
 
   const dsrStatus = (dsr: number) => {
     if (dsr <= 40) return { label: '통과', color: 'text-[var(--green)]', bg: 'bg-[#E8F5E9]' };
@@ -113,7 +128,7 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
         <div className="mb-0">
           <label className="block text-sm font-bold mb-2">기존 대출 연간 원리금 상환액</label>
           <div className="flex items-center gap-2.5">
-            <input type="number" value={existingPayment || ''} onChange={e => setExistingPayment(+e.target.value)} className="min-w-0 flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
+            <input type="number" min={0} value={existingPayment || ''} onChange={e => { const v = Math.max(0, +e.target.value || 0); setExistingPayment(v); persist({ existing: v }); }} className="min-w-0 flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]" />
             <span className="text-sm font-bold text-[var(--sub)]">만원</span>
           </div>
         </div>
@@ -141,7 +156,7 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
           <label className="block text-sm font-bold mb-2">상환 방식</label>
           <div className="flex gap-2">
             {[{ v: 'equal' as const, l: '원리금균등' }, { v: 'principal' as const, l: '원금균등' }].map(o => (
-              <button key={o.v} onClick={() => setMethod(o.v)} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] transition-all ${method === o.v ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] text-[var(--sub)]'}`}>{o.l}</button>
+              <button key={o.v} onClick={() => { setMethod(o.v); persist({ method: o.v }); }} className={`flex-1 py-2.5 rounded-xl text-sm font-bold border-[1.5px] transition-all ${method === o.v ? 'border-[var(--primary)] bg-[var(--primary)] text-white' : 'border-[var(--line)] text-[var(--sub)]'}`}>{o.l}</button>
             ))}
           </div>
         </div>
@@ -194,6 +209,10 @@ export default function DsrCalc({ afterResult }: { afterResult?: React.ReactNode
             </div>
           </div>
         </div>
+        <ResultShare
+          title="DSR 계산"
+          summary={`연소득 ${income.toLocaleString()}만원 · 기존 상환 ${existingPayment.toLocaleString()}만원 · 신규 ${loanAmount.toLocaleString()}만원 ${rate}% ${term}년 ${method === 'equal' ? '원리금균등' : '원금균등'} → DSR ${result.dsr.toFixed(1)}% · 40% 한도 ${compactWon(result.max40)}`}
+        />
       </div>
       <DsrExtras
         key={`${income}-${existingPayment}-${loanAmount}-${rate}-${term}-${method}`}

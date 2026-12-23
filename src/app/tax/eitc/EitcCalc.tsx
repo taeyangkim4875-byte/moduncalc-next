@@ -9,7 +9,7 @@ import ResultRow from '@/components/ResultRow';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParams, setParams } from '@/utils/params';
+import { getParams, setParams, numParam } from '@/utils/params';
 import TrustBadge from '@/components/TrustBadge';
 import EmbedCode from '@/components/EmbedCode';
 import SavePrompt from '@/components/SavePrompt';
@@ -84,9 +84,12 @@ export default function EitcCalc({ afterResult }: { afterResult?: React.ReactNod
   useEffect(() => {
     const p = getParams();
     if (p.type) setType(p.type as HouseholdType);
-    if (p.income) setIncome(+p.income);
-    if (p.children) setChildren(+p.children);
-    if (p.asset) setAsset(+p.asset);
+    const incomeV = numParam(p, 'income');
+    if (incomeV !== undefined) setIncome(incomeV);
+    const childrenV = numParam(p, 'children');
+    if (childrenV !== undefined) setChildren(childrenV);
+    const assetV = numParam(p, 'asset');
+    if (assetV !== undefined) setAsset(assetV);
   }, []);
 
   function calculate() {

@@ -7,7 +7,7 @@ import ResultShare from '@/components/ResultShare';
 import RealityLine from '@/components/RealityLine';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, numParam } from '@/utils/params';
 import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import ProfileBanner from '@/components/ProfileBanner';
@@ -35,10 +35,13 @@ export default function AcqTaxCalc({ afterResult }: { afterResult?: React.ReactN
   useEffect(()=>{
     const { params: p, profileKeys } = getParamsWithProfile();
     if(!Object.keys(p).length)return;
-    if(p.price)setPrice(+p.price);
+    const priceV = numParam(p, 'price');
+    if (priceV !== undefined) setPrice(priceV);
     if(p.houseType)setHouseType(p.houseType);
-    if(p.houseCount)setHouseCount(+p.houseCount);
-    if(p.area)setArea(+p.area);
+    const houseCountV = numParam(p, 'houseCount');
+    if (houseCountV !== undefined) setHouseCount(houseCountV);
+    const areaV = numParam(p, 'area');
+    if (areaV !== undefined) setArea(areaV);
     const filled = profileKeys.filter(k => ['price'].includes(k));
     setProfileFilled(filled);
     trackPrefillUsed(filled);

@@ -5,7 +5,7 @@ import CtaButton from '@/components/CtaButton';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, numParam } from '@/utils/params';
 import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import ProfileBanner from '@/components/ProfileBanner';
@@ -35,9 +35,12 @@ export default function PensionCalculator({ afterResult }: { afterResult?: React
   useEffect(()=>{
     const { params: p, profileKeys }=getParamsWithProfile();
     if(!Object.keys(p).length)return;
-    if(p.age)setAge(+p.age);
-    if(p.income)setIncome(+p.income);
-    if(p.years)setYears(+p.years);
+    const ageV = numParam(p, 'age');
+    if (ageV !== undefined) setAge(ageV);
+    const incomeV = numParam(p, 'income');
+    if (incomeV !== undefined) setIncome(incomeV);
+    const yearsV = numParam(p, 'years');
+    if (yearsV !== undefined) setYears(yearsV);
     const filled = profileKeys.filter(k => ['age', 'income', 'years'].includes(k));
     setProfileFilled(filled);
     trackPrefillUsed(filled);

@@ -6,7 +6,7 @@ import CtaButton from '@/components/CtaButton';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParams, setParams } from '@/utils/params';
+import { getParams, setParams, numParam, clampNum } from '@/utils/params';
 
 export default function CarLoanCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [price, setPrice] = useState(3000);
@@ -27,11 +27,15 @@ export default function CarLoanCalc({ afterResult }: { afterResult?: React.React
   useEffect(() => {
     const p = getParams();
     if (!Object.keys(p).length) return;
-    if (p.price) setPrice(+p.price);
+    const priceV = numParam(p, 'price');
+    if (priceV !== undefined) setPrice(priceV);
     if (p.carType) setCarType(p.carType as 'normal'|'light'|'ev');
-    if (p.downPay) setDownPay(+p.downPay);
-    if (p.rate) setRate(+p.rate);
-    if (p.term) setTerm(+p.term);
+    const downPayV = numParam(p, 'downPay');
+    if (downPayV !== undefined) setDownPay(downPayV);
+    const rateV = numParam(p, 'rate');
+    if (rateV !== undefined) setRate(rateV);
+    const termV = numParam(p, 'term');
+    if (termV !== undefined) setTerm(clampNum(termV, 1, 120));
     setAutoCalc(true);
   }, []);
 
@@ -65,10 +69,11 @@ export default function CarLoanCalc({ afterResult }: { afterResult?: React.React
     // 할부 계산 (원리금균등)
     const r = (rate || 0) / 100 / 12;
     let monthly: number, totalInt: number;
-    if (r > 0 && loanAmt > 0) {
+    if (r > 0 && loanAmt > 0 && term > 0) {
       monthly = loanAmt * r * Math.pow(1 + r, term) / (Math.pow(1 + r, term) - 1);
       totalInt = monthly * term - loanAmt;
     } else {
+      // 기간(term)이 0이면 위 분모가 0이 돼 Infinity·NaN 이 나온다 — 무이자 분할로 빠진다.
       monthly = term > 0 ? loanAmt / term : 0;
       totalInt = 0;
     }

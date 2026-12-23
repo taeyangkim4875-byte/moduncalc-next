@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import ChainBanner from '@/components/ChainBanner';
-import { getParams } from '@/utils/params';
+import { getParams, numParam } from '@/utils/params';
 import Card, { SectionTitle } from '@/components/Card';
 import NumberField from '@/components/NumberField';
 import OptionChips from '@/components/OptionChips';
@@ -49,7 +49,8 @@ export default function ElectricCalc({ afterResult }: { afterResult?: React.Reac
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(()=>{
     const p=getParams();
-    if(p.kwh) setKwh(+p.kwh);
+    const kwhV = numParam(p, 'kwh');
+    if (kwhV !== undefined) setKwh(kwhV);
   },[]);
   /* eslint-enable react-hooks/set-state-in-effect */
 

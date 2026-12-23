@@ -4,7 +4,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import ResultPanel from '@/components/ResultPanel';
 import NextStepCards from '@/components/NextStepCards';
 import ChainBanner from '@/components/ChainBanner';
-import { getParams } from '@/utils/params';
+import { getParams, numParam } from '@/utils/params';
 
 const fmt = (n: number) => parseFloat(n.toFixed(1)).toLocaleString('ko-KR', { maximumFractionDigits: 1 });
 
@@ -46,10 +46,14 @@ export default function EvCalc() {
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const p = getParams();
-    if (p.gasEff) setGasEff(+p.gasEff);
-    if (p.gasPrice) setGasPrice(+p.gasPrice);
-    if (p.evEff) setEvEff(+p.evEff);
-    if (p.evPrice) setEvPrice(+p.evPrice);
+    const gasEffV = numParam(p, 'gasEff');
+    if (gasEffV !== undefined) setGasEff(gasEffV);
+    const gasPriceV = numParam(p, 'gasPrice');
+    if (gasPriceV !== undefined) setGasPrice(gasPriceV);
+    const evEffV = numParam(p, 'evEff');
+    if (evEffV !== undefined) setEvEff(evEffV);
+    const evPriceV = numParam(p, 'evPrice');
+    if (evPriceV !== undefined) setEvPrice(evPriceV);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 

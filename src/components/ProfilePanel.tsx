@@ -8,6 +8,7 @@ import {
   clearProfile,
   isStale,
   PROFILE_FIELDS,
+  PROFILE_EVENT,
   type ProfileEntry,
 } from '@/utils/profile';
 import { isEnPath } from '@/utils/locale';
@@ -40,9 +41,21 @@ export default function ProfilePanel() {
     setMounted(true);
   }, []);
 
+  /* 저장된 항목 수 배지가 첫 화면부터 맞도록 마운트 때 바로 읽는다.
+     예전에는 패널을 열어야만(open) entries 를 읽어서, 열기 전까지 배지가 0으로 보였다.
+     다른 계산기가 조건을 저장·삭제하면 PROFILE_EVENT 로 다시 읽는다. */
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    if (open) setEntries(getProfileValues());
-  }, [open]);
+    const refresh = () => setEntries(getProfileValues());
+    refresh();
+    window.addEventListener(PROFILE_EVENT, refresh);
+    window.addEventListener('storage', refresh);
+    return () => {
+      window.removeEventListener(PROFILE_EVENT, refresh);
+      window.removeEventListener('storage', refresh);
+    };
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const count = mounted ? Object.keys(entries).length : 0;
 

@@ -7,7 +7,7 @@ import OptionChips from '@/components/OptionChips';
 import ResultRow from '@/components/ResultRow';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, numParam } from '@/utils/params';
 import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import ProfileBanner from '@/components/ProfileBanner';
@@ -43,8 +43,10 @@ export default function BmiReverse({ afterResult }: { afterResult?: React.ReactN
   useEffect(() => {
     const { params: p, profileKeys } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
-    if (p.height) setHeight(+p.height);
-    if (p.targetBmi) setTargetBmi(+p.targetBmi);
+    const heightV = numParam(p, 'height');
+    if (heightV !== undefined) setHeight(heightV);
+    const targetBmiV = numParam(p, 'targetBmi');
+    if (targetBmiV !== undefined) setTargetBmi(targetBmiV);
     setProfileFilled(profileKeys.filter(k => ['height'].includes(k)));
     setAutoCalc(true);
   }, []);

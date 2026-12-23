@@ -11,7 +11,7 @@ import { netPay } from '@/utils/tax';
 import { bisect } from '@/utils/solver';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, numParam } from '@/utils/params';
 import ModeToggle from '@/components/ModeToggle';
 import SavePrompt from '@/components/SavePrompt';
 
@@ -41,8 +41,10 @@ export default function SalaryReverse({ afterResult }: { afterResult?: React.Rea
   useEffect(() => {
     const { params: p } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
-    if (p.targetNet) setTargetNet(+p.targetNet);
-    if (p.dependents) setDependents(+p.dependents);
+    const targetNetV = numParam(p, 'targetNet');
+    if (targetNetV !== undefined) setTargetNet(targetNetV);
+    const dependentsV = numParam(p, 'dependents');
+    if (dependentsV !== undefined) setDependents(dependentsV);
     if (p.nontax !== undefined) setNontax(p.nontax === 'true');
     setAutoCalc(true);
   }, []);

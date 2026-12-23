@@ -13,7 +13,7 @@ import NextStepCards from '@/components/NextStepCards';
 import ProfileBanner from '@/components/ProfileBanner';
 import MissingBenefits from '@/components/MissingBenefits';
 import DoyakExtras from './DoyakExtras';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, readNum, numPatch } from '@/utils/params';
 import { clearProfileKeys } from '@/utils/profile';
 import { trackPrefillUsed } from '@/utils/analytics';
 import {
@@ -44,18 +44,19 @@ export default function DoyakCalculator({ afterResult }: { afterResult?: React.R
     if (!Object.keys(p).length) return;
     const fromProfile = profileKeys.length > 0;
     // 저장된 연봉이 가입 기준(총급여 7,500만원)을 넘으면 불러오지 않고, 덮어쓰지도 않는다.
-    const salaryOk = !!p.salary && !(fromProfile && +p.salary > 7500);
-    salarySkippedRef.current = fromProfile && !!p.salary && +p.salary > 7500;
+    const salaryN = readNum(p.salary);
+    const salaryOk = salaryN !== undefined && !(fromProfile && salaryN > 7500);
+    salarySkippedRef.current = fromProfile && salaryN !== undefined && salaryN > 7500;
     setState(prev => ({
       ...prev,
-      ...(p.size ? { size: +p.size } : {}),
-      ...(salaryOk ? { salary: +p.salary } : {}),
-      ...(p.houseIncome ? { houseIncome: +p.houseIncome } : {}),
-      ...(p.pay ? { pay: +p.pay } : {}),
-      ...(p.baseRate ? { baseRate: +p.baseRate } : {}),
-      ...(p.varRate ? { varRate: +p.varRate } : {}),
-      ...(p.dohyakBonus ? { dohyakBonus: +p.dohyakBonus } : {}),
-      ...(p.bonusStart ? { bonusStart: +p.bonusStart } : {}),
+      ...numPatch(p, 'size'),
+      ...(salaryOk && salaryN !== undefined ? { salary: salaryN } : {}),
+      ...numPatch(p, 'houseIncome'),
+      ...numPatch(p, 'pay'),
+      ...numPatch(p, 'baseRate'),
+      ...numPatch(p, 'varRate'),
+      ...numPatch(p, 'dohyakBonus'),
+      ...numPatch(p, 'bonusStart'),
     }));
     const filled = profileKeys.filter(k =>
       (k === 'salary' ? salaryOk : ['pay', 'houseIncome'].includes(k)),

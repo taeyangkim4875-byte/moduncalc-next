@@ -4,7 +4,7 @@ import { useState } from 'react';
 import SliderInput from '@/components/SliderInput';
 import CompareSimulator from '@/components/CompareSimulator';
 import CompareBox, { type CompareDraft } from '@/components/CompareBox';
-import { won } from '@/utils/format';
+import { won, compactWon } from '@/utils/format';
 import { calcDsrPlan, type DsrMethod } from '@/utils/dsr';
 import { clampNum } from '@/utils/params';
 
@@ -17,8 +17,15 @@ import { clampNum } from '@/utils/params';
 
 function fmtLimit(n: number): string {
   if (n <= 0) return '불가';
-  if (n >= 100000000) return `${(n / 100000000).toFixed(1)}억원`;
-  return `${Math.round(n / 10000).toLocaleString()}만원`;
+  return compactWon(n);
+}
+
+/** 한도 차이 배지 — 결과 카드의 한도 표기와 같은 단위(억원/만원)로 보여 준다.
+ *  예전에는 원 단위 그대로라 '+37,121,633원'처럼 길게 나왔다. */
+function signedLimit(n: number): string {
+  const v = Math.round(n);
+  if (v === 0) return '0원';
+  return `${v > 0 ? '+' : '-'}${compactWon(Math.abs(v))}`;
 }
 
 function signedPct(n: number): string {
@@ -186,7 +193,7 @@ export default function DsrExtras({
             label: 'DSR 40% 한도',
             base: fmtLimit(base.max40),
             alt: fmtLimit(alt.max40),
-            diff: changed ? signedWon(alt.max40 - base.max40) : undefined,
+            diff: changed ? signedLimit(alt.max40 - base.max40) : undefined,
             tone: alt.max40 > base.max40 ? 'pos' : alt.max40 < base.max40 ? 'neg' : 'muted',
           },
         ]}

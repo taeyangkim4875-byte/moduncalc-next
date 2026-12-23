@@ -6,7 +6,7 @@ import { won } from '@/utils/format';
 import { progressiveTax } from '@/utils/tax';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParams, setParams } from '@/utils/params';
+import { getParams, setParams, numParam } from '@/utils/params';
 
 type HoldPeriod = '1년미만' | '1~2년' | '2년이상';
 
@@ -28,8 +28,10 @@ export default function TransferTaxCalc() {
   useEffect(() => {
     const p = getParams();
     if (!Object.keys(p).length) return;
-    if (p.acqPrice) setAcqPrice(+p.acqPrice);
-    if (p.sellPrice) setSellPrice(+p.sellPrice);
+    const acqPriceV = numParam(p, 'acqPrice');
+    if (acqPriceV !== undefined) setAcqPrice(acqPriceV);
+    const sellPriceV = numParam(p, 'sellPrice');
+    if (sellPriceV !== undefined) setSellPrice(sellPriceV);
     if (p.holdPeriod) setHoldPeriod(p.holdPeriod as HoldPeriod);
     if (p.oneHouse) setOneHouse(p.oneHouse === 'true');
     setAutoCalc(true);

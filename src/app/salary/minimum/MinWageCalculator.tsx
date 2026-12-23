@@ -9,7 +9,7 @@ import ResultRow from '@/components/ResultRow';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParams, setParams } from '@/utils/params';
+import { getParams, setParams, numPatch } from '@/utils/params';
 import { calcHolidayHours } from '@/utils/holidayPay';
 import { WEEKS_PER_MONTH, WEEKLY_HOLIDAY_MIN_HOURS, MINIMUM_WAGE_BY_YEAR } from '@/data/labor';
 
@@ -47,9 +47,9 @@ export default function MinWageCalculator({ afterResult }: { afterResult?: React
     if (!Object.keys(p).length) return;
     setState(prev => ({
       ...prev,
-      ...(p.hourly ? { hourly: +p.hourly } : {}),
-      ...(p.dailyHours ? { dailyHours: +p.dailyHours } : {}),
-      ...(p.weekDays ? { weekDays: +p.weekDays } : {}),
+      ...numPatch(p, 'hourly'),
+      ...numPatch(p, 'dailyHours'),
+      ...numPatch(p, 'weekDays'),
     }));
     setAutoCalc(true);
   }, []);

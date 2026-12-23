@@ -6,7 +6,7 @@ import NumberField from '@/components/NumberField';
 import ResultRow from '@/components/ResultRow';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, numParam } from '@/utils/params';
 import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import ProfileBanner from '@/components/ProfileBanner';
@@ -34,8 +34,10 @@ export default function BmiCalculator({ afterResult }: { afterResult?: React.Rea
   useEffect(()=>{
     const { params: p, profileKeys } = getParamsWithProfile();
     if(!Object.keys(p).length)return;
-    if(p.height)setHeight(+p.height);
-    if(p.weight)setWeight(+p.weight);
+    const heightV = numParam(p, 'height');
+    if (heightV !== undefined) setHeight(heightV);
+    const weightV = numParam(p, 'weight');
+    if (weightV !== undefined) setWeight(weightV);
     const filled = profileKeys.filter(k => ['height', 'weight'].includes(k));
     setProfileFilled(filled);
     trackPrefillUsed(filled);

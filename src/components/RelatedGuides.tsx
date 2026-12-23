@@ -11,9 +11,11 @@ const GUIDES: Record<string, { href: string; title: string }[]> = {
   ],
   '/salary/table': [
     { href: '/guide/salary-net-pay', title: '📖 연봉 실수령액 완전 정리' },
+    { href: '/guide/year-end-tax', title: '📖 연말정산 초보 가이드' },
   ],
   '/salary/holiday-pay': [
     { href: '/guide/weekly-holiday-allowance', title: '📖 주휴수당·연장수당 계산 실전' },
+    { href: '/guide/annual-leave', title: '📖 연차 유급휴가와 연차수당' },
     { href: '/guide/minimum-wage', title: '📖 2026 최저시급 완전 정리' },
   ],
   '/salary/minimum': [
@@ -23,6 +25,7 @@ const GUIDES: Record<string, { href: string; title: string }[]> = {
   '/salary/severance': [
     { href: '/guide/severance-pay', title: '📖 퇴직금 계산법 정리' },
     { href: '/guide/retirement-pension-tax', title: '📖 퇴직금 IRP·연금 수령 세금' },
+    { href: '/guide/annual-leave', title: '📖 연차 유급휴가와 연차수당' },
   ],
   '/salary/live': [
     { href: '/guide/salary-net-pay', title: '📖 연봉 실수령액 완전 정리' },
@@ -33,9 +36,11 @@ const GUIDES: Record<string, { href: string; title: string }[]> = {
   '/salary/insurance': [
     { href: '/guide/4-insurance', title: '📖 4대보험 완전 정리' },
     { href: '/guide/regional-health-insurance', title: '📖 지역가입자 건강보험료' },
+    { href: '/guide/national-pension', title: '📖 국민연금 수령액·조기·연기' },
   ],
   '/daily/compound': [
     { href: '/guide/savings-interest', title: '📖 적금·예금 이자와 세금 15.4%' },
+    { href: '/guide/doyak-vs-mirae', title: '📖 도약 vs 미래적금 비교' },
   ],
   '/salary/lifetime': [
     { href: '/guide/fire-retirement', title: '📖 FIRE 조기 은퇴 가이드' },
@@ -70,6 +75,10 @@ const GUIDES: Record<string, { href: string; title: string }[]> = {
   ],
   '/realestate/acqtax': [
     { href: '/guide/jeonse', title: '📖 전세 계약 가이드' },
+    { href: '/guide/gift-tax', title: '📖 증여세 면제한도·신고 절차' },
+  ],
+  '/realestate/move-out': [
+    { href: '/guide/jeonse', title: '📖 전세 계약·보증금 가이드' },
   ],
   '/realestate/convert': [
     { href: '/guide/monthly-rent-tax-credit', title: '📖 전월세 전환율·월세 세액공제' },

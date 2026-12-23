@@ -12,7 +12,7 @@ import EmbedCode from '@/components/EmbedCode';
 import SavePrompt from '@/components/SavePrompt';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
-import { getParams, setParams } from '@/utils/params';
+import { getParams, setParams, numParam } from '@/utils/params';
 import { trackCalcComplete } from '@/utils/analytics';
 
 type HouseType = 'single' | 'general';
@@ -63,7 +63,8 @@ export default function PropertyTaxCalc() {
 
   useEffect(() => {
     const p = getParams();
-    if (p.price) setPriceMan(+p.price);
+    const priceManV = numParam(p, 'price');
+    if (priceManV !== undefined) setPriceMan(priceManV);
     if (p.type === 'general') setHouseType('general');
   }, []);
 

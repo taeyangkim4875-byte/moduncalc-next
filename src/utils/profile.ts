@@ -4,6 +4,14 @@ const STORAGE_KEY = 'modun_profile';
 const SCHEMA_VERSION = 1;
 const STALE_MS = 6 * 30 * 24 * 60 * 60 * 1000; // ~6 months
 
+/** 저장된 조건이 바뀌었다는 사실을 화면 안의 다른 컴포넌트(내 정보 배지 등)에 알린다. */
+export const PROFILE_EVENT = 'moduncalc:profile';
+
+function notifyProfileChanged(): void {
+  if (typeof window === 'undefined') return;
+  try { window.dispatchEvent(new Event(PROFILE_EVENT)); } catch { /* ok */ }
+}
+
 export interface ProfileEntry {
   value: number | string;
   unit: string;
@@ -58,6 +66,7 @@ function read(): ProfileStore {
 function write(store: ProfileStore): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    notifyProfileChanged();
   } catch { /* storage full or blocked */ }
 }
 
@@ -124,7 +133,7 @@ export function profileLabels(keys: string[]): string {
 
 export function clearProfile(): void {
   if (typeof window === 'undefined') return;
-  try { localStorage.removeItem(STORAGE_KEY); } catch { /* ok */ }
+  try { localStorage.removeItem(STORAGE_KEY); notifyProfileChanged(); } catch { /* ok */ }
 }
 
 export function isStale(entry: ProfileEntry): boolean {

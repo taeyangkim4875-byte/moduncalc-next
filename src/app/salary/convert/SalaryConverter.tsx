@@ -58,6 +58,8 @@ export default function SalaryConverter({ afterResult }: { afterResult?: React.R
   const perSecond = ((salary || 0) * 10000) / workSecondsPerYear;
 
   const fmtWorkTime = (price: number) => {
+    /* 연봉 0이면 초당 버는 돈이 0이라 price/0 = Infinity 가 그대로 "Infinity년"으로 보였다. */
+    if (!Number.isFinite(perSecond) || perSecond <= 0) return '—';
     const totalSec = price / perSecond;
     const workDaySeconds = 8 * 3600;
     const days = Math.floor(totalSec / workDaySeconds);

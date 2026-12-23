@@ -8,7 +8,7 @@ import ResultRow from '@/components/ResultRow';
 import ShareButtons from '@/components/ShareButtons';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
-import { getParams, setParams } from '@/utils/params';
+import { getParams, setParams, numPatch } from '@/utils/params';
 import { calcWeeklyHolidayPay, type HolidayPayResult } from '@/utils/holidayPay';
 import {
   MINIMUM_WAGE_YEARS,
@@ -55,11 +55,11 @@ export default function HolidayPayCalc({ afterResult }: { afterResult?: React.Re
     if (!Object.keys(p).length) return;
     setState(prev => ({
       ...prev,
-      ...(p.hourly ? { hourly: +p.hourly } : {}),
-      ...(p.dailyHours ? { dailyHours: +p.dailyHours } : {}),
-      ...(p.weekDays ? { weekDays: +p.weekDays } : {}),
-      ...(p.weeklyHours ? { weeklyHoursDirect: +p.weeklyHours } : {}),
-      ...(p.year ? { year: +p.year } : {}),
+      ...numPatch(p, 'hourly'),
+      ...numPatch(p, 'dailyHours'),
+      ...numPatch(p, 'weekDays'),
+      ...numPatch(p, 'weeklyHours', 'weeklyHoursDirect'),
+      ...numPatch(p, 'year'),
     }));
     if (p.mode === 'weekly') setMode('weekly');
     if (p.attended === 'false') setAttended(false);

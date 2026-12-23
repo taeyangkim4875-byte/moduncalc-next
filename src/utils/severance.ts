@@ -34,12 +34,21 @@ export function daysBetween(startISO: string, endISO: string): number {
 
 /** 입사일 기준으로 개월을 더한 날짜(YYYY-MM-DD). 월말은 그 달의 마지막 날로 맞춘다. */
 export function addMonthsToDate(startISO: string, addMonths: number): string {
-  const d = new Date(startISO);
-  if (Number.isNaN(d.getTime())) return startISO;
-  const day = d.getDate();
-  d.setMonth(d.getMonth() + Math.round(addMonths));
-  if (d.getDate() < day) d.setDate(0); // 다음 달로 넘친 날짜를 그 달 말일로 당김
-  return d.toISOString().slice(0, 10);
+  /* 날짜 파싱은 UTC 자정, getDate/setDate 는 기기 시간대를 쓴다.
+     UTC+9 가 아닌 기기(예: 미국 서부 UTC-8)에서는 toISOString 이 하루 전 날짜를 내보냈다.
+     연·월·일을 UTC 기준으로만 다뤄 어느 시간대에서도 같은 날짜가 나오게 한다. */
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(startISO);
+  if (!m) return startISO;
+  const year = Number(m[1]);
+  const monthIdx = Number(m[2]) - 1;
+  const day = Number(m[3]);
+  const probe = new Date(Date.UTC(year, monthIdx, day));
+  if (Number.isNaN(probe.getTime())) return startISO;
+  const target = new Date(Date.UTC(year, monthIdx + Math.round(addMonths), 1));
+  // 다음 달로 넘친 날짜(예: 1/31 + 1개월)는 그 달의 마지막 날로 당긴다.
+  const lastDay = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+  const out = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth(), Math.min(day, lastDay)));
+  return out.toISOString().slice(0, 10);
 }
 
 function clean(n: number): number {

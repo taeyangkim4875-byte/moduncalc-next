@@ -7,7 +7,7 @@ import ResultRow from '@/components/ResultRow';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, numParam } from '@/utils/params';
 import ChainBanner from '@/components/ChainBanner';
 import JourneyBreadcrumb from '@/components/JourneyBreadcrumb';
 import ProfileBanner from '@/components/ProfileBanner';
@@ -52,9 +52,12 @@ export default function AcqTaxReverse({ afterResult }: { afterResult?: React.Rea
   useEffect(() => {
     const { params: p, profileKeys } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
-    if (p.targetTax) setTargetTax(+p.targetTax);
-    if (p.houseCount) setHouseCount(+p.houseCount);
-    if (p.area) setArea(+p.area);
+    const targetTaxV = numParam(p, 'targetTax');
+    if (targetTaxV !== undefined) setTargetTax(targetTaxV);
+    const houseCountV = numParam(p, 'houseCount');
+    if (houseCountV !== undefined) setHouseCount(houseCountV);
+    const areaV = numParam(p, 'area');
+    if (areaV !== undefined) setArea(areaV);
     setProfileFilled(profileKeys);
     setAutoCalc(true);
   }, []);

@@ -6,7 +6,7 @@ import ShareButtons from '@/components/ShareButtons';
 import ProfileBanner from '@/components/ProfileBanner';
 import MissingBenefits from '@/components/MissingBenefits';
 import CompoundExtras from './CompoundExtras';
-import { getParamsWithProfile, readNum } from '@/utils/params';
+import { getParamsWithProfile, readNum, clampNum } from '@/utils/params';
 import { clearProfileKeys, saveProfile } from '@/utils/profile';
 import { trackPrefillUsed } from '@/utils/analytics';
 
@@ -38,11 +38,12 @@ export default function CompoundCalc({ afterResult }: { afterResult?: React.Reac
     const rateP = readNum(p.rate);
     const yearsP = readNum(p.years);
     if (!hasInvest) return;
-    if (principalP !== undefined) setPrincipal(String(principalP));
-    if (payP !== undefined) setMonthly(String(payP));
+    if (principalP !== undefined) setPrincipal(String(clampNum(principalP, 0, 1000000)));
+    if (payP !== undefined) setMonthly(String(clampNum(payP, 0, 1000000)));
     // 수익률은 주소로 들어온 경우에만 반영한다(저장된 rate 는 대출 금리라 뜻이 다르다).
-    if (!fromProfile && rateP !== undefined) setRate(String(rateP));
-    if (yearsP !== undefined) setYears(String(yearsP));
+    // 주소에 999% 같은 값이 오면 10년 뒤 금액이 Inf 가 돼 표가 화면을 뚫는다.
+    if (!fromProfile && rateP !== undefined) setRate(String(clampNum(rateP, 0, 30)));
+    if (yearsP !== undefined) setYears(String(clampNum(yearsP, 0, 60)));
     const filled = profileKeys.filter(k => investKeys.includes(k));
     setProfileFilled(filled);
     trackPrefillUsed(filled);

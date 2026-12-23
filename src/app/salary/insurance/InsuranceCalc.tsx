@@ -13,7 +13,7 @@ import SavePrompt from '@/components/SavePrompt';
 import { won } from '@/utils/format';
 import { NP_RATE, NP_CAP, HI_RATE, LTC_RATE, EI_RATE } from '@/utils/tax';
 import { scrollToResult } from '@/utils/scroll';
-import { getParams, setParams } from '@/utils/params';
+import { getParams, setParams, numParam } from '@/utils/params';
 import { trackCalcComplete } from '@/utils/analytics';
 
 const EI_RATE_EMPLOYER = 0.0135;
@@ -67,7 +67,8 @@ export default function InsuranceCalc({ afterResult }: { afterResult?: React.Rea
 
   useEffect(() => {
     const p = getParams();
-    if (p.salary) setSalary(+p.salary);
+    const salaryV = numParam(p, 'salary');
+    if (salaryV !== undefined) setSalary(salaryV);
   }, []);
 
   const handleCalc = () => {

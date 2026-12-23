@@ -4,7 +4,7 @@ import Card, { SectionTitle } from '@/components/Card';
 import CtaButton from '@/components/CtaButton';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParams, setParams } from '@/utils/params';
+import { getParams, setParams, numParam } from '@/utils/params';
 
 const fmt=(n:number)=>n.toLocaleString('ko-KR');
 
@@ -24,11 +24,16 @@ export default function PaintCalc({ afterResult }: { afterResult?: React.ReactNo
   useEffect(()=>{
     const p=getParams();
     if(!Object.keys(p).length)return;
-    if(p.roomW)setRoomW(+p.roomW);
-    if(p.roomD)setRoomD(+p.roomD);
-    if(p.ceilH)setCeilH(+p.ceilH);
-    if(p.doors)setDoors(+p.doors);
-    if(p.coats)setCoats(+p.coats);
+    const roomWV = numParam(p, 'roomW');
+    if (roomWV !== undefined) setRoomW(roomWV);
+    const roomDV = numParam(p, 'roomD');
+    if (roomDV !== undefined) setRoomD(roomDV);
+    const ceilHV = numParam(p, 'ceilH');
+    if (ceilHV !== undefined) setCeilH(ceilHV);
+    const doorsV = numParam(p, 'doors');
+    if (doorsV !== undefined) setDoors(doorsV);
+    const coatsV = numParam(p, 'coats');
+    if (coatsV !== undefined) setCoats(coatsV);
     setAutoCalc(true);
   },[]);
 

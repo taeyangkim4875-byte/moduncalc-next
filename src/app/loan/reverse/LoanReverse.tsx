@@ -8,7 +8,7 @@ import ModeToggle from '@/components/ModeToggle';
 import { won } from '@/utils/format';
 import { scrollToResult } from '@/utils/scroll';
 import ShareButtons from '@/components/ShareButtons';
-import { getParamsWithProfile, setParams } from '@/utils/params';
+import { getParamsWithProfile, setParams, numParam } from '@/utils/params';
 import SavePrompt from '@/components/SavePrompt';
 import ProfileBanner from '@/components/ProfileBanner';
 import MissingBenefits from '@/components/MissingBenefits';
@@ -35,10 +35,14 @@ export default function LoanReverse({ afterResult }: { afterResult?: React.React
   useEffect(() => {
     const { params: p, profileKeys } = getParamsWithProfile();
     if (!Object.keys(p).length) return;
-    if (p.monthly) setMonthly(+p.monthly);
-    if (p.rate) setRate(+p.rate);
-    if (p.term) setTerm(+p.term);
-    if (p.grace) setGrace(+p.grace);
+    const monthlyV = numParam(p, 'monthly');
+    if (monthlyV !== undefined) setMonthly(monthlyV);
+    const rateV = numParam(p, 'rate');
+    if (rateV !== undefined) setRate(rateV);
+    const termV = numParam(p, 'term');
+    if (termV !== undefined) setTerm(termV);
+    const graceV = numParam(p, 'grace');
+    if (graceV !== undefined) setGrace(graceV);
     const filled = profileKeys.filter(k => ['rate', 'term'].includes(k));
     setProfileFilled(filled);
     trackPrefillUsed(filled);

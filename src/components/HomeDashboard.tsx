@@ -17,7 +17,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import NumberField from './NumberField';
 import OptionChips from './OptionChips';
-import { getProfileValues, saveProfile } from '@/utils/profile';
+import { getProfileValues, saveProfile, clearProfileKeys, profileLabels } from '@/utils/profile';
 import { getHistory, historyHref, HISTORY_EVENT, type HistoryEntry } from '@/utils/calcHistory';
 import { getCalc } from '@/data/calculators';
 import { won, fmtSalary } from '@/utils/format';
@@ -38,6 +38,20 @@ import {
 } from '@/utils/homeDashboard';
 
 type TabKey = 'salary' | 'age' | 'loan' | 'jeonse' | 'health';
+
+/** 대시보드 입력 → modun_profile 키. 연동하지 않는 항목(대출기간·성별)은 null. */
+const PROFILE_KEY: Record<keyof HomeConditions, string | null> = {
+  salary: 'salary',
+  age: 'age',
+  dependents: 'dependents',
+  loanAmount: 'amount',
+  loanRate: 'rate',
+  loanTerm: null,
+  jeonse: 'jeonse',
+  height: 'height',
+  weight: 'weight',
+  gender: null,
+};
 
 const shortMoney = (man: number): string =>
   man >= 10000 ? `${(man / 10000).toFixed(1)}억` : `${Math.round(man).toLocaleString('ko-KR')}만`;
@@ -129,7 +143,10 @@ export default function HomeDashboard() {
   const [saved, setSaved] = useState(false);
   const [toast, setToast] = useState('');
   const [recent, setRecent] = useState<HistoryEntry[]>([]);
-  const touched = useRef(false);
+  /** 지금 화면에 불러온(또는 저장된) 내 조건의 profile 키 — 초기화 안내·버튼에 쓴다. */
+  const [loadedKeys, setLoadedKeys] = useState<string[]>([]);
+  /** 사용자가 이번 방문에서 실제로 바꾼 항목. 이 항목만 저장한다. */
+  const dirty = useRef<Set<keyof HomeConditions>>(new Set());
   const panelRef = useRef<HTMLDivElement>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -155,18 +172,20 @@ export default function HomeDashboard() {
     const weight = read('weight');
 
     const patch: Partial<HomeConditions> = {};
-    if (salary !== undefined) patch.salary = Math.min(Math.max(salary, 0), 50000);
-    if (age !== undefined) patch.age = Math.min(Math.max(age, 15), 80);
-    if (dependents !== undefined) patch.dependents = Math.min(Math.max(dependents, 1), 10);
-    if (amount !== undefined) patch.loanAmount = Math.min(Math.max(amount, 0), 100000);
-    if (rate !== undefined) patch.loanRate = Math.min(Math.max(rate, 0), 30);
-    if (jeonse !== undefined) patch.jeonse = Math.min(Math.max(jeonse, 0), 500000);
-    if (height !== undefined) patch.height = Math.min(Math.max(height, 130), 210);
-    if (weight !== undefined) patch.weight = Math.min(Math.max(weight, 30), 150);
+    const loaded: string[] = [];
+    if (salary !== undefined) { patch.salary = Math.min(Math.max(salary, 0), 50000); loaded.push('salary'); }
+    if (age !== undefined) { patch.age = Math.min(Math.max(age, 15), 80); loaded.push('age'); }
+    if (dependents !== undefined) { patch.dependents = Math.min(Math.max(dependents, 1), 10); loaded.push('dependents'); }
+    if (amount !== undefined) { patch.loanAmount = Math.min(Math.max(amount, 0), 100000); loaded.push('amount'); }
+    if (rate !== undefined) { patch.loanRate = Math.min(Math.max(rate, 0), 30); loaded.push('rate'); }
+    if (jeonse !== undefined) { patch.jeonse = Math.min(Math.max(jeonse, 0), 500000); loaded.push('jeonse'); }
+    if (height !== undefined) { patch.height = Math.min(Math.max(height, 130), 210); loaded.push('height'); }
+    if (weight !== undefined) { patch.weight = Math.min(Math.max(weight, 30), 150); loaded.push('weight'); }
 
-    if (Object.keys(patch).length > 0) {
+    if (loaded.length > 0) {
       setC(prev => ({ ...prev, ...patch }));
       setExample(false);
+      setLoadedKeys(loaded);
     }
 
     setRecent(getHistory().slice(0, 3));
@@ -176,24 +195,26 @@ export default function HomeDashboard() {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  /* 값을 바꾸면 잠깐 모았다가 저장한다 — 슬라이더를 끄는 동안 수십 번 쓰지 않도록. */
+  /* 바꾼 항목만 저장한다 — 예전에는 무엇 하나만 만져도 예시 기본값(대출 2억·전세 1.2억·키 175 등)까지
+     통째로 modun_profile 에 써서, 계산기에서 쓰던 내 조건을 예시 값으로 덮어썼다. */
   useEffect(() => {
-    if (!touched.current) return;
+    if (dirty.current.size === 0) return;
     const timer = setTimeout(() => {
-      saveProfile(
-        {
-          salary: c.salary,
-          age: c.age,
-          dependents: c.dependents,
-          amount: c.loanAmount,
-          rate: c.loanRate,
-          jeonse: c.jeonse,
-          height: c.height,
-          weight: c.weight,
-        },
-        'home-dashboard',
-      );
+      const payload: Record<string, number> = {};
+      const keys: string[] = [];
+      for (const field of Array.from(dirty.current)) {
+        const profileKey = PROFILE_KEY[field];
+        const v = c[field];
+        if (profileKey && typeof v === 'number' && Number.isFinite(v)) {
+          payload[profileKey] = v;
+          keys.push(profileKey);
+        }
+      }
+      dirty.current.clear();
+      if (keys.length === 0) return;
+      saveProfile(payload, 'home-dashboard');
       setSaved(true);
+      setLoadedKeys(prev => Array.from(new Set([...prev, ...keys])));
       trackCalcComplete('home-dashboard', summaryLine(c), 'manual');
     }, 500);
     return () => clearTimeout(timer);
@@ -206,10 +227,20 @@ export default function HomeDashboard() {
   }, []);
 
   const update = useCallback((patch: Partial<HomeConditions>) => {
-    touched.current = true;
+    for (const key of Object.keys(patch) as (keyof HomeConditions)[]) dirty.current.add(key);
     setExample(false);
     setC(prev => ({ ...prev, ...patch }));
   }, []);
+
+  /** 이 화면에 불러온 저장 조건을 지우고 예시 값으로 되돌린다. */
+  const resetMine = () => {
+    if (loadedKeys.length > 0) clearProfileKeys(loadedKeys);
+    dirty.current.clear();
+    setC(HOME_DEFAULTS);
+    setExample(true);
+    setSaved(false);
+    setLoadedKeys([]);
+  };
 
   const salary = salarySummary(c.salary, c.dependents);
   const loan = loanSummary(c.salary, c.loanAmount, c.loanRate, c.loanTerm);
@@ -274,20 +305,41 @@ export default function HomeDashboard() {
           값을 만지면 월 실수령액·DSR·청년 혜택·건강 지표가 바로 바뀝니다.
         </p>
         {example ? (
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] font-semibold text-[var(--sub)]">
-            <span className="rounded-full bg-[#FFF4E5] px-2 py-0.5 text-[10.5px] font-extrabold text-[#B26B00]">예시 값</span>
-            <span>예시 값으로 미리보기 중</span>
-            <button
-              type="button"
-              onClick={startEditing}
-              className="cursor-pointer border-0 bg-transparent p-0 text-[11px] font-extrabold text-[var(--primary)] underline underline-offset-2"
-            >
-              내 값으로 바꾸기
-            </button>
+          <div className="mt-1.5">
+            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] font-semibold text-[var(--sub)]">
+              <span className="rounded-full bg-[#FFF4E5] px-2 py-0.5 text-[10.5px] font-extrabold text-[#B26B00]">예시 값</span>
+              <span>예시 값으로 미리보기 중</span>
+              <button
+                type="button"
+                onClick={startEditing}
+                className="cursor-pointer border-0 bg-transparent p-0 text-[11px] font-extrabold text-[var(--primary)] underline underline-offset-2"
+              >
+                내 값으로 바꾸기
+              </button>
+            </div>
+            <p className="mt-1 mb-0 text-[10.5px] leading-snug text-[var(--sub)]">
+              다른 계산기에서 입력한 연봉·나이·대출·전세·키·몸무게는 여기와 다음 계산기에 자동으로 이어집니다.
+            </p>
           </div>
         ) : (
-          <div className="mt-1.5 text-[11px] font-semibold text-[var(--primary-dark)]">
-            {saved ? '내 조건을 저장했어요 · 다른 계산기에도 이어집니다' : '내 조건으로 계산 중 · 바꾸면 자동 저장돼요'}
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] font-semibold text-[var(--primary-dark)]">
+            <span>
+              {saved
+                ? '내 조건을 저장했어요 · 다른 계산기에도 이어집니다'
+                : loadedKeys.length > 0
+                  ? `${profileLabels(loadedKeys)} 불러옴 · 바꾸면 자동 저장돼요`
+                  : '내 조건으로 계산 중 · 바꾸면 자동 저장돼요'}
+            </span>
+            {(loadedKeys.length > 0 || saved) && (
+              <button
+                type="button"
+                onClick={resetMine}
+                title="이 화면에 불러온 저장 조건을 지우고 예시 값으로 되돌립니다"
+                className="cursor-pointer rounded-full border border-[var(--line)] bg-white px-2 py-0.5 text-[10.5px] font-extrabold text-[var(--sub)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary-dark)]"
+              >
+                초기화
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -651,7 +703,7 @@ export default function HomeDashboard() {
         )}
 
         <p className="mt-2 mb-0 text-[10px] leading-snug text-[var(--sub)]">
-          값은 이 브라우저에만 저장되고 서버로 보내지 않아요. 2026년 요율·세법 기준.
+          값은 이 브라우저에만 저장되고 서버로 보내지 않아요. 다른 계산기에서 입력한 조건도 여기로 자동 연동됩니다. 2026년 요율·세법 기준.
         </p>
       </div>
 
