@@ -3,17 +3,18 @@ import { useState, useMemo } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ShareButtons from '@/components/ShareButtons';
 import { LUNAR_YEARS, getLunarYear, lunarToSolar } from '@/data/lunar';
+import { useClientToday } from '@/hooks/useClientToday';
 
 const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+/** 서버 프리렌더·hydration 첫 렌더에서 쓰는 고정 날짜 — 마운트 뒤 실제 오늘로 바뀌다. */
+const SSR_REF = new Date(2026, 0, 1);
 const fmtDate = (s: string) => {
   const d = new Date(s + 'T00:00:00');
   return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} (${DAYS[d.getDay()]})`;
 };
-const diffDays = (target: string) => {
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
+const diffDays = (target: string, base: Date) => {
   const t = new Date(target + 'T00:00:00');
-  return Math.ceil((t.getTime() - now.getTime()) / 864e5);
+  return Math.ceil((t.getTime() - base.getTime()) / 864e5);
 };
 const ddayText = (n: number) => (n > 0 ? `D-${n}` : n === 0 ? 'D-Day' : `D+${Math.abs(n)}`);
 
@@ -33,18 +34,21 @@ export default function LunarCalc({ afterResult }: { afterResult?: React.ReactNo
 
   const data = getLunarYear(year) ?? LUNAR_YEARS[0];
 
+  /* 오늘 날짜는 마운트 뒤에 읽는다 — 빌드한 날 기준 '다음 명절 D-day'가 HTML 에
+     굳어 hydration 이 어긋나는 것을 막는다. 그 전까지는 고정 날짜(SSR_REF)로 계산한다. */
+  const today = useClientToday();
+  const base = today ?? SSR_REF;
+
   /**
    * '다음 음력 명절'은 연도 표에 들어 있는 모든 해를 이어 붙여 고른다.
    * 12월에 들어오면 그 해 명절이 다 지나 있으므로 자동으로 다음 해 설날이 잡힌다.
    */
   const nextHoliday = useMemo(() => {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
     const all = LUNAR_YEARS.flatMap(y => y.holidays);
-    return all.find(h => new Date(h.solar + 'T00:00:00') >= today) ?? all[all.length - 1];
-  }, []);
+    return all.find(h => new Date(h.solar + 'T00:00:00') >= base) ?? all[all.length - 1];
+  }, [base]);
 
-  const daysUntilNext = diffDays(nextHoliday.solar);
+  const daysUntilNext = diffDays(nextHoliday.solar, base);
 
   const monthStart = data.months.find(m => m.month === lunarMonth);
   const dayExists = Boolean(monthStart) && lunarDay >= 1 && lunarDay <= (monthStart?.days ?? 0);
@@ -87,7 +91,7 @@ export default function LunarCalc({ afterResult }: { afterResult?: React.ReactNo
           </thead>
           <tbody>
             {data.holidays.map(h => {
-              const dd = diffDays(h.solar);
+              const dd = diffDays(h.solar, base);
               return (
                 <tr key={h.name} className="border-b border-[var(--line)]">
                   <td className="py-2.5 font-bold">{h.emoji} {h.name}</td>
@@ -137,7 +141,7 @@ export default function LunarCalc({ afterResult }: { afterResult?: React.ReactNo
             <div className="text-xs text-[var(--sub)] font-bold">{year}년 양력 날짜</div>
             <div className="text-xl font-extrabold text-[var(--primary-dark)] mt-1">{fmtDate(birthdaySolar)}</div>
             <div className="text-xs text-[var(--sub)] mt-1">음력 {lunarMonth}월 {lunarDay}일 · {year}년은 {monthStart?.days}일까지</div>
-            {diffDays(birthdaySolar) > 0 && <div className="text-sm font-bold text-[var(--primary-dark)] mt-2">{ddayText(diffDays(birthdaySolar))}</div>}
+            {diffDays(birthdaySolar, base) > 0 && <div className="text-sm font-bold text-[var(--primary-dark)] mt-2">{ddayText(diffDays(birthdaySolar, base))}</div>}
           </div>
         )}
         {!birthdaySolar && (

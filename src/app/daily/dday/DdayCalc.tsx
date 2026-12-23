@@ -1,15 +1,23 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ResultPanel from '@/components/ResultPanel';
 import ShareButtons from '@/components/ShareButtons';
+import { useClientToday } from '@/hooks/useClientToday';
 const DAYS=['일','월','화','수','목','금','토'];
-const today=()=>new Date().toISOString().slice(0,10);
+const pad2=(n:number)=>String(n).padStart(2,'0');
+const toISO=(d:Date)=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+/** 'YYYY-MM-DD' → 로컬 자정 Date. 비었거나 잘못된 값이면 null. */
+function parseDate(s:string):Date|null{ if(!s) return null; const d=new Date(s+'T00:00:00'); return Number.isNaN(d.getTime())?null:d; }
 export default function DdayCalc({ afterResult }: { afterResult?: React.ReactNode }) {
-  const [from,setFrom]=useState(today());const [to,setTo]=useState('');
-  const [addFrom,setAddFrom]=useState(today());const [addDays,setAddDays]=useState(100);
-  const dday=()=>{if(!from||!to)return null;const a=new Date(from+'T00:00:00'),b=new Date(to+'T00:00:00');const diff=Math.round((b.getTime()-a.getTime())/864e5);const abs=Math.abs(diff),w=Math.floor(abs/7),r=abs%7;return{diff,abs,w,r,day:DAYS[b.getDay()],date:to};};
-  const dateAdd=()=>{const d=new Date(addFrom+'T00:00:00');d.setDate(d.getDate()+addDays);return{date:d.toISOString().slice(0,10),day:DAYS[d.getDay()]};};
+  /* 오늘 날짜는 마운트 뒤에 채운다 — 빌드한 날이 HTML 에 박혀 hydration 이 어긋나지 않게. */
+  const today=useClientToday();
+  const [from,setFrom]=useState('');const [to,setTo]=useState('');
+  const [addFrom,setAddFrom]=useState('');const [addDays,setAddDays]=useState(100);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(()=>{ if(!today) return; const s=toISO(today); setFrom(p=>p||s); setAddFrom(p=>p||s); },[today]);
+  const dday=()=>{const a=parseDate(from),b=parseDate(to);if(!a||!b)return null;const diff=Math.round((b.getTime()-a.getTime())/864e5);const abs=Math.abs(diff),w=Math.floor(abs/7),r=abs%7;return{diff,abs,w,r,day:DAYS[b.getDay()],date:to};};
+  const dateAdd=()=>{const d=parseDate(addFrom);if(!d)return null;const out=new Date(d.getTime());out.setDate(out.getDate()+addDays);return{date:toISO(out),day:DAYS[out.getDay()]};};
   const dd=dday();const da=dateAdd();
   return(<>
     <Card><SectionTitle num="📅">D-day 계산</SectionTitle>
@@ -20,7 +28,7 @@ export default function DdayCalc({ afterResult }: { afterResult?: React.ReactNod
     <Card><SectionTitle num="📆">날짜 더하기/빼기</SectionTitle>
       <div className="mb-4"><label className="block text-sm font-bold mb-2">시작 날짜</label><input type="date" value={addFrom} onChange={e=>setAddFrom(e.target.value)} className="w-full py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-[15px] font-bold outline-none focus:border-[var(--primary)]"/></div>
       <div className="mb-0"><label className="block text-sm font-bold mb-2">더할 일수</label><div className="flex items-center gap-2.5"><input type="number" value={addDays || ''} onChange={e=>setAddDays(+e.target.value||0)} className="flex-1 py-3 px-3.5 border-[1.5px] border-[var(--line)] rounded-xl text-base font-bold outline-none focus:border-[var(--primary)]"/><span className="text-sm font-bold text-[var(--sub)]">일</span></div></div>
-      <ResultPanel className="mt-3" value={da.date} sub={`${da.day}요일`}/>
+      <ResultPanel className="mt-3" value={da?da.date:'—'} sub={da?`${da.day}요일`:'시작 날짜를 고르면 날짜를 계산합니다'}/>
     </Card>
     {afterResult}
     <Card>

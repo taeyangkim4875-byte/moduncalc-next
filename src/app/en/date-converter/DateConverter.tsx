@@ -1,9 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ResultShare from '@/components/ResultShare';
 import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
+import { useClientToday } from '@/hooks/useClientToday';
+
+/** Fixed date for the server prerender and the first hydration render (see useClientToday). */
+const SSR_REF = new Date(2026, 0, 1);
 
 const DAY_NAMES_KR = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 const DAY_NAMES_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -33,14 +37,27 @@ const ZODIAC_KR = ['원숭이', '닭', '개', '돼지', '쥐', '소', '호랑이
 function pad(n: number) { return n.toString().padStart(2, '0'); }
 
 export default function DateConverter() {
-  const today = new Date();
-  const [dateStr, setDateStr] = useState(`${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`);
+  /* "Today" is the default date and drives the D-day text. Reading the real date during
+     render bakes the build day into the static HTML and mismatches visitors on a later
+     day (hydration error #418), so today is read after mount and the date field starts empty. */
+  const clientToday = useClientToday();
+  const today = clientToday ?? SSR_REF;
+  const [dateStr, setDateStr] = useState('');
   const [arrivalStr, setArrivalStr] = useState('');
 
   useEnParams(p => {
     const d = getEnStr(p, 'date'); if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) setDateStr(d);
     const a = getEnStr(p, 'arrival'); if (a && /^\d{4}-\d{2}-\d{2}$/.test(a)) setArrivalStr(a);
   });
+
+  /* Default to today once mounted — unless the shared link already supplied a date. */
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (!clientToday) return;
+    const iso = `${clientToday.getFullYear()}-${pad(clientToday.getMonth() + 1)}-${pad(clientToday.getDate())}`;
+    setDateStr(prev => prev || iso);
+  }, [clientToday]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const date = new Date(dateStr + 'T00:00:00');
   const isValid = !isNaN(date.getTime());
@@ -60,7 +77,7 @@ export default function DateConverter() {
 
   // Days in Korea calculation
   let daysInKorea = 0;
-  if (arrivalStr) {
+  if (arrivalStr && clientToday) {
     const arrival = new Date(arrivalStr + 'T00:00:00');
     if (!isNaN(arrival.getTime())) {
       daysInKorea = Math.floor((today.getTime() - arrival.getTime()) / (1000 * 60 * 60 * 24));

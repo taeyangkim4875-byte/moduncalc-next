@@ -8,6 +8,10 @@ import ResultShare from '@/components/ResultShare';
 import EnNextSteps from '@/components/EnNextSteps';
 import { useEnCalcSync } from '@/utils/enCalc';
 import { extendBreak } from '@/utils/enHoliday';
+import { useClientToday } from '@/hooks/useClientToday';
+
+/** Fixed date used for the server prerender and the first hydration render. */
+const SSR_REF = new Date(2026, 0, 1);
 
 interface Holiday {
   name: string;
@@ -82,10 +86,11 @@ export default function LunarCalendarEn() {
   const [leaveDays, setLeaveDays] = useState(2);
   const [side, setSide] = useState<Side>('after');
 
-  const today = useMemo(() => {
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  }, []);
+  /* 'today' drives D-day text. Reading it during render puts the build day's D-day in
+     the static HTML, which then mismatches the visitor's date (hydration error #418).
+     Until mounted we use a fixed reference date; after mount the real today takes over. */
+  const clientToday = useClientToday();
+  const today = useMemo(() => clientToday ?? SSR_REF, [clientToday]);
 
   const getDday = (dateStr: string) => {
     const target = parseLocal(dateStr);

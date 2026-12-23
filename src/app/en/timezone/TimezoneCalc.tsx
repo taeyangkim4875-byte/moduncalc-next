@@ -27,7 +27,8 @@ const cities = [
   { name: 'Sao Paulo', tz: 'America/Sao_Paulo', diff: -12 },
 ];
 
-function formatTime(date: Date, tz: string): string {
+function formatTime(date: Date | null, tz: string): string {
+  if (!date) return '--:--:--';
   try {
     return date.toLocaleTimeString('en-US', {
       timeZone: tz,
@@ -41,7 +42,8 @@ function formatTime(date: Date, tz: string): string {
   }
 }
 
-function formatDate(date: Date, tz: string): string {
+function formatDate(date: Date | null, tz: string): string {
+  if (!date) return '—';
   try {
     return date.toLocaleDateString('en-US', {
       timeZone: tz,
@@ -63,17 +65,22 @@ const businessHours = [
 ];
 
 export default function TimezoneCalc() {
-  const [now, setNow] = useState(new Date());
+  /* 서버 프리렌더 시각을 그대로 쓰면 hydration 때 값이 달라져 React 오류가 난다.
+     첫 렌더는 빈 시계로 두고 마운트 뒤에 현재 시각을 읽어 1초마다 갱신한다. */
+  const [now, setNow] = useState<Date | null>(null);
   const [selectedCity, setSelectedCity] = useState('America/New_York');
 
   useEnParams(p => {
     const c = getEnStr(p, 'city'); if (c && cities.some(x => x.tz === c)) setSelectedCity(c);
   });
 
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
+    setNow(new Date());
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const selectedCityData = cities.find(c => c.tz === selectedCity);
   const tzSummary = selectedCityData

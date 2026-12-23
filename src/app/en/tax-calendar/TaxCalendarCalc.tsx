@@ -4,6 +4,10 @@ import { useState, useMemo } from 'react';
 import ResultShare from '@/components/ResultShare';
 import { useEnCalcSync } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
+import { useClientToday } from '@/hooks/useClientToday';
+
+/** Fixed date for the server prerender and the first hydration render (see useClientToday). */
+const SSR_REF = new Date(2026, 0, 1);
 
 interface Deadline {
   month: number;
@@ -122,8 +126,7 @@ const DEADLINES: Deadline[] = [
   },
 ];
 
-function getDDay(month: number, day?: number): number {
-  const now = new Date();
+function getDDay(now: Date, month: number, day?: number): number {
   const year = now.getFullYear();
   const targetDay = day || 1;
   const target = new Date(year, month - 1, targetDay);
@@ -133,8 +136,7 @@ function getDDay(month: number, day?: number): number {
   return Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
 }
 
-function getNextDeadline(): Deadline {
-  const now = new Date();
+function getNextDeadline(now: Date): Deadline {
   const currentMonth = now.getMonth() + 1;
   const currentDay = now.getDate();
 
@@ -151,8 +153,13 @@ const MONTH_NAMES = ['', 'January', 'February', 'March', 'April', 'May', 'June',
 
 export default function TaxCalendarCalc() {
   const [expandedMonth, setExpandedMonth] = useState<number | null>(null);
-  const nextDeadline = useMemo(() => getNextDeadline(), []);
-  const nextDDay = useMemo(() => getDDay(nextDeadline.month, nextDeadline.day), [nextDeadline]);
+  /* 'today' decides the next deadline and its D-day. Using the real date during render
+     bakes the build day into the static HTML and mismatches visitors on a later day
+     (hydration error #418), so it is read after mount. */
+  const clientToday = useClientToday();
+  const today = useMemo(() => clientToday ?? SSR_REF, [clientToday]);
+  const nextDeadline = useMemo(() => getNextDeadline(today), [today]);
+  const nextDDay = useMemo(() => getDDay(today, nextDeadline.month, nextDeadline.day), [today, nextDeadline]);
 
   const summary = `Next tax deadline: ${nextDeadline.title} — ${MONTH_NAMES[nextDeadline.month]} ${nextDeadline.day}${nextDeadline.endDay ? `–${nextDeadline.endDay}` : ''}, 2026 (D-${nextDDay})`;
   useEnCalcSync('/en/tax-calendar', { month: nextDeadline.month }, `Next tax deadline ${nextDeadline.title} D-${nextDDay}`);
@@ -183,7 +190,7 @@ export default function TaxCalendarCalc() {
         <div className="flex flex-col gap-2">
           {DEADLINES.map((deadline, i) => {
             const isNext = deadline === nextDeadline;
-            const dDay = getDDay(deadline.month, deadline.day);
+            const dDay = getDDay(today, deadline.month, deadline.day);
             const isExpanded = expandedMonth === i;
 
             return (

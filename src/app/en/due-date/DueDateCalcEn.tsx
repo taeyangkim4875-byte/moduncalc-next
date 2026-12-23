@@ -1,9 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ResultShare from '@/components/ResultShare';
 import { getEnParam, useEnParams, useEnCalcSync } from '@/utils/enCalc';
+import { getParams } from '@/utils/params';
+import { useClientToday } from '@/hooks/useClientToday';
+
+/** Fixed date for the server prerender and the first hydration render (see useClientToday). */
+const SSR_REF = new Date(2026, 0, 1);
 
 const TRIMESTER_MILESTONES = [
   { week: 4, label: 'Implantation complete' },
@@ -19,16 +24,31 @@ const TRIMESTER_MILESTONES = [
 ];
 
 export default function DueDateCalcEn() {
-  const today = new Date();
-  const [lmpYear, setLmpYear] = useState(today.getFullYear());
-  const [lmpMonth, setLmpMonth] = useState(today.getMonth() + 1);
-  const [lmpDay, setLmpDay] = useState(today.getDate());
+  /* The default LMP (today) and the "current week" depend on today. Reading the real
+     date during render bakes the build day into the static HTML and mismatches visitors
+     on a later day (hydration error #418), so today is read after mount. */
+  const clientToday = useClientToday();
+  const today = clientToday ?? SSR_REF;
+  const [lmpYear, setLmpYear] = useState(2026);
+  const [lmpMonth, setLmpMonth] = useState(1);
+  const [lmpDay, setLmpDay] = useState(1);
 
   useEnParams(p => {
     const y = getEnParam(p, 'year', 1900, 2100); if (y !== undefined) setLmpYear(Math.round(y));
     const m = getEnParam(p, 'month', 1, 12); if (m !== undefined) setLmpMonth(Math.round(m));
     const d = getEnParam(p, 'day', 1, 31); if (d !== undefined) setLmpDay(Math.round(d));
   });
+
+  /* Default to today as the LMP — but only for fields the shared link did not specify. */
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (!clientToday) return;
+    const p = getParams();
+    if (p.year === undefined) setLmpYear(clientToday.getFullYear());
+    if (p.month === undefined) setLmpMonth(clientToday.getMonth() + 1);
+    if (p.day === undefined) setLmpDay(clientToday.getDate());
+  }, [clientToday]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const lmp = new Date(lmpYear, (lmpMonth || 1) - 1, lmpDay || 1);
   const dueDate = new Date(lmp.getTime() + 280 * 24 * 60 * 60 * 1000);
@@ -49,7 +69,8 @@ export default function DueDateCalcEn() {
   useEnCalcSync('/en/due-date', { year: lmpYear, month: lmpMonth, day: lmpDay }, `Due date ${formatDate(dueDate)} (week ${currentWeek})`);
 
   const setWeeksAgo = (weeks: number) => {
-    const d = new Date(today.getTime() - weeks * 7 * 24 * 60 * 60 * 1000);
+    if (!clientToday) return;
+    const d = new Date(clientToday.getTime() - weeks * 7 * 24 * 60 * 60 * 1000);
     setLmpYear(d.getFullYear());
     setLmpMonth(d.getMonth() + 1);
     setLmpDay(d.getDate());

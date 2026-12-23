@@ -5,6 +5,10 @@ import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
 import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
 import Card, { SectionTitle } from '@/components/Card';
+import { useClientToday } from '@/hooks/useClientToday';
+
+/** Fixed date for the server prerender and the first hydration render (see useClientToday). */
+const SSR_REF = new Date(2026, 0, 1);
 
 interface MonthData {
   month: string;
@@ -50,7 +54,11 @@ export default function WeatherGuide() {
 
   const filtered = season === 'all' ? MONTHS : MONTHS.filter(m => m.season === season);
 
-  const currentMonth = new Date().getMonth();
+  /* "This month" highlight depends on today. Reading the real date during render bakes the
+     build month into the static HTML and mismatches visitors in another month (hydration
+     error #418), so it is read after mount. */
+  const clientToday = useClientToday();
+  const currentMonth = (clientToday ?? SSR_REF).getMonth();
   const thisMonth = MONTHS[currentMonth];
   const summary = `${thisMonth ? `${thisMonth.month}: ${temp(thisMonth.lowC)} to ${temp(thisMonth.highC)} · ${thisMonth.season}` : `Korea weather: ${season}`} · showing ${filtered.length} months (${unit === 'C' ? '°C' : '°F'})`;
   useEnCalcSync('/en/weather', { season, unit }, `Korea weather: ${thisMonth?.month ?? season} ${thisMonth ? `${temp(thisMonth.lowC)}–${temp(thisMonth.highC)}` : ''}`);

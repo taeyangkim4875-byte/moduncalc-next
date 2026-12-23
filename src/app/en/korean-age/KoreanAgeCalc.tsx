@@ -1,12 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import NumberField from '@/components/NumberField';
 import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
 import EnNextSteps from '@/components/EnNextSteps';
 import { getEnParam, useEnParams, useEnCalcSync } from '@/utils/enCalc';
+import { getParams } from '@/utils/params';
+import { useClientToday } from '@/hooks/useClientToday';
+
+/** Fixed date for the server prerender and the first hydration render (see useClientToday). */
+const SSR_REF = new Date(2026, 0, 1);
 
 /** 연도 % 12 순서. 2026 → Horse, 1995 → Pig. */
 const ZODIAC = [
@@ -32,11 +37,15 @@ function sameZodiacYears(year: number): number[] {
 }
 
 export default function KoreanAgeCalc() {
-  const today = new Date();
+  /* Ages and the birthday countdown depend on today. Reading the real date during
+     render bakes the build day into the static HTML and mismatches visitors on a
+     later day (hydration error #418), so today is read after mount. */
+  const clientToday = useClientToday();
+  const today = clientToday ?? SSR_REF;
   const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const [year, setYear] = useState(1995);
-  const [month, setMonth] = useState(today.getMonth() + 1);
-  const [day, setDay] = useState(today.getDate());
+  const [month, setMonth] = useState(1);
+  const [day, setDay] = useState(1);
   const [speaker, setSpeaker] = useState<'male' | 'female'>('male');
   const [zodiacPick, setZodiacPick] = useState<number | null>(null);
 
@@ -45,6 +54,16 @@ export default function KoreanAgeCalc() {
     const m = getEnParam(p, 'month', 1, 12); if (m !== undefined) setMonth(Math.round(m));
     const d = getEnParam(p, 'day', 1, 31); if (d !== undefined) setDay(Math.round(d));
   });
+
+  /* Default the birthday to today once mounted — unless the shared link set it. */
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (!clientToday) return;
+    const p = getParams();
+    if (p.month === undefined) setMonth(clientToday.getMonth() + 1);
+    if (p.day === undefined) setDay(clientToday.getDate());
+  }, [clientToday]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const birth = new Date(year, month - 1, day);
   const hadBirthday = today.getMonth() > birth.getMonth() ||

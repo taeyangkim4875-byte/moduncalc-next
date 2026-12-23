@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Card, { SectionTitle } from '@/components/Card';
 import ResultPanel from '@/components/ResultPanel';
 import ShareButtons from '@/components/ShareButtons';
@@ -33,8 +33,13 @@ export default function AlcoholCalc({ afterResult }: { afterResult?: React.React
   const decayRate=0.015;
   const currentBac=Math.max(0,bac-e*decayRate);
   const remainHours=currentBac>0?currentBac/decayRate:0;
-  const now=new Date();
-  const driveTime=new Date(now.getTime()+remainHours*3600000);
+  /* 현재 시각은 브라우저에서만 안다. 렌더 중 new Date() 를 쓰면 정적 프리렌더(빌드 시각)와
+     hydration 값이 달라져 React 오류(#418)가 나고, 남은 시간이 0이 아닐 때 빌드 시각이
+     잠깐 보인다. 그래서 마운트 뒤 effect 에서 한 번만 읽는다. */
+  const [now,setNow]=useState<Date|null>(null);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(()=>{ setNow(new Date()); },[]);
+  const driveTime=now?new Date(now.getTime()+remainHours*3600000):null;
   const fmt=(d:Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   const hasInput=m>0&&w>0&&a>0;
 
@@ -85,7 +90,7 @@ export default function AlcoholCalc({ afterResult }: { afterResult?: React.React
       <ResultPanel className="mt-3" value={`${currentBac.toFixed(4)}%`} sub="현재 추정 혈중알코올농도"/>
       <div className="grid grid-cols-2 gap-2.5 mt-3">
         <ResultPanel value={remainHours>0?`${Math.floor(remainHours)}시간 ${Math.round((remainHours%1)*60)}분`:'즉시 가능'} sub="운전 가능까지 남은 시간"/>
-        <ResultPanel value={remainHours>0?fmt(driveTime):'지금 가능'} sub="운전 가능 예상 시점"/>
+        <ResultPanel value={remainHours>0?(driveTime?fmt(driveTime):'계산 중…'):'지금 가능'} sub="운전 가능 예상 시점"/>
       </div>
       <div className={`mt-4 p-3 rounded-xl text-center font-bold text-sm ${currentBac>=0.03?'bg-red-50':'bg-green-50'}`}>
         <span className={dangerColor}>

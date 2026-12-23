@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { Fragment, useState, useMemo } from 'react';
 import Card from '@/components/Card';
 import { won, fmtSalary } from '@/utils/format';
 import { netPay } from '@/utils/tax';
@@ -53,7 +53,7 @@ export default function NetPayTable({ afterResult }: { afterResult?: React.React
               const manFmt = (v: number) => Math.round(v / 10000).toLocaleString('ko-KR') + '만';
 
               return (
-                <tr key={salary} className="contents">
+                <Fragment key={salary}>
                   <tr
                     onClick={() => setExpanded(isExpanded ? null : salary)}
                     className={`cursor-pointer transition-colors ${landmark ? 'bg-[var(--primary-weak)]' : 'hover:bg-[#F8F9FA]'}`}
@@ -81,7 +81,7 @@ export default function NetPayTable({ afterResult }: { afterResult?: React.React
                       </td>
                     </tr>
                   )}
-                </tr>
+                </Fragment>
               );
             })}
           </tbody>

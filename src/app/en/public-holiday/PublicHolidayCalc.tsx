@@ -6,6 +6,10 @@ import OptionChips from '@/components/OptionChips';
 import ResultShare from '@/components/ResultShare';
 import EnNextSteps from '@/components/EnNextSteps';
 import { getEnStr, useEnParams, useEnCalcSync } from '@/utils/enCalc';
+import { useClientToday } from '@/hooks/useClientToday';
+
+/** Fixed date for the server prerender and the first hydration render (see useClientToday). */
+const SSR_REF = new Date(2026, 0, 1);
 
 interface Holiday {
   name: string;
@@ -44,10 +48,11 @@ export default function PublicHolidayCalc() {
     if (f === 'all' || f === 'upcoming' || f === 'long') setFilter(f);
   });
 
-  const today = useMemo(() => {
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  }, []);
+  /* 'today' decides which holiday is "next" and the D-day text. Reading the real date
+     during render bakes the build day into the static HTML and mismatches visitors
+     on any later day (hydration error #418), so it is hydrated after mount. */
+  const clientToday = useClientToday();
+  const today = useMemo(() => clientToday ?? SSR_REF, [clientToday]);
 
   const nextHoliday = useMemo(() => {
     return HOLIDAYS_2026.find(h => h.endDate >= today) || HOLIDAYS_2026[HOLIDAYS_2026.length - 1];
