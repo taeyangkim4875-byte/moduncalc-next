@@ -17,7 +17,7 @@ const fmt = (n: number) => parseFloat(n.toFixed(1)).toLocaleString('ko-KR', { ma
  * 단가와 전비 기본값은 fuel 에서 쓰던 값을 그대로 가져왔습니다.
  * 요율이 바뀌면 두 곳이 아니라 이 파일만 고치면 됩니다.
  */
-export default function EvCalc() {
+export default function EvCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   // 전비 직접 측정
   const [dist, setDist] = useState(300);
   const [kwh, setKwh] = useState(55);
@@ -139,6 +139,8 @@ export default function EvCalc() {
         </div>
       </div>
     </Card>
+
+    {afterResult}
 
     <NextStepCards
       from="/daily/ev"

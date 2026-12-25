@@ -4,6 +4,7 @@ import PageLayout from '@/components/PageLayout';
 import { FaqJsonLd, CalculatorJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { SeoSection, SeoFaq, SeoList, SeoLink } from '@/components/SeoContent';
 import GiftMoneyCalc from './GiftMoneyCalc';
+import AffiliateCard from '@/components/AffiliateCard';
 
 export const metadata: Metadata = {
   title: '축의금 계산기 - 관계·식대로 적정 범위 확인',
@@ -66,7 +67,7 @@ export default function Page() {
         ]}
       />
 
-      <GiftMoneyCalc />
+      <GiftMoneyCalc afterResult={<AffiliateCard route="/daily/gift-money" />} />
 
       <SeoSection title="축의금에는 정답이 없습니다">
         <p>

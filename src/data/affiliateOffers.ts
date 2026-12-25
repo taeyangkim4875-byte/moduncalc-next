@@ -1,10 +1,11 @@
 /**
  * 페이지별 제휴(어필리에이트) 카드 데이터.
  *
- * 2026-12-21 (4차) 현재 상태:
- *  - 노출 73곳 · 상품 30종 (전부 네이버 쇼핑 커넥트 링크)
+ * 2026-12-25 (5차) 현재 상태:
+ *  - 노출 77곳 · 상품 33종 (전부 네이버 쇼핑 커넥트 링크)
  *    1~3차 34곳(상품 20종)은 2026-12-12에 발급한 링크 그대로.
  *    4차 39곳(신규 상품 10종)을 2026-12-21에 추가했다.
+ *    5차 4곳(신규 상품 3종)을 2026-12-25에 추가했다.
  *    - 4차 신규 상품: 불스원샷 1+1(10%), 홍삼정 에브리데이 365(10%),
  *      레트로 기계식 계산기(12%), 2027 미니달력(8%), 2027 탁상달력(23%),
  *      리훈 가계부(8%), 워크페이퍼 매출 장부(10%), 에어팟 프로 3(2%+추가 3%),
@@ -13,10 +14,12 @@
  *      /tax/income, /tax/vat, /loan)은 각 페이지에 맞는 상품으로 바꿨다.
  *    - 노트북 거치대는 /daily/charcount, /pension/jobless 로, 청소기는 /realestate/* 4곳,
  *      금테크는 /daily/gold, /tax/gift 로 이어 간다.
- *  - 비노출 13곳 — 한국어 계산기 86곳 중 카드가 없는 나머지:
- *    /realestate/transfer, /realestate/rental, /tax/inherit, /tax/property,
- *    /daily/password, /daily/random, /daily/age, /daily/ev, /daily/aircon,
- *    /daily/gift-money, /daily/dutch, /daily/tip-split, /daily/adsense
+ *    - 5차 신규 상품: 축의금 봉투 50p(5%), 벤딕트 타이어 공기압 주입기(8%),
+ *      듀플렉스 써큘레이터(8%). /realestate/rental 은 기존 에어르 무선 청소기를 재사용한다.
+ *  - 비노출 9곳 — 한국어 계산기 86곳 중 카드가 없는 나머지:
+ *    /realestate/transfer, /tax/inherit, /tax/property,
+ *    /daily/password, /daily/random, /daily/age,
+ *    /daily/dutch, /daily/tip-split, /daily/adsense
  *    (/daily/adsense 는 noindex 라서 isAdFree() 에서 제외된다 — 카드를 넣어도 안 뜬다)
  *
  * AffiliateCard 는 url 이 비어 있으면 아무것도 그리지 않으므로, 링크가 없는 페이지에는
@@ -679,6 +682,56 @@ export const AFFILIATE_OFFERS: Record<string, AffiliateOffer> = {
     priceText: '33,800원 (20% 할인 · 별점 4.86, 리뷰 210)',
     discountBadge: '20%',
   },
+
+  /* ── 5차 (2026-12-25): 남은 고의도 4곳 — 봉투·공기압 주입기·써큘레이터·이사 청소기 ── */
+  '/daily/gift-money': {
+    pageRoute: '/daily/gift-money',
+    title: '50p 돈 용돈 봉투 축의금·청첩장 봉투 세트 (예지가)',
+    description: '축의금·용돈·상품권을 넣기 좋은 50매 돈봉투 세트, 여러 색상 구성',
+    ctaLabel: DEFAULT_CTA,
+    url: 'https://naver.me/GuCqWQgm',
+    badge: '경조사 준비 추천',
+    disclosureText: AFFILIATE_DISCLOSURE,
+    imageUrl: '/images/affiliate/gift-money-envelope.jpg',
+    priceText: '5,000원 (9% 할인 · 별점 4.87, 리뷰 213)',
+    discountBadge: '9%',
+  },
+  '/daily/ev': {
+    pageRoute: '/daily/ev',
+    title: '벤딕트 타이어 공기압 주입기 (차량용 휴대용)',
+    description: '차량 타이어 공기압을 셀프로 채우는 휴대용 공기주입기, 벤딕트 공식몰',
+    ctaLabel: DEFAULT_CTA,
+    url: 'https://naver.me/FmGuZKaH',
+    badge: '차량 관리 추천',
+    disclosureText: AFFILIATE_DISCLOSURE,
+    imageUrl: '/images/affiliate/tire-inflator.jpg',
+    priceText: '64,000원 (35% 할인 · 별점 4.86, 리뷰 15,190)',
+    discountBadge: '35%',
+  },
+  '/daily/aircon': {
+    pageRoute: '/daily/aircon',
+    title: '듀플렉스 써큘레이터 스탠드 DPK-55CF',
+    description: '에어컨 바람을 방 안 곳곳에 순환시켜 주는 스탠드형 에어서큘레이터',
+    ctaLabel: DEFAULT_CTA,
+    url: 'https://naver.me/x7eNGTXa',
+    badge: '냉난방 공기순환',
+    disclosureText: AFFILIATE_DISCLOSURE,
+    imageUrl: '/images/affiliate/circulator.jpg',
+    priceText: '35,800원 (54% 할인 · 별점 4.72, 리뷰 21,031)',
+    discountBadge: '54%',
+  },
+  '/realestate/rental': {
+    pageRoute: '/realestate/rental',
+    title: '에어르 슬릭 무선 청소기 + 자동먼지비움',
+    description: '이사·입주 준비 시 많이 찾는 자동 먼지 비움 스테이션 포함 무선 청소기',
+    ctaLabel: DEFAULT_CTA,
+    url: 'https://naver.me/GSQOrcQR',
+    badge: '이사·입주 가전 추천',
+    disclosureText: AFFILIATE_DISCLOSURE,
+    imageUrl: '/images/affiliate/realestate-vacuum.jpg',
+    priceText: '246,000원 (38% 할인 · 별점 4.84, 리뷰 5,768)',
+    discountBadge: '38%',
+  },
 };
 
 /**
@@ -776,6 +829,10 @@ export const AFFILIATE_HOOKS: Record<string, string> = {
   '/pension/nps/reverse': '노후 건강 챙기기와 함께',
   '/pension/jobless': '이력서·자소서 쓰는 자리와 함께',
   '/daily/fire': '노후 건강 챙기기와 함께',
+  '/daily/gift-money': '축의금 봉투 준비하며 함께 챙기는',
+  '/daily/ev': '전기차·차량 관리와 함께',
+  '/daily/aircon': '에어컨 전기요금 아끼기와 함께',
+  '/realestate/rental': '임대·입주 준비와 함께',
 };
 
 /**

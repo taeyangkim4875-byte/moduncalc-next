@@ -5,7 +5,7 @@ import ResultPanel from '@/components/ResultPanel';
 import { won } from '@/utils/format';
 import ShareButtons from '@/components/ShareButtons';
 
-export default function RentalCalc(){
+export default function RentalCalc({ afterResult }: { afterResult?: React.ReactNode }){
   const [buyPrice,setBuyPrice]=useState(50000);
   const [deposit,setDeposit]=useState(10000);
   const [monthlyRent,setMonthlyRent]=useState(80);
@@ -76,6 +76,8 @@ export default function RentalCalc(){
         <div className="flex justify-between"><span className="text-[var(--sub)] font-semibold">실투자금 (매매가-보증금-대출)</span><span className="font-bold">{won(investment*10000)}</span></div>
       </div>
     </div>
+
+    {afterResult}
 
     <Card>
       <h2 className="text-base font-extrabold mb-3">이 계산기는요</h2>

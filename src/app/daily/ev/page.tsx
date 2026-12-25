@@ -7,6 +7,7 @@ import { SeoSection, SeoFaq, SeoFormula, SeoList, SeoLink } from "@/components/S
 import { SeoBarChart, SeoSampleIO } from "@/components/SeoChart";
 import ShareButtons from "@/components/ShareButtons";
 import EvCalc from "./EvCalc";
+import AffiliateCard from "@/components/AffiliateCard";
 
 export const metadata: Metadata = {
   title: "전기차 전비 계산기 - 연비 측정 · 충전요금 · 내연차 비교 (2026)",
@@ -39,7 +40,7 @@ export default function Page() {
         { q: "100km 주행에 충전비가 얼마나 드나요?", a: "전비 5.5km/kWh 차량을 집 완속(350원/kWh)으로 충전하면 100km당 약 6,400원입니다. 공용 완속(400원)은 약 7,300원, 급속(500원)은 약 9,100원입니다. 같은 거리를 연비 12km/L 내연차로 가면 1,650원/L 기준 약 13,750원입니다." },
         { q: "겨울에 전비가 떨어지는 이유는?", a: "배터리가 저온에서 효율이 낮아지고, 난방에 히트펌프나 PTC 히터가 전력을 쓰기 때문입니다. 통상 여름 대비 20~30% 떨어집니다. 실내 난방보다 시트·스티어링 열선이 전력을 훨씬 덜 씁니다." },
       ]} />
-      <EvCalc />
+      <EvCalc afterResult={<AffiliateCard route="/daily/ev" />} />
       <ShareButtons title="전기차 전비 계산 결과" />
       <AdFitBanner slot="middle" />
 

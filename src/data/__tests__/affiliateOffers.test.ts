@@ -13,7 +13,7 @@ import {
   type AffiliateOffer,
 } from '@/data/affiliateOffers';
 
-/** 쇼핑 커넥트 링크가 발급되어 실제로 카드가 뜨는 페이지 (2026-12-21 4차 기준 73곳) */
+/** 쇼핑 커넥트 링크가 발급되어 실제로 카드가 뜨는 페이지 (2026-12-25 5차 기준 77곳) */
 const LIVE: Record<string, string> = {
   '/daily/alcohol': 'https://naver.me/5xgBHlvr',
   '/daily/baby100': 'https://naver.me/xVRNflSv',
@@ -88,9 +88,13 @@ const LIVE: Record<string, string> = {
   '/realestate/acqtax/reverse': 'https://naver.me/GSQOrcQR',
   '/pension/jobless': 'https://naver.me/5imGratj',
   '/tax/gift': 'https://naver.me/GVVRBEcd',
+  '/daily/gift-money': 'https://naver.me/GuCqWQgm',
+  '/daily/ev': 'https://naver.me/FmGuZKaH',
+  '/daily/aircon': 'https://naver.me/x7eNGTXa',
+  '/realestate/rental': 'https://naver.me/GSQOrcQR',
 };
 
-/** 링크가 없어 카드가 뜨지 않는 페이지 — 4차에서도 0곳(한국어 계산기 86곳 중 73곳 노출). */
+/** 링크가 없어 카드가 뜨지 않는 페이지 — 5차 기준 0곳(한국어 계산기 86곳 중 77곳 노출). */
 const PENDING: string[] = [];
 
 const TARGETS = [...Object.keys(LIVE), ...PENDING];
@@ -122,9 +126,9 @@ afterEach(() => {
 });
 
 describe('AFFILIATE_OFFERS', () => {
-  it('대상 73개 페이지만 등록되어 있다 (4차에서 39곳 추가)', () => {
+  it('대상 77개 페이지만 등록되어 있다 (5차에서 4곳 추가)', () => {
     expect(Object.keys(AFFILIATE_OFFERS).sort()).toEqual([...TARGETS].sort());
-    expect(Object.keys(LIVE)).toHaveLength(73);
+    expect(Object.keys(LIVE)).toHaveLength(77);
   });
 
   it('키와 pageRoute 가 일치한다', () => {
@@ -149,7 +153,7 @@ describe('AFFILIATE_OFFERS', () => {
     expect(NAVER_DISCLOSURE).toContain('네이버 쇼핑 커넥트 활동의 일환으로');
   });
 
-  it('링크가 발급된 73개 페이지는 발급 주소 그대로 걸려 있다', () => {
+  it('링크가 발급된 77개 페이지는 발급 주소 그대로 걸려 있다', () => {
     for (const [route, url] of Object.entries(LIVE)) {
       expect(AFFILIATE_OFFERS[route].url, route).toBe(url);
       expect(isNaverConnectUrl(AFFILIATE_OFFERS[route].url), route).toBe(true);
@@ -186,7 +190,7 @@ describe('AFFILIATE_OFFERS', () => {
   it('같은 상품을 여러 페이지에 쓸 때는 링크·이미지·상품명이 같다', () => {
     const groups = [
       ['/salary/live', '/salary/annual'],
-      ['/realestate/convert', '/realestate/commission', '/realestate/registration', '/realestate/move-out', '/realestate/acqtax', '/realestate/acqtax/reverse'],
+      ['/realestate/convert', '/realestate/commission', '/realestate/registration', '/realestate/move-out', '/realestate/acqtax', '/realestate/acqtax/reverse', '/realestate/rental'],
       ['/daily/due-date', '/salary/parental'],
       ['/health/bmi', '/health/bmr', '/health/bodyfat', '/daily/calorie', '/health/bmi/reverse'],
       ['/daily/electric', '/daily/gas'],
@@ -247,7 +251,7 @@ describe('AFFILIATE_OFFERS', () => {
 });
 
 describe('상품 썸네일', () => {
-  it('노출되는 73개 카드는 로컬 이미지 경로를 갖고, 그 파일이 실제 JPEG 로 존재한다', () => {
+  it('노출되는 77개 카드는 로컬 이미지 경로를 갖고, 그 파일이 실제 JPEG 로 존재한다', () => {
     for (const route of Object.keys(LIVE)) {
       const imageUrl = AFFILIATE_OFFERS[route].imageUrl;
       expect(imageUrl, `${route} 의 imageUrl`).toBeTruthy();
@@ -311,6 +315,16 @@ describe('상품 썸네일', () => {
       'desk.jpg',
       'chair.jpg',
     ];
+    for (const name of files) {
+      const file = path.join(PUBLIC_DIR, 'images/affiliate', name);
+      expect(existsSync(file), `${file} 가 없다`).toBe(true);
+      expect(statSync(file).size, `${file} 가 너무 작다`).toBeGreaterThan(4_000);
+      expect([...readFileSync(file).subarray(0, 3)], `${file} 가 JPEG 가 아니다`).toEqual([0xff, 0xd8, 0xff]);
+    }
+  });
+
+  it('5차로 추가한 3개 상품 파일이 모두 있다 (400×400 JPEG)', () => {
+    const files = ['gift-money-envelope.jpg', 'tire-inflator.jpg', 'circulator.jpg'];
     for (const name of files) {
       const file = path.join(PUBLIC_DIR, 'images/affiliate', name);
       expect(existsSync(file), `${file} 가 없다`).toBe(true);

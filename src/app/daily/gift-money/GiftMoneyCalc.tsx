@@ -14,7 +14,7 @@ import {
   ODD_NUMBER_NOTE,
 } from '@/data/giftMoney';
 
-export default function GiftMoneyCalc() {
+export default function GiftMoneyCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [relationshipKey, setRelationshipKey] = useState('coworker-distant');
   const [attending, setAttending] = useState(true);
   const [guests, setGuests] = useState(1);
@@ -233,6 +233,8 @@ export default function GiftMoneyCalc() {
           <ShareButtons title="축의금 계산 결과" />
         </Card>
       )}
+
+      {afterResult}
 
       {needsCustom && !ready && (
         <Card>

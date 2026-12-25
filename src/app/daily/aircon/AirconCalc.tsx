@@ -51,7 +51,7 @@ function calcAirconKwh(watt: number, hours: number, acType: AcType) {
 
 const COMPARE_HOURS = [2, 4, 6, 8, 10, 12, 24];
 
-export default function AirconCalc() {
+export default function AirconCalc({ afterResult }: { afterResult?: React.ReactNode }) {
   const [acType, setAcType] = useState<AcType>('inverter');
   const [watt, setWatt] = useState(800);
   const [hours, setHours] = useState(8);
@@ -235,6 +235,8 @@ export default function AirconCalc() {
           </div>
         </div>
       </div>
+
+      {afterResult}
 
       {/* 요금 상세 */}
       <Card>
